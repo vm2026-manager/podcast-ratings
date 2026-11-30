@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-19T13:55:12Z",
+  "generatedAt": "2026-11-30T20:22:44Z",
   "sourceAuditReport": "C:/Users/Administrator/AppData/Local/Temp/podcast-cover-refresh-targets-20260820-213935.json",
   "sourceAuditSha256": "549f8ff384578ee1ed5d953f75a27769cab50d596cf7d80e0b0ac8c95ac5ca35",
   "settings": {
@@ -23,18 +23,18 @@
       "preserveSourceBytes": true
     }
   },
-  "totalPodcasts": 1090,
-  "totalLocalCovers": 1084,
-  "totalVariants": 2408,
-  "totalOriginals": 1084,
-  "totalVariantFileSizeBytes": 173638966,
-  "totalOriginalFileSizeBytes": 543609170,
-  "totalFileSizeBytes": 717248136,
+  "totalPodcasts": 1091,
+  "totalLocalCovers": 1085,
+  "totalVariants": 2413,
+  "totalOriginals": 1085,
+  "totalVariantFileSizeBytes": 174038960,
+  "totalOriginalFileSizeBytes": 548025058,
+  "totalFileSizeBytes": 722064018,
   "placeholderPodcasts": 6,
   "variantCounts": {
-    "480": 1075,
-    "800": 768,
-    "1400": 562
+    "480": 1077,
+    "800": 771,
+    "1400": 565
   },
   "lastRun": {
     "startedAt": "2026-08-20T19:39:46Z",
@@ -2998,8 +2998,8 @@
         }
       }
     },
-   {
-     "stableKey": "mysteriet-om-adam-4628223817",
+    {
+      "stableKey": "mysteriet-om-adam-4628223817",
       "appPodcastKey": "Mysteriet om Adam",
       "title": "Mysteriet om Adam",
       "host": "Sille Ugelvig",
@@ -3235,8 +3235,8 @@
         }
       }
     },
-   {
-     "stableKey": "saddam-hussein-238993b486",
+    {
+      "stableKey": "saddam-hussein-238993b486",
       "appPodcastKey": "Saddam Hussein",
       "title": "Saddam Hussein",
       "host": "Emil Rothstein-Christensen & Nicholas Durup Thomsen",
@@ -3538,8 +3538,8 @@
         }
       }
     },
-   {
-     "stableKey": "mediano-special-hvad-siger-data-om-superligaen-49c7ccb1d9",
+    {
+      "stableKey": "mediano-special-hvad-siger-data-om-superligaen-49c7ccb1d9",
       "appPodcastKey": "mediano special hvad siger data om superligaen",
       "title": "Mediano special: hvad siger data om superligaen?",
       "host": "Gisle Thorsen & Kasper Pedersbæk",
@@ -6086,8 +6086,8 @@
         }
       }
     },
-   {
-     "stableKey": "sig-det-loegn-afc286792c",
+    {
+      "stableKey": "sig-det-loegn-afc286792c",
       "appPodcastKey": "sig det løgn",
       "title": "Sig det' løgn",
       "host": "Brian Weichardt & Sofie Frøkjær",
@@ -6400,8 +6400,8 @@
         }
       }
     },
-   {
-     "stableKey": "super-73d1b1b1bc",
+    {
+      "stableKey": "super-73d1b1b1bc",
       "appPodcastKey": "super",
       "title": "Super",
       "host": "Gisle Thorsen & Sebastian Stanbury",
@@ -8000,8 +8000,8 @@
         }
       }
     },
-   {
-     "stableKey": "victor-lustig-7a1da67fcb",
+    {
+      "stableKey": "victor-lustig-7a1da67fcb",
       "appPodcastKey": "victor lustig",
       "title": "Victor Lustig",
       "host": "Signe Frederikke Pedersen",
@@ -8850,8 +8850,8 @@
         }
       }
     },
-   {
-     "stableKey": "narkobetjenten-saeson-15-dc8126e6b6",
+    {
+      "stableKey": "narkobetjenten-saeson-15-dc8126e6b6",
       "appPodcastKey": "narkobetjenten sæson 15",
       "title": "Narkobetjenten (sæson 15)",
       "host": "Pernille Brunse & Rene Dahl Ansen",
@@ -11282,8 +11282,8 @@
         }
       }
     },
-   {
-     "stableKey": "babylon-9fe3b18c44",
+    {
+      "stableKey": "babylon-9fe3b18c44",
       "appPodcastKey": "babylon",
       "title": "Babylon",
       "host": "Ida Gaunø",
@@ -11858,8 +11858,8 @@
         }
       }
     },
-   {
-     "stableKey": "narkobetjenten-saeson-11-c186bbe390",
+    {
+      "stableKey": "narkobetjenten-saeson-11-c186bbe390",
       "appPodcastKey": "narkobetjenten sæson 11",
       "title": "Narkobetjenten (sæson 11)",
       "host": "Rene Dahl Andersen & Pernille Brunse",
@@ -12684,8 +12684,8 @@
         }
       }
     },
-   {
-     "stableKey": "stram-diskurs-ll-a6e1e95a84",
+    {
+      "stableKey": "stram-diskurs-ll-a6e1e95a84",
       "appPodcastKey": "stram diskurs ll",
       "title": "Stram Diskurs ll",
       "host": "Nima Zamani",
@@ -14549,8 +14549,8 @@
         }
       }
     },
-   {
-     "stableKey": "den-hemmelige-ed-132637e8c3",
+    {
+      "stableKey": "den-hemmelige-ed-132637e8c3",
       "appPodcastKey": "Den hemmelige ed",
       "title": "Den hemmelige ed",
       "host": "Martin Grønne & Celine Klint",
@@ -14630,8 +14630,8 @@
         }
       }
     },
-   {
-     "stableKey": "plovmand-og-frode-uden-hoved-b8d0c5664f",
+    {
+      "stableKey": "plovmand-og-frode-uden-hoved-b8d0c5664f",
       "appPodcastKey": "plovmand og frode uden hoved",
       "title": "Plovmand og frode uden hoved",
       "host": "Per Lysholt",
@@ -15269,8 +15269,8 @@
         }
       }
     },
-   {
-     "stableKey": "konkurrerende-doedsarsager-ba54ce175f",
+    {
+      "stableKey": "konkurrerende-doedsarsager-ba54ce175f",
       "appPodcastKey": "konkurrerende dødsarsager",
       "title": "Konkurrerende dødsårsager",
       "host": "Per Lysholt",
@@ -16622,8 +16622,8 @@
         }
       }
     },
-   {
-     "stableKey": "drengen-pa-knallerten-ecb811ffab",
+    {
+      "stableKey": "drengen-pa-knallerten-ecb811ffab",
       "appPodcastKey": "drengen pa knallerten",
       "title": "Drengen på knallerten",
       "host": "Krister Moltzen",
@@ -20266,8 +20266,8 @@
         }
       }
     },
-   {
-     "stableKey": "blodets-band-ead704423e",
+    {
+      "stableKey": "blodets-band-ead704423e",
       "appPodcastKey": "blodets band",
       "title": "Blodets bånd",
       "host": "Mikkel Rønnau",
@@ -20773,8 +20773,8 @@
         }
       }
     },
-   {
-     "stableKey": "har-du-hoert-fa503992d3",
+    {
+      "stableKey": "har-du-hoert-fa503992d3",
       "appPodcastKey": "Har du hørt?",
       "title": "Har du hørt?",
       "host": "Nikita Klæstrup",
@@ -21920,8 +21920,8 @@
         }
       }
     },
-   {
-     "stableKey": "fodboldlisten-72f88410af",
+    {
+      "stableKey": "fodboldlisten-72f88410af",
       "appPodcastKey": "fodboldlisten",
       "title": "Fodboldlisten",
       "host": "Andreas Kraul",
@@ -24444,8 +24444,8 @@
         }
       }
     },
-   {
-     "stableKey": "narkokysten-36097660b4",
+    {
+      "stableKey": "narkokysten-36097660b4",
       "appPodcastKey": "Narkokysten",
       "title": "Narkokysten",
       "host": "Frederik Kulager",
@@ -25168,8 +25168,8 @@
         }
       }
     },
-   {
-     "stableKey": "kold-koebenhavn-3a1af57344",
+    {
+      "stableKey": "kold-koebenhavn-3a1af57344",
       "appPodcastKey": "kold københavn",
       "title": "Kold København",
       "host": "Krister Moltzen & Tim Henman",
@@ -25754,8 +25754,8 @@
         }
       }
     },
-   {
-     "stableKey": "magten-50dd76f9cc",
+    {
+      "stableKey": "magten-50dd76f9cc",
       "appPodcastKey": "Magten",
       "title": "Magten",
       "host": "Pia Glud Munksgaard",
@@ -26176,8 +26176,8 @@
         }
       }
     },
-   {
-     "stableKey": "foelsom-tonser-2643027b22",
+    {
+      "stableKey": "foelsom-tonser-2643027b22",
       "appPodcastKey": "følsom tonser",
       "title": "Følsom tonser",
       "host": "Katrine von Dahle",
@@ -27745,8 +27745,8 @@
         }
       }
     },
-   {
-     "stableKey": "store-penge-453a4c7e93",
+    {
+      "stableKey": "store-penge-453a4c7e93",
       "appPodcastKey": "store penge",
       "title": "Store Penge",
       "host": "Mikkel Rosenvold, Joakim Brüchmann, Michael Bo Mortensen, Mads Aagurd & Anders Olsen",
@@ -28959,8 +28959,8 @@
         }
       }
     },
-   {
-     "stableKey": "copenhagen-narcos-770e9ac2cb",
+    {
+      "stableKey": "copenhagen-narcos-770e9ac2cb",
       "appPodcastKey": "copenhagen narcos",
       "title": "Copenhagen Narcos",
       "host": "Dan Bjerregaard & Tobias Ingemann",
@@ -29355,8 +29355,8 @@
         }
       }
     },
-   {
-     "stableKey": "vm-manager-2026-10fa7be793",
+    {
+      "stableKey": "vm-manager-2026-10fa7be793",
       "appPodcastKey": "vm manager 2026",
       "title": "VM Manager 2026",
       "host": "Andreas Vidførle & Linares",
@@ -31245,47 +31245,73 @@
       "sourceRowNumbers": [
         455
       ],
-      "originalImageUrl": "https://img.podimo.com/podcast/50c88868-ec26-4747-aea8-eb4aaddedb29?w=400&h=400&s=0j4-3w9ZZRKfjJZhAdDLuaoQg_U",
+      "originalImageUrl": "assets/podcast-covers/manual-originals/svindlerne-2ab4ee6f33.png",
       "isDataUri": false,
-      "sourceKind": "http",
-      "sourceFormat": "WEBP",
-      "sourceWidth": 400,
-      "sourceHeight": 400,
+      "sourceKind": "manual",
+      "sourceFormat": "PNG",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
       "sourceHasTransparency": false,
-      "qualityCategory": "targeted_refresh",
-      "sourceChecksum": "79b429ccc20f558edc7c1733c9b62874275383516b4a6f47498cbd0b7fc600e5",
-      "sourceAuditStatus": "valid",
-      "lastAttempt": "2026-08-18T17:56:05Z",
-      "successfulSourceChecksum": "79b429ccc20f558edc7c1733c9b62874275383516b4a6f47498cbd0b7fc600e5",
-      "status": "success",
+      "qualityCategory": "manual",
+      "sourceChecksum": "452afc972baf15633ad896792e97c6f30d8e6e190c2b0e4218d6fdf1632abd74",
+      "sourceAuditStatus": "manual",
+      "lastAttempt": "2026-11-30T19:56:59Z",
+      "successfulSourceChecksum": "452afc972baf15633ad896792e97c6f30d8e6e190c2b0e4218d6fdf1632abd74",
+      "status": "manual_override",
       "needsPlaceholder": false,
-      "lastSuccess": "2026-08-18T17:56:05Z",
+      "lastSuccess": "2026-11-30T19:56:59Z",
       "lastError": "",
       "reusedExistingFiles": false,
       "original": {
-        "path": "data/covers/original/svindlerne-2ab4ee6f33.webp",
-        "format": "WEBP",
-        "contentType": "image/webp",
-        "bytes": 47850,
-        "checksum": "79b429ccc20f558edc7c1733c9b62874275383516b4a6f47498cbd0b7fc600e5",
-        "width": 400,
-        "height": 400,
+        "path": "data/covers/original/svindlerne-2ab4ee6f33.png",
+        "format": "PNG",
+        "contentType": "image/png",
+        "bytes": 2072234,
+        "checksum": "452afc972baf15633ad896792e97c6f30d8e6e190c2b0e4218d6fdf1632abd74",
+        "width": 1254,
+        "height": 1254,
         "hasTransparency": false
       },
       "variants": {
         "480": {
           "path": "data/covers/480/svindlerne-2ab4ee6f33.webp",
           "requestedWidth": 480,
-          "actualWidth": 400,
-          "actualHeight": 400,
+          "actualWidth": 480,
+          "actualHeight": 480,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 27644,
-          "checksum": "f18a7ea27937dcf71098c24262a21b0471a94c890374db94f507f9a049442ec6",
+          "bytes": 18364,
+          "checksum": "c465384ffafc0e9e0ca5344b015e83b18325e9b4eb43a3d5fdaa8a7df6dfccc7",
           "hasTransparency": false,
           "quality": 82
+        },
+        "800": {
+          "path": "data/covers/800/svindlerne-2ab4ee6f33.webp",
+          "requestedWidth": 800,
+          "actualWidth": 800,
+          "actualHeight": 800,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 45372,
+          "checksum": "1cb1a928b63e52970e7470d6b09052cefcf6f5afac211c42bc4cc802d73d208c",
+          "hasTransparency": false,
+          "quality": 88
+        },
+        "1400": {
+          "path": "data/covers/1400/svindlerne-2ab4ee6f33.webp",
+          "requestedWidth": 1400,
+          "actualWidth": 1254,
+          "actualHeight": 1254,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 119200,
+          "checksum": "e7d228e9e87ce7aaf531c44c1afad967e3528e65ac1f050818a8889ea2fd22f0",
+          "hasTransparency": false,
+          "quality": 90
         }
-      }
+      },
+      "manualSourcePath": "assets/podcast-covers/manual-originals/svindlerne-2ab4ee6f33.png",
+      "manualOverride": true
     },
     {
       "stableKey": "del-og-like-f7bbe07119",
@@ -33054,8 +33080,8 @@
         }
       }
     },
-   {
-     "stableKey": "danmarks-foerste-terrorangreb-7404ab0dab",
+    {
+      "stableKey": "danmarks-foerste-terrorangreb-7404ab0dab",
       "appPodcastKey": "danmarks første terrorangreb",
       "title": "Danmarks første terrorangreb",
       "host": "Per Lysholt",
@@ -33460,8 +33486,8 @@
         }
       }
     },
-   {
-     "stableKey": "det-ku-i-godt-ha-sagt-59505185bc",
+    {
+      "stableKey": "det-ku-i-godt-ha-sagt-59505185bc",
       "appPodcastKey": "det ku i godt ha sagt",
       "title": "Det Ku I Godt Ha' Sagt",
       "host": "Magnus Haugaard",
@@ -33986,8 +34012,8 @@
         }
       }
     },
-   {
-     "stableKey": "nordsjaelland-dreamin-107b3b345b",
+    {
+      "stableKey": "nordsjaelland-dreamin-107b3b345b",
       "appPodcastKey": "nordsjælland dreamin",
       "title": "Nordsjælland Dreamin'",
       "host": "Oliver Routledge",
@@ -37341,8 +37367,8 @@
         }
       }
     },
-   {
-     "stableKey": "the-james-brown-mystery-b4d4803985",
+    {
+      "stableKey": "the-james-brown-mystery-b4d4803985",
       "appPodcastKey": "the james brown mystery",
       "title": "The James Brown Mystery",
       "host": "Thomas Lake",
@@ -37751,8 +37777,8 @@
         }
       }
     },
-   {
-     "stableKey": "i-skyggen-af-em-1992-8b45cfaa00",
+    {
+      "stableKey": "i-skyggen-af-em-1992-8b45cfaa00",
       "appPodcastKey": "I skyggen af EM 1992",
       "title": "I skyggen af EM 1992",
       "host": "Martin Grønne & Celine Klint",
@@ -37832,8 +37858,8 @@
         }
       }
     },
-   {
-     "stableKey": "hagekors-over-danmark-102dcd244a",
+    {
+      "stableKey": "hagekors-over-danmark-102dcd244a",
       "appPodcastKey": "hagekors over danmark",
       "title": "Hagekors over Danmark",
       "host": "Nicholas Durup Thomsen & Anders Askman",
@@ -48202,8 +48228,8 @@
         }
       }
     },
-   {
-     "stableKey": "bjarne-corydon-a8f1f4492f",
+    {
+      "stableKey": "bjarne-corydon-a8f1f4492f",
       "appPodcastKey": "bjarne corydon",
       "title": "Bjarne Corydon",
       "host": "Anne Sofie Kragh",
@@ -52887,27 +52913,27 @@
       "isDataUri": false,
       "sourceKind": "manual",
       "sourceFormat": "PNG",
-      "sourceWidth": 1400,
-      "sourceHeight": 1400,
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
       "sourceHasTransparency": false,
       "qualityCategory": "manual",
-      "sourceChecksum": "1d072a5e2d17422b38855586515e5ca8965a21c3b7128fd6f57bdff0ab8b2912",
+      "sourceChecksum": "fbe55066a4b49797a12dedc06d373bb033cebc83ba4a14cec34f032f153e71d6",
       "sourceAuditStatus": "manual",
-      "lastAttempt": "2026-08-15T14:43:26Z",
-      "successfulSourceChecksum": "1d072a5e2d17422b38855586515e5ca8965a21c3b7128fd6f57bdff0ab8b2912",
+      "lastAttempt": "2026-11-30T20:04:32Z",
+      "successfulSourceChecksum": "fbe55066a4b49797a12dedc06d373bb033cebc83ba4a14cec34f032f153e71d6",
       "status": "manual_override",
       "needsPlaceholder": false,
-      "lastSuccess": "2026-08-15T14:43:26Z",
+      "lastSuccess": "2026-11-30T20:04:32Z",
       "lastError": "",
       "reusedExistingFiles": false,
       "original": {
         "path": "data/covers/original/den-yderste-graense-80779c6280.png",
         "format": "PNG",
         "contentType": "image/png",
-        "bytes": 568759,
-        "checksum": "1d072a5e2d17422b38855586515e5ca8965a21c3b7128fd6f57bdff0ab8b2912",
-        "width": 1400,
-        "height": 1400,
+        "bytes": 1356308,
+        "checksum": "fbe55066a4b49797a12dedc06d373bb033cebc83ba4a14cec34f032f153e71d6",
+        "width": 1254,
+        "height": 1254,
         "hasTransparency": false
       },
       "variants": {
@@ -52918,8 +52944,8 @@
           "actualHeight": 480,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 18868,
-          "checksum": "7ddd05c445e7012b9e5d572f5220fc0c9c800a93484b1c30c82d831dcad27bf9",
+          "bytes": 19994,
+          "checksum": "fbffbddb079e52d4f1e2c6a41c0979d292396d81c16cca6ab53c203be0a4b369",
           "hasTransparency": false,
           "quality": 82
         },
@@ -52930,20 +52956,20 @@
           "actualHeight": 800,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 36670,
-          "checksum": "4814084b9242e7e68e2245b3ef9bc0cae29ee6b645a7ef42970d0fbdc774bc7c",
+          "bytes": 43054,
+          "checksum": "e6f3333f0ad1ba9d194c9d957ebf630b390858399f89b812959911ad4bd317fa",
           "hasTransparency": false,
           "quality": 88
         },
         "1400": {
           "path": "data/covers/1400/den-yderste-graense-80779c6280.webp",
           "requestedWidth": 1400,
-          "actualWidth": 1400,
-          "actualHeight": 1400,
+          "actualWidth": 1254,
+          "actualHeight": 1254,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 70228,
-          "checksum": "01be595a51904eb386e2184cc0814fcbaa99be6b3a57acf9b7ccc70eed5b8d55",
+          "bytes": 78340,
+          "checksum": "738d2020b737a9fa55d29dee17e8114087563623a21d990597a389ee4d548f68",
           "hasTransparency": false,
           "quality": 90
         }
@@ -73758,8 +73784,8 @@
         }
       }
     },
-   {
-     "stableKey": "la-riots-f9fadfdf99",
+    {
+      "stableKey": "la-riots-f9fadfdf99",
       "appPodcastKey": "LA Riots",
       "title": "LA Riots",
       "host": "Anne Jeppesen",
