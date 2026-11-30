@@ -1,6 +1,9 @@
 const JSON_DATA_URL = "data/podcasts.json";
 const FEATURED_JSON_DATA_URL = "data/featured-reviews.json";
 const COVER_MANIFEST_URL = "data/podcast-cover-manifest.json";
+const MAIN_SERIES_COVER_OVERRIDES = Object.freeze({
+  "transfer special": "data/covers/transfer-special-stot-mediano-lyden-af-fodbold.png"
+});
 const LOCAL_EPISODE_DATA_URL = "data/podcast-episodes.json";
 const RECOMMENDATION_METADATA_URL = "data/recommendation-metadata.json";
 const PODCAST_SIMILARITY_PRODUCT_URL = "data/podcast-similarity-product-v1.3.json";
@@ -15720,6 +15723,8 @@ function renderPodcastDetailMainSeriesContent(dialog, sourcePodcast, mainSeries)
 
   const summary = getMainSeriesSummary(mainSeries);
   const representative = summary.podcasts.find((podcast) => podcast.image) || sourcePodcast;
+  const seriesCover =
+    MAIN_SERIES_COVER_OVERRIDES[normalizeComparable(mainSeries)] || representative.image;
   const madsScore = summary.madsAverage === null ? "\u2014" : formatCompactRating(summary.madsAverage);
   const usersScore = summary.userAverage === null ? "\u2014" : formatCompactRating(summary.userAverage);
   const userRatingTotal = summary.userRatingTotal;
@@ -15806,9 +15811,9 @@ function renderPodcastDetailMainSeriesContent(dialog, sourcePodcast, mainSeries)
   `;
 
   const heroCover = content.querySelector(".podcast-detail-sheet__series-hero-cover");
-  if (representative?.image) {
+  if (seriesCover) {
     heroCover.innerHTML = `<img alt="" loading="lazy" />`;
-    setImage(heroCover, representative.image, mainSeries || "Hovedserie");
+    setImage(heroCover, seriesCover, mainSeries || "Hovedserie");
   }
 
   content.querySelectorAll("[data-main-series-cover]").forEach((cover) => {
