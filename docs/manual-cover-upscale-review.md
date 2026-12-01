@@ -45,3 +45,39 @@ De tre Radio IIII covers deler samme officielle billedsti. Kilden blev hentet ve
 EM-bold havde en uoverensstemmelse: det aktuelle eksterne kataloglink viser et andet motiv end EM-bold-logoet i den eksisterende manifest-original. Den eksisterende original blev brugt og den manuelle override knyttet til det eksakte EM-bold-ID, så et fremmed cover ikke bliver knyttet til podcasten. Alle ti ID/titel/udgiver-koblinger blev valideret mod den aktuelle katalogrække og manifestets fulde legacy identity tuple.
 
 Intake producerer ensartede 1400×1400 sRGB PNG-filer med LANCZOS og uden beskæring, tekst, grafik eller genereret detalje. Kilder på 225 eller 400 px bliver større filer, men opskalering genskaber ikke tabte detaljer.
+
+
+## Næste tyve laveste coverkvaliteter — 2026-12-01
+
+Efter de foregående 17 coveropdateringer blev de næste synlige podcast valgt ved at sortere den oprindelige manifestkvalitet stigende (D før C før B), derefter originalens pixelareal og alfabetisk titel ved lighed. Det gav 12 D-covers (11 på 400×400 og ét på 447×447), fire C-covers (640–750 px) og fire B-covers på 1000×1000 px. Udvalget bruger katalogets faktiske visningsliste; allerede manuelle covers og skjulte historiske aliaser er udeladt.
+
+| Podcast-ID | Titel | Klasse | Brugt kilde | Format | SHA-256 |
+|---|---|---:|---:|---|---|
+| `panser` | Panser | D | 1200×1200 | JPEG | `b448f692d2ff1c4f2a1d1b3deea7856b45afb4e4bca3537b4bb9d5d0e7d4079d` |
+| `pa flugt fra min stalker` | På flugt fra min stalker | D | 1200×1200 | JPEG | `5cd625c6ae4c3d5bf117c35e1f967f525edfdf2863df573c59a1b1c1398dd28e` |
+| `romantik pa hotellet` | Romantik på hotellet | D | 400×400 | WEBP | `6e4e6bb54fcbc0ff813ece638fa7218df9ead58ff22e5cc37c41868a484a6d81` |
+| `saftigt` | Saftigt | D | 400×400 | WEBP | `63c0fb25aad7de79557dd51be02f784948dcb25d7cad44b9d334b88c4a0ba7bf` |
+| `single igen sæson 3` | Single igen (sæson 3) | D | 400×400 | WEBP | `97e4a1f63198cbba1848164d84c2fc717ff9747b318a718a0ebdc86097191000` |
+| `swipe match date` | Swipe. Match. Date. | D | 400×400 | WEBP | `61e43a855684d62093ed9d9dcf2f5ba7c513c9c8a407c68d77b138b0a848f39c` |
+| `transferguru` | Transferguru | D | 400×400 | WEBP | `03fac4e3378149bf53fe656e369dd116f61d2a97b4d7655b16e45d047b0550c0` |
+| `uopklaret` | Uopklaret | D | 400×400 | WEBP | `451c789e3521e84a16f4a4cbc760789d82ef8a4778046088d2b7a4630364ae2a` |
+| `voxen` | Voxen | D | 400×400 | WEBP | `7c8a789b39188e37c6003677cdd3ee981e300413f08019397082b4019202ccd4` |
+| `wichmaskinen` | Wichmaskinen | D | 400×400 | WEBP | `303d4260b2ad3fb9663eaf70cffff88cdc655dd4d419426476a5d583e125e178` |
+| `ypg` | YPG | D | 400×400 | WEBP | `b40c40f5f73ece7d413e68d4c1628337b981120c72471dc36b1e7e565d63f71f` |
+| `krigen pa isen` | Krigen på isen | D | 800×800 | WEBP | `9563cb370b6cef0f8740e3594c3715afca64775bac98238a1f9db683fcfe1bcb` |
+| `bedraget` | Bedraget | C | 640×640 | JPEG | `f627b0143f17db0e23d192487b38e1939a549ba0db61c593eca8f35b672d055b` |
+| `hvem er phlake` | Hvem er Phlake? | C | 1400×1400 | JPEG | `6d08f04397c293216804e9aa06388f10c8c25359332fdd6f949c7ae50d1fe765` |
+| `mors afskedsbrev` | Mors afskedsbrev | C | 1400×1400 | JPEG | `c36601350bdc81b8b74e147f7254d7c43e06c4f5bd7004be155f43de4e8d72ac` |
+| `hammer og bruchmann` | Hammer & Brüchmann | C | 1500×1500 | JPEG | `fa174b8098312a41c62a1db197e2c049f296c137db6b34503e2b7ad24a6e59ac` |
+| `albert speer hitlers kæledægge undgik galgen` | Albert Speer – Hitlers kæledægge undgik galgen | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
+| `den store illusion billy mcfarland og fyre festival` | Den store illusion: Billy McFarland og Fyre Festival | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
+| `den store illusion gregor macgregor` | Den store illusion: Gregor MacGregor | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
+| `den store illusion jho low` | Den store illusion: Jho Low | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
+
+For Panser og På flugt fra min stalker blev identiske 1200×1200 billeder fra de eksakte Apple Podcasts/Podimo lister brugt. Krigen på isen bruger sit aktuelle Apple Podcasts Billedlink ved 800×800. Hvem er Phlake? og Mors afskedsbrev bruger samme DR-billedressource i 1400×1400-levering; Hammer & Brøchmann bruger samme Mediano Squarespace-billede i 1500×1500. Fire RADIO IIII/Radio4 entries deler den samme Krimiland-ikonsti, hentet ved 2000×2000 i stedet for 1000×1000. Alle varianter blev visuelt sammenlignet med katalog-/legacybilledet.
+
+De ni øvrige Podimo-covers havde signerede billedlinks, som returnerede 404. Deres eksisterende identitetskontrollerede 400×400 WEBP-originaler blev brugt. Apple-søgeresultater for Wichmaskinen og Uopklaret viste andre motiver og blev afvist; de indgår ikke som kilder. Bedraget beholdt sin eksakte 640×640 Spotify-kilde, fordi ingen større variant blev fundet.
+
+Alle kilder køres gennem den checksum-bundne intake til 1400×1400 sRGB PNG, uden beskæring, ny tekst, grafik eller genereret detalje. Kilder i 400–1000 px bliver større filer, men opskalering genskaber ikke tabte detaljer. Katalog-ID, titel, udgiver, Billedlink og legacy identity er kontrolleret eksakt for samtlige tyve.
+
+De eksisterende lokale varianter blev sammenlignet med de valgte kilder ved samme opløsning før erstatning. Alle 20 viste samme artwork (maksimal gennemsnitlig pixelafvigelse 3,1/255 efter skalering); der blev ikke fundet et tidligere brugeropskaleret billede med andet artwork, som skulle bevares.
