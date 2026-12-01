@@ -55,6 +55,26 @@ for (const r of registrations) {
   assert.equal(podcast.preferExternalCoverSource, false);
   assert.equal(context.getPersistedUserRatingKey(r.podcastId), `stored:${r.podcastId}`);
 }
+const upscaleIds = [
+  'eksplosionen der maske ændrede verden', 'troels bech i en samtale',
+  'europa rundt med hebo', 'souplesse', 'fodbold var bedre i 90 erne',
+  'reality tjek', 'peter og profeterne'
+];
+assert.deepEqual(
+  registrations.filter(r => upscaleIds.includes(r.podcastId)).map(r => r.podcastId).sort(),
+  [...upscaleIds].sort(),
+  'each visible low-resolution cover has one exact canonical registration'
+);
+for (const id of upscaleIds) {
+  const registration = registrations.find(r => r.podcastId === id);
+  const entry = manifest.podcasts.find(e => e.podcastId === id);
+  assert.ok(registration.legacyReview, `${id}: legacy manifest update has an explicit identity review`);
+  assert.equal(entry.stableKey, registration.legacyReview.stableKey, `${id}: stable key is preserved`);
+  assert.equal(entry.manualIntakeSourcePath, registration.sourcePath, `${id}: exact source is recorded`);
+}
+for (const id of ['den store talentserie', 'sagen om de 15 point forsvandt fra i lommen af den gamle dame', 'landsholdets analytiker mounir akhiat']) {
+  assert.ok(!registrations.some(r => r.podcastId === id), `${id}: hidden historical alias is not given a separate cover`);
+}
 assert.deepEqual(podcasts.map(p => [context.getPodcastKey(p), p.title, p.rating]), identities);
 assert.deepEqual(context.state.userRatingsByKey, ratingsBefore);
 const jennings = podcasts.find(p => p.podcastId === 'magasinet jennings');
