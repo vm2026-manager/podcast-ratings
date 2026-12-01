@@ -55,7 +55,7 @@ For a reviewed legacy entry that must keep its existing stable key, a registrati
 ## Verification
 
 - `python scripts/test_manual_cover_intake.py`: 25 tests PASS (duplicates, missing IDs, duplicate catalogue rows, title/ID conflicts, exact reviewed legacy-entry migration, ambiguous and unknown files, checksums, traversal, output collision/corruption, image format, containment, dry-run, idempotency and all-input preflight).
-- `node scripts/test-manual-cover-intake.mjs`: PASS; executes actual frontend cover and rating-key functions, verifies exact-ID covers including seven low-resolution cover updates, distinct Jennings identities, unchanged rating keys/ratings and unrelated cover resolution.
+- `node scripts/test-manual-cover-intake.mjs`: PASS; executes actual frontend cover and rating-key functions, verifies exact-ID covers including seventeen low-resolution cover updates, distinct Jennings identities, unchanged rating keys/ratings and unrelated cover resolution.
 - `node scripts/critical-regression-gate.mjs`: PASS, including cover identity/freshness, rating hydration, canonical and historical identity, ranking isolation and Explore checks.
 - `node scripts/test-own-rating-ranking.mjs`: PASS.
 - `node scripts/test-explore-clusters.mjs`: PASS.

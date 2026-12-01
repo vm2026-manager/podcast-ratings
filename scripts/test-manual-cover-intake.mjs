@@ -58,7 +58,11 @@ for (const r of registrations) {
 const upscaleIds = [
   'eksplosionen der maske ændrede verden', 'troels bech i en samtale',
   'europa rundt med hebo', 'souplesse', 'fodbold var bedre i 90 erne',
-  'reality tjek', 'peter og profeterne'
+  'reality tjek', 'peter og profeterne',
+  'em bold', 'i dinosaurernes fodspor', 'spiralkampagnen', 'banderelateret',
+  'brødrene fuhlendorff', 'dødskulten the zizians',
+  'endnu et attentatforsøg pa trump', 'gaslight', 'internettets hustlere',
+  'lundin pa livstid'
 ];
 assert.deepEqual(
   registrations.filter(r => upscaleIds.includes(r.podcastId)).map(r => r.podcastId).sort(),
