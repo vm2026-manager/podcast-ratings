@@ -59,13 +59,17 @@ const realCoverBytes = await readFile(new URL("../assets/podcast-covers/manual-o
 assert.equal(realCoverBytes.subarray(0, 4).toString(), "RIFF", "new cover must exist as a WebP image");
 
 const svindlerneSources = Array.from(context.getPodcastImageSources({ podcastId: "svindlerne", image: "https://example.test/old-svindlerne.jpg", imageFallbacks: [] }));
-assert.deepEqual(svindlerneSources, ["assets/podcast-covers/manual-originals/series/svindlerne_podimo_saeson_1.webp"], "Svindlerne Podimo always uses verified season-one artwork");
+assert.deepEqual(svindlerneSources, ["data/covers/1400/svindlerne-2ab4ee6f33.webp"], "Svindlerne Podimo uses the uploaded high-resolution season-one artwork");
 const distinctSources = Array.from(context.getPodcastImageSources({ podcastId: "bedraget af en svindler", image: "https://example.test/other.jpg", imageFallbacks: [] }));
 assert.deepEqual(distinctSources, ["assets/podcast-covers/manual-originals/series/bedraget_af_en_svindler.webp"], "Bedraget af en svindler must use its dedicated user-supplied cover");
 const bedragetBytes = await readFile(new URL("../assets/podcast-covers/manual-originals/series/bedraget_af_en_svindler.webp", import.meta.url));
 assert.equal(bedragetBytes.subarray(0, 4).toString(), "RIFF", "Bedraget af en svindler cover exists as a WebP image");
-const svindlerneBytes = await readFile(new URL("../assets/podcast-covers/manual-originals/series/svindlerne_podimo_saeson_1.webp", import.meta.url));
-assert.equal(svindlerneBytes.subarray(0, 4).toString(), "RIFF", "Svindlerne cover is present as valid WebP container");
+const svindlerneBytes = await readFile(new URL("../data/covers/1400/svindlerne-2ab4ee6f33.webp", import.meta.url));
+assert.equal(svindlerneBytes.subarray(0, 4).toString(), "RIFF", "Svindlerne high-resolution cover is present as valid WebP container");
+const svindlerneManifest = JSON.parse(await readFile(new URL("../data/podcast-cover-manifest.json", import.meta.url), "utf8"));
+const svindlerneEntry = svindlerneManifest.podcasts.find((entry) => entry.appPodcastKey === "svindlerne" && entry.manualOverride === true);
+assert.equal(svindlerneEntry?.original?.width, 1254, "the uploaded Svindlerne source remains 1254px wide");
+assert.equal(svindlerneEntry?.variants?.["1400"]?.actualWidth, 1254, "the chosen cover retains all available source pixels");
 
 const narkohajSources = Array.from(context.getPodcastImageSources({ podcastId: "fra fodboldstjerne til narkohaj", image: "https://example.test/outdated.jpg", imageFallbacks: [] }));
 assert.deepEqual(narkohajSources, ["assets/podcast-covers/manual-originals/series/fra_fodboldstjerne_til_narkohaj.avif"], "dedicated uploaded photo must override stale external artwork");
