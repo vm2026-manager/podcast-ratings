@@ -757,6 +757,546 @@
         "publisher": "Radio IIII",
         "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_creepcast_75baac8476_source.jpg",
+      "sourceSha256": "a72bddbcd3434feda871b8a25f1517883e2d3ad89cd093e8307e62636b2a9fa6",
+      "podcastId": "creepcast",
+      "stableKey": "creepcast-75baac8476",
+      "expectedTitle": "CreepCast",
+      "expectedPublisher": "Wendigoon & MeatCanyon",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/551960-44990dd5.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Bevarer den præcise aktuelt viste coverfil fra manifestet (http, 150×150 px). Højere Apple-forsider blev visuelt sammenlignet, men havde et andet farve-/motivdesign; den nuværende coveridentitet bevares. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://i.podnews.network/r/t/150/551960-44990dd5.jpeg. Kildevalg: current-cover-preserved. Tidligere lokal coverfil data/covers/original/creepcast-75baac8476.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "creepcast-75baac8476",
+        "appPodcastKey": "creepcast",
+        "title": "CreepCast",
+        "publisher": "Wendigoon & MeatCanyon",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/551960-44990dd5.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_directed_by_99c045a7e8_source.jpg",
+      "sourceSha256": "c1e18a68c7fd40c462f039421fd8f41ffb3d28ca94ef33383cc8faa71eb9a985",
+      "podcastId": "directed by",
+      "stableKey": "directed-by-99c045a7e8",
+      "expectedTitle": "Directed By",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/1663839-95ca93e0.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Bevarer den præcise aktuelt viste coverfil fra manifestet (http, 150×150 px). Højere Apple-forsider blev visuelt sammenlignet, men havde et andet farve-/motivdesign; den nuværende coveridentitet bevares. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://i.podnews.network/r/t/150/1663839-95ca93e0.jpeg. Kildevalg: current-cover-preserved. Tidligere lokal coverfil data/covers/original/directed-by-99c045a7e8.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "directed-by-99c045a7e8",
+        "appPodcastKey": "directed by",
+        "title": "Directed By",
+        "publisher": "",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/1663839-95ca93e0.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_distractible_432d6c1e6c_source.jpg",
+      "sourceSha256": "48fcd36f9c55e94c3fd0cefc9ab3edbe7ebc38055fae604b861b17abcebcebd1",
+      "podcastId": "distractible",
+      "stableKey": "distractible-432d6c1e6c",
+      "expectedTitle": "Distractible",
+      "expectedPublisher": "Distractible",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/428589-76a3ce57.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Distractible, Distractible); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 5.862/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1c/96/f1/1c96f1b4-ca15-4ebe-25f5-b6508407873a/mza_17829339688185936437.jpeg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/distractible-432d6c1e6c.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "distractible-432d6c1e6c",
+        "appPodcastKey": "distractible",
+        "title": "Distractible",
+        "publisher": "Distractible",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/428589-76a3ce57.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_forhjulslir_67ffae4468_source.jpg",
+      "sourceSha256": "872902a9e2db35697c6677f80b7e2930bcf1384d68141bdd2af53cef5ac47c56",
+      "podcastId": "forhjulslir",
+      "stableKey": "forhjulslir-67ffae4468",
+      "expectedTitle": "Forhjulslir",
+      "expectedPublisher": "Forhjulslir",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/369183-3a6eef43.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Bevarer den præcise aktuelt viste coverfil fra manifestet (http, 150×150 px). Højere Apple-forsider blev visuelt sammenlignet, men havde et andet farve-/motivdesign; den nuværende coveridentitet bevares. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://i.podnews.network/r/t/150/369183-3a6eef43.jpeg. Kildevalg: current-cover-preserved. Tidligere lokal coverfil data/covers/original/forhjulslir-67ffae4468.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "forhjulslir-67ffae4468",
+        "appPodcastKey": "forhjulslir",
+        "title": "Forhjulslir",
+        "publisher": "Forhjulslir",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/369183-3a6eef43.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_kill_tony_94397363ff_source.jpg",
+      "sourceSha256": "12dc1d5772dcdb0e11f1d8f504f4ca3d7169486d7bc382352fb4cc48359b12f6",
+      "podcastId": "kill tony",
+      "stableKey": "kill-tony-94397363ff",
+      "expectedTitle": "KILL TONY",
+      "expectedPublisher": "DEATHSQUAD.TV & Studio71",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/26913-617ebdcb.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Bevarer den præcise aktuelt viste coverfil fra manifestet (http, 150×150 px). Højere Apple-forsider blev visuelt sammenlignet, men havde et andet farve-/motivdesign; den nuværende coveridentitet bevares. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://i.podnews.network/r/t/150/26913-617ebdcb.jpeg. Kildevalg: current-cover-preserved. Tidligere lokal coverfil data/covers/original/kill-tony-94397363ff.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "kill-tony-94397363ff",
+        "appPodcastKey": "kill tony",
+        "title": "KILL TONY",
+        "publisher": "DEATHSQUAD.TV & Studio71",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/26913-617ebdcb.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_med_dansk_tale_df037334b6_source.jpg",
+      "sourceSha256": "aa27e6f6d83f790beeb807e02abda527008a5d2c8485abfb872113694c6532a2",
+      "podcastId": "med dansk tale",
+      "stableKey": "med-dansk-tale-df037334b6",
+      "expectedTitle": "Med dansk tale",
+      "expectedPublisher": "Med dansk tale",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/120926-bbbca966.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Med dansk tale, Med dansk tale); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 3.207/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/df/e5/0d/dfe50d27-2a7b-3944-2081-dcb514ed3abe/mza_8432673089905275522.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/med-dansk-tale-df037334b6.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "med-dansk-tale-df037334b6",
+        "appPodcastKey": "med dansk tale",
+        "title": "Med dansk tale",
+        "publisher": "Med dansk tale",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/120926-bbbca966.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_modern_wisdom_9f3ddaddef_source.jpg",
+      "sourceSha256": "8e4af2b51f7dfd5c0221a08d65185d4d79cdb5d1c084b7e3baf81ed2cc5b4183",
+      "podcastId": "modern wisdom",
+      "stableKey": "modern-wisdom-9f3ddaddef",
+      "expectedTitle": "Modern Wisdom",
+      "expectedPublisher": "Chris Williamson",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/22620-8c517fd5.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Modern Wisdom, Chris Williamson); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 4.092/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7f/73/99/7f739968-f65e-f679-d1fd-c727118c69f0/mza_17156407142775783271.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/modern-wisdom-9f3ddaddef.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "modern-wisdom-9f3ddaddef",
+        "appPodcastKey": "modern wisdom",
+        "title": "Modern Wisdom",
+        "publisher": "Chris Williamson",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/22620-8c517fd5.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_moskva_kontoret_e7d686f5a7_source.jpg",
+      "sourceSha256": "f086cbf632d9de106722a8f9d022c36e1bcda2cd7337c316dd82c8bdab4243be",
+      "podcastId": "moskva kontoret",
+      "stableKey": "moskva-kontoret-e7d686f5a7",
+      "expectedTitle": "Moskva-kontoret",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/471957-e88dfe6c.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Moskva-kontoret, DR); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 1.361/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a3/9a/16/a39a1645-bcde-4a9e-f946-3fa351973b25/mza_2736003206006713284.png/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/moskva-kontoret-e7d686f5a7.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "moskva-kontoret-e7d686f5a7",
+        "appPodcastKey": "moskva kontoret",
+        "title": "Moskva-kontoret",
+        "publisher": "DR",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/471957-e88dfe6c.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_mrballen_podcast_strange_dark_og_mysterious_stories_a781a707cb_source.jpg",
+      "sourceSha256": "5e18105772dc6460cdc7d4543aeda1e170a5abe05ffe8b33d1e55996d36cd04f",
+      "podcastId": "mrballen podcast strange dark og mysterious stories",
+      "stableKey": "mrballen-podcast-strange-dark-og-mysterious-stories-a781a707cb",
+      "expectedTitle": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+      "expectedPublisher": "Ballen Studios",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/463345-f057fddc.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (MrBallen Podcast: Strange, Dark & Mysterious Stories, Ballen Studios); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 5.348/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a5/9c/8a/a59c8a0a-0cb2-9862-e0d6-7b5ee4e9e157/mza_12554888833857337425.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/mrballen-podcast-strange-dark-og-mysterious-stories-a781a707cb.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "mrballen-podcast-strange-dark-og-mysterious-stories-a781a707cb",
+        "appPodcastKey": "mrballen podcast strange dark og mysterious stories",
+        "title": "MrBallen Podcast: Strange, Dark & Mysterious Stories",
+        "publisher": "Ballen Studios",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/463345-f057fddc.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_pardon_my_take_906ed68438_source.jpg",
+      "sourceSha256": "b84e06e57131205eec0d81d60238a0b977af436690fac7aa0671f45bae7137e6",
+      "podcastId": "pardon my take",
+      "stableKey": "pardon-my-take-906ed68438",
+      "expectedTitle": "Pardon My Take",
+      "expectedPublisher": "Barstool Sports",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/7285-d0d07a9e.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Pardon My Take, Barstool Sports); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 4.783/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/74/6a/35746a0c-7687-7dde-ff04-338d93e78303/mza_10377078556009223546.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/pardon-my-take-906ed68438.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "pardon-my-take-906ed68438",
+        "appPodcastKey": "pardon my take",
+        "title": "Pardon My Take",
+        "publisher": "Barstool Sports",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/7285-d0d07a9e.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_pbd_podcast_17b12820af_source.jpg",
+      "sourceSha256": "66ea90a6d57da775db4075bdaa9c9a296ca5b605414477f3582c12204966549b",
+      "podcastId": "pbd podcast",
+      "stableKey": "pbd-podcast-17b12820af",
+      "expectedTitle": "PBD Podcast",
+      "expectedPublisher": "PBD Podcast",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/215773-7f262cb6.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (PBD Podcast, Patrick Bet David); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 1.944/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ad/7e/74/ad7e7422-47fe-fe86-e2d1-eaba6323650a/mza_10077304312086458683.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/pbd-podcast-17b12820af.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "pbd-podcast-17b12820af",
+        "appPodcastKey": "pbd podcast",
+        "title": "PBD Podcast",
+        "publisher": "PBD Podcast",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/215773-7f262cb6.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_pod_save_america_17a66f8f51_source.jpg",
+      "sourceSha256": "2f33fb32de205d0c05c749dcb8f8c0dcc8fcf29fcc6751d53ea1a5242101e045",
+      "podcastId": "pod save america",
+      "stableKey": "pod-save-america-17a66f8f51",
+      "expectedTitle": "Pod Save America",
+      "expectedPublisher": "Crooked Media",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/29662-ce6cd42b.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Pod Save America, Pod Save America); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 7.518/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/dc/61/44dc6141-25e9-5bb3-e19e-a2337233d19e/mza_5506771870755587769.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/pod-save-america-17a66f8f51.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "pod-save-america-17a66f8f51",
+        "appPodcastKey": "pod save america",
+        "title": "Pod Save America",
+        "publisher": "Crooked Media",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/29662-ce6cd42b.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_smartless_a60c3c9843_source.jpg",
+      "sourceSha256": "8de5ddc41f4a540a60b781b547e918392df5ca0659bc8537654a46ae11a2e972",
+      "podcastId": "smartless",
+      "stableKey": "smartless-a60c3c9843",
+      "expectedTitle": "SmartLess",
+      "expectedPublisher": "Jason Bateman, Sean Hayes & Will Arnett",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/205557-e22a98f5.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (SmartLess, Jason Bateman, Sean Hayes, Will Arnett); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 7.416/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/93/5f/b1935f9f-35be-9144-e813-626bd8dabfb4/mza_4132654708551836825.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/smartless-a60c3c9843.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "smartless-a60c3c9843",
+        "appPodcastKey": "smartless",
+        "title": "SmartLess",
+        "publisher": "Jason Bateman, Sean Hayes & Will Arnett",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/205557-e22a98f5.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_smosh_reads_reddit_stories_67c4be0a5f_source.jpg",
+      "sourceSha256": "8c6dc8f4df7bf171d0b38c3b178d8a58025f48c75c9c9ce6bca0c00b9833ca52",
+      "podcastId": "smosh reads reddit stories",
+      "stableKey": "smosh-reads-reddit-stories-67c4be0a5f",
+      "expectedTitle": "Smosh Reads Reddit Stories",
+      "expectedPublisher": "Smosh",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/505972-77bc49e2.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Smosh Reads Reddit Stories, Smosh); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 6.499/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/41/25/3a/41253ac5-0a8c-b08d-efbe-4bb76b09d046/mza_14113652510692969335.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/smosh-reads-reddit-stories-67c4be0a5f.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "smosh-reads-reddit-stories-67c4be0a5f",
+        "appPodcastKey": "smosh reads reddit stories",
+        "title": "Smosh Reads Reddit Stories",
+        "publisher": "Smosh",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/505972-77bc49e2.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_the_basement_yard_46eed701a5_source.jpg",
+      "sourceSha256": "3ca3ffe126f3930657241bd74bc508450d3707832104e80e9112de1b809cb8b7",
+      "podcastId": "the basement yard",
+      "stableKey": "the-basement-yard-46eed701a5",
+      "expectedTitle": "The Basement Yard",
+      "expectedPublisher": "Santagato Studios",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/16084-a211ac6e.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (The Basement Yard, Santagato Studios); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 6.727/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dc/c9/2c/dcc92cee-ce5f-3b9f-ee90-e8fdd7c6bdaf/mza_11386495034240897705.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/the-basement-yard-46eed701a5.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "the-basement-yard-46eed701a5",
+        "appPodcastKey": "the basement yard",
+        "title": "The Basement Yard",
+        "publisher": "Santagato Studios",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/16084-a211ac6e.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_the_ben_shapiro_show_a8e07a13a3_source.jpg",
+      "sourceSha256": "2514a36b0ce1a903c9fd70d1afc1d234c6c28b0824f7bfe86020b76dd0df8cbf",
+      "podcastId": "the ben shapiro show",
+      "stableKey": "the-ben-shapiro-show-a8e07a13a3",
+      "expectedTitle": "The Ben Shapiro Show",
+      "expectedPublisher": "The Daily Wire",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/8330-e19b2e3d.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (The Ben Shapiro Show, The Daily Wire); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 3.29/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b6/2c/2c/b62c2c46-3fd6-5733-2c82-b95b781a4b40/mza_17718419788103424619.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/the-ben-shapiro-show-a8e07a13a3.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "the-ben-shapiro-show-a8e07a13a3",
+        "appPodcastKey": "the ben shapiro show",
+        "title": "The Ben Shapiro Show",
+        "publisher": "The Daily Wire",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/8330-e19b2e3d.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_the_bill_simmons_podcast_9f702fd2ec_source.jpg",
+      "sourceSha256": "6a1193b7d38d08fc16b7d09ac4dae56cf1e07b68a83b007966cd3d3023786803",
+      "podcastId": "the bill simmons podcast",
+      "stableKey": "the-bill-simmons-podcast-9f702fd2ec",
+      "expectedTitle": "The Bill Simmons Podcast",
+      "expectedPublisher": "The Ringer",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/5178-ca181db4.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Bevarer den præcise aktuelt viste coverfil fra manifestet (http, 150×150 px). Højere Apple-forsider blev visuelt sammenlignet, men havde et andet farve-/motivdesign; den nuværende coveridentitet bevares. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://i.podnews.network/r/t/150/5178-ca181db4.jpeg. Kildevalg: current-cover-preserved. Tidligere lokal coverfil data/covers/original/the-bill-simmons-podcast-9f702fd2ec.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "the-bill-simmons-podcast-9f702fd2ec",
+        "appPodcastKey": "the bill simmons podcast",
+        "title": "The Bill Simmons Podcast",
+        "publisher": "The Ringer",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/5178-ca181db4.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_the_ezra_klein_show_9c4e035bef_source.jpg",
+      "sourceSha256": "78f05d7d64abbb5f61430bfb70adb794f4c4846b952e39c162de4df949fc80eb",
+      "podcastId": "the ezra klein show",
+      "stableKey": "the-ezra-klein-show-9c4e035bef",
+      "expectedTitle": "The Ezra Klein Show",
+      "expectedPublisher": "The New York Times",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/268858-cab9b964.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (The Ezra Klein Show, New York Times Opinion); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 4.297/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9d/ca/35/9dca35d8-e7d2-7e4f-63b5-c2ff4973a3f5/mza_16891544429738729361.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/the-ezra-klein-show-9c4e035bef.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "the-ezra-klein-show-9c4e035bef",
+        "appPodcastKey": "the ezra klein show",
+        "title": "The Ezra Klein Show",
+        "publisher": "The New York Times",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/268858-cab9b964.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_the_megyn_kelly_show_61056dbb0e_source.jpg",
+      "sourceSha256": "d065000e778f2aebcd42d52b75024df0d64b34a73ac6cf3aca1af310d9909003",
+      "podcastId": "the megyn kelly show",
+      "stableKey": "the-megyn-kelly-show-61056dbb0e",
+      "expectedTitle": "The Megyn Kelly Show",
+      "expectedPublisher": "SiriusXM",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/210971-a7e473e2.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (The Megyn Kelly Show, SiriusXM); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 3.494/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/9f/c1/3e9fc13c-8030-b57e-f29e-0f14dc8db10d/mza_602213930944272333.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/the-megyn-kelly-show-61056dbb0e.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "the-megyn-kelly-show-61056dbb0e",
+        "appPodcastKey": "the megyn kelly show",
+        "title": "The Megyn Kelly Show",
+        "publisher": "SiriusXM",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/210971-a7e473e2.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_the_tim_dillon_show_1477950561_source.jpg",
+      "sourceSha256": "46bc4fb323e9bdfe3956a8ae2b5e7e86c4ae5e69a103705fedffe3fa858c09ed",
+      "podcastId": "the tim dillon show",
+      "stableKey": "the-tim-dillon-show-1477950561",
+      "expectedTitle": "The Tim Dillon Show",
+      "expectedPublisher": "The Tim Dillon Show",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/23433-2bb0fdaf.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (The Tim Dillon Show, The Tim Dillon Show); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 7.489/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b2/64/34/b264343a-cd58-e5d0-a77d-9d802d4e156a/mza_8004434530174910890.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/the-tim-dillon-show-1477950561.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "the-tim-dillon-show-1477950561",
+        "appPodcastKey": "the tim dillon show",
+        "title": "The Tim Dillon Show",
+        "publisher": "The Tim Dillon Show",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/23433-2bb0fdaf.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_videnskab_fra_vilde_hjerner_294fe76bae_source.jpg",
+      "sourceSha256": "67ab42462b48f62dbdd4705f1428bd6514998a851d4f3e1fb5615d2509ef2e4c",
+      "podcastId": "videnskab fra vilde hjerner",
+      "stableKey": "videnskab-fra-vilde-hjerner-294fe76bae",
+      "expectedTitle": "Videnskab fra vilde hjerner",
+      "expectedPublisher": "Niels Bohr Institutet",
+      "expectedImageUrl": "https://i.podnews.network/r/t/150/1116132-907ef943.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt titelmatch i Apple Podcasts (Videnskab fra vilde hjerner, Niels Bohr Institutet · Københavns Universitet); 600×600-original visuelt sammenlignet med den viste coverfil (gennemsnitlig pixelafvigelse 12.447/255 efter skalering). Artwork/layout er det samme. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/34/5f/7b345fdf-5456-2d70-aaf7-452647df86fa/mza_14918745950322514897.jpg/600x600bb.jpg. Kildevalg: Apple exact-title match. Tidligere lokal coverfil data/covers/original/videnskab-fra-vilde-hjerner-294fe76bae.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "videnskab-fra-vilde-hjerner-294fe76bae",
+        "appPodcastKey": "videnskab fra vilde hjerner",
+        "title": "Videnskab fra vilde hjerner",
+        "publisher": "Niels Bohr Institutet",
+        "originalImageUrl": "https://i.podnews.network/r/t/150/1116132-907ef943.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_barneliget_pa_fejoe_51427fdfa1_source.jpg",
+      "sourceSha256": "3425aa811428b27cc940b26518791f5cbff136b8f4693193ebde8456e91afe28",
+      "podcastId": "barneliget pa fejø",
+      "stableKey": "barneliget-pa-fejoe-51427fdfa1",
+      "expectedTitle": "Barneliget på Fejø",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68400e675f16b69830a473d7?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 5.037/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68400e675f16b69830a473d7?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/barneliget-pa-fejoe-51427fdfa1.jpg er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "barneliget-pa-fejoe-51427fdfa1",
+        "appPodcastKey": "barneliget pa fejø",
+        "title": "Barneliget på Fejø",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68400e675f16b69830a473d7?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_de_foerste_lovloese_19dd846f3b_source.jpg",
+      "sourceSha256": "c48efee70b8c6b000adff6db37c4a183664ce8218786dbd6bf540212c2af582e",
+      "podcastId": "de første lovløse",
+      "stableKey": "de-foerste-lovloese-19dd846f3b",
+      "expectedTitle": "De første lovløse",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68fb48fa91066218a48cc94c?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 4.841/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68fb48fa91066218a48cc94c?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/de-foerste-lovloese-19dd846f3b.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "de-foerste-lovloese-19dd846f3b",
+        "appPodcastKey": "de første lovløse",
+        "title": "De første lovløse",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68fb48fa91066218a48cc94c?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_den_stjalne_dreng_b3d12ba2c8_source.jpg",
+      "sourceSha256": "b65d8ef5869238fd10acc58e971b41eec26deefa2f2ea33acb32f2f2f24ac9aa",
+      "podcastId": "den stjalne dreng",
+      "stableKey": "den-stjalne-dreng-b3d12ba2c8",
+      "expectedTitle": "Den stjålne dreng",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68fb3df15f699d2ab173406d?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 4.903/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68fb3df15f699d2ab173406d?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/den-stjalne-dreng-b3d12ba2c8.webp er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "den-stjalne-dreng-b3d12ba2c8",
+        "appPodcastKey": "den stjalne dreng",
+        "title": "Den stjålne dreng",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68fb3df15f699d2ab173406d?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_det_gode_skib_2be0c4c65d_source.jpg",
+      "sourceSha256": "e1a4d8b5a5c11a0c9c0c9675ed943f2f2dc8824853d4cfe8970b1e3444c525bd",
+      "podcastId": "det gode skib",
+      "stableKey": "det-gode-skib-2be0c4c65d",
+      "expectedTitle": "Det gode skib",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eb12f813fbba9054e5b9?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 2.867/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eb12f813fbba9054e5b9?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/det-gode-skib-2be0c4c65d.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "det-gode-skib-2be0c4c65d",
+        "appPodcastKey": "det gode skib",
+        "title": "Det gode skib",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eb12f813fbba9054e5b9?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_det_ukendte_75d9a4d99e_source.jpg",
+      "sourceSha256": "513c557eed65f7e827689ea7682e3a9c35510e264692fadf01ea874411b67466",
+      "podcastId": "det ukendte",
+      "stableKey": "det-ukendte-75d9a4d99e",
+      "expectedTitle": "Det ukendte",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eb08f813fbba9054e3d4?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 2.513/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eb08f813fbba9054e3d4?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/det-ukendte-75d9a4d99e.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "det-ukendte-75d9a4d99e",
+        "appPodcastKey": "det ukendte",
+        "title": "Det ukendte",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eb08f813fbba9054e3d4?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_det_vilde_vesten_68bbf37b6e_source.jpg",
+      "sourceSha256": "2e78f314e3fa3786ba20eee1f971a0eae93bf476a3161993f50f06a2366c5661",
+      "podcastId": "det vilde vesten",
+      "stableKey": "det-vilde-vesten-68bbf37b6e",
+      "expectedTitle": "Det vilde Vesten",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68b7031b3d1da25c232ef1c9?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 3.988/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68b7031b3d1da25c232ef1c9?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/det-vilde-vesten-68bbf37b6e.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "det-vilde-vesten-68bbf37b6e",
+        "appPodcastKey": "det vilde vesten",
+        "title": "Det vilde Vesten",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:68b7031b3d1da25c232ef1c9?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_gummikongens_krig_e9c2057850_source.jpg",
+      "sourceSha256": "e8a8fc4eb4d7776a9a5bdeb92a0c916ff08f511e2a60d1fe379a45e7e822cf4d",
+      "podcastId": "gummikongens krig",
+      "stableKey": "gummikongens-krig-e9c2057850",
+      "expectedTitle": "Gummikongens krig",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:69205428a90450d1bd85ed27?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 4.448/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:69205428a90450d1bd85ed27?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/gummikongens-krig-e9c2057850.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "gummikongens-krig-e9c2057850",
+        "appPodcastKey": "gummikongens krig",
+        "title": "Gummikongens krig",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:69205428a90450d1bd85ed27?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_hemmeligheder_300bc5fde6_source.jpg",
+      "sourceSha256": "26bb37a5a9cc80cdcda2500d62c914186175468033f84f70403845ad918f9ea4",
+      "podcastId": "hemmeligheder",
+      "stableKey": "hemmeligheder-300bc5fde6",
+      "expectedTitle": "Hemmeligheder",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:69eb229c5779fcda6c4fcfbd?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 4.477/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:69eb229c5779fcda6c4fcfbd?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/hemmeligheder-300bc5fde6.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "hemmeligheder-300bc5fde6",
+        "appPodcastKey": "hemmeligheder",
+        "title": "Hemmeligheder",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:69eb229c5779fcda6c4fcfbd?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale30_hvem_er_pil_61a82152d6_source.jpg",
+      "sourceSha256": "29642439d4220c1041796fc7258c8d2912f01c596fa1b998db3627690a082471",
+      "podcastId": "hvem er pil",
+      "stableKey": "hvem-er-pil-61a82152d6",
+      "expectedTitle": "Hvem er Pil?",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6a33f1ecc331c54c463bb442?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt DR Lyd-billedressource i 720×720; samme kunstværk som den viste 160×160-kilde (gennemsnitlig pixelafvigelse 4.37/255 efter skalering). Katalogets billed-ID og motiv er uændret. Katalogrække valideret med eksakt Podcast-ID, titel, udgiver og aktuelt Billedlink. Kildelink: https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6a33f1ecc331c54c463bb442?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29. Kildevalg: DR exact official asset at 720. Tidligere lokal coverfil data/covers/original/hvem-er-pil-61a82152d6.avif er bevaret i git-historikken; eksisterende brugeropskalerede manuel-overrides er udeladt af kandidatudvalget.",
+      "legacyReview": {
+        "stableKey": "hvem-er-pil-61a82152d6",
+        "appPodcastKey": "hvem er pil",
+        "title": "Hvem er Pil?",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6a33f1ecc331c54c463bb442?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
     }
   ]
 }

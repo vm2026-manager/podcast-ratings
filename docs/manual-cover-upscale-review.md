@@ -81,3 +81,46 @@ Flere Podimo-covers havde signerede billedlinks, som returnerede 404. Deres eksi
 Alle kilder køres gennem den checksum-bundne intake til 1400×1400 sRGB PNG, uden beskæring, ny tekst, grafik eller genereret detalje. Kilder i 400–1000 px bliver større filer, men opskalering genskaber ikke tabte detaljer. Katalog-ID, titel, udgiver, Billedlink og legacy identity er kontrolleret eksakt for samtlige tyve.
 
 De eksisterende lokale varianter blev sammenlignet med de valgte kilder ved samme opløsning før erstatning. Alle 20 viste samme artwork (maksimal gennemsnitlig pixelafvigelse 3,1/255 efter skalering); der blev ikke fundet et tidligere brugeropskaleret billede med andet artwork, som skulle bevares.
+## Næste 30 laveste coverkvaliteter — 2026-12-02
+
+Efter de tidligere 37 opdateringer blev den aktuelle viste liste afstemt mod covermanifestet. Manuelle overrides, placeholders og eksternt foretrukne kilder blev udeladt. De resterende synlige covers blev sorteret efter den lokale kildes pixelareal og titel; denne batch er 21 covers på 150×150 og de næste 9 på 160×160. Alle eksisterende manuelle overrides blev sorteret fra, så brugeropskalerede covers ikke blev overskrevet.
+
+Der blev hentet 16 eksakte Apple Podcasts cover-originaler på 600×600 og 9 eksakte DR Lyd varianter på 720×720, når artwork matchede det aktuelt viste cover. For fem covers afveg større søgeresultaters artwork/farvedesign, så den eksisterende viste original blev bevaret. Alle kilder blev sammenlignet visuelt; opskalering tilføjer ikke nye detaljer. Intake laver 1400×1400 sRGB PNG uden beskæring, tekst, grafik eller genereret indhold.
+
+| Podcast-ID | Titel | Kildeopløsning | Kilde | Kilde-SHA-256 |
+|---|---|---:|---|---|
+| `creepcast` | CreepCast | 150×150 | bevaret vist artwork | `a72bddbcd3434feda871b8a25f1517883e2d3ad89cd093e8307e62636b2a9fa6` |
+| `directed by` | Directed By | 150×150 | bevaret vist artwork | `c1e18a68c7fd40c462f039421fd8f41ffb3d28ca94ef33383cc8faa71eb9a985` |
+| `distractible` | Distractible | 600×600 | Apple Podcasts | `48fcd36f9c55e94c3fd0cefc9ab3edbe7ebc38055fae604b861b17abcebcebd1` |
+| `forhjulslir` | Forhjulslir | 150×150 | bevaret vist artwork | `872902a9e2db35697c6677f80b7e2930bcf1384d68141bdd2af53cef5ac47c56` |
+| `kill tony` | KILL TONY | 150×150 | bevaret vist artwork | `12dc1d5772dcdb0e11f1d8f504f4ca3d7169486d7bc382352fb4cc48359b12f6` |
+| `med dansk tale` | Med dansk tale | 600×600 | Apple Podcasts | `aa27e6f6d83f790beeb807e02abda527008a5d2c8485abfb872113694c6532a2` |
+| `modern wisdom` | Modern Wisdom | 600×600 | Apple Podcasts | `8e4af2b51f7dfd5c0221a08d65185d4d79cdb5d1c084b7e3baf81ed2cc5b4183` |
+| `moskva kontoret` | Moskva-kontoret | 600×600 | Apple Podcasts | `f086cbf632d9de106722a8f9d022c36e1bcda2cd7337c316dd82c8bdab4243be` |
+| `mrballen podcast strange dark og mysterious stories` | MrBallen Podcast: Strange, Dark & Mysterious Stories | 600×600 | Apple Podcasts | `5e18105772dc6460cdc7d4543aeda1e170a5abe05ffe8b33d1e55996d36cd04f` |
+| `pardon my take` | Pardon My Take | 600×600 | Apple Podcasts | `b84e06e57131205eec0d81d60238a0b977af436690fac7aa0671f45bae7137e6` |
+| `pbd podcast` | PBD Podcast | 600×600 | Apple Podcasts | `66ea90a6d57da775db4075bdaa9c9a296ca5b605414477f3582c12204966549b` |
+| `pod save america` | Pod Save America | 600×600 | Apple Podcasts | `2f33fb32de205d0c05c749dcb8f8c0dcc8fcf29fcc6751d53ea1a5242101e045` |
+| `smartless` | SmartLess | 600×600 | Apple Podcasts | `8de5ddc41f4a540a60b781b547e918392df5ca0659bc8537654a46ae11a2e972` |
+| `smosh reads reddit stories` | Smosh Reads Reddit Stories | 600×600 | Apple Podcasts | `8c6dc8f4df7bf171d0b38c3b178d8a58025f48c75c9c9ce6bca0c00b9833ca52` |
+| `the basement yard` | The Basement Yard | 600×600 | Apple Podcasts | `3ca3ffe126f3930657241bd74bc508450d3707832104e80e9112de1b809cb8b7` |
+| `the ben shapiro show` | The Ben Shapiro Show | 600×600 | Apple Podcasts | `2514a36b0ce1a903c9fd70d1afc1d234c6c28b0824f7bfe86020b76dd0df8cbf` |
+| `the bill simmons podcast` | The Bill Simmons Podcast | 150×150 | bevaret vist artwork | `6a1193b7d38d08fc16b7d09ac4dae56cf1e07b68a83b007966cd3d3023786803` |
+| `the ezra klein show` | The Ezra Klein Show | 600×600 | Apple Podcasts | `78f05d7d64abbb5f61430bfb70adb794f4c4846b952e39c162de4df949fc80eb` |
+| `the megyn kelly show` | The Megyn Kelly Show | 600×600 | Apple Podcasts | `d065000e778f2aebcd42d52b75024df0d64b34a73ac6cf3aca1af310d9909003` |
+| `the tim dillon show` | The Tim Dillon Show | 600×600 | Apple Podcasts | `46bc4fb323e9bdfe3956a8ae2b5e7e86c4ae5e69a103705fedffe3fa858c09ed` |
+| `videnskab fra vilde hjerner` | Videnskab fra vilde hjerner | 600×600 | Apple Podcasts | `67ab42462b48f62dbdd4705f1428bd6514998a851d4f3e1fb5615d2509ef2e4c` |
+| `barneliget pa fejø` | Barneliget på Fejø | 720×720 | DR Lyd | `3425aa811428b27cc940b26518791f5cbff136b8f4693193ebde8456e91afe28` |
+| `de første lovløse` | De første lovløse | 720×720 | DR Lyd | `c48efee70b8c6b000adff6db37c4a183664ce8218786dbd6bf540212c2af582e` |
+| `den stjalne dreng` | Den stjålne dreng | 720×720 | DR Lyd | `b65d8ef5869238fd10acc58e971b41eec26deefa2f2ea33acb32f2f2f24ac9aa` |
+| `det gode skib` | Det gode skib | 720×720 | DR Lyd | `e1a4d8b5a5c11a0c9c0c9675ed943f2f2dc8824853d4cfe8970b1e3444c525bd` |
+| `det ukendte` | Det ukendte | 720×720 | DR Lyd | `513c557eed65f7e827689ea7682e3a9c35510e264692fadf01ea874411b67466` |
+| `det vilde vesten` | Det vilde Vesten | 720×720 | DR Lyd | `2e78f314e3fa3786ba20eee1f971a0eae93bf476a3161993f50f06a2366c5661` |
+| `gummikongens krig` | Gummikongens krig | 720×720 | DR Lyd | `e8a8fc4eb4d7776a9a5bdeb92a0c916ff08f511e2a60d1fe379a45e7e822cf4d` |
+| `hemmeligheder` | Hemmeligheder | 720×720 | DR Lyd | `26bb37a5a9cc80cdcda2500d62c914186175468033f84f70403845ad918f9ea4` |
+| `hvem er pil` | Hvem er Pil? | 720×720 | DR Lyd | `29642439d4220c1041796fc7258c8d2912f01c596fa1b998db3627690a082471` |
+
+Alle 30 registreringer blev valideret mod eksakt Podcast-ID, titel, udgiver og eksisterende stable key. Kørsel uden `--apply` verificerede 30 filer og rapporterede 0 uregistrerede inbox-filer. De eksisterende `manualOverride` covers før batchen blev udeladt.
+
+
+\r\n
