@@ -397,6 +397,366 @@
         "publisher": "Podimo",
         "originalImageUrl": "https://img.podimo.com/images/b30d5320-6aa4-4d97-ad9a-d21327bd87f3?w=400&h=400&s=PLTrp3M1Eo0rd3qcZYZ6qtzXYvk="
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_panser_e43d8be00a_source.jpg",
+      "sourceSha256": "b448f692d2ff1c4f2a1d1b3deea7856b45afb4e4bca3537b4bb9d5d0e7d4079d",
+      "podcastId": "panser",
+      "stableKey": "panser-e43d8be00a",
+      "expectedTitle": "Panser",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/68eb3895-5d69-46bd-82d5-02a1a67758d4?w=400&h=400&s=ajmhyksKhJ75y_uZ0CNnzlW-cWA=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Used the exact-title Podimo listing in Apple Podcasts; the 1200x1200 image visually matches the legacy cover (mean per-channel absolute pixel difference 2.594 after downsampling to 400px). Source file is 1200x1200 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "panser-e43d8be00a",
+        "appPodcastKey": "panser",
+        "title": "Panser",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/68eb3895-5d69-46bd-82d5-02a1a67758d4?w=400&h=400&s=ajmhyksKhJ75y_uZ0CNnzlW-cWA="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_pa_flugt_fra_min_stalker_b6fa3fdb1f_source.jpg",
+      "sourceSha256": "5cd625c6ae4c3d5bf117c35e1f967f525edfdf2863df573c59a1b1c1398dd28e",
+      "podcastId": "pa flugt fra min stalker",
+      "stableKey": "pa-flugt-fra-min-stalker-b6fa3fdb1f",
+      "expectedTitle": "På flugt fra min stalker",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/8585a758-34be-45ee-ae8a-035bb7a952c8?w=400&h=400&s=-otbLa6QlbSBLcOlP1FlqxYhZ08=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The catalogue Link is the exact Apple Podcasts listing; its 1200x1200 artwork visually matches the cached Podimo cover (mean per-channel absolute pixel difference 2.705 after downsampling to 400px). Source file is 1200x1200 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "pa-flugt-fra-min-stalker-b6fa3fdb1f",
+        "appPodcastKey": "pa flugt fra min stalker",
+        "title": "På flugt fra min stalker",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/8585a758-34be-45ee-ae8a-035bb7a952c8?w=400&h=400&s=-otbLa6QlbSBLcOlP1FlqxYhZ08="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_romantik_pa_hotellet_dc8a31fa98_source.webp",
+      "sourceSha256": "6e4e6bb54fcbc0ff813ece638fa7218df9ead58ff22e5cc37c41868a484a6d81",
+      "podcastId": "romantik pa hotellet",
+      "stableKey": "romantik-pa-hotellet-dc8a31fa98",
+      "expectedTitle": "Romantik på hotellet",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/296df5df-92de-4b34-95c7-9b01aee84f5f?w=400&h=400&s=FtWYm4AUfdrwKUzgal2FdOI6Jys=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "romantik-pa-hotellet-dc8a31fa98",
+        "appPodcastKey": "romantik pa hotellet",
+        "title": "Romantik på hotellet",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/296df5df-92de-4b34-95c7-9b01aee84f5f?w=400&h=400&s=FtWYm4AUfdrwKUzgal2FdOI6Jys="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_saftigt_d0224445fe_source.webp",
+      "sourceSha256": "63c0fb25aad7de79557dd51be02f784948dcb25d7cad44b9d334b88c4a0ba7bf",
+      "podcastId": "saftigt",
+      "stableKey": "saftigt-d0224445fe",
+      "expectedTitle": "Saftigt",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/dbc2b75b-78a6-4029-8ce4-047b6e9aa8f8?w=400&h=400&s=oHY_ryX5OHlX_i0bB8oDiLxupAU=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "saftigt-d0224445fe",
+        "appPodcastKey": "saftigt",
+        "title": "Saftigt",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/dbc2b75b-78a6-4029-8ce4-047b6e9aa8f8?w=400&h=400&s=oHY_ryX5OHlX_i0bB8oDiLxupAU="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_single_igen_saeson_3_3368fe58ac_source.webp",
+      "sourceSha256": "97e4a1f63198cbba1848164d84c2fc717ff9747b318a718a0ebdc86097191000",
+      "podcastId": "single igen sæson 3",
+      "stableKey": "single-igen-saeson-3-3368fe58ac",
+      "expectedTitle": "Single igen (sæson 3)",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/d733d670-cb78-4b1a-a41a-e1b097606e48?w=400&h=400&s=DNBt6YDpOIRzdV2VOEnsAo5d2hQ=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "single-igen-saeson-3-3368fe58ac",
+        "appPodcastKey": "single igen sæson 3",
+        "title": "Single igen (sæson 3)",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/d733d670-cb78-4b1a-a41a-e1b097606e48?w=400&h=400&s=DNBt6YDpOIRzdV2VOEnsAo5d2hQ="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_swipe_match_date_08049f4270_source.webp",
+      "sourceSha256": "61e43a855684d62093ed9d9dcf2f5ba7c513c9c8a407c68d77b138b0a848f39c",
+      "podcastId": "swipe match date",
+      "stableKey": "swipe-match-date-08049f4270",
+      "expectedTitle": "Swipe. Match. Date.",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/eb3f0315-88e1-4368-90f7-c21c9941f233?w=400&h=400&s=kc_P2p6kLYpDdt6RRRc87OYslPo=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "swipe-match-date-08049f4270",
+        "appPodcastKey": "swipe match date",
+        "title": "Swipe. Match. Date.",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/eb3f0315-88e1-4368-90f7-c21c9941f233?w=400&h=400&s=kc_P2p6kLYpDdt6RRRc87OYslPo="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_transferguru_3e4385161b_source.webp",
+      "sourceSha256": "03fac4e3378149bf53fe656e369dd116f61d2a97b4d7655b16e45d047b0550c0",
+      "podcastId": "transferguru",
+      "stableKey": "transferguru-3e4385161b",
+      "expectedTitle": "Transferguru",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/58fb45a3-0e0e-453b-88c7-7fd2e5ff0220?w=400&h=400&s=u-vXh6csoKAcVtrxvuxCQ-L3PsM=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "transferguru-3e4385161b",
+        "appPodcastKey": "transferguru",
+        "title": "Transferguru",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/58fb45a3-0e0e-453b-88c7-7fd2e5ff0220?w=400&h=400&s=u-vXh6csoKAcVtrxvuxCQ-L3PsM="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_uopklaret_1ded067da0_source.webp",
+      "sourceSha256": "451c789e3521e84a16f4a4cbc760789d82ef8a4778046088d2b7a4630364ae2a",
+      "podcastId": "uopklaret",
+      "stableKey": "uopklaret-1ded067da0",
+      "expectedTitle": "Uopklaret",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/98d5c6bb-0874-4f66-a389-5a93743bafa9?w=400&h=400&s=3l32Xh687LeFm8wxCdP9GRbb-Gs=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "uopklaret-1ded067da0",
+        "appPodcastKey": "uopklaret",
+        "title": "Uopklaret",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/98d5c6bb-0874-4f66-a389-5a93743bafa9?w=400&h=400&s=3l32Xh687LeFm8wxCdP9GRbb-Gs="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_voxen_be4d9bca53_source.webp",
+      "sourceSha256": "7c8a789b39188e37c6003677cdd3ee981e300413f08019397082b4019202ccd4",
+      "podcastId": "voxen",
+      "stableKey": "voxen-be4d9bca53",
+      "expectedTitle": "Voxen",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/a6f72b7e-dd51-462d-b783-6bf5bddadfa8?w=400&h=400&s=iHpuEZ2hqly-CPBlVEhABORq5hw=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "voxen-be4d9bca53",
+        "appPodcastKey": "voxen",
+        "title": "Voxen",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/a6f72b7e-dd51-462d-b783-6bf5bddadfa8?w=400&h=400&s=iHpuEZ2hqly-CPBlVEhABORq5hw="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_wichmaskinen_8119b4e9de_source.webp",
+      "sourceSha256": "303d4260b2ad3fb9663eaf70cffff88cdc655dd4d419426476a5d583e125e178",
+      "podcastId": "wichmaskinen",
+      "stableKey": "wichmaskinen-8119b4e9de",
+      "expectedTitle": "Wichmaskinen",
+      "expectedPublisher": "podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/7223b1c2-2fae-4169-b86d-10f738f7e66c?h=400&s=Dhenal93cunW7-dkU3kzUPXXAdg%3D&w=400",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "wichmaskinen-8119b4e9de",
+        "appPodcastKey": "wichmaskinen",
+        "title": "Wichmaskinen",
+        "publisher": "podimo",
+        "originalImageUrl": "https://img.podimo.com/images/7223b1c2-2fae-4169-b86d-10f738f7e66c?h=400&s=Dhenal93cunW7-dkU3kzUPXXAdg%3D&w=400"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_ypg_9c9af8df9f_source.webp",
+      "sourceSha256": "b40c40f5f73ece7d413e68d4c1628337b981120c72471dc36b1e7e565d63f71f",
+      "podcastId": "ypg",
+      "stableKey": "ypg-9c9af8df9f",
+      "expectedTitle": "YPG",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/b28ec933-f42d-4f3a-87e0-3761d4db4f80?w=400&h=400&s=52gCYd--TTaGcS19DuIiFUcXWJ4=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "ypg-9c9af8df9f",
+        "appPodcastKey": "ypg",
+        "title": "YPG",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/b28ec933-f42d-4f3a-87e0-3761d4db4f80?w=400&h=400&s=52gCYd--TTaGcS19DuIiFUcXWJ4="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_krigen_pa_isen_d97af04277_source.webp",
+      "sourceSha256": "9563cb370b6cef0f8740e3594c3715afca64775bac98238a1f9db683fcfe1bcb",
+      "podcastId": "krigen pa isen",
+      "stableKey": "krigen-pa-isen-d97af04277",
+      "expectedTitle": "Krigen på isen",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/09/10/19/0910191a-7913-7d99-39f5-547f6ab71ada/mza_12419907961150764095.jpg/800x800bb.webp",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Downloaded the exact current Apple Podcasts Billedlink at 800x800; visually matches the cached 447px image (mean per-channel absolute pixel difference 0.988). Source file is 800x800 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "krigen-pa-isen-d97af04277",
+        "appPodcastKey": "krigen pa isen",
+        "title": "Krigen på isen",
+        "publisher": "DR",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWyysp49GGO8M-BzAUfL_v6K724sXufLERzqwh6iQcmmRLgLKL7maCnus&s=10"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_mors_afskedsbrev_7cca9a3b77_source.jpg",
+      "sourceSha256": "c36601350bdc81b8b74e147f7254d7c43e06c4f5bd7004be155f43de4e8d72ac",
+      "podcastId": "mors afskedsbrev",
+      "stableKey": "mors-afskedsbrev-7cca9a3b77",
+      "expectedTitle": "Mors afskedsbrev",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eaf9f813fbba9054e08f?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official DR image resource as the catalogue Billedlink, delivered with a 1400x1400 Resize parameter; visually matches the 720px source (mean per-channel absolute pixel difference 0.790). Source file is 1400x1400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "mors-afskedsbrev-7cca9a3b77",
+        "appPodcastKey": "mors afskedsbrev",
+        "title": "Mors afskedsbrev",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eaf9f813fbba9054e08f?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_albert_speer_hitlers_kaeledaegge_undgik_galgen_157b33317b_source.jpg",
+      "sourceSha256": "fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d",
+      "podcastId": "albert speer hitlers kæledægge undgik galgen",
+      "stableKey": "albert-speer-hitlers-kaeledaegge-undgik-galgen-157b33317b",
+      "expectedTitle": "Albert Speer – Hitlers kæledægge undgik galgen",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official Radio IIII image path delivered at 2000x2000 instead of 1000x1000. Visually matches the cached catalogue image (mean per-channel absolute pixel difference 0.853). Source file is 2000x2000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "albert-speer-hitlers-kaeledaegge-undgik-galgen-157b33317b",
+        "appPodcastKey": "albert speer hitlers kæledægge undgik galgen",
+        "title": "Albert Speer – Hitlers kæledægge undgik galgen",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_den_store_illusion_billy_mcfarland_og_fyre_festival_1ccb9ec7f3_source.jpg",
+      "sourceSha256": "fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d",
+      "podcastId": "den store illusion billy mcfarland og fyre festival",
+      "stableKey": "den-store-illusion-billy-mcfarland-og-fyre-festival-1ccb9ec7f3",
+      "expectedTitle": "Den store illusion: Billy McFarland og Fyre Festival",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official Radio IIII image path delivered at 2000x2000 instead of 1000x1000. Visually matches the cached catalogue image (mean per-channel absolute pixel difference 0.853). Source file is 2000x2000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "den-store-illusion-billy-mcfarland-og-fyre-festival-1ccb9ec7f3",
+        "appPodcastKey": "den store illusion billy mcfarland og fyre festival",
+        "title": "Den store illusion: Billy McFarland og Fyre Festival",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_den_store_illusion_gregor_macgregor_1dbefd23de_source.jpg",
+      "sourceSha256": "fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d",
+      "podcastId": "den store illusion gregor macgregor",
+      "stableKey": "den-store-illusion-gregor-macgregor-1dbefd23de",
+      "expectedTitle": "Den store illusion: Gregor MacGregor",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official Radio IIII image path delivered at 2000x2000 instead of 1000x1000. Visually matches the cached catalogue image (mean per-channel absolute pixel difference 0.853). Source file is 2000x2000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "den-store-illusion-gregor-macgregor-1dbefd23de",
+        "appPodcastKey": "den store illusion gregor macgregor",
+        "title": "Den store illusion: Gregor MacGregor",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_den_store_illusion_jho_low_f89bcc1bcf_source.jpg",
+      "sourceSha256": "fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d",
+      "podcastId": "den store illusion jho low",
+      "stableKey": "den-store-illusion-jho-low-f89bcc1bcf",
+      "expectedTitle": "Den store illusion: Jho Low",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official Radio IIII image path delivered at 2000x2000 instead of 1000x1000. Visually matches the cached catalogue image (mean per-channel absolute pixel difference 0.853). Source file is 2000x2000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "den-store-illusion-jho-low-f89bcc1bcf",
+        "appPodcastKey": "den store illusion jho low",
+        "title": "Den store illusion: Jho Low",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_112_for_knuste_hjerter_source.webp",
+      "sourceSha256": "74c759db3e94c20a3db16dcc297984faedcb6fcec983f161a04f6f01ae6e2816",
+      "podcastId": "112 for knuste hjerter",
+      "stableKey": "112-for-knuste-hjerter-5ce74f9201",
+      "expectedTitle": "112 for knuste hjerter",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/6c40e818-0b02-45d4-808e-c3828c077ca0?w=400&h=400&s=lP0KX6QVBoAJNUotaIV3dhkvP6E=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink checked. Podimo signed Billedlink returns 404; the exact legacy local source remains available and visually matches the current cover. No higher-resolution official artwork was available.",
+      "legacyReview": {
+        "stableKey": "112-for-knuste-hjerter-5ce74f9201",
+        "appPodcastKey": "112 for knuste hjerter",
+        "title": "112 for knuste hjerter",
+        "publisher": "24/syv",
+        "originalImageUrl": "https://img.podimo.com/images/6c40e818-0b02-45d4-808e-c3828c077ca0?w=400&h=400&s=lP0KX6QVBoAJNUotaIV3dhkvP6E="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_om_sondagen_graeder_vi_source.webp",
+      "sourceSha256": "c82343554297893593bd4fa4ae8f2807c6ac910d8d744018f630acfd68129236",
+      "podcastId": "om søndagen græder vi",
+      "stableKey": "om-soendagen-graeder-vi-de82aa8c2f",
+      "expectedTitle": "Om Søndagen Græder Vi",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://img.podimo.com/images/14c1f558-f6c9-4af9-b266-7cb0a3ecbd50?w=400&h=400&s=4-D38-hrvj4DY_4qGo6WNUymklU=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title and Billedlink checked. Podimo signed Billedlink returns 404; the exact legacy local source remains available and visually matches the current cover. No higher-resolution official artwork was available.",
+      "legacyReview": {
+        "stableKey": "om-soendagen-graeder-vi-de82aa8c2f",
+        "appPodcastKey": "om søndagen græder vi",
+        "title": "Om Søndagen Græder Vi",
+        "publisher": "",
+        "originalImageUrl": "https://img.podimo.com/images/14c1f558-f6c9-4af9-b266-7cb0a3ecbd50?w=400&h=400&s=4-D38-hrvj4DY_4qGo6WNUymklU="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_efter_epstein_filerne_source.jpg",
+      "sourceSha256": "fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d",
+      "podcastId": "efter epstein filerne",
+      "stableKey": "efter-epstein-filerne-5fb09ddddb",
+      "expectedTitle": "Efter Epstein-filerne",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink checked. Uses the current official RADIO IIII Krimiland image resource at 2000x2000, visually identical to the existing generic artwork; no episode-specific artwork was found.",
+      "legacyReview": {
+        "stableKey": "efter-epstein-filerne-5fb09ddddb",
+        "appPodcastKey": "efter epstein filerne",
+        "title": "Efter Epstein-filerne",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
+      }
     }
   ]
 }

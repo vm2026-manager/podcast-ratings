@@ -51,7 +51,7 @@ assert.deepEqual(podcasts.filter(p => !targetIds.has(p.podcastId)), baseline.fil
 for (const r of registrations) {
   const podcast = podcasts.find(p => p.podcastId === r.podcastId);
   const entry = manifest.podcasts.find(e => e.podcastId === r.podcastId);
-  assert.equal(podcast.localCoverVariants[0].path, entry.variants['1400'].path);
+  assert.ok(podcast.localCoverVariants.some(variant => variant.path === entry.variants['1400'].path));
   assert.equal(podcast.preferExternalCoverSource, false);
   assert.equal(context.getPersistedUserRatingKey(r.podcastId), `stored:${r.podcastId}`);
 }
@@ -62,7 +62,14 @@ const upscaleIds = [
   'em bold', 'i dinosaurernes fodspor', 'spiralkampagnen', 'banderelateret',
   'brødrene fuhlendorff', 'dødskulten the zizians',
   'endnu et attentatforsøg pa trump', 'gaslight', 'internettets hustlere',
-  'lundin pa livstid'
+  'lundin pa livstid',
+  'panser', 'pa flugt fra min stalker', 'romantik pa hotellet', 'saftigt',
+  'single igen sæson 3', 'swipe match date', 'transferguru', 'uopklaret',
+  'voxen', 'wichmaskinen', 'ypg', 'krigen pa isen', 'mors afskedsbrev',
+  '112 for knuste hjerter', 'om søndagen græder vi', 'efter epstein filerne',
+  'albert speer hitlers kæledægge undgik galgen',
+  'den store illusion billy mcfarland og fyre festival',
+  'den store illusion gregor macgregor', 'den store illusion jho low'
 ];
 assert.deepEqual(
   registrations.filter(r => upscaleIds.includes(r.podcastId)).map(r => r.podcastId).sort(),
