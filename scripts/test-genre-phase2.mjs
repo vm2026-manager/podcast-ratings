@@ -437,14 +437,14 @@ try {
   const approvedFinanceIds = [
     "aktieuniverset", "big picture", "bliv rigere", "boraghi og pengedoktoren",
     "børsen brænder", "børsen investor", "børsen morgenbriefing", "børssnak",
-    "den lyse side", "det der tæller", "finansministeriet forklarer", "lyn analyse",
+    "den lyse side", "det der tæller", "finansministeriet forklarer", "fri finans", "lyn analyse",
     "makropuls howden", "millionærklubben", "morgennyheder", "shop21 dk bitcoin samfund frihed",
     "sorte tal", "store penge"
   ].sort();
-  assert.deepEqual(financeFilter.ids, approvedFinanceIds, "Finans primary results match the 17 approved changes plus SHOP21.DK exactly");
-  assert.equal(new Set(financeFilter.ids).size, 18, "Finans primary results contain no duplicate podcasts");
+  assert.deepEqual(financeFilter.ids, approvedFinanceIds, "Finans primary results match the approved catalogue exactly");
+  assert.equal(new Set(financeFilter.ids).size, 19, "Finans primary results contain no duplicate podcasts");
   assert.equal(financeFilter.emptyState, "");
-  assert.equal(catalogue.rows.filter((row) => row.Genre === "Finans").length, 18, "catalogue has exactly 18 primary Finans podcasts");
+  assert.equal(catalogue.rows.filter((row) => row.Genre === "Finans").length, 19, "catalogue has exactly 19 primary Finans podcasts");
 
   const topicUrl = `http://127.0.0.1:${address.port}/?s=Den%20Kolde%20Krig#ranglister`;
   await page.goto(topicUrl, { waitUntil: "domcontentloaded" });
