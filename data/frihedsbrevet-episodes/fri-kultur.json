@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "podcastId": "fri kultur",
+  "newsletterSlug": "fri-kultur",
+  "sourceOverview": "https://frihedsbrevet.dk/nyhedsbrev/fri-kultur/",
+  "accessType": "paid",
+  "contentKind": "article",
+  "metadataOnly": true,
+  "playable": false,
+  "crawlState": {
+    "nextPage": null
+  },
+  "items": [
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/mystisk-selskab-vil-opkbe-danske-bger-i-massevis-antikvarer-frygter-at-vigtige-vrker-bliver-destrueret-og-brugt-til-ai-trning/",
+      "title": "Mystisk selskab vil opkøbe danske bøger i massevis: Antikvarer frygter, at vigtige værker bliver destrueret og brugt til AI-træning",
+      "publishedDate": "2026-09-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/mystisk-selskab-vil-opkbe-danske-bger-i-massevis-antikvarer-frygter-at-vigtige-vrker-bliver-destrueret-og-brugt-til-ai-trning/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/09/u3663637347_httpss.mj_.runxol8MGz-KzI_Animate_this_picture_-a_45d282e1-18da-423b-a329-1e86b13c01de_2.webp"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/mulig-doping-i-fodbold-en-lang-rkke-spillere-fra-topligaer-fortller-om-drop-sprjter-og-poser-med-vitaminpiller/",
+      "title": "Mulig doping i fodbold: En lang række tidligere spillere fra topligaer fortæller om drop, sprøjter og poser med “vitaminpiller”",
+      "publishedDate": "2026-04-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/mulig-doping-i-fodbold-en-lang-rkke-spillere-fra-topligaer-fortller-om-drop-sprjter-og-poser-med-vitaminpiller/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/04/asdc-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/foerstemanden-der-vil-lave-film-om-sin-kones-helte/",
+      "title": "Førstemanden, der vil lave film om sin kones helte",
+      "publishedDate": "2025-12-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/foerstemanden-der-vil-lave-film-om-sin-kones-helte/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/12/20250624-201452-5-3690x2460ma-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/nye-bilag-saetter-spoergsmaalstegn-ved-sandy-frenchs-forklaring-i-taxa-sag/",
+      "title": "Nye bilag sætter spørgsmålstegn ved Sandy Frenchs forklaring i taxa-sag",
+      "publishedDate": "2025-11-03",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-bilag-saetter-spoergsmaalstegn-ved-sandy-frenchs-forklaring-i-taxa-sag/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/10/DR-0560121-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/koebenhavns-kommune-laante-lokaler-til-ekstrem-og-fundamentalistisk-moske/",
+      "title": "Københavns Kommune lånte lokaler til ekstrem og fundamentalistisk moské",
+      "publishedDate": "2025-08-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/koebenhavns-kommune-laante-lokaler-til-ekstrem-og-fundamentalistisk-moske/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/08/Napy-2-6.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/egmont-frikender-forlagsdirektoer-efter-undersoegelse-der-nu-moeder-haard-kritik-den-er-jo-lidt-en-fuckfinger-til-de-unge-kvinder/",
+      "title": "Egmont frikender forlagsdirektør efter undersøgelse, der nu møder hård kritik: “Den er jo lidt en fuckfinger til de unge kvinder”",
+      "publishedDate": "2025-03-20",
+      "canonicalUrl": "https://frihedsbrevet.dk/egmont-frikender-forlagsdirektoer-efter-undersoegelse-der-nu-moeder-haard-kritik-den-er-jo-lidt-en-fuckfinger-til-de-unge-kvinder/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/03/finay-copy-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/det-var-en-lummer-aften-i-soenderborg-da-jeg-endelig-laerte-soeren-pind-at-kende/",
+      "title": "Det var en lummer aften i Sønderborg, da jeg endelig lærte Søren Pind at kende",
+      "publishedDate": "2025-02-27",
+      "canonicalUrl": "https://frihedsbrevet.dk/det-var-en-lummer-aften-i-soenderborg-da-jeg-endelig-laerte-soeren-pind-at-kende/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/02/ddddda-1-1536x1494.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/anders-krabs-hemmelige-overvaagning-her-er-den-fortrolige-rapport-om-hans-ansattes-adfaerd-paa-sociale-medier/",
+      "title": "Anders Krabs hemmelige overvågning: Her er den fortrolige rapport om hans ansattes adfærd på sociale medier",
+      "publishedDate": "2024-11-29",
+      "canonicalUrl": "https://frihedsbrevet.dk/anders-krabs-hemmelige-overvaagning-her-er-den-fortrolige-rapport-om-hans-ansattes-adfaerd-paa-sociale-medier/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/11/krabbe-copy-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/farvel-til-minkene-en-reportage-fra-den-sidste-minkauktion/",
+      "title": "Farvel til minkene: En reportage fra den sidste minkauktion",
+      "publishedDate": "2024-06-09",
+      "canonicalUrl": "https://frihedsbrevet.dk/farvel-til-minkene-en-reportage-fra-den-sidste-minkauktion/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/06/amea-1-1.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/facebook-chef-i-modvind-efter-skadeligt-indhold-vi-er-bare-et-techfirma-fra-californien/",
+      "title": "Facebook-chef i modvind efter skadeligt indhold: “Vi er bare et techfirma fra Californien”",
+      "publishedDate": "2024-04-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/facebook-chef-i-modvind-efter-skadeligt-indhold-vi-er-bare-et-techfirma-fra-californien/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/04/blc-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/fri-kultur-uge-51-mon-hun-river-koranen-til-sidst/",
+      "title": "Fri Kultur uge 51: “Mon hun river Koranen til sidst?”",
+      "publishedDate": "2023-12-20",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-kultur-uge-51-mon-hun-river-koranen-til-sidst/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/skriget2.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/fri-kultur-uge-43-faerre-oel-og-mere-hierarki-paa-forfatterskolen/",
+      "title": "Fri Kultur uge 43: Færre øl og mere hierarki på Forfatterskolen",
+      "publishedDate": "2023-10-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-kultur-uge-43-faerre-oel-og-mere-hierarki-paa-forfatterskolen/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/05/mistery-1.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/fri-kultur-uge-38-alt-det-jan-grarup-fortaeller/",
+      "title": "Fri Kultur uge 38: Alt det, Jan Grarup fortæller",
+      "publishedDate": "2023-09-20",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-kultur-uge-38-alt-det-jan-grarup-fortaeller/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/09/cascas.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/fransk-bronzeskulptur-blev-stjaalet-af-nazisterne-under-anden-verdenskrig-og-havnede-paa-glyptoteket-nu-starter-museet-en-undersoegelse/",
+      "title": "Fransk bronzeskulptur blev stjålet af nazisterne under Anden Verdenskrig og havnede på Glyptoteket: Nu starter museet en undersøgelse",
+      "publishedDate": "2023-07-07",
+      "canonicalUrl": "https://frihedsbrevet.dk/fransk-bronzeskulptur-blev-stjaalet-af-nazisterne-under-anden-verdenskrig-og-havnede-paa-glyptoteket-nu-starter-museet-en-undersoegelse/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/07/naz.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/museumschef-er-chef-for-sin-mor-svoger-og-faetter-det-her-er-nepotisme-siger-ekspert/",
+      "title": "Museumschef er chef for sin svoger og fætter, mens mor også er ansat på samme museum: “Det her er nepotisme,” siger ekspert",
+      "publishedDate": "2023-02-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/museumschef-er-chef-for-sin-mor-svoger-og-faetter-det-her-er-nepotisme-siger-ekspert/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/02/IMG_1093.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/radioprogram-faar-kritik-for-at-bruge-fiktiv-kilde-i-kontroversielt-interview-jeg-synes-det-er-noget-pjat-siger-chefen/",
+      "title": "Radioprogram får kritik for at bruge fiktiv kilde i kontroversielt interview: “Jeg synes, det er noget pjat,” siger chefen",
+      "publishedDate": "2023-01-26",
+      "canonicalUrl": "https://frihedsbrevet.dk/radioprogram-faar-kritik-for-at-bruge-fiktiv-kilde-i-kontroversielt-interview-jeg-synes-det-er-noget-pjat-siger-chefen/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/01/emilz.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/dbu-mangler-at-vise-handling-og-missede-oplagt-mulighed-med-one-love-armbindet-de-braendte-et-straffespark-mener-ekspert/",
+      "title": "DBU mangler at vise handling og missede oplagt mulighed med One Love-armbindet, mener ekspert: “De brændte et straffespark”",
+      "publishedDate": "2022-11-24",
+      "canonicalUrl": "https://frihedsbrevet.dk/dbu-mangler-at-vise-handling-og-missede-oplagt-mulighed-med-one-love-armbindet-de-braendte-et-straffespark-mener-ekspert/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/11/bokbok.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/minister-vil-laegge-pres-paa-qatar-havde-ikke-tid-til-at-moedes-med-magtfuld-vm-chef/",
+      "title": "Minister vil lægge pres på Qatar: Havde ikke tid til at mødes med magtfuld VM-chef",
+      "publishedDate": "2022-09-29",
+      "canonicalUrl": "https://frihedsbrevet.dk/minister-vil-laegge-pres-paa-qatar-havde-ikke-tid-til-at-moedes-med-magtfuld-vm-chef/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/09/IMG_2435.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/blaa-partier-er-ikke-fans-af-kulturens-analyseinstitut-ligegyldigt-og-fraads-med-skattekroner/",
+      "title": "Blå partier er ikke fans af Kulturens Analyseinstitut: Ligegyldigt og fråds med skattekroner",
+      "publishedDate": "2022-09-01",
+      "canonicalUrl": "https://frihedsbrevet.dk/blaa-partier-er-ikke-fans-af-kulturens-analyseinstitut-ligegyldigt-og-fraads-med-skattekroner/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/skriget2.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/282-000-danske-husstande-har-sagsoegt-staten-for-licens-milliarder-vi-mener-at-det-er-forbudt-at-laegge-moms-paa-licens/",
+      "title": "282.000 danske husstande har sagsøgt staten for licens-milliarder: “Vi mener, at det er forbudt at lægge moms på licens”",
+      "publishedDate": "2022-07-28",
+      "canonicalUrl": "https://frihedsbrevet.dk/282-000-danske-husstande-har-sagsoegt-staten-for-licens-milliarder-vi-mener-at-det-er-forbudt-at-laegge-moms-paa-licens/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/07/stv.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/regeringen-tager-til-silicon-valley-men-eu-kommissaer-vestager-har-aldrig-vaeret-der-den-politiske-dialog-foregaar-i-washington/",
+      "title": "Regeringen tager til Silicon Valley, men EU-kommissær Vestager har aldrig været der: Den politiske dialog foregår i Washington",
+      "publishedDate": "2022-06-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/regeringen-tager-til-silicon-valley-men-eu-kommissaer-vestager-har-aldrig-vaeret-der-den-politiske-dialog-foregaar-i-washington/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/06/silicone2-1.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/ekspert-kalder-techambassadoer-danmarks-bedst-betalte-rejseleder-og-kulturministerens-tur-til-silicon-valley-spild-af-penge-alt-foregaar-i-washington/",
+      "title": "Ekspert kalder techambassadør “Danmarks bedst betalte rejseleder” og kulturministerens tur til Silicon Valley “spild af penge”: Alt foregår i Washington",
+      "publishedDate": "2022-06-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/ekspert-kalder-techambassadoer-danmarks-bedst-betalte-rejseleder-og-kulturministerens-tur-til-silicon-valley-spild-af-penge-alt-foregaar-i-washington/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/06/silicone2-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/forsker-boykotter-dr-paa-grund-af-ellen-imellem-uden-at-have-set-programmet/",
+      "title": "Forsker boykotter DR på grund af ‘Ellen Imellem’ – uden at have set programmet",
+      "publishedDate": "2022-06-02",
+      "canonicalUrl": "https://frihedsbrevet.dk/forsker-boykotter-dr-paa-grund-af-ellen-imellem-uden-at-have-set-programmet/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/05/dr-1.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/hornsleth-kalder-kovending-om-barsk-fortid-paa-herlufsholm-for-kunst-det-var-en-prank-sorry/",
+      "title": "Hornsleth kalder kovending om barsk fortid på Herlufsholm for kunst: “Det var en prank, sorry”",
+      "publishedDate": "2022-05-11",
+      "canonicalUrl": "https://frihedsbrevet.dk/hornsleth-kalder-kovending-om-barsk-fortid-paa-herlufsholm-for-kunst-det-var-en-prank-sorry/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/05/hornsleth.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/dbus-protest-troejer-skulle-hjaelpe-migrantarbejderne-i-qatar-pengene-samler-stadig-stoev-paa-en-bankkonto-i-schweiz/",
+      "title": "DBU’s “protest-trøjer” skulle hjælpe migrantarbejderne i Qatar: Pengene samler stadig støv på en bankkonto i Schweiz",
+      "publishedDate": "2022-05-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/dbus-protest-troejer-skulle-hjaelpe-migrantarbejderne-i-qatar-pengene-samler-stadig-stoev-paa-en-bankkonto-i-schweiz/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/05/ifrihed1jpg-11.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/radio4s-mest-lyttede-podcasts-er-produceret-fra-hovedstaden-dfs-tidligere-medieordfoerer-fortryder-nu-krav-om-udflytning-af-det-tidligere-radio24syv/",
+      "title": "Radio4’s mest lyttede podcasts er produceret fra hovedstaden: DF’s tidligere medieordfører fortryder nu krav om udflytning af det tidligere Radio24syv",
+      "publishedDate": "2022-04-13",
+      "canonicalUrl": "https://frihedsbrevet.dk/radio4s-mest-lyttede-podcasts-er-produceret-fra-hovedstaden-dfs-tidligere-medieordfoerer-fortryder-nu-krav-om-udflytning-af-det-tidligere-radio24syv/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/04/mayayayayayayay.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/john-koerner-gik-af-som-formand-efter-at-have-censureret-russisk-kunstner-jeg-vil-ikke-kalde-det-en-bommert/",
+      "title": "John Kørner gik af som formand efter at have censureret russisk kunstner: “Jeg vil ikke kalde det en bommert”",
+      "publishedDate": "2022-03-10",
+      "canonicalUrl": "https://frihedsbrevet.dk/john-koerner-gik-af-som-formand-efter-at-have-censureret-russisk-kunstner-jeg-vil-ikke-kalde-det-en-bommert/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/03/censored-1.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/captain-ukraine-tager-vesten-med-storm/",
+      "title": "Captain Ukraine tager Vesten med storm",
+      "publishedDate": "2022-03-03",
+      "canonicalUrl": "https://frihedsbrevet.dk/captain-ukraine-tager-vesten-med-storm/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/03/Frame-81.png"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/overblik-retten-varsler-afgoerelse-i-sag-om-forbud-mod-sara-omar-dokumentar-efter-vinterferien/",
+      "title": "OVERBLIK: Retten varsler afgørelse i sag om forbud mod Sara Omar-dokumentar efter vinterferien",
+      "publishedDate": "2022-02-10",
+      "canonicalUrl": "https://frihedsbrevet.dk/overblik-retten-varsler-afgoerelse-i-sag-om-forbud-mod-sara-omar-dokumentar-efter-vinterferien/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/11/retten-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/klimaregeringens-kulturminister-flyver-til-aalborg-i-pendulfart-og-lader-ministerbilen-koere-tur-retur-uden-passagerer/",
+      "title": "”Klimaregeringens” kulturminister flyver til Aalborg i pendulfart – og lader ministerbilen køre tur-retur uden passagerer",
+      "publishedDate": "2022-01-13",
+      "canonicalUrl": "https://frihedsbrevet.dk/klimaregeringens-kulturminister-flyver-til-aalborg-i-pendulfart-og-lader-ministerbilen-koere-tur-retur-uden-passagerer/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/kultr-1.jpeg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/soed-musik-mellem-nadia-nadim-og-qatar-fortsaetter-deler-lykoenskning-fra-vm-direktoer/",
+      "title": "Sød musik mellem Nadia Nadim og Qatar fortsætter: Deler lykønskning fra VM-direktør",
+      "publishedDate": "2022-01-06",
+      "canonicalUrl": "https://frihedsbrevet.dk/soed-musik-mellem-nadia-nadim-og-qatar-fortsaetter-deler-lykoenskning-fra-vm-direktoer/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/Nasser-Al-Khori-BODY-1.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/berlingske-medias-belgiske-ejere-monitorerer-krab-og-dyrby/",
+      "title": "Berlingske Medias belgiske ejere monitorerer Krab og Dyrby",
+      "publishedDate": "2021-12-09",
+      "canonicalUrl": "https://frihedsbrevet.dk/berlingske-medias-belgiske-ejere-monitorerer-krab-og-dyrby/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/12/klask-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/kokkenes-kok-vil-vaere-koedfri-og-baeredygtig-men-er-selv-stoettet-af-slagterier-mejerier-og-daekfirmaer/",
+      "title": "Kokkenes kok vil være kødfri og bæredygtig, men er selv støttet af slagterier, mejerier og dækfirmaer",
+      "publishedDate": "2021-11-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/kokkenes-kok-vil-vaere-koedfri-og-baeredygtig-men-er-selv-stoettet-af-slagterier-mejerier-og-daekfirmaer/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/11/ger-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/jeg-forstaar-godt-at-de-er-roevbange-for-jim-lyngvild/",
+      "title": "“Jeg forstår godt, at de er røvbange for Jim Lyngvild”",
+      "publishedDate": "2021-11-11",
+      "canonicalUrl": "https://frihedsbrevet.dk/jeg-forstaar-godt-at-de-er-roevbange-for-jim-lyngvild/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/05/fri_kultur_logo.svg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/sammendrag-hvem-er-sara-omar/",
+      "title": "Sammendrag: Hvem er Sara Omar?",
+      "publishedDate": "2021-10-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/sammendrag-hvem-er-sara-omar/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/10/20191113-162754-4-1920x1440we-1536x1152.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/dansk-journalist-pisket-af-taliban/",
+      "title": "Dansk journalist pisket af Taliban",
+      "publishedDate": "2021-09-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/dansk-journalist-pisket-af-taliban/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/09/visit-Kabul-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/filminstruktoer-sigtet-for-voldtaegt/",
+      "title": "Filminstruktør sigtet for voldtægt",
+      "publishedDate": "2021-09-16",
+      "canonicalUrl": "https://frihedsbrevet.dk/filminstruktoer-sigtet-for-voldtaegt/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/05/fri_kultur_logo.svg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/forfatter-sendte-kun-en-mail-til-statsministeriet-om-historisk-portraetbog/",
+      "title": "Forfatter sendte kun én mail til Statsministeriet om historisk portrætbog",
+      "publishedDate": "2021-07-29",
+      "canonicalUrl": "https://frihedsbrevet.dk/forfatter-sendte-kun-en-mail-til-statsministeriet-om-historisk-portraetbog/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/07/mettepigen-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri kultur:https://frihedsbrevet.dk/barbara-bertelsens-bogklub-chefredaktoer-er-inhabil-over-for-statsministeriets-embedsvaerk/",
+      "title": "Barbara Bertelsens bogklub: Chefredaktør er inhabil over for Statsministeriets embedsværk",
+      "publishedDate": "2021-06-10",
+      "canonicalUrl": "https://frihedsbrevet.dk/barbara-bertelsens-bogklub-chefredaktoer-er-inhabil-over-for-statsministeriets-embedsvaerk/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/06/IMG_2105-1536x1390.jpg"
+    }
+  ]
+}

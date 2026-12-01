@@ -37,6 +37,9 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Update Frihedsbrevet article archives
+        run: node scripts/update-frihedsbrevet-newsletters.mjs
+
       - name: Generate staged JSON from Google Sheets
         run: node scripts/sync-sheet-data.mjs --output-dir .sync-stage
 
@@ -119,7 +122,7 @@ jobs:
       - name: Detect catalogue changes
         id: catalogue
         run: |
-          if git diff --quiet -- data/podcasts.json data/featured-reviews.json data/explore-clusters.json; then
+          if git diff --quiet -- data/podcasts.json data/featured-reviews.json data/explore-clusters.json data/frihedsbrevet-episodes; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -185,6 +188,7 @@ jobs:
             data/podcasts.json
             data/featured-reviews.json
             data/explore-clusters.json
+            data/frihedsbrevet-episodes/
             data/recommendation-metadata.json
             data/podcast-similarity-product-v1.3.json
             data/covers/

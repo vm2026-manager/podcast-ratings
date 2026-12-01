@@ -361,6 +361,41 @@ const EPISODE_PODCAST_CONFIG = {
     episodeSources: ["fri_mads_official_article"],
     persistence: "supabase"
   },
+  "fri politik": {
+    podcastKey: "fri politik", databasePodcastKey: "fri politik", enabled: true,
+    displayName: "Fri Politik", searchPlaceholder: "Søg i Fri Politik-artikler",
+    source: "frihedsbrevet_fri-politik_article", episodeSources: ["frihedsbrevet_fri-politik_article"], persistence: "supabase"
+  },
+  "fri finans": {
+    podcastKey: "fri finans", databasePodcastKey: "fri finans", enabled: true,
+    displayName: "Fri Finans", searchPlaceholder: "Søg i Fri Finans-artikler",
+    source: "frihedsbrevet_fri-finans_article", episodeSources: ["frihedsbrevet_fri-finans_article"], persistence: "supabase"
+  },
+  "fri kultur": {
+    podcastKey: "fri kultur", databasePodcastKey: "fri kultur", enabled: true,
+    displayName: "Fri Kultur", searchPlaceholder: "Søg i Fri Kultur-artikler",
+    source: "frihedsbrevet_fri-kultur_article", episodeSources: ["frihedsbrevet_fri-kultur_article"], persistence: "supabase"
+  },
+  "fri tænkning": {
+    podcastKey: "fri tænkning", databasePodcastKey: "fri tænkning", enabled: true,
+    displayName: "Fri Tænkning", searchPlaceholder: "Søg i Fri Tænkning-artikler",
+    source: "frihedsbrevet_fri-taenkning_article", episodeSources: ["frihedsbrevet_fri-taenkning_article"], persistence: "supabase"
+  },
+  "fri stat": {
+    podcastKey: "fri stat", databasePodcastKey: "fri stat", enabled: true,
+    displayName: "Fri Stat", searchPlaceholder: "Søg i Fri Stat-artikler",
+    source: "frihedsbrevet_fri-stat_article", episodeSources: ["frihedsbrevet_fri-stat_article"], persistence: "supabase"
+  },
+  "fri bandit": {
+    podcastKey: "fri bandit", databasePodcastKey: "fri bandit", enabled: true,
+    displayName: "Fri Bandit", searchPlaceholder: "Søg i Fri Bandit-artikler",
+    source: "frihedsbrevet_fri-bandit_article", episodeSources: ["frihedsbrevet_fri-bandit_article"], persistence: "supabase"
+  },
+  "fri forsvar": {
+    podcastKey: "fri forsvar", databasePodcastKey: "fri forsvar", enabled: true,
+    displayName: "Fri Forsvar", searchPlaceholder: "Søg i Fri Forsvar-artikler",
+    source: "frihedsbrevet_fri-forsvar_article", episodeSources: ["frihedsbrevet_fri-forsvar_article"], persistence: "supabase"
+  },
   "stot mediano": {
     podcastKey: "stot mediano",
     databasePodcastKey: "stot mediano",
@@ -16950,10 +16985,10 @@ function renderPodcastDetailSheetContent(
     ? `<span class="podcast-detail-sheet__episode-entry">
         <button class="podcast-detail-sheet__episode-entry-button" type="button" data-podcast-episodes-open aria-describedby="podcastEpisodeEntryTooltip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
-          <span>${hasFriMadsPublications ? "Se episoder" : "Vurder episoder"}</span>
+          <span>Vurder episoder</span>
         </button>
         <span class="podcast-detail-sheet__episode-entry-tooltip" id="podcastEpisodeEntryTooltip" role="tooltip">
-          ${hasFriMadsPublications ? "Se de indtalte Fri Mads-udgivelser." : "Se alle episoder og bed&oslash;m dem &eacute;n for &eacute;n."}
+          ${hasFriMadsPublications ? "Se og vurder de indtalte Fri Mads-udgivelser." : "Se alle episoder og bed&oslash;m dem &eacute;n for &eacute;n."}
         </span>
       </span>`
     : "";

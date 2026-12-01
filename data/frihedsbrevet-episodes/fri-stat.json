@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "podcastId": "fri stat",
+  "newsletterSlug": "fri-stat",
+  "sourceOverview": "https://frihedsbrevet.dk/nyhedsbrev/fri-stat/",
+  "accessType": "paid",
+  "contentKind": "article",
+  "metadataOnly": true,
+  "playable": false,
+  "crawlState": {
+    "nextPage": null
+  },
+  "items": [
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/velfrdskbmnd-modtog-138-millioner-kroner-af-staten-for-sttte-til-n-syrisk-flygtning-nu-anklages-de-for-at-belnnede-manden-for-at-lyve-om-sit-helbred/",
+      "title": "Velfærdskøbmænd modtog 13,8 millioner kroner af staten for støtte til én syrisk flygtning: Nu anklages de for at belønne ham for at lyve om sit helbred",
+      "publishedDate": "2026-10-12",
+      "canonicalUrl": "https://frihedsbrevet.dk/velfrdskbmnd-modtog-138-millioner-kroner-af-staten-for-sttte-til-n-syrisk-flygtning-nu-anklages-de-for-at-belnnede-manden-for-at-lyve-om-sit-helbred/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/10/a-copa3-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/over-flere-r-blev-embedsmndene-advaret-om-forurening-under-boligbyggeri-alligevel-fik-borgerne-lov-til-at-flytte-ind/",
+      "title": "Over flere år blev embedsmændene advaret om forurening under boligbyggeri – alligevel fik borgerne lov til at flytte ind",
+      "publishedDate": "2026-06-26",
+      "canonicalUrl": "https://frihedsbrevet.dk/over-flere-r-blev-embedsmndene-advaret-om-forurening-under-boligbyggeri-alligevel-fik-borgerne-lov-til-at-flytte-ind/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/06/kirkebjerg-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/dmt-for-skud-narko-og-corona-svindel-nu-leverer-han-sttte-til-udsat-barn/",
+      "title": "Dømt for skudepisode, narko og corona-svindel: Tidligere Bandidos-rocker leverer støtte til udsat barn",
+      "publishedDate": "2026-04-29",
+      "canonicalUrl": "https://frihedsbrevet.dk/dmt-for-skud-narko-og-corona-svindel-nu-leverer-han-sttte-til-udsat-barn/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/04/IMG_2579-2-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/anitas-bekymring-for-krft-blev-slettet-efter-hun-dde-af-krft-nu-fr-lge-kritik/",
+      "title": "Anitas bekymring for kræft blev slettet, efter hun døde – nu får læge kritik",
+      "publishedDate": "2026-03-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/anitas-bekymring-for-krft-blev-slettet-efter-hun-dde-af-krft-nu-fr-lge-kritik/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/03/IMG_8397-2-768x769.webp"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/skraek-beretninger-fra-bitcoin-bosted-laes-de-uhyggelige-advarsler/",
+      "title": "Skræk-beretninger fra bitcoin-bosted: Læs de uhyggelige advarsler",
+      "publishedDate": "2025-12-12",
+      "canonicalUrl": "https://frihedsbrevet.dk/skraek-beretninger-fra-bitcoin-bosted-laes-de-uhyggelige-advarsler/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/12/u3663637347_httpss.mj_.runtnycxTnLulg_The_bitcoin_coins_fall_i_3f9aa3dc-221e-4a4f-801d-738b23a129af_3.gif"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/bostedsledere-gav-sig-selv-millionloen-og-havde-bandemedlem-ansat-til-at-passe-udsatte-boern-og-unge/",
+      "title": "Bostedsledere gav sig selv millionløn og havde bandemedlem ansat til at passe udsatte børn og unge",
+      "publishedDate": "2025-09-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/bostedsledere-gav-sig-selv-millionloen-og-havde-bandemedlem-ansat-til-at-passe-udsatte-boern-og-unge/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/09/hus-axc2-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/sagsbehandler-lod-millioner-af-skattekroner-regne-over-sin-aegtemand-nu-er-hun-politianmeldt/",
+      "title": "Sagsbehandler lod millioner af skattekroner regne over sin ægtemand: Nu er hun politianmeldt",
+      "publishedDate": "2025-07-31",
+      "canonicalUrl": "https://frihedsbrevet.dk/sagsbehandler-lod-millioner-af-skattekroner-regne-over-sin-aegtemand-nu-er-hun-politianmeldt/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/05/acaopy-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/jeg-kommer-tilbage-efter-jer-nabo-til-skandalebosted-frygter-for-sin-families-liv/",
+      "title": "“Jeg kommer tilbage efter jer”: Nabo til skandalebosted frygter for sin families liv",
+      "publishedDate": "2025-03-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/jeg-kommer-tilbage-efter-jer-nabo-til-skandalebosted-frygter-for-sin-families-liv/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/03/Fri-finans-nyhedsbrev2.jpg"
+    }
+  ]
+}

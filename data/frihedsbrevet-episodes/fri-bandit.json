@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "podcastId": "fri bandit",
+  "newsletterSlug": "fri-bandit",
+  "sourceOverview": "https://frihedsbrevet.dk/nyhedsbrev/fri-bandit/",
+  "accessType": "paid",
+  "contentKind": "article",
+  "metadataOnly": true,
+  "playable": false,
+  "crawlState": {
+    "nextPage": null
+  },
+  "items": [
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/dansk-nazi-dyrlge-var-eftersgt-for-mord-i-fire-lande-i-danmark-slap-han-for-fngsel/",
+      "title": "Dansk nazi-dyrlæge var eftersøgt for mord i fire lande: I Danmark slap han for fængsel",
+      "publishedDate": "2026-08-26",
+      "canonicalUrl": "https://frihedsbrevet.dk/dansk-nazi-dyrlge-var-eftersgt-for-mord-i-fire-lande-i-danmark-slap-han-for-fngsel/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/08/Skaermbillede-2026-08-04-kl.-16.14.15-1-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/korruptionsanklagede-betjente-blev-brutalt-anholdt-klokken-0500-nu-er-kokainskandalen-i-kbenhavns-politi-stendd/",
+      "title": "Korruptionsanklagede betjente blev brutalt anholdt klokken 05.00: Nu er kokainskandalen i Københavns Politi stendød",
+      "publishedDate": "2026-06-08",
+      "canonicalUrl": "https://frihedsbrevet.dk/korruptionsanklagede-betjente-blev-brutalt-anholdt-klokken-0500-nu-er-kokainskandalen-i-kbenhavns-politi-stendd/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/06/20230828-180932-1-7731x5aaa154ma-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/mr-killer-16-aarig-svensker-faengslet-for-rekruttering-af-lejemordere-til-dansk-bandekonflikt/",
+      "title": "Mr. Killer: 16-årig svensker fængslet for rekruttering af lejemordere til dansk bandekonflikt",
+      "publishedDate": "2025-08-17",
+      "canonicalUrl": "https://frihedsbrevet.dk/mr-killer-16-aarig-svensker-faengslet-for-rekruttering-af-lejemordere-til-dansk-bandekonflikt/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/08/bandff.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/amira-smajic-saadan-begyndte-jeg-at-arbejde-for-rockerne/",
+      "title": "Amira Smajic: Sådan begyndte jeg at arbejde for rockerne",
+      "publishedDate": "2025-07-11",
+      "canonicalUrl": "https://frihedsbrevet.dk/amira-smajic-saadan-begyndte-jeg-at-arbejde-for-rockerne/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/07/Foto-TV-2.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/20-aarig-svensker-sigtet-for-skud-mod-haer-i-kokkedal/",
+      "title": "20-årig svensker sigtet for skud mod HA’er i Kokkedal",
+      "publishedDate": "2025-05-11",
+      "canonicalUrl": "https://frihedsbrevet.dk/20-aarig-svensker-sigtet-for-skud-mod-haer-i-kokkedal/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/05/gun-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/15-aarig-ltfer-gravede-haandgranat-ned-foer-attentat-mod-kiosk-jeg-fortroed-lidt/",
+      "title": "15-årig LTF’er gravede håndgranat ned før attentat mod kiosk: “Jeg fortrød lidt”",
+      "publishedDate": "2025-02-09",
+      "canonicalUrl": "https://frihedsbrevet.dk/15-aarig-ltfer-gravede-haandgranat-ned-foer-attentat-mod-kiosk-jeg-fortroed-lidt/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/02/sapy.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/nye-anklager-mod-bandidos-folk-frem-mod-forbudssag/",
+      "title": "Nye anklager mod Bandidos-folk frem mod forbudssag",
+      "publishedDate": "2024-12-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-anklager-mod-bandidos-folk-frem-mod-forbudssag/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/10/Untitled-copaaa-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/svenskersag-nr-1/",
+      "title": "Svenskersag nr. 1",
+      "publishedDate": "2024-09-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/svenskersag-nr-1/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/09/graa-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/den-marokkanske-forbindelse/",
+      "title": "Den marokkanske forbindelse",
+      "publishedDate": "2024-06-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/den-marokkanske-forbindelse/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/06/fribanditt-copy-copy-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/faelles-front/",
+      "title": "Fælles front",
+      "publishedDate": "2024-05-19",
+      "canonicalUrl": "https://frihedsbrevet.dk/faelles-front/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/08/fribandgg.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/stoevsugerbanden/",
+      "title": "Støvsugerbanden",
+      "publishedDate": "2024-02-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/stoevsugerbanden/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/02/ban-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/muldyr-og-millioner/",
+      "title": "Muldyr og millioner",
+      "publishedDate": "2023-12-10",
+      "canonicalUrl": "https://frihedsbrevet.dk/muldyr-og-millioner/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/08/fribandgg.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/blaa-bande/",
+      "title": "Blå bande",
+      "publishedDate": "2023-11-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/blaa-bande/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/11/kontaarolrapps.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/med-skaeg-og-knap-saa-blaa-briller/",
+      "title": "Med skæg og knap så blå briller",
+      "publishedDate": "2023-08-20",
+      "canonicalUrl": "https://frihedsbrevet.dk/med-skaeg-og-knap-saa-blaa-briller/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/08/bande-copy-1.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/costa-del-crime/",
+      "title": "Costa del Crime",
+      "publishedDate": "2023-06-04",
+      "canonicalUrl": "https://frihedsbrevet.dk/costa-del-crime/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/06/anh.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/papirsager-pladsmangel-og-et-dobbelt-u-turn/",
+      "title": "Papirsager, pladsmangel og et dobbelt U‑turn",
+      "publishedDate": "2023-04-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/papirsager-pladsmangel-og-et-dobbelt-u-turn/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/04/bandit.jpg"
+    },
+    {
+      "releaseId": "fri bandit:https://frihedsbrevet.dk/dansk-svindler-politianmeldt-for-ny-forbrydelse-lokkede-kontanter-ud-af-flygtning/",
+      "title": "Dansk svindler politianmeldt for ny forbrydelse: Lokkede kontanter ud af flygtning",
+      "publishedDate": "2022-04-18",
+      "canonicalUrl": "https://frihedsbrevet.dk/dansk-svindler-politianmeldt-for-ny-forbrydelse-lokkede-kontanter-ud-af-flygtning/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/03/marathonmanden.jpg"
+    }
+  ]
+}

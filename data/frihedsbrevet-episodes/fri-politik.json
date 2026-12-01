@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "podcastId": "fri politik",
+  "newsletterSlug": "fri-politik",
+  "sourceOverview": "https://frihedsbrevet.dk/nyhedsbrev/fri-politik/",
+  "accessType": "paid",
+  "contentKind": "article",
+  "metadataOnly": true,
+  "playable": false,
+  "crawlState": {
+    "nextPage": null
+  },
+  "items": [
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/hvorfor-skal-man-stemme-p-venstre-til-landsmdet-prsenterede-de-tre-argumenter/",
+      "title": "Hvorfor skal man stadig stemme på Venstre? Til landsmødet præsenterede de tre argumenter",
+      "publishedDate": "2026-11-16",
+      "canonicalUrl": "https://frihedsbrevet.dk/hvorfor-skal-man-stemme-p-venstre-til-landsmdet-prsenterede-de-tre-argumenter/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/11/20261114-121010-L-8076x5384ma-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/europisk-antikorruptions-vagthund-opgiver-kampen-efter-12-r-umuligt-at-f-mere-benhed-i-folketinget/",
+      "title": "Europæisk antikorruptions-vagthund opgiver kampen efter 12 år: Umuligt at få mere åbenhed i Folketinget",
+      "publishedDate": "2026-10-06",
+      "canonicalUrl": "https://frihedsbrevet.dk/europisk-antikorruptions-vagthund-opgiver-kampen-efter-12-r-umuligt-at-f-mere-benhed-i-folketinget/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/10/20260223-170228-L-7877x5251ma-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/sf-tordnede-mod-militrt-softwarefirma-nu-er-de-pengeklub-venner/",
+      "title": "SF tordnede mod militært softwarefirma: Nu er de pengeklub-venner",
+      "publishedDate": "2026-09-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/sf-tordnede-mod-militrt-softwarefirma-nu-er-de-pengeklub-venner/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/09/20260910-165201-L-7571x5047ma-1-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/da-6000-landmnd-sendte-venstre-ud-p-herrens-mark/",
+      "title": "Da 6.000 landmænd sendte Venstre ud på herrens mark",
+      "publishedDate": "2026-09-04",
+      "canonicalUrl": "https://frihedsbrevet.dk/da-6000-landmnd-sendte-venstre-ud-p-herrens-mark/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/nord-stream-sabotagen-tyskland-mener-at-ukraine-stod-bag-men-i-danmark-tier-toppen-stille/",
+      "title": "Nord Stream-sabotagen: Tyskland mener, at Ukraine stod bag – men i Danmark tier toppen stille",
+      "publishedDate": "2026-07-28",
+      "canonicalUrl": "https://frihedsbrevet.dk/nord-stream-sabotagen-tyskland-mener-at-ukraine-stod-bag-men-i-danmark-tier-toppen-stille/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/professor-p-dtu-skaber-tvivl-om-politiets-udmelding-om-radarspor-i-dronesagen-der-er-altid-stj/",
+      "title": "Professor på DTU skaber tvivl om politiets udmelding om radarspor i dronesagen: “Der er altid støj”",
+      "publishedDate": "2026-06-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/professor-p-dtu-skaber-tvivl-om-politiets-udmelding-om-radarspor-i-dronesagen-der-er-altid-stj/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/lukkede-dre-p-bornholm-folket-fik-muleposer-og-eliten-fik-hummerhotdogs/",
+      "title": "Lukkede døre på Bornholm: Folket fik muleposer, og eliten fik hummerhotdogs",
+      "publishedDate": "2026-06-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/lukkede-dre-p-bornholm-folket-fik-muleposer-og-eliten-fik-hummerhotdogs/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/ny-ballade-om-politikernes-tys-tys-aftale-skulle-ikke-handle-om-censur/",
+      "title": "Ny ballade om politikernes tys-tys-aftale: Skulle ikke handle om “censur”",
+      "publishedDate": "2026-05-21",
+      "canonicalUrl": "https://frihedsbrevet.dk/ny-ballade-om-politikernes-tys-tys-aftale-skulle-ikke-handle-om-censur/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/nye-militrbaser-en-sprngfarlig-folkedrabsrapport-og-grnlands-james-bond-hvordan-gr-det-egentlig-med-lkkes-arbejdsgruppe/",
+      "title": "Hvordan går det egentlig med Løkkes arbejdsgruppe?",
+      "publishedDate": "2026-04-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-militrbaser-en-sprngfarlig-folkedrabsrapport-og-grnlands-james-bond-hvordan-gr-det-egentlig-med-lkkes-arbejdsgruppe/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/manden-bag-lars-bojes-kandidat-tjek-anklages-for-ekstrem-uordentlighed-og-brud-p-selskabsloven/",
+      "title": "Manden bag Lars Bojes kandidat-tjek anklages for “ekstrem uordentlighed” og brud på selskabsloven",
+      "publishedDate": "2026-04-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/manden-bag-lars-bojes-kandidat-tjek-anklages-for-ekstrem-uordentlighed-og-brud-p-selskabsloven/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/de-syv-bjerges-mandat-i-det-skjulte-har-en-frikirkeprst-opnet-stor-indflydelse-i-folketinget/",
+      "title": "De Syv Bjerges Mandat: I det skjulte har en frikirkepræst opnået stor indflydelse i Folketinget",
+      "publishedDate": "2026-03-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/de-syv-bjerges-mandat-i-det-skjulte-har-en-frikirkeprst-opnet-stor-indflydelse-i-folketinget/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/ansatte-sin-familie-og-spiste-middag-med-vbenhandler-her-er-direktren-i-danmarks-fngsel-i-kosovo/",
+      "title": "Ansatte sin familie og spiste middag med våbenhandler: Her er direktøren i Danmarks fængsel i Kosovo",
+      "publishedDate": "2026-03-16",
+      "canonicalUrl": "https://frihedsbrevet.dk/ansatte-sin-familie-og-spiste-middag-med-vbenhandler-her-er-direktren-i-danmarks-fngsel-i-kosovo/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/noter-fra-en-valgkamp-7-hvem-er-det-der-stemmer-p-moderaterne/",
+      "title": "Noter fra en valgkamp #7: Hvem er det, der stemmer på Moderaterne?",
+      "publishedDate": "2026-03-09",
+      "canonicalUrl": "https://frihedsbrevet.dk/noter-fra-en-valgkamp-7-hvem-er-det-der-stemmer-p-moderaterne/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/noter-fra-en-valgkamp-2-rwanda-tanker-og-nye-valgrygter/",
+      "title": "Noter fra en valgkamp #2: Rwanda-tanker og nye valgrygter",
+      "publishedDate": "2026-02-20",
+      "canonicalUrl": "https://frihedsbrevet.dk/noter-fra-en-valgkamp-2-rwanda-tanker-og-nye-valgrygter/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/tidligere-rdgivere-i-den-frste-trump-administration-grnlands-planer-er-en-undskyldning-for-at-forlade-nato/",
+      "title": "Tidligere rådgivere i den første Trump-administration: Grønlands-planer er en undskyldning for at forlade NATO",
+      "publishedDate": "2026-01-21",
+      "canonicalUrl": "https://frihedsbrevet.dk/tidligere-rdgivere-i-den-frste-trump-administration-grnlands-planer-er-en-undskyldning-for-at-forlade-nato/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/praesidentens-korrupte-maend/",
+      "title": "Præsidentens korrupte mænd",
+      "publishedDate": "2025-12-29",
+      "canonicalUrl": "https://frihedsbrevet.dk/praesidentens-korrupte-maend/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/dansk-folkeparti-profil-deltog-i-luksuskonference-om-skattetaenkning-og-dobbelt-statsborgerskab/",
+      "title": "Dansk Folkeparti-profil deltog i luksuskonference om skattetænkning og dobbelt statsborgerskab",
+      "publishedDate": "2025-11-26",
+      "canonicalUrl": "https://frihedsbrevet.dk/dansk-folkeparti-profil-deltog-i-luksuskonference-om-skattetaenkning-og-dobbelt-statsborgerskab/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/noter-fra-en-valgkamp-2-der-er-en-parkeringspsykose-i-koebenhavn/",
+      "title": "Noter fra en valgkamp #2: Der er en parkeringspsykose i København",
+      "publishedDate": "2025-11-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/noter-fra-en-valgkamp-2-der-er-en-parkeringspsykose-i-koebenhavn/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/million-bombe-i-whiskybaeltet-kommune-doemt-til-at-betale-163-millioner-kroner-til-universitet/",
+      "title": "Million-bombe i whiskybæltet: Kommune dømt til at betale 163 millioner kroner til universitet",
+      "publishedDate": "2025-10-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/million-bombe-i-whiskybaeltet-kommune-doemt-til-at-betale-163-millioner-kroner-til-universitet/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/saadan-er-det-at-vaere-lejer-hos-landets-udenrigsminister-her-er-loekkes-pengemaskine/",
+      "title": "Sådan er det at være lejer hos landets udenrigsminister: Her er Løkkes pengemaskine",
+      "publishedDate": "2025-10-07",
+      "canonicalUrl": "https://frihedsbrevet.dk/saadan-er-det-at-vaere-lejer-hos-landets-udenrigsminister-her-er-loekkes-pengemaskine/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/boern-forsvinder-sporloest-politiet-har-ikke-undersoegt-19-ud-af-20-sager/",
+      "title": "Børn forsvinder sporløst: Politiet har ikke undersøgt 19 ud af 20 sager",
+      "publishedDate": "2025-09-09",
+      "canonicalUrl": "https://frihedsbrevet.dk/boern-forsvinder-sporloest-politiet-har-ikke-undersoegt-19-ud-af-20-sager/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/om-74-dage-er-mette-frederiksen-fredet-i-minksagen-nu-anklages-regeringen-for-at-sylte-deres-loefter/",
+      "title": "Om 74 dage er Mette Frederiksen fredet i minksagen – nu anklages regeringen for at sylte deres løfter",
+      "publishedDate": "2025-08-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/om-74-dage-er-mette-frederiksen-fredet-i-minksagen-nu-anklages-regeringen-for-at-sylte-deres-loefter/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/kalder-loekkes-kina-kurs-for-hyklerisk-lefler-for-beijing-og-svigter-taiwan/",
+      "title": "Kalder Løkkes Kina-kurs for hyklerisk: “Lefler for Beijing og svigter Taiwan”",
+      "publishedDate": "2025-07-21",
+      "canonicalUrl": "https://frihedsbrevet.dk/kalder-loekkes-kina-kurs-for-hyklerisk-lefler-for-beijing-og-svigter-taiwan/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/fonseca-fastholder-i-stort-interview-det-handlede-ikke-om-penge/",
+      "title": "Fonseca fastholder i stort interview: “Det handlede ikke om penge”",
+      "publishedDate": "2025-06-19",
+      "canonicalUrl": "https://frihedsbrevet.dk/fonseca-fastholder-i-stort-interview-det-handlede-ikke-om-penge/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/hoer-loekke-gaa-amok-i-kaelder-saadan-forsoegte-han-at-presse-fonseca/",
+      "title": "Hør Løkke gå amok i kælder: Sådan forsøgte han at presse Fonseca",
+      "publishedDate": "2025-06-17",
+      "canonicalUrl": "https://frihedsbrevet.dk/hoer-loekke-gaa-amok-i-kaelder-saadan-forsoegte-han-at-presse-fonseca/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/reklamemand-forgyldt-af-odense-havn-hvor-hans-svoger-og-naere-ven-er-vicedirektoer/",
+      "title": "Reklamemand forgyldt af Odense Havn, hvor hans svoger og nære ven er vicedirektør",
+      "publishedDate": "2025-05-21",
+      "canonicalUrl": "https://frihedsbrevet.dk/reklamemand-forgyldt-af-odense-havn-hvor-hans-svoger-og-naere-ven-er-vicedirektoer/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/politikere-beder-ministre-om-redegoerelse-i-sag-om-forsvundne-asylboern/",
+      "title": "Politikere beder ministre om redegørelse i sag om forsvundne asylbørn",
+      "publishedDate": "2025-05-06",
+      "canonicalUrl": "https://frihedsbrevet.dk/politikere-beder-ministre-om-redegoerelse-i-sag-om-forsvundne-asylboern/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/kongehuset-tvang-forsvaret-til-at-betale-6-millioner-skattekroner-til-kong-frederiks-favorit/",
+      "title": "Kongehuset tvang Forsvaret til at betale 6 millioner skattekroner til Kong Frederiks favorit",
+      "publishedDate": "2025-04-12",
+      "canonicalUrl": "https://frihedsbrevet.dk/kongehuset-tvang-forsvaret-til-at-betale-6-millioner-skattekroner-til-kong-frederiks-favorit/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/familieretshuset-har-i-flere-aar-vaeret-under-skarp-beskydning-men-bosser-forgyldes-med-bonusser/",
+      "title": "Familieretshuset har i flere år været under skarp beskydning – men bosser forgyldes med bonusser",
+      "publishedDate": "2025-02-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/familieretshuset-har-i-flere-aar-vaeret-under-skarp-beskydning-men-bosser-forgyldes-med-bonusser/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/regeringen-lovede-et-nyt-og-styrket-spiontilsyn-men-kort-foer-vigtig-deadline-er-medlemmerne-ikke-fundet/",
+      "title": "Regeringen lovede et nyt og styrket spiontilsyn – men kort før vigtig deadline er medlemmerne ikke fundet",
+      "publishedDate": "2024-12-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/regeringen-lovede-et-nyt-og-styrket-spiontilsyn-men-kort-foer-vigtig-deadline-er-medlemmerne-ikke-fundet/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/naser-khaders-vilde-forbrug-af-stoettekroner-brugte-knap-700-000-paa-rejser-og-konsulenter-som-loesgaenger/",
+      "title": "Naser Khaders vilde forbrug af støttekroner: Brugte knap 700.000 på rejser og konsulenter som løsgænger",
+      "publishedDate": "2024-11-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/naser-khaders-vilde-forbrug-af-stoettekroner-brugte-knap-700-000-paa-rejser-og-konsulenter-som-loesgaenger/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/s-ordfoerer-thomas-skriver-jensen-er-en-almindelig-arbejder-med-en-ualmindeligt-magtfuld-far-jeg-er-jo-ikke-fuldstaendig-privilegieblind/",
+      "title": "S‑ordfører Thomas Skriver Jensen er en almindelig arbejder med en ualmindeligt magtfuld far: “Jeg er jo ikke fuldstændig privilegieblind”",
+      "publishedDate": "2024-10-17",
+      "canonicalUrl": "https://frihedsbrevet.dk/s-ordfoerer-thomas-skriver-jensen-er-en-almindelig-arbejder-med-en-ualmindeligt-magtfuld-far-jeg-er-jo-ikke-fuldstaendig-privilegieblind/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/med-adgang-til-38-000-overvaagningskameraer-forbereder-rigspolitiet-automatisk-ansigtsgenkendelse-glidebane-siger-ekspert/",
+      "title": "Med adgang til 38.000 overvågningskameraer forbereder Rigspolitiet automatisk ansigtsgenkendelse: Glidebane, siger ekspert",
+      "publishedDate": "2024-09-04",
+      "canonicalUrl": "https://frihedsbrevet.dk/med-adgang-til-38-000-overvaagningskameraer-forbereder-rigspolitiet-automatisk-ansigtsgenkendelse-glidebane-siger-ekspert/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/scavenius-vil-sparke-doerene-op-paa-christiansborg-og-lukke-den-industrielle-koedproduktion/",
+      "title": "Scavenius vil sparke dørene op på Christiansborg… og lukke den industrielle kødproduktion",
+      "publishedDate": "2024-08-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/scavenius-vil-sparke-doerene-op-paa-christiansborg-og-lukke-den-industrielle-koedproduktion/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/rasmus-prehn-ja-jeg-har-faaet-en-tur-ned-paa-bunden-af-dansk-politik-men-der-befinder-jeg-mig-nu-ganske-godt/",
+      "title": "Rasmus Prehn: “Ja, jeg har fået en tur ned på bunden af dansk politik, men der befinder jeg mig nu ganske godt”",
+      "publishedDate": "2024-07-18",
+      "canonicalUrl": "https://frihedsbrevet.dk/rasmus-prehn-ja-jeg-har-faaet-en-tur-ned-paa-bunden-af-dansk-politik-men-der-befinder-jeg-mig-nu-ganske-godt/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/kortlaegning-over-saerlige-raadgivere-regeringen-ansaetter-lobbyister-paa-livet-loes/",
+      "title": "Kortlægning over særlige rådgivere: Regeringen ansætter lobbyister på livet løs",
+      "publishedDate": "2024-06-04",
+      "canonicalUrl": "https://frihedsbrevet.dk/kortlaegning-over-saerlige-raadgivere-regeringen-ansaetter-lobbyister-paa-livet-loes/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/nye-tal-afsloerer-mette-frederiksens-yndlingsfabrik-koster-samfundet-milliarder/",
+      "title": "Nye tal afslører: Mette Frederiksens yndlingsfabrik koster samfundet milliarder",
+      "publishedDate": "2024-05-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-tal-afsloerer-mette-frederiksens-yndlingsfabrik-koster-samfundet-milliarder/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/frederik-vad-s-kalder-til-kamp-mod-infiltreringskultur-uden-at-kende-problemets-omfang-det-ved-vi-ikke-noget-om/",
+      "title": "Frederik Vad (S) kalder til kamp mod “infiltreringskultur” uden at kende problemets omfang: “Det ved vi ikke noget om”",
+      "publishedDate": "2024-04-18",
+      "canonicalUrl": "https://frihedsbrevet.dk/frederik-vad-s-kalder-til-kamp-mod-infiltreringskultur-uden-at-kende-problemets-omfang-det-ved-vi-ikke-noget-om/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/moderaterne-fremhaever-gruppeformand-som-svinebonde-der-stoetter-co2-afgift-paa-landbrug-men-hans-landbrug-lukkede-for-otte-aar-siden/",
+      "title": "Moderaterne fremhæver gruppeformand som svinebonde, der støtter CO2-afgift på landbrug – men hans landbrug lukkede for otte år siden",
+      "publishedDate": "2024-03-01",
+      "canonicalUrl": "https://frihedsbrevet.dk/moderaterne-fremhaever-gruppeformand-som-svinebonde-der-stoetter-co2-afgift-paa-landbrug-men-hans-landbrug-lukkede-for-otte-aar-siden/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/sf-stemmesluger-benyttede-skattefinte-lige-indtil-andre-politikere-blev-afsloeret/",
+      "title": "SF-stemmesluger benyttede skattefinte – lige indtil andre politikere blev afsløret",
+      "publishedDate": "2024-02-06",
+      "canonicalUrl": "https://frihedsbrevet.dk/sf-stemmesluger-benyttede-skattefinte-lige-indtil-andre-politikere-blev-afsloeret/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/fri-politik-uge-52-lad-champagnen-blive-i-flaskerne/",
+      "title": "Fri Politik uge 52: Lad champagnen blive i flaskerne",
+      "publishedDate": "2023-12-28",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-politik-uge-52-lad-champagnen-blive-i-flaskerne/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/adoptionsbureau-betalte-millioner-for-at-faa-flere-sydkoreanske-boern-til-danmark-leder-tankerne-hen-paa-bestikkelse/",
+      "title": "Adoptionsbureau betalte millioner for at få flere sydkoreanske børn til Danmark: “Leder tankerne hen på bestikkelse”",
+      "publishedDate": "2023-11-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/adoptionsbureau-betalte-millioner-for-at-faa-flere-sydkoreanske-boern-til-danmark-leder-tankerne-hen-paa-bestikkelse/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/fri-politik-uge-44-gerningsmaend-skal-selv-vaere-med-til-at-vurdere-om-de-overtraeder-koranloven/",
+      "title": "Fri Politik uge 44: Gerningsmænd skal selv være med til at vurdere, om de overtræder koranloven",
+      "publishedDate": "2023-11-02",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-politik-uge-44-gerningsmaend-skal-selv-vaere-med-til-at-vurdere-om-de-overtraeder-koranloven/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/socialdemokratiet-samlede-tropperne-i-formand-frederiksens-foedeby-frihedsbrevet-tog-med-for-at-lede-efter-magtens-pris/",
+      "title": "Socialdemokratiet samlede tropperne i formand Frederiksens fødeby – Frihedsbrevet tog med for at lede efter magtens pris",
+      "publishedDate": "2023-09-26",
+      "canonicalUrl": "https://frihedsbrevet.dk/socialdemokratiet-samlede-tropperne-i-formand-frederiksens-foedeby-frihedsbrevet-tog-med-for-at-lede-efter-magtens-pris/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/fri-politik-uge-35-mysteriet-om-mette-frederiksens-fisketegn-og-jagten-paa-jon-stephensens-mandat/",
+      "title": "Fri Politik uge 35: Mysteriet om Mette Frederiksens fisketegn og jagten på Jon Stephensens mandat",
+      "publishedDate": "2023-08-31",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-politik-uge-35-mysteriet-om-mette-frederiksens-fisketegn-og-jagten-paa-jon-stephensens-mandat/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/nye-dokumenter-afsloerer-styrelse-erkender-at-tusindvis-af-adoptioner-fra-sydkorea-kan-vaere-ulovlige/",
+      "title": "Nye dokumenter afslører: Styrelse erkender, at tusindvis af adoptioner fra Sydkorea kan være ulovlige",
+      "publishedDate": "2023-08-10",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-dokumenter-afsloerer-styrelse-erkender-at-tusindvis-af-adoptioner-fra-sydkorea-kan-vaere-ulovlige/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/professor-revser-kommuners-populaere-klimatiltag-hele-ideen-er-analfabetisk/",
+      "title": "Professor revser kommuners populære klimatiltag: “Hele ideen er analfabetisk”",
+      "publishedDate": "2023-06-13",
+      "canonicalUrl": "https://frihedsbrevet.dk/professor-revser-kommuners-populaere-klimatiltag-hele-ideen-er-analfabetisk/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/udskaeldt-forslag-vil-fraroeve-tusindvis-af-unge-et-ophold-paa-efterskole-loed-kritikken-nu-erkender-efterskoleforeningen-at-der-ikke-ligger-beregninger-bag/",
+      "title": "Udskældt forslag vil “frarøve tusindvis af unge” et ophold på efterskole, lød kritikken: Nu erkender Efterskoleforeningen, at der ikke er beregninger bag",
+      "publishedDate": "2023-05-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/udskaeldt-forslag-vil-fraroeve-tusindvis-af-unge-et-ophold-paa-efterskole-loed-kritikken-nu-erkender-efterskoleforeningen-at-der-ikke-ligger-beregninger-bag/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/eksperter-lars-loekke-har-vildledt-folketinget-i-prehn-sagen/",
+      "title": "Eksperter: Lars Løkke har vildledt Folketinget i Prehn-sagen",
+      "publishedDate": "2023-04-28",
+      "canonicalUrl": "https://frihedsbrevet.dk/eksperter-lars-loekke-har-vildledt-folketinget-i-prehn-sagen/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/troels-lund-poulsens-valgkampagne-modtog-60-000-kroner-fra-tre-firmaer-knyttet-til-samme-mink-dynasti/",
+      "title": "Troels Lund Poulsens valgkampagne modtog 60.000 kroner fra tre firmaer knyttet til samme mink-dynasti",
+      "publishedDate": "2023-03-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/troels-lund-poulsens-valgkampagne-modtog-60-000-kroner-fra-tre-firmaer-knyttet-til-samme-mink-dynasti/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/ida-auken-modtog-kaempe-donation-fra-udlandsdansker-nu-risikerer-hun-stort-skattesmaek/",
+      "title": "Ida Auken modtog kæmpe donation fra udlandsdansker: Nu risikerer hun stort skattesmæk",
+      "publishedDate": "2023-03-03",
+      "canonicalUrl": "https://frihedsbrevet.dk/ida-auken-modtog-kaempe-donation-fra-udlandsdansker-nu-risikerer-hun-stort-skattesmaek/"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/bryggeriernes-lobbyorganisation-er-dybt-involveret-i-folketingets-oelklub-betaler-for-festlige-indslag-og-soerger-for-gode-rammer/",
+      "title": "Bryggeriernes lobbyorganisation er dybt involveret i Folketingets ølklub: Betaler for festlige indslag og sørger for gode rammer",
+      "publishedDate": "2023-02-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/bryggeriernes-lobbyorganisation-er-dybt-involveret-i-folketingets-oelklub-betaler-for-festlige-indslag-og-soerger-for-gode-rammer/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/12/elephantgate.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/advokaturchef-i-koebenhavns-politi-opfoerte-sig-upassende-og-ragede-paa-yngre-kvindelig-medarbejder-saa-fik-han-tilbudt-ny-topstilling/",
+      "title": "Advokaturchef i Københavns Politi opførte sig “upassende” og ragede på yngre kvindelig medarbejder – så fik han tilbudt ny topstilling",
+      "publishedDate": "2023-01-18",
+      "canonicalUrl": "https://frihedsbrevet.dk/advokaturchef-i-koebenhavns-politi-opfoerte-sig-upassende-og-ragede-paa-yngre-kvindelig-medarbejder-saa-fik-han-tilbudt-ny-topstilling/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/01/nyve.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/kuloerte-retsopgoer-kidnapningsforsoeg-og-et-tysk-steakhouse-dynasti-her-er-den-spektakulaere-historie-om-to-foraeldres-kamp-for-retten-til-deres-boern/",
+      "title": "Kulørte retsopgør, kidnapningsforsøg og et tysk steakhouse-dynasti: Her er den spektakulære historie om to forældres kamp for retten til deres børn",
+      "publishedDate": "2022-12-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/kuloerte-retsopgoer-kidnapningsforsoeg-og-et-tysk-steakhouse-dynasti-her-er-den-spektakulaere-historie-om-to-foraeldres-kamp-for-retten-til-deres-boern/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/12/image0.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/sophie-loehde-sluger-egne-ord-efter-loeftebrud-i-minksag-venstre-er-ikke-et-ultimativt-parti/",
+      "title": "Sophie Løhde sluger egne ord efter løftebrud i minksag: “Venstre er ikke et ultimativt parti”",
+      "publishedDate": "2022-12-19",
+      "canonicalUrl": "https://frihedsbrevet.dk/sophie-loehde-sluger-egne-ord-efter-loeftebrud-i-minksag-venstre-er-ikke-et-ultimativt-parti/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/12/Loehde-I.mp4.00_03_10_11.Still001.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/alternativets-ledelse-er-gaaet-i-flyverskjul-efter-sag-om-klimaordfoerers-rejser-naegter-at-svare-paa-hvordan-partiets-rejsepolitik-ser-ud/",
+      "title": "Alternativets ledelse er gået i flyverskjul efter sag om klimaordførers rejser: Nægter at svare på, hvordan partiets rejsepolitik ser ud",
+      "publishedDate": "2022-12-02",
+      "canonicalUrl": "https://frihedsbrevet.dk/alternativets-ledelse-er-gaaet-i-flyverskjul-efter-sag-om-klimaordfoerers-rejser-naegter-at-svare-paa-hvordan-partiets-rejsepolitik-ser-ud/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/11/AIRLINES-scaled-1.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/tilbage-til-fortiden/",
+      "title": "Tilbage til fortiden",
+      "publishedDate": "2022-11-02",
+      "canonicalUrl": "https://frihedsbrevet.dk/tilbage-til-fortiden/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/11/20221102-022817-L-1920x1280we.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/ida-auken-betalte-ikke-skat-af-honorar-nu-vil-hun-have-sig-selv-undersoegt-for-mulig-skattesvig/",
+      "title": "Ida Auken betalte ikke skat af honorar: Nu vil hun have sig selv undersøgt for mulig skattesvig",
+      "publishedDate": "2022-10-28",
+      "canonicalUrl": "https://frihedsbrevet.dk/ida-auken-betalte-ikke-skat-af-honorar-nu-vil-hun-have-sig-selv-undersoegt-for-mulig-skattesvig/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/10/20210918-130509-L-3413x2184ma.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/hos-fire-partier-takkede-man-nej-til-hemmelig-donation-reglerne-skal-skaerpes-alle-donationer-skal-frem/",
+      "title": "Hos fire partier takkede man nej til hemmelig donation: Reglerne skal skærpes, alle donationer skal frem",
+      "publishedDate": "2022-10-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/hos-fire-partier-takkede-man-nej-til-hemmelig-donation-reglerne-skal-skaerpes-alle-donationer-skal-frem/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/10/20220316-134456-L-1920x1280we.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/paa-et-vaelgermoede-i-taastrup-talte-sikandar-siddique-uafbrudt-i-24-minutter-ikke-en-gang-naevnte-han-klimaet/",
+      "title": "På et vælgermøde i Taastrup talte Sikandar Siddique uafbrudt i 24 minutter: Ikke én gang nævnte han klimaet",
+      "publishedDate": "2022-10-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/paa-et-vaelgermoede-i-taastrup-talte-sikandar-siddique-uafbrudt-i-24-minutter-ikke-en-gang-naevnte-han-klimaet/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/10/20220830-143615-L-1920x1280we.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/venstre-kritiserer-regeringen-for-noel-men-vil-ikke-selv-svare-klart-ja-eller-nej-til-vm-i-qatar/",
+      "title": "Venstre kritiserer regeringen for nøl, men vil ikke selv svare klart ja eller nej til VM i Qatar",
+      "publishedDate": "2022-10-11",
+      "canonicalUrl": "https://frihedsbrevet.dk/venstre-kritiserer-regeringen-for-noel-men-vil-ikke-selv-svare-klart-ja-eller-nej-til-vm-i-qatar/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/10/20220929-113431-L-8256x5504ma.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/luksusmiddag-vinmenu-og-forvirring-om-formaalet-en-aften-i-prehns-egen-taenketank/",
+      "title": "Luksusmiddag, vinmenu og forvirring om formålet: En aften i Prehns egen “tænketank”",
+      "publishedDate": "2022-09-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/luksusmiddag-vinmenu-og-forvirring-om-formaalet-en-aften-i-prehns-egen-taenketank/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/09/tonight.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/pape-paa-privat-diplomatvisit-ville-styrke-samarbejde-med-omstridt-justitsminister-der-nu-sidder-bag-tremmer-i-gigantisk-korruptionssag/",
+      "title": "Pape på privat diplomatvisit: Ville styrke samarbejde med omstridt justitsminister, der nu sidder bag tremmer i gigantisk korruptionssag",
+      "publishedDate": "2022-09-09",
+      "canonicalUrl": "https://frihedsbrevet.dk/pape-paa-privat-diplomatvisit-ville-styrke-samarbejde-med-omstridt-justitsminister-der-nu-sidder-bag-tremmer-i-gigantisk-korruptionssag/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/09/Pape-power.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/interne-dokumenter-danmark-holdt-hemmeligt-rwanda-moede-med-storbritannien-faa-dage-efter-advarsel-om-politiske-mord-og-tortur/",
+      "title": "Interne dokumenter: Danmark holdt hemmeligt Rwanda-møde med Storbritannien få dage efter advarsel om politiske mord og tortur",
+      "publishedDate": "2022-09-02",
+      "canonicalUrl": "https://frihedsbrevet.dk/interne-dokumenter-danmark-holdt-hemmeligt-rwanda-moede-med-storbritannien-faa-dage-efter-advarsel-om-politiske-mord-og-tortur/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/08/rwanda.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/folketingsmedlems-fortrolige-samtaler-med-indsat-i-faengsel-optaget-i-smug/",
+      "title": "Folketingsmedlems fortrolige samtaler med indsat i fængsel optaget i smug",
+      "publishedDate": "2022-08-12",
+      "canonicalUrl": "https://frihedsbrevet.dk/folketingsmedlems-fortrolige-samtaler-med-indsat-i-faengsel-optaget-i-smug/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/08/boom.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/radikale-ville-tage-sig-god-tid-men-hastede-egen-ekspertvurdering-af-minksagen-igennem-paa-faa-timer-pinligt-siger-tidligere-landsformand/",
+      "title": "Radikale ville tage sig god tid, men hastede egen ekspertvurdering af minksagen igennem på få timer: “Pinligt,” siger tidligere landsformand",
+      "publishedDate": "2022-07-27",
+      "canonicalUrl": "https://frihedsbrevet.dk/radikale-ville-tage-sig-god-tid-men-hastede-egen-ekspertvurdering-af-minksagen-igennem-paa-faa-timer-pinligt-siger-tidligere-landsformand/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/07/alle.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/rekonstruktion-rigspolitichefen-ignorerede-advarsel-om-at-det-var-ulovligt-at-aflive-alle-mink-i-stedet-blev-tempoet-sat-op/",
+      "title": "Rekonstruktion: Rigspolitichefen ignorerede advarsel om, at det var ulovligt at aflive alle mink – i stedet blev tempoet sat op",
+      "publishedDate": "2022-07-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/rekonstruktion-rigspolitichefen-ignorerede-advarsel-om-at-det-var-ulovligt-at-aflive-alle-mink-i-stedet-blev-tempoet-sat-op/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/07/zone3.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/statsministeren-bryder-sit-loefte-vil-gennemfoere-bunkevis-af-love-efter-absolut-seneste-tidsfrist-er-overskredet/",
+      "title": "Statsministeren bryder sit løfte: Vil gennemføre bunkevis af love efter “absolut seneste” tidsfrist er overskredet",
+      "publishedDate": "2022-06-24",
+      "canonicalUrl": "https://frihedsbrevet.dk/statsministeren-bryder-sit-loefte-vil-gennemfoere-bunkevis-af-love-efter-absolut-seneste-tidsfrist-er-overskredet/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/06/Mette-F-03.png"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/magnus-heunicke-var-allerede-inden-storstilet-pressemoede-advaret-om-at-eu-regler-stod-i-vejen-for-regeringens-tobaksforbud/",
+      "title": "Magnus Heunicke var allerede inden storstilet pressemøde advaret om, at EU-regler stod i vejen for regeringens tobaksforbud",
+      "publishedDate": "2022-06-03",
+      "canonicalUrl": "https://frihedsbrevet.dk/magnus-heunicke-var-allerede-inden-storstilet-pressemoede-advaret-om-at-eu-regler-stod-i-vejen-for-regeringens-tobaksforbud/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/06/magnus-1-1.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/debatredaktoer-paa-b-t-spiste-og-drak-vin-med-minister-for-2233-kroner-det-er-selvfoelgelig-dumt/",
+      "title": "Debatredaktør på B.T. spiste og drak vin med minister for 2233 kroner: “Det er selvfølgelig dumt”",
+      "publishedDate": "2022-05-27",
+      "canonicalUrl": "https://frihedsbrevet.dk/debatredaktoer-paa-b-t-spiste-og-drak-vin-med-minister-for-2233-kroner-det-er-selvfoelgelig-dumt/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/05/20220405-125905-6-3422x2281ma.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/sf-har-hidtil-maalrettet-samtlige-annoncer-paa-facebook-mod-kvinder/",
+      "title": "SF har hidtil målrettet samtlige annoncer på Facebook mod kvinder",
+      "publishedDate": "2022-05-11",
+      "canonicalUrl": "https://frihedsbrevet.dk/sf-har-hidtil-maalrettet-samtlige-annoncer-paa-facebook-mod-kvinder/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/05/fri_valg_logo_pod-1-1.png"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/aalborg-portland-har-givet-oekonomiske-bidrag-til-flere-politikere-ogsaa-fra-socialdemokratiet/",
+      "title": "Aalborg Portland har givet økonomiske bidrag til flere politikere – også fra Socialdemokratiet",
+      "publishedDate": "2022-04-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/aalborg-portland-har-givet-oekonomiske-bidrag-til-flere-politikere-ogsaa-fra-socialdemokratiet/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/04/klimabillede.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/midt-i-epidemien-fik-vestas-topchefer-uovertruffen-hjaelp-af-udenrigsministeriet-til-at-undgaa-regeringens-restriktioner/",
+      "title": "Midt i epidemien fik Vestas-topchefer “uovertruffen” hjælp af Udenrigsministeriet til at undgå regeringens restriktioner",
+      "publishedDate": "2022-04-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/midt-i-epidemien-fik-vestas-topchefer-uovertruffen-hjaelp-af-udenrigsministeriet-til-at-undgaa-regeringens-restriktioner/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/04/v2.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/s-ordfoerer-om-at-faa-ukrainske-flygtninge-i-arbejde-traeerne-vokser-ikke-ind-i-himlen/",
+      "title": "S‑ordfører om at få ukrainske flygtninge i arbejde: “Træerne vokser ikke ind i himlen”",
+      "publishedDate": "2022-03-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/s-ordfoerer-om-at-faa-ukrainske-flygtninge-i-arbejde-traeerne-vokser-ikke-ind-i-himlen/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/03/Frame-82.png"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/s-borgmester-vil-ikke-svare-paa-om-han-kendte-til-donation-fra-byggematador/",
+      "title": "S‑borgmester vil ikke svare på, om han kendte til donation fra byggematador",
+      "publishedDate": "2022-03-04",
+      "canonicalUrl": "https://frihedsbrevet.dk/s-borgmester-vil-ikke-svare-paa-om-han-kendte-til-donation-fra-byggematador/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/hemmeligtdoku-scaled.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/socialdemokratiet-udskriver-koenskvoter-til-erhvervslivet-men-noejes-selv-med-at-snakke-om-problemet/",
+      "title": "Socialdemokratiet udskriver kønskvoter til erhvervslivet, men nøjes selv med at “snakke” om problemet",
+      "publishedDate": "2022-02-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/socialdemokratiet-udskriver-koenskvoter-til-erhvervslivet-men-noejes-selv-med-at-snakke-om-problemet/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/02/20190612-164130-7-1920x1280we.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/ligestillingsministeriet-er-tilbage-som-sorteper-hos-socialdemokraterne/",
+      "title": "Ligestillingsministeriet er tilbage som “sorteper” hos socialdemokraterne",
+      "publishedDate": "2022-02-04",
+      "canonicalUrl": "https://frihedsbrevet.dk/ligestillingsministeriet-er-tilbage-som-sorteper-hos-socialdemokraterne/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/02/20220204-143915-L-1920x1280we-e1643991504476-1.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/laekkede-fakturaer-afsloerer-saadan-hjalp-socialdemokratiet-med-at-hemmeligholde-rigmands-donation/",
+      "title": "Lækkede fakturaer afslører: Sådan hjalp Socialdemokratiet med at hemmeligholde rigmands donation",
+      "publishedDate": "2022-01-21",
+      "canonicalUrl": "https://frihedsbrevet.dk/laekkede-fakturaer-afsloerer-saadan-hjalp-socialdemokratiet-med-at-hemmeligholde-rigmands-donation/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/hemmeligtdoku-1536x1536.jpeg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/v-profil-om-laekagesag-jeg-kan-ikke-se-andet-formaal-politiet-kunne-have-end-at-afsloere-en-kilde/",
+      "title": "V‑profil om lækagesag: “Jeg kan ikke se andet formål, politiet kunne have, end at afsløre en kilde”",
+      "publishedDate": "2022-01-07",
+      "canonicalUrl": "https://frihedsbrevet.dk/v-profil-om-laekagesag-jeg-kan-ikke-se-andet-formaal-politiet-kunne-have-end-at-afsloere-en-kilde/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/01/20210607-213025-7-1920x1257we-e1641565309553.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/mystiske-coronapiller-til-trecifret-millionbeloeb-totalt-moerklagt-af-myndighederne/",
+      "title": "Mystiske coronapiller til trecifret millionbeløb totalt mørklagt af myndighederne",
+      "publishedDate": "2021-12-10",
+      "canonicalUrl": "https://frihedsbrevet.dk/mystiske-coronapiller-til-trecifret-millionbeloeb-totalt-moerklagt-af-myndighederne/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/12/pillregn-1-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/socialdemokratisk-minkland-blodbad-peger-tilbage-paa-mette-frederiksen/",
+      "title": "Socialdemokratisk Minkland: Blodbad peger tilbage på Mette Frederiksen",
+      "publishedDate": "2021-11-19",
+      "canonicalUrl": "https://frihedsbrevet.dk/socialdemokratisk-minkland-blodbad-peger-tilbage-paa-mette-frederiksen/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/11/mette323w-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/heunicke-slaar-fast-regeringens-milliondyre-smitteopsporing-kan-ikke-holde-samfundet-aabent/",
+      "title": "Heunicke slår fast: Regeringens milliondyre smitteopsporing kan ikke holde samfundet åbent",
+      "publishedDate": "2021-11-12",
+      "canonicalUrl": "https://frihedsbrevet.dk/heunicke-slaar-fast-regeringens-milliondyre-smitteopsporing-kan-ikke-holde-samfundet-aabent/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/11/20211108-212918-L-1920x1279we-1536x1024.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/statens-enhed-for-smitteopsporing-under-mistanke-for-kraenkende-handlinger-mod-ansatte/",
+      "title": "Statens enhed for smitteopsporing under mistanke for “krænkende handlinger” mod ansatte",
+      "publishedDate": "2021-10-22",
+      "canonicalUrl": "https://frihedsbrevet.dk/statens-enhed-for-smitteopsporing-under-mistanke-for-kraenkende-handlinger-mod-ansatte/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/10/Smittesporinggames-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/kraever-redegoerelse-fra-sikandar-siddique-styrelse-truer-med-tvangsoploesning/",
+      "title": "Kræver redegørelse fra Sikandar Siddique: Styrelse truer med tvangsopløsning",
+      "publishedDate": "2021-10-01",
+      "canonicalUrl": "https://frihedsbrevet.dk/kraever-redegoerelse-fra-sikandar-siddique-styrelse-truer-med-tvangsoploesning/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/09/Erhverv-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/venstre-politiker-i-opgoer-kvinder-der-hylder-kvinder-er-ogsaa-et-problem/",
+      "title": "Venstre-politiker i opgør: Kvinder, der hylder kvinder, er også et problem",
+      "publishedDate": "2021-09-17",
+      "canonicalUrl": "https://frihedsbrevet.dk/venstre-politiker-i-opgoer-kvinder-der-hylder-kvinder-er-ogsaa-et-problem/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/05/fri_politik_logo.svg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/nye-sager-belaster-messerschmidt-dommer-juraprofessor-retter-haard-kritik/",
+      "title": "Nye sager belaster Messerschmidt-dommer – Juraprofessor retter hård kritik",
+      "publishedDate": "2021-08-27",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-sager-belaster-messerschmidt-dommer-juraprofessor-retter-haard-kritik/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/08/soerenseerup.png"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/s-pengeklub-indroemmer-mette-frederiksen-deltager-som-statsminister-2/",
+      "title": "S‑pengeklub indrømmer: Mette Frederiksen deltager som statsminister",
+      "publishedDate": "2021-07-23",
+      "canonicalUrl": "https://frihedsbrevet.dk/s-pengeklub-indroemmer-mette-frederiksen-deltager-som-statsminister-2/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/07/Emilio-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/strid-om-masseovervaagning-fortsaetter-selvom-staten-vandt-2/",
+      "title": "Strid om masseovervågning fortsætter, selvom staten vandt",
+      "publishedDate": "2021-07-02",
+      "canonicalUrl": "https://frihedsbrevet.dk/strid-om-masseovervaagning-fortsaetter-selvom-staten-vandt-2/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2021/05/fri_politik_logo.svg"
+    }
+  ]
+}

@@ -2,15 +2,46 @@ import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
 import { fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
+import { parseFrihedsbrevetNewsletterSidecar } from "./frihedsbrevet-newsletters.mjs";
 
 const SAMPLE_SIZE = 5;
 
 export function dryRunConfigError(feedKey: string, config: FeedConfig | undefined): string | null {
   if (feedKey === "all" || feedKey === "apple_all") return "Dry run requires a single feed";
-  if (!config || (config.format !== "apple_podcasts_html" && config.format !== "podimo_graphql" && config.format !== "rss" && config.format !== "fri_mads_article_json")) {
+  if (!config || (config.format !== "apple_podcasts_html" && config.format !== "podimo_graphql" && config.format !== "rss" && config.format !== "fri_mads_article_json" && config.format !== "frihedsbrevet_article_json")) {
     return "Dry run is not available for this feed format";
   }
   return null;
+}
+
+export async function runFrihedsbrevetNewsletterDryRun(
+  config: FeedConfig,
+  newsletter: { podcastKey: string; slug: string; displayName: string; source: string; overviewUrl: string; feedUrl: string },
+  fetchText: (url: string) => Promise<string> = fetchFeedText,
+  now = new Date().toISOString()
+) {
+  const mapped = parseFrihedsbrevetNewsletterSidecar(await fetchText(config.feed_url), config, newsletter, now);
+  return {
+    status: "success",
+    source: config.source,
+    podcast_key: config.podcast_key,
+    format: config.format,
+    fetched_count: mapped.fetched_count,
+    valid_count: mapped.episodes.length,
+    error_count: 0,
+    warning_count: 0,
+    database_writes: 0,
+    episode_imports: 0,
+    episodes: mapped.episodes.slice(0, SAMPLE_SIZE).map((episode) => ({
+      external_guid: episode.external_guid,
+      title: episode.title,
+      published_at: episode.published_at,
+      episode_url: episode.episode_url,
+      audio_url: episode.audio_url,
+      rateable: episode.metadata.rateable,
+      access_type: episode.metadata.access_type
+    }))
+  };
 }
 
 export async function runFriMadsArticleDryRun(

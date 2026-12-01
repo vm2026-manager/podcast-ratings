@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "podcastId": "fri forsvar",
+  "newsletterSlug": "fri-forsvar",
+  "sourceOverview": "https://frihedsbrevet.dk/nyhedsbrev/fri-forsvar/",
+  "accessType": "paid",
+  "contentKind": "article",
+  "metadataOnly": true,
+  "playable": false,
+  "crawlState": {
+    "nextPage": null
+  },
+  "items": [
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/ny-tidsforvirring-i-dronesag-ordfrer-krver-minister-p-banen/",
+      "title": "Ny tidsforvirring i dronesag: Ordfører kræver minister på banen",
+      "publishedDate": "2026-10-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/ny-tidsforvirring-i-dronesag-ordfrer-krver-minister-p-banen/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/10/jeppe-bruus-1-2-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/nye-dokumenter-afslrer-forsvarsministeren-henviste-til-meget-tvivlsomme-dronehndelser-i-udlandet/",
+      "title": "Nye dokumenter afslører: Forsvarsministeren henviste til meget tvivlsomme dronehændelser i udlandet",
+      "publishedDate": "2026-08-17",
+      "canonicalUrl": "https://frihedsbrevet.dk/nye-dokumenter-afslrer-forsvarsministeren-henviste-til-meget-tvivlsomme-dronehndelser-i-udlandet/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/08/Samlet.00_07_58_11.Still00a5-1-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/kryptiske-signal-beskeder-lars-lkke-ville-mds-med-udskldt-amerikansk-forsvarsvirksomhed/",
+      "title": "Kryptiske Signal-beskeder: Lars Løkke ville mødes med udskældt amerikansk forsvarsvirksomhed",
+      "publishedDate": "2026-02-19",
+      "canonicalUrl": "https://frihedsbrevet.dk/kryptiske-signal-beskeder-lars-lkke-ville-mds-med-udskldt-amerikansk-forsvarsvirksomhed/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/02/Legolars-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/han-gik-under-oegenavnet-h-c-andersen-tidligere-ha-rocker-beskylder-tupac-for-at-lyve/",
+      "title": "“Han gik under øgenavnet H.C. Andersen”: Tidligere HA-rocker beskylder ‘Tupac’ for at lyve",
+      "publishedDate": "2025-12-15",
+      "canonicalUrl": "https://frihedsbrevet.dk/han-gik-under-oegenavnet-h-c-andersen-tidligere-ha-rocker-beskylder-tupac-for-at-lyve/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2025/12/fotoprivat.jpg"
+    },
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/275-ansatte-i-forsvaret-doemt-for-vold-doedstrusler-og-narko-mange-fik-lov-til-at-fortsaette-efter-voldsdomme/",
+      "title": "275 ansatte i Forsvaret dømt for vold, dødstrusler og narko: Mange fik lov til at fortsætte efter voldsdomme",
+      "publishedDate": "2024-04-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/275-ansatte-i-forsvaret-doemt-for-vold-doedstrusler-og-narko-mange-fik-lov-til-at-fortsaette-efter-voldsdomme/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/04/csssa-1536x1536.jpg"
+    },
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/efter-afsloeringer-forsvarsministeren-har-bedt-kammeradvokaten-kulegrave-svindelsag-i-forsvaret/",
+      "title": "Efter afsløringer: Forsvarsministeren har bedt Kammeradvokaten kulegrave svindelsag i Forsvaret",
+      "publishedDate": "2023-04-24",
+      "canonicalUrl": "https://frihedsbrevet.dk/efter-afsloeringer-forsvarsministeren-har-bedt-kammeradvokaten-kulegrave-svindelsag-i-forsvaret/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2023/03/20230323-140443-L-8640x5760ma.jpg"
+    },
+    {
+      "releaseId": "fri forsvar:https://frihedsbrevet.dk/forsvaret-betalte-studieture-til-belarus-med-bundter-af-kontanter-overvejer-at-droppe-turene/",
+      "title": "Forsvaret betalte studieture til Belarus med bundter af kontanter – overvejer at droppe turene",
+      "publishedDate": "2022-03-16",
+      "canonicalUrl": "https://frihedsbrevet.dk/forsvaret-betalte-studieture-til-belarus-med-bundter-af-kontanter-overvejer-at-droppe-turene/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2022/03/Frame-81-1-1-1534x1536.png"
+    }
+  ]
+}
