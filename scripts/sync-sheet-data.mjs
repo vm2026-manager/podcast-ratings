@@ -169,6 +169,12 @@ const IMAGE_EXTENSION_BY_MIME = {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, "..");
+const FRIHEDSBREVET_PODCASTS_PATH = path.join(repoRoot, "scripts", "frihedsbrevet-newsletter-podcasts.json");
+const FRIHEDSBREVET_EPISODES_PATH = path.join(repoRoot, "data", "frihedsbrevet-episodes");
+const FRIHEDSBREVET_NEWSLETTER_SLUGS = Object.freeze({
+  "fri politik": "fri-politik", "fri finans": "fri-finans", "fri kultur": "fri-kultur",
+  "fri tænkning": "fri-taenkning", "fri stat": "fri-stat", "fri bandit": "fri-bandit", "fri forsvar": "fri-forsvar"
+});
 
 function normalizeText(value) {
   return String(value ?? "").trim();
@@ -721,6 +727,23 @@ function filterPodcastRows(rows) {
   return rows.filter((row) => normalizeText(row.Titel || row.Title));
 }
 
+async function applyLatestFrihedsbrevetCovers(rows) {
+  return Promise.all(rows.map(async (row) => {
+    const slug = FRIHEDSBREVET_NEWSLETTER_SLUGS[normalizeText(row["Podcast-ID"])];
+    if (!slug) return row;
+    try {
+      const sidecar = JSON.parse(await readFile(path.join(FRIHEDSBREVET_EPISODES_PATH, `${slug}.json`), "utf8"));
+      const latest = (Array.isArray(sidecar.items) ? sidecar.items : [])
+        .filter((item) => item?.imageUrl && item?.publishedDate)
+        .sort((left, right) => right.publishedDate.localeCompare(left.publishedDate))[0];
+      return latest ? { ...row, Billedlink: latest.imageUrl } : row;
+    } catch (error) {
+      if (error?.code === "ENOENT") return row;
+      throw error;
+    }
+  }));
+}
+
 function filterFeaturedRows(rows) {
   return rows.filter((row) =>
     normalizeText(row.Titel || row.Matchtitel || row["Kort vurdering"])
@@ -1021,7 +1044,15 @@ async function main() {
     throw new Error(`Ark1 has ${intake.intakeRows.length} incomplete intake candidate(s). Use --output-dir to stage a review report; no catalogue files were written.`);
   }
   const sheetCatalogueRows = await slimPodcastRows(intake.publishableRows, outputDirectory, previousCatalogue.rows);
-  const identitySafeSheetRows = preserveFlashbackParentIdentity(sheetCatalogueRows, previousCatalogue.rows);
+  const frihedsbrevetCatalogue = JSON.parse(await readFile(FRIHEDSBREVET_PODCASTS_PATH, "utf8"));
+  const frihedsbrevetRows = filterPodcastRows(await applyLatestFrihedsbrevetCovers(
+    Array.isArray(frihedsbrevetCatalogue.rows) ? frihedsbrevetCatalogue.rows : []
+  ));
+  const slimFrihedsbrevetRows = await slimPodcastRows(frihedsbrevetRows, outputDirectory, previousCatalogue.rows);
+  const identitySafeSheetRows = preserveFlashbackParentIdentity(
+    [...sheetCatalogueRows, ...slimFrihedsbrevetRows],
+    previousCatalogue.rows
+  );
   // This registry is committed separately from the Sheet export. Sheet rows win
   // editorially, while a previously allocated auto identity is never discarded.
   const registry = JSON.parse(await readFile(path.join(repoRoot, "data", "auto-discovered-djaevlen.json"), "utf8"));

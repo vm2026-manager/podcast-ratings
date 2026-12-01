@@ -8,8 +8,9 @@ import {
   HISTORIEN_OM_ALT_PODIMO_INITIAL_NEW_GUIDS,
   HISTORIEN_OM_ALT_PODIMO_UNRESOLVED_GUIDS
 } from "./historien-om-alt-podimo-identity.ts";
+import { FRIHEDSBREVET_NEWSLETTERS } from "./frihedsbrevet-newsletters.mjs";
 
-export type FeedFormat = "rss" | "radio4_json" | "dr_lyd_next_data" | "apple_podcasts_html" | "podimo_graphql" | "fri_mads_article_json";
+export type FeedFormat = "rss" | "radio4_json" | "dr_lyd_next_data" | "apple_podcasts_html" | "podimo_graphql" | "fri_mads_article_json" | "frihedsbrevet_article_json";
 
 export type FeedRouteMatcher = {
   // Regular expressions are evaluated against normalized, case-folded text.
@@ -117,6 +118,7 @@ export type FeedConfig = {
     initial_new_guids: readonly string[];
     future_episode_not_before: string;
   };
+  frihedsbrevet_newsletter_slug?: string;
 };
 
 export type FeedConfigMap = Record<string, FeedConfig>;
@@ -139,6 +141,17 @@ export const FEED_CONFIGS: FeedConfigMap = {
     // discovery and uses the existing normal feed-import cadence.
     dedupe_by_episode_url_globally: true
   },
+  ...Object.fromEntries(FRIHEDSBREVET_NEWSLETTERS.map((newsletter) => [
+    `frihedsbrevet_${newsletter.slug.replace(/-/gu, "_")}`,
+    {
+      podcast_key: newsletter.podcastKey,
+      source: newsletter.source,
+      feed_url: newsletter.feedUrl,
+      format: "frihedsbrevet_article_json" as const,
+      frihedsbrevet_newsletter_slug: newsletter.slug,
+      dedupe_by_episode_url_globally: true
+    }
+  ])),
   kampen_om_historien_dr: {
     podcast_key: "kampen om historien dr",
     source: "dr_kampen_om_historien_p1_rss",
