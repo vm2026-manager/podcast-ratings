@@ -3664,7 +3664,7 @@ function getPodcastImageSources(podcast) {
 
   // Verified Podimo Svindlerne season-one cover, matched strictly by canonical ID.
   if (getPodcastId(podcast) === "svindlerne") {
-    return ["assets/podcast-covers/manual-originals/series/svindlerne_podimo_saeson_1.webp"];
+    return ["data/covers/1400/svindlerne-2ab4ee6f33.webp"];
   }
 
   // Standalone blue cover; never fall back to artwork for the similarly named Svindlerne.

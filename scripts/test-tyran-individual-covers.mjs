@@ -165,7 +165,7 @@ assert.deepEqual(Array.from(context.getSources(historicalTransferguru)), [histor
 assert.deepEqual(Array.from(context.getSources({ podcastId: "transferguru tipsbladet" })),
   ["assets/podcast-covers/manual-originals/series/transferguru_tipsbladet.webp"]);
 assert.deepEqual(Array.from(context.getSources({ podcastId: "svindlerne" })),
-  ["assets/podcast-covers/manual-originals/series/svindlerne_podimo_saeson_1.webp"]);
+  ["data/covers/1400/svindlerne-2ab4ee6f33.webp"]);
 
 // A failed transformed image must advance to the official SquareImage URL
 // before the generated initials placeholder, and repeated requests stay unique.
