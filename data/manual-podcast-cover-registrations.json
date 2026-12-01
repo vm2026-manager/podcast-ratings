@@ -217,6 +217,186 @@
         "publisher": "Mediano",
         "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrbnfQ2SxjaARht9wOXEac_J60HeGFhBUbug&s"
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_em_bold_legacy.png",
+      "sourceSha256": "4f1cd77b33938f5b03fa24dbf40f4b7aa0f3f34b4195489f9132d415c401649f",
+      "podcastId": "em bold",
+      "stableKey": "em-bold-c5796daabb",
+      "expectedTitle": "EM-bold",
+      "expectedPublisher": "Bold.dk",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjh6HZzWNn_zg0UXCy0WpILurOU3gZZ6QmNTWmFPLG55EMKn2MIXzkQF0&s=10",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Legacy manifest cover shows the Bold.dk EM-bold logo and is the identity-correct local artwork. The current catalogue Billedlink is a different image, so the existing exact-title/publisher legacy cover is retained and the manual manifest override keeps the displayed identity correct. Source file is 225x225 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "em-bold-c5796daabb",
+        "appPodcastKey": "em bold",
+        "title": "EM-bold",
+        "publisher": "Bold.dk",
+        "originalImageUrl": "data/covers/347-em-bold.png"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_i_dinosaurernes_fodspor.jpg",
+      "sourceSha256": "e347f9d884808e23311c78c175e014da7f95d248e7c2c64281d0a7927e6e8114",
+      "podcastId": "i dinosaurernes fodspor",
+      "stableKey": "i-dinosaurernes-fodspor-813ddd7af1",
+      "expectedTitle": "I Dinosaurernes Fodspor",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "data/covers/579-i-dinosaurernes-fodspor.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Exact existing original from the visible DR cover, verified against catalogue Podcast-ID, title, publisher and Billedlink. Source file is 225x225 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "i-dinosaurernes-fodspor-813ddd7af1",
+        "appPodcastKey": "i dinosaurernes fodspor",
+        "title": "I Dinosaurernes Fodspor",
+        "publisher": "DR",
+        "originalImageUrl": "data/covers/548-i-dinosaurernes-fodspor.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_spiralkampagnen.png",
+      "sourceSha256": "63d5dc887911a5871a85d8a0e88a2fd4123ffd6cb0866397dde309a94e70aa07",
+      "podcastId": "spiralkampagnen",
+      "stableKey": "spiralkampagnen-89abb32037",
+      "expectedTitle": "Spiralkampagnen",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "data/covers/287-spiralkampagnen.png",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Exact existing original from the visible DR cover, verified against catalogue Podcast-ID, title, publisher and Billedlink. Source file is 225x225 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "spiralkampagnen-89abb32037",
+        "appPodcastKey": "spiralkampagnen",
+        "title": "Spiralkampagnen",
+        "publisher": "DR",
+        "originalImageUrl": "data/covers/267-spiralkampagnen.png"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_banderelateret.webp",
+      "sourceSha256": "d8dc090e1a55aede0b1e681d6a4f4f8c9312f4e78a83b7769053f3db7d12f48b",
+      "podcastId": "banderelateret",
+      "stableKey": "banderelateret-09aa567271",
+      "expectedTitle": "Banderelateret",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/d7a0bc17-4acc-41e0-ac8b-55ee8c21c960?w=400&h=400&s=EOr-x0W8pOI1OgtR41wFb4Aqdn8=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Exact preserved source bytes from the visible Podimo cover; the original signed image URL currently returns 404, so no higher-resolution official source was available. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "banderelateret-09aa567271",
+        "appPodcastKey": "banderelateret",
+        "title": "Banderelateret",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/d7a0bc17-4acc-41e0-ac8b-55ee8c21c960?w=400&h=400&s=EOr-x0W8pOI1OgtR41wFb4Aqdn8="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_broedrene_fuhlendorff.webp",
+      "sourceSha256": "5329518017b3d1224e9967203d58ab43b318bdb2deebac0b89786aa789f8d7bb",
+      "podcastId": "brødrene fuhlendorff",
+      "stableKey": "broedrene-fuhlendorff-c43a7f28b1",
+      "expectedTitle": "Brødrene Fuhlendorff",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/8d394cfb-d36f-4cc9-80cc-ce3468206e88?w=400&h=400&s=Vg5E4l6gZuWSCKbLgToDeaD1QcA=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Exact preserved source bytes from the visible Podimo cover; the original signed image URL currently returns 404, so no higher-resolution official source was available. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "broedrene-fuhlendorff-c43a7f28b1",
+        "appPodcastKey": "brødrene fuhlendorff",
+        "title": "Brødrene Fuhlendorff",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/8d394cfb-d36f-4cc9-80cc-ce3468206e88?w=400&h=400&s=Vg5E4l6gZuWSCKbLgToDeaD1QcA="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_doedskulten_the_zizians.jpg",
+      "sourceSha256": "d773c2ba1ec7a6983aeefd40f55321614e80d862622843331fc5230e0412ed27",
+      "podcastId": "dødskulten the zizians",
+      "stableKey": "doedskulten-the-zizians-0cc5ab8eb4",
+      "expectedTitle": "Dødskulten The Zizians",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2025/07/Krimiland_Signe_1x1-2-4.png?width=400&height=400&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Same official Radio IIII image path delivered at 1000x1000 instead of the current 400x400. Downsampled comparison to the current source has mean per-channel absolute pixel difference 1.527. Source file is 1000x1000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "doedskulten-the-zizians-0cc5ab8eb4",
+        "appPodcastKey": "dødskulten the zizians",
+        "title": "Dødskulten The Zizians",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2025/07/Krimiland_Signe_1x1-2-4.png?width=400&height=400&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_endnu_et_attentatforsoeg_pa_trump.jpg",
+      "sourceSha256": "d773c2ba1ec7a6983aeefd40f55321614e80d862622843331fc5230e0412ed27",
+      "podcastId": "endnu et attentatforsøg pa trump",
+      "stableKey": "endnu-et-attentatforsoeg-pa-trump-62cf29f9d2",
+      "expectedTitle": "Endnu et attentatforsøg på Trump",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2025/07/Krimiland_Signe_1x1-2-4.png?width=400&height=400&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Same official Radio IIII image path delivered at 1000x1000 instead of the current 400x400. Downsampled comparison to the current source has mean per-channel absolute pixel difference 1.527. Source file is 1000x1000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "endnu-et-attentatforsoeg-pa-trump-62cf29f9d2",
+        "appPodcastKey": "endnu et attentatforsøg pa trump",
+        "title": "Endnu et attentatforsøg på Trump",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2025/07/Krimiland_Signe_1x1-2-4.png?width=400&height=400&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_gaslight.webp",
+      "sourceSha256": "c00d7d9927e248e11e10c3c4bda5918ee592a9bf98e3b27ca9a8f77e9100d525",
+      "podcastId": "gaslight",
+      "stableKey": "gaslight-b323bd535e",
+      "expectedTitle": "Gaslight",
+      "expectedPublisher": "SAGA Talks",
+      "expectedImageUrl": "https://img.podimo.com/podcast/c568fbd9-05e6-4a8f-82b5-0f0787f41727?w=400&h=400&s=dcVc_uV_0n1GLihx3BWfZLoKo_4",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Exact existing source bytes from the visible SAGA Talks/Podimo cover; larger signed variants were unavailable. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "gaslight-b323bd535e",
+        "appPodcastKey": "gaslight",
+        "title": "Gaslight",
+        "publisher": "SAGA Talks",
+        "originalImageUrl": "https://img.podimo.com/podcast/c568fbd9-05e6-4a8f-82b5-0f0787f41727?w=400&h=400&s=dcVc_uV_0n1GLihx3BWfZLoKo_4"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_internettets_hustlere.jpg",
+      "sourceSha256": "d773c2ba1ec7a6983aeefd40f55321614e80d862622843331fc5230e0412ed27",
+      "podcastId": "internettets hustlere",
+      "stableKey": "internettets-hustlere-538e1ea64d",
+      "expectedTitle": "Internettets hustlere",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2025/07/Krimiland_Signe_1x1-2-4.png?width=400&height=400&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Same official Radio IIII image path delivered at 1000x1000 instead of the current 400x400. Downsampled comparison to the current source has mean per-channel absolute pixel difference 1.527. Source file is 1000x1000 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "internettets-hustlere-538e1ea64d",
+        "appPodcastKey": "internettets hustlere",
+        "title": "Internettets hustlere",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2025/07/Krimiland_Signe_1x1-2-4.png?width=400&height=400&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next10_lundin_pa_livstid.webp",
+      "sourceSha256": "96e69d67be79a19965c187210b1526f8ac19421ce0a4cee7e950db9c7f769f10",
+      "podcastId": "lundin pa livstid",
+      "stableKey": "lundin-pa-livstid-e3f89c6478",
+      "expectedTitle": "Lundin på livstid",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/b30d5320-6aa4-4d97-ad9a-d21327bd87f3?w=400&h=400&s=PLTrp3M1Eo0rd3qcZYZ6qtzXYvk=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact catalogue Podcast-ID/title/publisher/Billedlink matched; source artwork visually checked. Exact preserved source bytes from the visible Podimo cover; the original signed image URL currently returns 404, so no higher-resolution official source was available. Source file is 400x400 pixels. No crop, generated details, overlays or text added.",
+      "legacyReview": {
+        "stableKey": "lundin-pa-livstid-e3f89c6478",
+        "appPodcastKey": "lundin pa livstid",
+        "title": "Lundin på livstid",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://img.podimo.com/images/b30d5320-6aa4-4d97-ad9a-d21327bd87f3?w=400&h=400&s=PLTrp3M1Eo0rd3qcZYZ6qtzXYvk="
+      }
     }
   ]
 }
