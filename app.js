@@ -2,7 +2,8 @@ const JSON_DATA_URL = "data/podcasts.json";
 const FEATURED_JSON_DATA_URL = "data/featured-reviews.json";
 const COVER_MANIFEST_URL = "data/podcast-cover-manifest.json";
 const MAIN_SERIES_COVER_OVERRIDES = Object.freeze({
-  "transfer special": "data/covers/transfer-special-stot-mediano-lyden-af-fodbold.png"
+  "transfer special": "data/covers/transfer-special-stot-mediano-lyden-af-fodbold.png",
+  "true story": "data/covers/800/series-true-story-0120239fb8.webp"
 });
 const LOCAL_EPISODE_DATA_URL = "data/podcast-episodes.json";
 const RECOMMENDATION_METADATA_URL = "data/recommendation-metadata.json";
