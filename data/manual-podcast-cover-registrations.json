@@ -1297,6 +1297,1806 @@
         "publisher": "DR",
         "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6a33f1ecc331c54c463bb442?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_la_mif_4709b1d742_source.webp",
+      "sourceSha256": "ea70f53e8c3f056ba0c7a7cfc3ed0a574798337e3aa8d5d94f18d37c7d3299a6",
+      "podcastId": "la mif",
+      "stableKey": "la-mif-4709b1d742",
+      "expectedTitle": "LA MIF",
+      "expectedPublisher": "DR / Zetland",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6a1ebfd935464e1c56ae9f47?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/la-mif-4709b1d742.webp (SHA-256 ea70f53e8c3f056ba0c7a7cfc3ed0a574798337e3aa8d5d94f18d37c7d3299a6; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "la-mif-4709b1d742",
+        "appPodcastKey": "la mif",
+        "title": "LA MIF",
+        "publisher": "DR / Zetland",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6a1ebfd935464e1c56ae9f47?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_lsd_kaelderen_6a208e72d4_source.webp",
+      "sourceSha256": "ba486364ad17e1f20171394914381cc983191b35032d1f3df4f2e327d5bad5d8",
+      "podcastId": "lsd kælderen",
+      "stableKey": "lsd-kaelderen-6a208e72d4",
+      "expectedTitle": "LSD-kælderen",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eadf4f22de874eb49eae?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/lsd-kaelderen-6a208e72d4.webp (SHA-256 ba486364ad17e1f20171394914381cc983191b35032d1f3df4f2e327d5bad5d8; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "lsd-kaelderen-6a208e72d4",
+        "appPodcastKey": "lsd kælderen",
+        "title": "LSD-kælderen",
+        "publisher": "",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eadf4f22de874eb49eae?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_man_stoler_vel_pa_praesten_5cc687f559_source.avif",
+      "sourceSha256": "663e99d91e610b77f28430b417ec269262de8be0936ee74d9d85277e71def6db",
+      "podcastId": "man stoler vel pa præsten",
+      "stableKey": "man-stoler-vel-pa-praesten-5cc687f559",
+      "expectedTitle": "Man stoler vel på præsten",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eae4f813fbba9054daeb?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/man-stoler-vel-pa-praesten-5cc687f559.avif (SHA-256 663e99d91e610b77f28430b417ec269262de8be0936ee74d9d85277e71def6db; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "man-stoler-vel-pa-praesten-5cc687f559",
+        "appPodcastKey": "man stoler vel pa præsten",
+        "title": "Man stoler vel på præsten",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eae4f813fbba9054daeb?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_marcela_1989_2814079933_source.webp",
+      "sourceSha256": "1d164bbb538cd5b85fca7b1fa4ce35cd664156918f508b452dfd674c0af5f66f",
+      "podcastId": "marcela 1989",
+      "stableKey": "marcela-1989-2814079933",
+      "expectedTitle": "Marcela 1989",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6891e8085c04fa937c9dbbc3?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/marcela-1989-2814079933.webp (SHA-256 1d164bbb538cd5b85fca7b1fa4ce35cd664156918f508b452dfd674c0af5f66f; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "marcela-1989-2814079933",
+        "appPodcastKey": "marcela 1989",
+        "title": "Marcela 1989",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6891e8085c04fa937c9dbbc3?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_mens_vi_husker_det_4d6912eea0_source.avif",
+      "sourceSha256": "d0ca2e24417b8f232a8b7f59738ce909a95d8f82cbed9906aefafd37c5424c0d",
+      "podcastId": "mens vi husker det",
+      "stableKey": "mens-vi-husker-det-4d6912eea0",
+      "expectedTitle": "Mens vi husker det",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eae64f22de874eb4a0af?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/mens-vi-husker-det-4d6912eea0.avif (SHA-256 d0ca2e24417b8f232a8b7f59738ce909a95d8f82cbed9906aefafd37c5424c0d; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "mens-vi-husker-det-4d6912eea0",
+        "appPodcastKey": "mens vi husker det",
+        "title": "Mens vi husker det",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eae64f22de874eb4a0af?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_narkohunden_tjalfe_og_pushere_pa_snapchat_9c874d9626_source.avif",
+      "sourceSha256": "08b88c57ece3f440e9aee394d06644037f34731ae446981ad31c1b9ce3f3cc34",
+      "podcastId": "narkohunden tjalfe og pushere pa snapchat",
+      "stableKey": "narkohunden-tjalfe-og-pushere-pa-snapchat-9c874d9626",
+      "expectedTitle": "Narkohunden Tjalfe og pushere på Snapchat",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:681c9cd9b3140b1c1f3b8f73?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/narkohunden-tjalfe-og-pushere-pa-snapchat-9c874d9626.avif (SHA-256 08b88c57ece3f440e9aee394d06644037f34731ae446981ad31c1b9ce3f3cc34; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "narkohunden-tjalfe-og-pushere-pa-snapchat-9c874d9626",
+        "appPodcastKey": "narkohunden tjalfe og pushere pa snapchat",
+        "title": "Narkohunden Tjalfe og pushere på Snapchat",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:681c9cd9b3140b1c1f3b8f73?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_rolf_er_roert_bc2a57aebd_source.avif",
+      "sourceSha256": "f8308afa628d74727a586ebffdc968289deaf732c8a23b1bc41dd4736bfaa249",
+      "podcastId": "rolf er rørt",
+      "stableKey": "rolf-er-roert-bc2a57aebd",
+      "expectedTitle": "Rolf er rørt",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eae8f813fbba9054dc74?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/rolf-er-roert-bc2a57aebd.avif (SHA-256 f8308afa628d74727a586ebffdc968289deaf732c8a23b1bc41dd4736bfaa249; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "rolf-er-roert-bc2a57aebd",
+        "appPodcastKey": "rolf er rørt",
+        "title": "Rolf er rørt",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eae8f813fbba9054dc74?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_skriget_fra_asylet_173bca2ac5_source.webp",
+      "sourceSha256": "e9b026c39c2d2c4899abd5d1a7da042d979c0d461618e9f8a964d2a08fa6b2ea",
+      "podcastId": "skriget fra asylet",
+      "stableKey": "skriget-fra-asylet-173bca2ac5",
+      "expectedTitle": "Skriget fra asylet",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:684941aec209757a33665b94?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/skriget-fra-asylet-173bca2ac5.webp (SHA-256 e9b026c39c2d2c4899abd5d1a7da042d979c0d461618e9f8a964d2a08fa6b2ea; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "skriget-fra-asylet-173bca2ac5",
+        "appPodcastKey": "skriget fra asylet",
+        "title": "Skriget fra asylet",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:684941aec209757a33665b94?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_weekend_med_k_0bab0dce3c_source.avif",
+      "sourceSha256": "95a40a5ce224f625e99c95a57b248d1cad894f68b3782584a758658b6dd9d43c",
+      "podcastId": "weekend med k",
+      "stableKey": "weekend-med-k-0bab0dce3c",
+      "expectedTitle": "Weekend med K",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:67e684b7d5634992e72be768?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/weekend-med-k-0bab0dce3c.avif (SHA-256 95a40a5ce224f625e99c95a57b248d1cad894f68b3782584a758658b6dd9d43c; 160×160). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "weekend-med-k-0bab0dce3c",
+        "appPodcastKey": "weekend med k",
+        "title": "Weekend med K",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:67e684b7d5634992e72be768?im=AspectCrop%3D%28160%2C160%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28160%2C160%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_at_vente_pa_sin_mors_doed_med_christina_brunken_0b01887154_source.avif",
+      "sourceSha256": "79610de93b75d418bdfe97a68c72131550c72310a285666edcf80cc9bef84c24",
+      "podcastId": "at vente pa sin mors død med christina brunken",
+      "stableKey": "at-vente-pa-sin-mors-doed-med-christina-brunken-0b01887154",
+      "expectedTitle": "At vente på sin mors død med Christina Brunken",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6948f8697f1afcaa2f75466d?im=AspectCrop%3D%28172%2C172%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28172%2C172%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/at-vente-pa-sin-mors-doed-med-christina-brunken-0b01887154.avif (SHA-256 79610de93b75d418bdfe97a68c72131550c72310a285666edcf80cc9bef84c24; 172×172). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "at-vente-pa-sin-mors-doed-med-christina-brunken-0b01887154",
+        "appPodcastKey": "at vente pa sin mors død med christina brunken",
+        "title": "At vente på sin mors død med Christina Brunken",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6948f8697f1afcaa2f75466d?im=AspectCrop%3D%28172%2C172%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28172%2C172%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_fangeflugten_fra_vridsloeselille_6a2fda86dd_source.jpg",
+      "sourceSha256": "af2bfaee8a3028e5cdaa4a26f208e8297c7e9861a6da6c47f9c2b0cc20d46d68",
+      "podcastId": "fangeflugten fra vridsløselille",
+      "stableKey": "fangeflugten-fra-vridsloeselille-6a2fda86dd",
+      "expectedTitle": "Fangeflugten fra Vridsløselille",
+      "expectedPublisher": "Mofibo",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQbzR6ozylXYiQ9cHF8YA647RPBERkwIWXuA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/fangeflugten-fra-vridsloeselille-6a2fda86dd.jpg (SHA-256 af2bfaee8a3028e5cdaa4a26f208e8297c7e9861a6da6c47f9c2b0cc20d46d68; 200×200). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "fangeflugten-fra-vridsloeselille-6a2fda86dd",
+        "appPodcastKey": "fangeflugten fra vridsløselille",
+        "title": "Fangeflugten fra Vridsløselille",
+        "publisher": "Mofibo",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQbzR6ozylXYiQ9cHF8YA647RPBERkwIWXuA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_morgenoverblikket_2d7f615d0a_source.png",
+      "sourceSha256": "23f43827b0fdd188362539d3629ef61e5bd99531b6b04785daaf7837b868fd0c",
+      "podcastId": "morgenoverblikket",
+      "stableKey": "morgenoverblikket-2d7f615d0a",
+      "expectedTitle": "Morgenoverblikket",
+      "expectedPublisher": "Zetland",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuAzT72wt5FUr5DA1-BInaHejpP-iGRCuuJA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/morgenoverblikket-2d7f615d0a.png (SHA-256 23f43827b0fdd188362539d3629ef61e5bd99531b6b04785daaf7837b868fd0c; 224×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "morgenoverblikket-2d7f615d0a",
+        "appPodcastKey": "morgenoverblikket",
+        "title": "Morgenoverblikket",
+        "publisher": "Zetland",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuAzT72wt5FUr5DA1-BInaHejpP-iGRCuuJA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_snyd_og_bedrag_47f6c81190_source.png",
+      "sourceSha256": "31dbf0b7ce2b3bfbb5d24bc891f204f42338f2e6f03a9d668b56acdb74692779",
+      "podcastId": "snyd og bedrag",
+      "stableKey": "snyd-og-bedrag-47f6c81190",
+      "expectedTitle": "Snyd & Bedrag",
+      "expectedPublisher": "Den uafhængige",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcXExMCb1iOdwlRblOLNacAQVOGVlNH3uxiw&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/snyd-og-bedrag-47f6c81190.png (SHA-256 31dbf0b7ce2b3bfbb5d24bc891f204f42338f2e6f03a9d668b56acdb74692779; 224×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "snyd-og-bedrag-47f6c81190",
+        "appPodcastKey": "snyd og bedrag",
+        "title": "Snyd & Bedrag",
+        "publisher": "Den uafhængige",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcXExMCb1iOdwlRblOLNacAQVOGVlNH3uxiw&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_anders_fogh_45a78334c8_source.jpg",
+      "sourceSha256": "a8d1eb551b0efecd9fc263379dc53e01ec1b3462cbdb72cfb288875914be1e4d",
+      "podcastId": "anders fogh",
+      "stableKey": "anders-fogh-45a78334c8",
+      "expectedTitle": "Anders Fogh",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwXv2lFr4I1uX6B5ozCG7Ah4CzT1g8A0IwIA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/anders-fogh-45a78334c8.jpg (SHA-256 a8d1eb551b0efecd9fc263379dc53e01ec1b3462cbdb72cfb288875914be1e4d; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "anders-fogh-45a78334c8",
+        "appPodcastKey": "anders fogh",
+        "title": "Anders Fogh",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwXv2lFr4I1uX6B5ozCG7Ah4CzT1g8A0IwIA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_bag_om_bachelorette_saeson_1_ae7dadb0b2_source.jpg",
+      "sourceSha256": "688208d92ac6005a1ef226a77d2d03ebe035391c1b17e4a05c874cdd6b88bc5f",
+      "podcastId": "bag om bachelorette sæson 1",
+      "stableKey": "bag-om-bachelorette-saeson-1-ae7dadb0b2",
+      "expectedTitle": "Bag om bachelorette (sæson 1)",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJLkfCzlugIicauQiWF5Zc8wkeEHuHX9GwSA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/bag-om-bachelorette-saeson-1-ae7dadb0b2.jpg (SHA-256 688208d92ac6005a1ef226a77d2d03ebe035391c1b17e4a05c874cdd6b88bc5f; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "bag-om-bachelorette-saeson-1-ae7dadb0b2",
+        "appPodcastKey": "bag om bachelorette sæson 1",
+        "title": "Bag om bachelorette (sæson 1)",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJLkfCzlugIicauQiWF5Zc8wkeEHuHX9GwSA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_bag_om_bachelorette_saeson_2_e2e5dfbd5c_source.jpg",
+      "sourceSha256": "57b7ed0ef02425e62190013aee65c313f309c6501f091dc43edc2f0931af1c69",
+      "podcastId": "bag om bachelorette sæson 2",
+      "stableKey": "bag-om-bachelorette-saeson-2-e2e5dfbd5c",
+      "expectedTitle": "Bag om Bachelorette (sæson 2)",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT53mPQ3kGtTi_spimo4UyzwwuGTxnwEMfCxA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/bag-om-bachelorette-saeson-2-e2e5dfbd5c.jpg (SHA-256 57b7ed0ef02425e62190013aee65c313f309c6501f091dc43edc2f0931af1c69; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "bag-om-bachelorette-saeson-2-e2e5dfbd5c",
+        "appPodcastKey": "bag om bachelorette sæson 2",
+        "title": "Bag om Bachelorette (sæson 2)",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT53mPQ3kGtTi_spimo4UyzwwuGTxnwEMfCxA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_casper_ringer_til_frank_a4339a7c62_source.jpg",
+      "sourceSha256": "3553c8934193de88b1d707582095cb8e1417fbf5627e98947dc2ca38fe1bea2f",
+      "podcastId": "casper ringer til frank",
+      "stableKey": "casper-ringer-til-frank-a4339a7c62",
+      "expectedTitle": "Casper ringer til Frank",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwW8ixO6K04Kal4tUmvZLk0IEBVTRHFLcL0w&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/casper-ringer-til-frank-a4339a7c62.jpg (SHA-256 3553c8934193de88b1d707582095cb8e1417fbf5627e98947dc2ca38fe1bea2f; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "casper-ringer-til-frank-a4339a7c62",
+        "appPodcastKey": "casper ringer til frank",
+        "title": "Casper ringer til Frank",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwW8ixO6K04Kal4tUmvZLk0IEBVTRHFLcL0w&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_cyberslaverne_ec6688098c_source.jpg",
+      "sourceSha256": "6988697782f6bf45fcbc165da8dff80a0c5ff1e39194ee4a1f57c0e38202c61c",
+      "podcastId": "cyberslaverne",
+      "stableKey": "cyberslaverne-ec6688098c",
+      "expectedTitle": "Cyberslaverne",
+      "expectedPublisher": "Jyllands-Posten / Politiken",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd10AGWfYZXsSinDFz7a6ic0GvhD29YNYuvRNz6e7vGQ&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/cyberslaverne-ec6688098c.jpg (SHA-256 6988697782f6bf45fcbc165da8dff80a0c5ff1e39194ee4a1f57c0e38202c61c; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "cyberslaverne-ec6688098c",
+        "appPodcastKey": "cyberslaverne",
+        "title": "Cyberslaverne",
+        "publisher": "Jyllands-Posten / Politiken",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd10AGWfYZXsSinDFz7a6ic0GvhD29YNYuvRNz6e7vGQ&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_den_lyse_side_98d75ae2c0_source.jpg",
+      "sourceSha256": "48017991327dfe61ecb4399f636899d0af6600c3e608a59d07cbc7a084ac747d",
+      "podcastId": "den lyse side",
+      "stableKey": "den-lyse-side-98d75ae2c0",
+      "expectedTitle": "Den lyse side",
+      "expectedPublisher": "PFA",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx5Yxsoaib4PRW7IIAqiRlOzRM3u7yp_7zQA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/den-lyse-side-98d75ae2c0.jpg (SHA-256 48017991327dfe61ecb4399f636899d0af6600c3e608a59d07cbc7a084ac747d; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "den-lyse-side-98d75ae2c0",
+        "appPodcastKey": "den lyse side",
+        "title": "Den lyse side",
+        "publisher": "PFA",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx5Yxsoaib4PRW7IIAqiRlOzRM3u7yp_7zQA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_der_brev_5df4041c44_source.jpg",
+      "sourceSha256": "ed15767e0cde34a0eec14ea76d10e944deb0f537c7216ef4cb66c0fb7d6dabd4",
+      "podcastId": "der brev",
+      "stableKey": "der-brev-5df4041c44",
+      "expectedTitle": "Der' brev!",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZgxtT6oiDmP_y813kBC21EFB7Vp2WQs6Pgg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/der-brev-5df4041c44.jpg (SHA-256 ed15767e0cde34a0eec14ea76d10e944deb0f537c7216ef4cb66c0fb7d6dabd4; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "der-brev-5df4041c44",
+        "appPodcastKey": "der brev",
+        "title": "Der' brev!",
+        "publisher": "",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZgxtT6oiDmP_y813kBC21EFB7Vp2WQs6Pgg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_eksorcismen_pa_aeroe_e97e5f7ab4_source.jpg",
+      "sourceSha256": "da7162df2b1efc41be19df2f45bd585e73fc711267f7f619fc504c8ed11b39e4",
+      "podcastId": "eksorcismen pa ærø",
+      "stableKey": "eksorcismen-pa-aeroe-e97e5f7ab4",
+      "expectedTitle": "Eksorcismen på Ærø",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRApogb_bw0mAQR0LJoaG3clwUxPyWBIaPtKA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/eksorcismen-pa-aeroe-e97e5f7ab4.jpg (SHA-256 da7162df2b1efc41be19df2f45bd585e73fc711267f7f619fc504c8ed11b39e4; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "eksorcismen-pa-aeroe-e97e5f7ab4",
+        "appPodcastKey": "eksorcismen pa ærø",
+        "title": "Eksorcismen på Ærø",
+        "publisher": "DR",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRApogb_bw0mAQR0LJoaG3clwUxPyWBIaPtKA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_ekstra_tour_tour_de_france_2023_bbd614ee01_source.jpg",
+      "sourceSha256": "1d6d3fea023ce8b78c8e18ae77a28a8ff5cccf19591a10f434e5ac9fe15dfe4f",
+      "podcastId": "ekstra tour tour de france 2023",
+      "stableKey": "ekstra-tour-tour-de-france-2023-bbd614ee01",
+      "expectedTitle": "Ekstra Tour (Tour de France 2023)",
+      "expectedPublisher": "Ekstrabladet",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiX0-3XtTHvLHwCKr0WO_XKidS6XNCYe0opA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/ekstra-tour-tour-de-france-2023-bbd614ee01.jpg (SHA-256 1d6d3fea023ce8b78c8e18ae77a28a8ff5cccf19591a10f434e5ac9fe15dfe4f; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "ekstra-tour-tour-de-france-2023-bbd614ee01",
+        "appPodcastKey": "ekstra tour tour de france 2023",
+        "title": "Ekstra Tour (Tour de France 2023)",
+        "publisher": "Ekstrabladet",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiX0-3XtTHvLHwCKr0WO_XKidS6XNCYe0opA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_i_de_forkerte_haender_f0232a0c72_source.jpg",
+      "sourceSha256": "18ccfc75a5ce514a85c83bf7d5aafc83fa879790eff3d877f141ce8b4488dd11",
+      "podcastId": "i de forkerte hænder",
+      "stableKey": "i-de-forkerte-haender-f0232a0c72",
+      "expectedTitle": "I de forkerte hænder",
+      "expectedPublisher": "Ekstrabladet",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHuxqybelbV2-RPiVG9_dy0EgKvEon0jCLZQ&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/i-de-forkerte-haender-f0232a0c72.jpg (SHA-256 18ccfc75a5ce514a85c83bf7d5aafc83fa879790eff3d877f141ce8b4488dd11; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "i-de-forkerte-haender-f0232a0c72",
+        "appPodcastKey": "i de forkerte hænder",
+        "title": "I de forkerte hænder",
+        "publisher": "Ekstrabladet",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHuxqybelbV2-RPiVG9_dy0EgKvEon0jCLZQ&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_i_don_domingos_fodspor_f63679d97d_source.png",
+      "sourceSha256": "5d208ed6e95d7c412b52df4fa33500b17f0825304d9d174f2dfef9e7a9e38c81",
+      "podcastId": "i don domingos fodspor",
+      "stableKey": "i-don-domingos-fodspor-f63679d97d",
+      "expectedTitle": "I Don Domingos Fodspor",
+      "expectedPublisher": "BT",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZQhk6zQTPL-J4K7OoqQbf4lRegJTrlpolMw&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/i-don-domingos-fodspor-f63679d97d.png (SHA-256 5d208ed6e95d7c412b52df4fa33500b17f0825304d9d174f2dfef9e7a9e38c81; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "i-don-domingos-fodspor-f63679d97d",
+        "appPodcastKey": "i don domingos fodspor",
+        "title": "I Don Domingos Fodspor",
+        "publisher": "BT",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZQhk6zQTPL-J4K7OoqQbf4lRegJTrlpolMw&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_if_books_could_kill_5e717b5356_source.jpg",
+      "sourceSha256": "e51e752f8569033dc35b98c02f6dd892337b49eb5b9c8f279d2824fec9dcff48",
+      "podcastId": "if books could kill",
+      "stableKey": "if-books-could-kill-5e717b5356",
+      "expectedTitle": "If Books Could Kill",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnNOMpU0SOeMt6a4RzN0UthvwepOcFauzVg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/if-books-could-kill-5e717b5356.jpg (SHA-256 e51e752f8569033dc35b98c02f6dd892337b49eb5b9c8f279d2824fec9dcff48; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "if-books-could-kill-5e717b5356",
+        "appPodcastKey": "if books could kill",
+        "title": "If Books Could Kill",
+        "publisher": "",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnNOMpU0SOeMt6a4RzN0UthvwepOcFauzVg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_kampen_om_historien_77dbdbef92_source.jpg",
+      "sourceSha256": "33905010f3e13388ee785c07df806d7bfc2abf458d62a4b7927ea13d1554f90c",
+      "podcastId": "kampen om historien",
+      "stableKey": "kampen-om-historien-77dbdbef92",
+      "expectedTitle": "Kampen om historien",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj5UgrqudhMuJgWw12fGQnLcwv7ekWknNAQw&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/kampen-om-historien-77dbdbef92.jpg (SHA-256 33905010f3e13388ee785c07df806d7bfc2abf458d62a4b7927ea13d1554f90c; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "kampen-om-historien-77dbdbef92",
+        "appPodcastKey": "kampen om historien",
+        "title": "Kampen om historien",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj5UgrqudhMuJgWw12fGQnLcwv7ekWknNAQw&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_kvindetribunalet_8319a84516_source.jpg",
+      "sourceSha256": "06093a1aaefeb65c0902bc3b36ea8d23ca3d13e73ae07c637a2e9c870780dfb5",
+      "podcastId": "kvindetribunalet",
+      "stableKey": "kvindetribunalet-8319a84516",
+      "expectedTitle": "Kvindetribunalet",
+      "expectedPublisher": "Ekstrabladet",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgG4hZQa5eLLpR5oEGQCTN_XIWHyZbsubp2A&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/kvindetribunalet-8319a84516.jpg (SHA-256 06093a1aaefeb65c0902bc3b36ea8d23ca3d13e73ae07c637a2e9c870780dfb5; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "kvindetribunalet-8319a84516",
+        "appPodcastKey": "kvindetribunalet",
+        "title": "Kvindetribunalet",
+        "publisher": "Ekstrabladet",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgG4hZQa5eLLpR5oEGQCTN_XIWHyZbsubp2A&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_lasses_brevkasse_c2a5505dc5_source.jpg",
+      "sourceSha256": "788565243954b407cd578f8eaa59d888605543e1f108e10dfeb68ad848c99e17",
+      "podcastId": "lasses brevkasse",
+      "stableKey": "lasses-brevkasse-c2a5505dc5",
+      "expectedTitle": "Lasses Brevkasse",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfZ-e5yhHh7GdN03SVBN-EIWBBM1uEBqMmEg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/lasses-brevkasse-c2a5505dc5.jpg (SHA-256 788565243954b407cd578f8eaa59d888605543e1f108e10dfeb68ad848c99e17; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "lasses-brevkasse-c2a5505dc5",
+        "appPodcastKey": "lasses brevkasse",
+        "title": "Lasses Brevkasse",
+        "publisher": "",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfZ-e5yhHh7GdN03SVBN-EIWBBM1uEBqMmEg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_ludomania_580a653c83_source.jpg",
+      "sourceSha256": "194933ed1c6b729fa10e26b6f2a1141f238e11a273f940fe61d8747d2d7fe2ed",
+      "podcastId": "ludomania",
+      "stableKey": "ludomania-580a653c83",
+      "expectedTitle": "Ludomania",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLNDq4Id0-j9SYdHH99cIJcrwe-hzCx2KbSM3KXoIW1Q&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/ludomania-580a653c83.jpg (SHA-256 194933ed1c6b729fa10e26b6f2a1141f238e11a273f940fe61d8747d2d7fe2ed; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "ludomania-580a653c83",
+        "appPodcastKey": "ludomania",
+        "title": "Ludomania",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLNDq4Id0-j9SYdHH99cIJcrwe-hzCx2KbSM3KXoIW1Q&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_loegn_og_morfin_fb4b36c654_source.png",
+      "sourceSha256": "36024bc994e2f9f1b400dae42e8bbd704f943db609d230f3ec38d6c0eef161d7",
+      "podcastId": "løgn og morfin",
+      "stableKey": "loegn-og-morfin-fb4b36c654",
+      "expectedTitle": "Løgn og morfin",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS59X5lNMt-5N4pu0LaFCd0e-IbUSGgkEE_-iTkrW4pUQ&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/loegn-og-morfin-fb4b36c654.png (SHA-256 36024bc994e2f9f1b400dae42e8bbd704f943db609d230f3ec38d6c0eef161d7; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "loegn-og-morfin-fb4b36c654",
+        "appPodcastKey": "løgn og morfin",
+        "title": "Løgn og morfin",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS59X5lNMt-5N4pu0LaFCd0e-IbUSGgkEE_-iTkrW4pUQ&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_meldgaard_hardtalk_271684fa04_source.png",
+      "sourceSha256": "9f3c8262c74606f666c0f613975d5794e6dabe9f96bfdca7045d054e19ec935e",
+      "podcastId": "meldgaard hardtalk",
+      "stableKey": "meldgaard-hardtalk-271684fa04",
+      "expectedTitle": "Meldgaard Hardtalk",
+      "expectedPublisher": "Den uafhængige",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgUSR1FgsUqaOy5EHFAADsMH_tQ5PlhUyzbg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/meldgaard-hardtalk-271684fa04.png (SHA-256 9f3c8262c74606f666c0f613975d5794e6dabe9f96bfdca7045d054e19ec935e; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "meldgaard-hardtalk-271684fa04",
+        "appPodcastKey": "meldgaard hardtalk",
+        "title": "Meldgaard Hardtalk",
+        "publisher": "Den uafhængige",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgUSR1FgsUqaOy5EHFAADsMH_tQ5PlhUyzbg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_muammar_gaddafi_ec0ad3bed4_source.jpg",
+      "sourceSha256": "97afc3d887aa8400441206fceb5cce1165193f5163b99a9e6f7cb5842115a1d7",
+      "podcastId": "muammar gaddafi",
+      "stableKey": "muammar-gaddafi-ec0ad3bed4",
+      "expectedTitle": "Muammar Gaddafi",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfjbsy8OixvZKXbAFpT7F6TV4f9LQr3eNjn8u9AzaBow&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/muammar-gaddafi-ec0ad3bed4.jpg (SHA-256 97afc3d887aa8400441206fceb5cce1165193f5163b99a9e6f7cb5842115a1d7; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "muammar-gaddafi-ec0ad3bed4",
+        "appPodcastKey": "muammar gaddafi",
+        "title": "Muammar Gaddafi",
+        "publisher": "DR",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfjbsy8OixvZKXbAFpT7F6TV4f9LQr3eNjn8u9AzaBow&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_mythos_553133ea03_source.jpg",
+      "sourceSha256": "a1f9f687edb051e91aca3692aceedd6985bd5dfa1330c0e773844b476b6c0a02",
+      "podcastId": "mythos",
+      "stableKey": "mythos-553133ea03",
+      "expectedTitle": "Mythos",
+      "expectedPublisher": "Saga",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-69Oj1jUAV1-e6dpa6BYiQtrxgCvVamDFcvH4fTcXFQ&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/mythos-553133ea03.jpg (SHA-256 a1f9f687edb051e91aca3692aceedd6985bd5dfa1330c0e773844b476b6c0a02; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "mythos-553133ea03",
+        "appPodcastKey": "mythos",
+        "title": "Mythos",
+        "publisher": "Saga",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-69Oj1jUAV1-e6dpa6BYiQtrxgCvVamDFcvH4fTcXFQ&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_noter_fra_bruxelles_ea3dc0be91_source.jpg",
+      "sourceSha256": "01e6cc213547e8f6d09ff0b0acb8112704874ee320eadfab07db9fe6f53f61c4",
+      "podcastId": "noter fra bruxelles",
+      "stableKey": "noter-fra-bruxelles-ea3dc0be91",
+      "expectedTitle": "Noter fra Bruxelles",
+      "expectedPublisher": "Frihedsbrevet",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPor2ssLWlee8FAvo1ObgTOVfYw2RIvW6l6AMdhLUuyg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/noter-fra-bruxelles-ea3dc0be91.jpg (SHA-256 01e6cc213547e8f6d09ff0b0acb8112704874ee320eadfab07db9fe6f53f61c4; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "noter-fra-bruxelles-ea3dc0be91",
+        "appPodcastKey": "noter fra bruxelles",
+        "title": "Noter fra Bruxelles",
+        "publisher": "Frihedsbrevet",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPor2ssLWlee8FAvo1ObgTOVfYw2RIvW6l6AMdhLUuyg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_politiske_dynastier_6fb3665135_source.jpg",
+      "sourceSha256": "fdb833bce0a1809596ece35456f0d9a73dda9f3ea825a377b63cf83066455e10",
+      "podcastId": "politiske dynastier",
+      "stableKey": "politiske-dynastier-6fb3665135",
+      "expectedTitle": "Politiske dynastier",
+      "expectedPublisher": "Talk Town / SAGA Talks",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCN7QgvAhK8hEKlPO_E0P9mV4DlWuks3Gmn6cKCdJbNg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/politiske-dynastier-6fb3665135.jpg (SHA-256 fdb833bce0a1809596ece35456f0d9a73dda9f3ea825a377b63cf83066455e10; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "politiske-dynastier-6fb3665135",
+        "appPodcastKey": "politiske dynastier",
+        "title": "Politiske dynastier",
+        "publisher": "Talk Town / SAGA Talks",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCN7QgvAhK8hEKlPO_E0P9mV4DlWuks3Gmn6cKCdJbNg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_ren_bold_bf2df822cd_source.jpg",
+      "sourceSha256": "10df47ea56eb3ddb2d0180513f6d1c83b37299310cc4a997d1b45abd852d7c28",
+      "podcastId": "ren bold",
+      "stableKey": "ren-bold-bf2df822cd",
+      "expectedTitle": "Ren bold",
+      "expectedPublisher": "Bold",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVBIuEHLlCfFQrCFKyzZIlzh6OYPFB96CWqg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/ren-bold-bf2df822cd.jpg (SHA-256 10df47ea56eb3ddb2d0180513f6d1c83b37299310cc4a997d1b45abd852d7c28; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "ren-bold-bf2df822cd",
+        "appPodcastKey": "ren bold",
+        "title": "Ren bold",
+        "publisher": "Bold",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVBIuEHLlCfFQrCFKyzZIlzh6OYPFB96CWqg&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_rockerne_328a20408c_source.jpg",
+      "sourceSha256": "a0a6d795dd2fbc6e5489591f52a8febafc3184112ce24cace8d854ad65d130e4",
+      "podcastId": "rockerne",
+      "stableKey": "rockerne-328a20408c",
+      "expectedTitle": "Rockerne",
+      "expectedPublisher": "True Story",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkWOuq53FBs2zfrvU41IWdOyhYFRNYnOHN0w&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/rockerne-328a20408c.jpg (SHA-256 a0a6d795dd2fbc6e5489591f52a8febafc3184112ce24cace8d854ad65d130e4; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "rockerne-328a20408c",
+        "appPodcastKey": "Rockerne",
+        "title": "Rockerne",
+        "publisher": "True Story",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkWOuq53FBs2zfrvU41IWdOyhYFRNYnOHN0w&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_stram_diskurs_ll_a6e1e95a84_source.png",
+      "sourceSha256": "0e994f3afb72939c0f364dec801bb774892278bf54f79d380a2be2f628f25369",
+      "podcastId": "stram diskurs ll",
+      "stableKey": "stram-diskurs-ll-a6e1e95a84",
+      "expectedTitle": "Stram Diskurs ll",
+      "expectedPublisher": "Den uafhængige",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL8Y0cb1OXtDR5pgyuOmFIG7nYRuJAV2GXCQ&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/stram-diskurs-ll-a6e1e95a84.png (SHA-256 0e994f3afb72939c0f364dec801bb774892278bf54f79d380a2be2f628f25369; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "stram-diskurs-ll-a6e1e95a84",
+        "appPodcastKey": "stram diskurs ll",
+        "title": "Stram Diskurs ll",
+        "publisher": "Den uafhængige",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL8Y0cb1OXtDR5pgyuOmFIG7nYRuJAV2GXCQ&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_soester_elsker_elsker_ikke_88a16c8f00_source.jpg",
+      "sourceSha256": "28d88c24551dc39181cf518ac80e672de65bf31a2266747490c8650099095f1b",
+      "podcastId": "søster elsker elsker ikke",
+      "stableKey": "soester-elsker-elsker-ikke-88a16c8f00",
+      "expectedTitle": "Søster - elsker, elsker ikke",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzAGKop735-3YQWrobi4ZVrU8kzK-_64GttQ&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/soester-elsker-elsker-ikke-88a16c8f00.jpg (SHA-256 28d88c24551dc39181cf518ac80e672de65bf31a2266747490c8650099095f1b; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "soester-elsker-elsker-ikke-88a16c8f00",
+        "appPodcastKey": "søster elsker elsker ikke",
+        "title": "Søster - elsker, elsker ikke",
+        "publisher": "DR",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzAGKop735-3YQWrobi4ZVrU8kzK-_64GttQ&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_sa_laenge_du_lever_b094b0cc9d_source.jpg",
+      "sourceSha256": "7169089ed6710275573832085e84a4a863a5cce650fada1f91fe1bc281f178e4",
+      "podcastId": "sa længe du lever",
+      "stableKey": "sa-laenge-du-lever-b094b0cc9d",
+      "expectedTitle": "Så længe du lever",
+      "expectedPublisher": "Politiken",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0vcbnm4D7a8GY_bDCf1U7uZBNRDQ2_7jSgA&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/sa-laenge-du-lever-b094b0cc9d.jpg (SHA-256 7169089ed6710275573832085e84a4a863a5cce650fada1f91fe1bc281f178e4; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "sa-laenge-du-lever-b094b0cc9d",
+        "appPodcastKey": "sa længe du lever",
+        "title": "Så længe du lever",
+        "publisher": "Politiken",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0vcbnm4D7a8GY_bDCf1U7uZBNRDQ2_7jSgA&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_tiktok_manden_f766a3885f_source.png",
+      "sourceSha256": "c3217f8e11c658fe9f7e7283b5d4e27dfc5321018bcb93be496098b2b33b6103",
+      "podcastId": "tiktok manden",
+      "stableKey": "tiktok-manden-f766a3885f",
+      "expectedTitle": "TikTok-Manden",
+      "expectedPublisher": "Radio Loud",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkosN8v_XI5SOCZWi-Y3pzkDsPbTlU_WpP4g&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/tiktok-manden-f766a3885f.png (SHA-256 c3217f8e11c658fe9f7e7283b5d4e27dfc5321018bcb93be496098b2b33b6103; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "tiktok-manden-f766a3885f",
+        "appPodcastKey": "tiktok manden",
+        "title": "TikTok-Manden",
+        "publisher": "Radio Loud",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkosN8v_XI5SOCZWi-Y3pzkDsPbTlU_WpP4g&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_voksne_mennesker_8937365609_source.png",
+      "sourceSha256": "0f58c0966993ee272972c60fd689fdcf43bb9e32865501d668789763900875c2",
+      "podcastId": "voksne mennesker",
+      "stableKey": "voksne-mennesker-8937365609",
+      "expectedTitle": "Voksne mennesker",
+      "expectedPublisher": "Politiken",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2rY8lJO5ZWpt7-HPs0zb6JhPjktgL_bb2k_Ehctys1g&s",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/voksne-mennesker-8937365609.png (SHA-256 0f58c0966993ee272972c60fd689fdcf43bb9e32865501d668789763900875c2; 225×225). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "voksne-mennesker-8937365609",
+        "appPodcastKey": "voksne mennesker",
+        "title": "Voksne mennesker",
+        "publisher": "Politiken",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2rY8lJO5ZWpt7-HPs0zb6JhPjktgL_bb2k_Ehctys1g&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_alliancen_c3b8ebfd25_source.jpg",
+      "sourceSha256": "29af9891f8ae5caabac5962506893750c47e5c7a422a092d2a959c68abab2f92",
+      "podcastId": "alliancen",
+      "stableKey": "alliancen-c3b8ebfd25",
+      "expectedTitle": "Alliancen",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/ee/78/7c/ee787c19-fe5b-4260-ef34-81a0f15d4842/mza_17173071207295493848.png/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/alliancen-c3b8ebfd25.jpg (SHA-256 29af9891f8ae5caabac5962506893750c47e5c7a422a092d2a959c68abab2f92; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "alliancen-c3b8ebfd25",
+        "appPodcastKey": "alliancen",
+        "title": "Alliancen",
+        "publisher": "",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/ee/78/7c/ee787c19-fe5b-4260-ef34-81a0f15d4842/mza_17173071207295493848.png/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_bagstiv_sidste_censurfri_zone_353d869cf6_source.jpg",
+      "sourceSha256": "32c3ebb19752374eb30015a852068fc9a65f4cf980437b594303b07274283bb0",
+      "podcastId": "bagstiv sidste censurfri zone",
+      "stableKey": "bagstiv-sidste-censurfri-zone-353d869cf6",
+      "expectedTitle": "Bagstiv - Sidste censurfri zone",
+      "expectedPublisher": "Podads",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7b/90/01/7b90015a-ddff-76fe-df6f-db20019c85af/mza_6717258178926659167.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/bagstiv-sidste-censurfri-zone-353d869cf6.jpg (SHA-256 32c3ebb19752374eb30015a852068fc9a65f4cf980437b594303b07274283bb0; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "bagstiv-sidste-censurfri-zone-353d869cf6",
+        "appPodcastKey": "bagstiv sidste censurfri zone",
+        "title": "Bagstiv - Sidste censurfri zone",
+        "publisher": "Podads",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7b/90/01/7b90015a-ddff-76fe-df6f-db20019c85af/mza_6717258178926659167.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_danske_hjerter_9174696087_source.jpg",
+      "sourceSha256": "00eaef7dc275a71c0ff9fcb200facf6f558855ba6c65f24b21a2518bebc22cd6",
+      "podcastId": "danske hjerter",
+      "stableKey": "danske-hjerter-9174696087",
+      "expectedTitle": "Danske Hjerter",
+      "expectedPublisher": "Bo Østlund",
+      "expectedImageUrl": "https://www.buzzsprout.com/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQ4MDQ5Mzc5LCJwdXIiOiJibG9iX2lkIn19--5201f5e72eaad7e2654fd32bcb926469b969f3f7/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fZmlsbCI6WzI1MCwyNTAseyJjcm9wIjoiY2VudHJlIn1dLCJzYXZlciI6eyJxdWFsaXR5Ijo2MH0sImNvbG91cnNwYWNlIjoic3JnYiJ9LCJwdXIiOiJ2YXJpYXRpb24ifX0=--21f3793904e6ce1806a5a794a691217fceef82c7/AC2B1B96-3279-4A54-ADD1-0CC1D906F30D.jpeg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/danske-hjerter-9174696087.jpg (SHA-256 00eaef7dc275a71c0ff9fcb200facf6f558855ba6c65f24b21a2518bebc22cd6; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "danske-hjerter-9174696087",
+        "appPodcastKey": "danske hjerter",
+        "title": "Danske Hjerter",
+        "publisher": "Bo Østlund",
+        "originalImageUrl": "https://www.buzzsprout.com/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQ4MDQ5Mzc5LCJwdXIiOiJibG9iX2lkIn19--5201f5e72eaad7e2654fd32bcb926469b969f3f7/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fZmlsbCI6WzI1MCwyNTAseyJjcm9wIjoiY2VudHJlIn1dLCJzYXZlciI6eyJxdWFsaXR5Ijo2MH0sImNvbG91cnNwYWNlIjoic3JnYiJ9LCJwdXIiOiJ2YXJpYXRpb24ifX0=--21f3793904e6ce1806a5a794a691217fceef82c7/AC2B1B96-3279-4A54-ADD1-0CC1D906F30D.jpeg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_detektor_81bc074123_source.jpg",
+      "sourceSha256": "b8488fb28e87d44e115c53ceee7e9b569d3488c5f3d444f13ddf4a7280eb4efe",
+      "podcastId": "detektor",
+      "stableKey": "detektor-81bc074123",
+      "expectedTitle": "Detektor",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://is5-ssl.mzstatic.com/image/thumb/Podcasts123/v4/77/0a/46/770a464d-f3ee-14b5-e2b0-a128fed2e0d0/mza_6463030976489389353.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/detektor-81bc074123.jpg (SHA-256 b8488fb28e87d44e115c53ceee7e9b569d3488c5f3d444f13ddf4a7280eb4efe; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "detektor-81bc074123",
+        "appPodcastKey": "detektor",
+        "title": "Detektor",
+        "publisher": "DR",
+        "originalImageUrl": "https://is5-ssl.mzstatic.com/image/thumb/Podcasts123/v4/77/0a/46/770a464d-f3ee-14b5-e2b0-a128fed2e0d0/mza_6463030976489389353.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_en_jihadist_bliver_til_ea0f3403f6_source.jpg",
+      "sourceSha256": "520d9e39b42af67096a95fb1109666d965cb98bce18dbbcac78989721eb8be28",
+      "podcastId": "en jihadist bliver til",
+      "stableKey": "en-jihadist-bliver-til-ea0f3403f6",
+      "expectedTitle": "En jihadist bliver til",
+      "expectedPublisher": "Frihedsbrevet",
+      "expectedImageUrl": "https://is2-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7e/92/47/7e9247bd-fe02-6954-bbb4-9f72025b6ef6/mza_16432399362496109920.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/en-jihadist-bliver-til-ea0f3403f6.jpg (SHA-256 520d9e39b42af67096a95fb1109666d965cb98bce18dbbcac78989721eb8be28; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "en-jihadist-bliver-til-ea0f3403f6",
+        "appPodcastKey": "en jihadist bliver til",
+        "title": "En jihadist bliver til",
+        "publisher": "Frihedsbrevet",
+        "originalImageUrl": "https://is2-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7e/92/47/7e9247bd-fe02-6954-bbb4-9f72025b6ef6/mza_16432399362496109920.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_f_c_koebenhavn_406e642c8d_source.jpg",
+      "sourceSha256": "c1e2545c82cb78f67834896778c196e86613ca1678a35677aaf9d9188a09af0f",
+      "podcastId": "f c københavn",
+      "stableKey": "f-c-koebenhavn-406e642c8d",
+      "expectedTitle": "F.C København",
+      "expectedPublisher": "F.C Købenahvn",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/89/76/0d/89760d5d-294e-046f-83ae-082b417c25f3/mza_5919819895222388316.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/f-c-koebenhavn-406e642c8d.jpg (SHA-256 c1e2545c82cb78f67834896778c196e86613ca1678a35677aaf9d9188a09af0f; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "f-c-koebenhavn-406e642c8d",
+        "appPodcastKey": "f c københavn",
+        "title": "F.C København",
+        "publisher": "F.C Købenahvn",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/89/76/0d/89760d5d-294e-046f-83ae-082b417c25f3/mza_5919819895222388316.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_fodbold_em_89d3a6f448_source.jpg",
+      "sourceSha256": "070b587d8eae1a604a9d931b431c4a1193d42f8663082ef9dffd11a887a17f7c",
+      "podcastId": "fodbold em",
+      "stableKey": "fodbold-em-89d3a6f448",
+      "expectedTitle": "Fodbold EM",
+      "expectedPublisher": "BT",
+      "expectedImageUrl": "https://is4-ssl.mzstatic.com/image/thumb/Podcasts122/v4/3b/4c/24/3b4c24cc-ecc9-1100-a8dd-1c7a2549cbe8/mza_2276094872948177747.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/fodbold-em-89d3a6f448.jpg (SHA-256 070b587d8eae1a604a9d931b431c4a1193d42f8663082ef9dffd11a887a17f7c; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "fodbold-em-89d3a6f448",
+        "appPodcastKey": "fodbold em",
+        "title": "Fodbold EM",
+        "publisher": "BT",
+        "originalImageUrl": "https://is4-ssl.mzstatic.com/image/thumb/Podcasts122/v4/3b/4c/24/3b4c24cc-ecc9-1100-a8dd-1c7a2549cbe8/mza_2276094872948177747.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_fodboldlisten_72f88410af_source.jpg",
+      "sourceSha256": "51056df64b3a03ca341edc6ddc63b4b0da97ed284e839fdf211df40a224a3f38",
+      "podcastId": "fodboldlisten",
+      "stableKey": "fodboldlisten-72f88410af",
+      "expectedTitle": "Fodboldlisten",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/ff/44/87/ff4487bc-813d-471f-ccfe-8b2bfbf15eb2/mza_7825248976961714168.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/fodboldlisten-72f88410af.jpg (SHA-256 51056df64b3a03ca341edc6ddc63b4b0da97ed284e839fdf211df40a224a3f38; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "fodboldlisten-72f88410af",
+        "appPodcastKey": "fodboldlisten",
+        "title": "Fodboldlisten",
+        "publisher": "DR",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/ff/44/87/ff4487bc-813d-471f-ccfe-8b2bfbf15eb2/mza_7825248976961714168.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_ministertid_950fd23dc6_source.jpg",
+      "sourceSha256": "a3b339031cfcc6dc3e2210bc78ab60aa78fa7732bfcf63b1a79a7ca7f6a90cfd",
+      "podcastId": "ministertid",
+      "stableKey": "ministertid-950fd23dc6",
+      "expectedTitle": "Ministertid",
+      "expectedPublisher": "Altinget",
+      "expectedImageUrl": "https://open-images.acast.com/shows/667542a1fcc9a90013533b89/1719213873138-92995d8469133b8384cf9cbd38c65a18.jpeg?height=250",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/ministertid-950fd23dc6.jpg (SHA-256 a3b339031cfcc6dc3e2210bc78ab60aa78fa7732bfcf63b1a79a7ca7f6a90cfd; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "ministertid-950fd23dc6",
+        "appPodcastKey": "ministertid",
+        "title": "Ministertid",
+        "publisher": "Altinget",
+        "originalImageUrl": "https://open-images.acast.com/shows/667542a1fcc9a90013533b89/1719213873138-92995d8469133b8384cf9cbd38c65a18.jpeg?height=250"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_spiller_til_spiller_f4577dc4f1_source.jpg",
+      "sourceSha256": "f533fde7fb761714aec6073878037601a5efd5832965ed0c56f18f3de6447c76",
+      "podcastId": "spiller til spiller",
+      "stableKey": "spiller-til-spiller-f4577dc4f1",
+      "expectedTitle": "Spiller til Spiller",
+      "expectedPublisher": "Spillerforeningen",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/18/9e/e3/189ee3e0-fcb5-6eaf-6e41-753ade2ac0e1/mza_13915214126634307819.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/spiller-til-spiller-f4577dc4f1.jpg (SHA-256 f533fde7fb761714aec6073878037601a5efd5832965ed0c56f18f3de6447c76; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "spiller-til-spiller-f4577dc4f1",
+        "appPodcastKey": "spiller til spiller",
+        "title": "Spiller til Spiller",
+        "publisher": "Spillerforeningen",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/18/9e/e3/189ee3e0-fcb5-6eaf-6e41-753ade2ac0e1/mza_13915214126634307819.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_ugens_transfer_suppe_b28f17f77d_source.jpg",
+      "sourceSha256": "e37d99b63c2b86202e3636a6739346fec1194352ce8ddd4d789515b8d19767f7",
+      "podcastId": "ugens transfer suppe",
+      "stableKey": "ugens-transfer-suppe-b28f17f77d",
+      "expectedTitle": "Ugens transfer suppe",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7e/c9/10/7ec91006-4f0e-fab1-098e-0f75254cfbcf/mza_11239152812765812542.jpg/250x250bb.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/ugens-transfer-suppe-b28f17f77d.jpg (SHA-256 e37d99b63c2b86202e3636a6739346fec1194352ce8ddd4d789515b8d19767f7; 250×250). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "ugens-transfer-suppe-b28f17f77d",
+        "appPodcastKey": "ugens transfer suppe",
+        "title": "Ugens transfer suppe",
+        "publisher": "",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7e/c9/10/7ec91006-4f0e-fab1-098e-0f75254cfbcf/mza_11239152812765812542.jpg/250x250bb.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_hvem_er_infernal_43e4a32ab4_source.webp",
+      "sourceSha256": "1bfc47620b577e3a5597765e545c926a8ec92c14cf266baed1e7e8fb6066ab97",
+      "podcastId": "hvem er infernal",
+      "stableKey": "hvem-er-infernal-43e4a32ab4",
+      "expectedTitle": "Hvem er Infernal?",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6915f480b30be55633a3de65?im=AspectCrop%3D%28336%2C189%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28336%2C189%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/hvem-er-infernal-43e4a32ab4.webp (SHA-256 1bfc47620b577e3a5597765e545c926a8ec92c14cf266baed1e7e8fb6066ab97; 336×189). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "hvem-er-infernal-43e4a32ab4",
+        "appPodcastKey": "hvem er infernal",
+        "title": "Hvem er Infernal?",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6915f480b30be55633a3de65?im=AspectCrop%3D%28336%2C189%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28336%2C189%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_hvem_er_scarlet_pleasure_186d0b8738_source.webp",
+      "sourceSha256": "94d954cdd83ee23441577c926ce394e04ccb0827387893b5ec4639da5a9076ef",
+      "podcastId": "hvem er scarlet pleasure",
+      "stableKey": "hvem-er-scarlet-pleasure-186d0b8738",
+      "expectedTitle": "Hvem er Scarlet Pleasure?",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:692d47434f22de874eee2875?im=AspectCrop%3D%28336%2C189%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28336%2C189%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/hvem-er-scarlet-pleasure-186d0b8738.webp (SHA-256 94d954cdd83ee23441577c926ce394e04ccb0827387893b5ec4639da5a9076ef; 336×189). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "hvem-er-scarlet-pleasure-186d0b8738",
+        "appPodcastKey": "hvem er scarlet pleasure",
+        "title": "Hvem er Scarlet Pleasure?",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:692d47434f22de874eee2875?im=AspectCrop%3D%28336%2C189%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28336%2C189%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_hvem_er_the_minds_of_99_ii_efb3634f3e_source.webp",
+      "sourceSha256": "56856d9882abc5b0b01ac24bf23905ecceca3eedacf550ac92257fa41613e9c5",
+      "podcastId": "hvem er the minds of 99 ii",
+      "stableKey": "hvem-er-the-minds-of-99-ii-efb3634f3e",
+      "expectedTitle": "Hvem er The Minds of 99? II",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6915e469732953ec6f37d60d?im=AspectCrop%3D%28336%2C189%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28336%2C189%29",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/hvem-er-the-minds-of-99-ii-efb3634f3e.webp (SHA-256 56856d9882abc5b0b01ac24bf23905ecceca3eedacf550ac92257fa41613e9c5; 336×189). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "hvem-er-the-minds-of-99-ii-efb3634f3e",
+        "appPodcastKey": "hvem er the minds of 99 ii",
+        "title": "Hvem er The Minds of 99? II",
+        "publisher": "DR",
+        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6915e469732953ec6f37d60d?im=AspectCrop%3D%28336%2C189%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28336%2C189%29"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_69_eren_bfdc11438d_source.png",
+      "sourceSha256": "c534f40fbb4270f6067ea71eb9dff9cf36d5b1bbcb8931112c2e014a3b4b9d5e",
+      "podcastId": "69 eren",
+      "stableKey": "69-eren-bfdc11438d",
+      "expectedTitle": "69’eren",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB3L6WU71cgeT869FRynNbW8Ir-tgqqnDEArBgSvWI5g&s=10",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/69-eren-bfdc11438d.png (SHA-256 c534f40fbb4270f6067ea71eb9dff9cf36d5b1bbcb8931112c2e014a3b4b9d5e; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "69-eren-bfdc11438d",
+        "appPodcastKey": "69 eren",
+        "title": "69’eren",
+        "publisher": "Information",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTB3L6WU71cgeT869FRynNbW8Ir-tgqqnDEArBgSvWI5g&s=10"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_deutschstunde_20e046dce0_source.webp",
+      "sourceSha256": "04ba90944ed4bd97fd03a410ee184cad74901e9b799237abc39af315f41f64c4",
+      "podcastId": "deutschstunde",
+      "stableKey": "deutschstunde-20e046dce0",
+      "expectedTitle": "Deutschstunde",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://medie.information.dk/s--jJaoCvIH--/ar_1:1,c_thumb,w_256/f_auto/q_auto/v1/migrate/634e1b95e5a4883c2c1d8bdf8fa9109c",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/deutschstunde-20e046dce0.webp (SHA-256 04ba90944ed4bd97fd03a410ee184cad74901e9b799237abc39af315f41f64c4; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "deutschstunde-20e046dce0",
+        "appPodcastKey": "deutschstunde",
+        "title": "Deutschstunde",
+        "publisher": "Information",
+        "originalImageUrl": "https://medie.information.dk/s--jJaoCvIH--/ar_1:1,c_thumb,w_256/f_auto/q_auto/v1/migrate/634e1b95e5a4883c2c1d8bdf8fa9109c"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_groenlandske_tilstande_aa0902be77_source.jpg",
+      "sourceSha256": "aafe45991e16caa1f7505d80d96decfb71f3a80ade2446dadbb44465a49de5b3",
+      "podcastId": "grønlandske tilstande",
+      "stableKey": "groenlandske-tilstande-aa0902be77",
+      "expectedTitle": "Grønlandske tilstande",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6_t2ppcSSYV6fRWttQmL_vWpdcANObRadDM3sw5s_eQ&s=10",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/groenlandske-tilstande-aa0902be77.jpg (SHA-256 aafe45991e16caa1f7505d80d96decfb71f3a80ade2446dadbb44465a49de5b3; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "groenlandske-tilstande-aa0902be77",
+        "appPodcastKey": "grønlandske tilstande",
+        "title": "Grønlandske tilstande",
+        "publisher": "Information",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6_t2ppcSSYV6fRWttQmL_vWpdcANObRadDM3sw5s_eQ&s=10"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_hagekors_over_danmark_102dcd244a_source.jpg",
+      "sourceSha256": "d02ae11716ff7dc69b173a129078394e44034ca986b243bcf121d09258d5bffa",
+      "podcastId": "hagekors over danmark",
+      "stableKey": "hagekors-over-danmark-102dcd244a",
+      "expectedTitle": "Hagekors over Danmark",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://cachedimages.podchaser.com/256x256/aHR0cHM6Ly9hcGkuZHIuZGsvcG9kY2FzdHMvdjEvaW1hZ2VzL3Vybjpkcjpwb2RjYXN0OmltYWdlOjY3ZTJjMmIyYzkyZjk1ZTQ3Y2IxNmQxOS5qcGc%3D/aHR0cHM6Ly93d3cucG9kY2hhc2VyLmNvbS9pbWFnZXMvbWlzc2luZy1pbWFnZS5wbmc%3D",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/hagekors-over-danmark-102dcd244a.jpg (SHA-256 d02ae11716ff7dc69b173a129078394e44034ca986b243bcf121d09258d5bffa; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "hagekors-over-danmark-102dcd244a",
+        "appPodcastKey": "hagekors over danmark",
+        "title": "Hagekors over Danmark",
+        "publisher": "DR",
+        "originalImageUrl": "https://cachedimages.podchaser.com/256x256/aHR0cHM6Ly9hcGkuZHIuZGsvcG9kY2FzdHMvdjEvaW1hZ2VzL3Vybjpkcjpwb2RjYXN0OmltYWdlOjY3ZTJjMmIyYzkyZjk1ZTQ3Y2IxNmQxOS5qcGc%3D/aHR0cHM6Ly93d3cucG9kY2hhc2VyLmNvbS9pbWFnZXMvbWlzc2luZy1pbWFnZS5wbmc%3D"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_information_gar_til_valg_063e983c04_source.webp",
+      "sourceSha256": "091af810490b10984e84f11aa056684fcede9cd8975f52df7ab93464d547714c",
+      "podcastId": "information gar til valg",
+      "stableKey": "information-gar-til-valg-063e983c04",
+      "expectedTitle": "Information går til valg",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://medie.information.dk/s--mOth8twe--/ar_1:1,c_thumb,w_256/f_auto/q_auto/v1/main/redaktion/66edf37f84f434dcfa45c3a7378cdaa4",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/information-gar-til-valg-063e983c04.webp (SHA-256 091af810490b10984e84f11aa056684fcede9cd8975f52df7ab93464d547714c; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "information-gar-til-valg-063e983c04",
+        "appPodcastKey": "information gar til valg",
+        "title": "Information går til valg",
+        "publisher": "Information",
+        "originalImageUrl": "https://medie.information.dk/s--mOth8twe--/ar_1:1,c_thumb,w_256/f_auto/q_auto/v1/main/redaktion/66edf37f84f434dcfa45c3a7378cdaa4"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_informations_befrielses_lydfortaellinger_fra_arkivet_555935fccf_source.jpg",
+      "sourceSha256": "67fda9574d65089392e55e125413aff3527c32ddd7d4aef859c8514e72f4614b",
+      "podcastId": "informations befrielses lydfortællinger fra arkivet",
+      "stableKey": "informations-befrielses-lydfortaellinger-fra-arkivet-555935fccf",
+      "expectedTitle": "Informations befrielses lydfortællinger fra arkivet",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPlj8jiEeWG1Vo4lOTXlfwgM6up1W13LBnlYgBQpEHPQ&s=10",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/informations-befrielses-lydfortaellinger-fra-arkivet-555935fccf.jpg (SHA-256 67fda9574d65089392e55e125413aff3527c32ddd7d4aef859c8514e72f4614b; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "informations-befrielses-lydfortaellinger-fra-arkivet-555935fccf",
+        "appPodcastKey": "informations befrielses lydfortællinger fra arkivet",
+        "title": "Informations befrielses lydfortællinger fra arkivet",
+        "publisher": "Information",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPlj8jiEeWG1Vo4lOTXlfwgM6up1W13LBnlYgBQpEHPQ&s=10"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_livets_vand_5a19dedbbd_source.jpg",
+      "sourceSha256": "f970d95e7982c30a16acdbb8b2bc1e5626be8e17d41c25a9bc48a3b187b2a9fd",
+      "podcastId": "livets vand",
+      "stableKey": "livets-vand-5a19dedbbd",
+      "expectedTitle": "Livets vand",
+      "expectedPublisher": "Radio24syv",
+      "expectedImageUrl": "https://www.omnycontent.com/d/playlist/504fd940-e457-44cf-9019-abca00be97ea/b110fab8-e07b-449a-8cfd-b19a00a83361/e70bddcb-82b9-43b9-855b-b19a00aa75a8/image.jpg?size=small&t=1719317471",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/livets-vand-5a19dedbbd.jpg (SHA-256 f970d95e7982c30a16acdbb8b2bc1e5626be8e17d41c25a9bc48a3b187b2a9fd; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "livets-vand-5a19dedbbd",
+        "appPodcastKey": "livets vand",
+        "title": "Livets vand",
+        "publisher": "Radio24syv",
+        "originalImageUrl": "https://www.omnycontent.com/d/playlist/504fd940-e457-44cf-9019-abca00be97ea/b110fab8-e07b-449a-8cfd-b19a00a83361/e70bddcb-82b9-43b9-855b-b19a00aa75a8/image.jpg?size=small&t=1719317471"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_lunde_og_linding_8ac5719fb0_source.jpg",
+      "sourceSha256": "c0d03372d84b01ccf04b47afc09bcd4bcd7ff49855b422a7bd329bd1a1ffd418",
+      "podcastId": "lunde og linding",
+      "stableKey": "lunde-og-linding-8ac5719fb0",
+      "expectedTitle": "Lunde & Linding",
+      "expectedPublisher": "Finans",
+      "expectedImageUrl": "https://www.omnycontent.com/d/clips/87e48115-d0ce-4e9b-83f0-ae5b01244e0a/e926adbb-3c87-428a-ab8a-b118008f50e5/7e85bc88-5373-4ca3-b3a9-b43c00dac072/image.jpg?t=1777559575&size=small",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/lunde-og-linding-8ac5719fb0.jpg (SHA-256 c0d03372d84b01ccf04b47afc09bcd4bcd7ff49855b422a7bd329bd1a1ffd418; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "lunde-og-linding-8ac5719fb0",
+        "appPodcastKey": "lunde og linding",
+        "title": "Lunde & Linding",
+        "publisher": "Finans",
+        "originalImageUrl": "https://www.omnycontent.com/d/clips/87e48115-d0ce-4e9b-83f0-ae5b01244e0a/e926adbb-3c87-428a-ab8a-b118008f50e5/7e85bc88-5373-4ca3-b3a9-b43c00dac072/image.jpg?t=1777559575&size=small"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_millionaerklubben_6f27c33d6b_source.jpg",
+      "sourceSha256": "1f37db6a618d05a18a16bd5e42fb0989c585a389a791b2217452288214fd79c2",
+      "podcastId": "millionærklubben",
+      "stableKey": "millionaerklubben-6f27c33d6b",
+      "expectedTitle": "Millionærklubben",
+      "expectedPublisher": "Euroinvestor",
+      "expectedImageUrl": "https://www.omnycontent.com/d/playlist/1283f5f4-2508-4981-a99f-acb500e64dcf/27dfeb66-f61a-4fcc-aa6d-ad0800b05139/dc61232c-7e07-438e-981a-ad0800b05142/image.jpg?size=small&t=1770112064",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/millionaerklubben-6f27c33d6b.jpg (SHA-256 1f37db6a618d05a18a16bd5e42fb0989c585a389a791b2217452288214fd79c2; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "millionaerklubben-6f27c33d6b",
+        "appPodcastKey": "millionærklubben",
+        "title": "Millionærklubben",
+        "publisher": "Euroinvestor",
+        "originalImageUrl": "https://www.omnycontent.com/d/playlist/1283f5f4-2508-4981-a99f-acb500e64dcf/27dfeb66-f61a-4fcc-aa6d-ad0800b05139/dc61232c-7e07-438e-981a-ad0800b05142/image.jpg?size=small&t=1770112064"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_mysteriet_om_pia_c959b3758a_source.jpg",
+      "sourceSha256": "41e590aa4e053eef9db412f2f5e16765676be9cb8a5aeb9f4624fcba981517ad",
+      "podcastId": "mysteriet om pia",
+      "stableKey": "mysteriet-om-pia-c959b3758a",
+      "expectedTitle": "Mysteriet om Pia",
+      "expectedPublisher": "Ekstrabladet",
+      "expectedImageUrl": "https://www.omnycontent.com/d/programs/87e48115-d0ce-4e9b-83f0-ae5b01244e0a/b0945939-f0ac-4b8b-9bd2-b1110089cb3b/image.jpg?t=1746777797&size=Small",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/mysteriet-om-pia-c959b3758a.jpg (SHA-256 41e590aa4e053eef9db412f2f5e16765676be9cb8a5aeb9f4624fcba981517ad; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "mysteriet-om-pia-c959b3758a",
+        "appPodcastKey": "mysteriet om pia",
+        "title": "Mysteriet om Pia",
+        "publisher": "Ekstrabladet",
+        "originalImageUrl": "https://www.omnycontent.com/d/programs/87e48115-d0ce-4e9b-83f0-ae5b01244e0a/b0945939-f0ac-4b8b-9bd2-b1110089cb3b/image.jpg?t=1746777797&size=Small"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_the_shawn_ryan_show_1254eec865_source.jpg",
+      "sourceSha256": "f3d6a4249f4d04ad88fecd579b2a7a4ce0c31a9cdf8a65309d8a33828005f560",
+      "podcastId": "the shawn ryan show",
+      "stableKey": "the-shawn-ryan-show-1254eec865",
+      "expectedTitle": "The Shawn Ryan Show",
+      "expectedPublisher": "Shawn Ryan",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1fe9712ed711cfbd89cd3e3d94",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/the-shawn-ryan-show-1254eec865.jpg (SHA-256 f3d6a4249f4d04ad88fecd579b2a7a4ce0c31a9cdf8a65309d8a33828005f560; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "the-shawn-ryan-show-1254eec865",
+        "appPodcastKey": "the shawn ryan show",
+        "title": "The Shawn Ryan Show",
+        "publisher": "Shawn Ryan",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1fe9712ed711cfbd89cd3e3d94"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_trumpistisk_bogklub_b5c2992be9_source.webp",
+      "sourceSha256": "963607339c26db2727f41cb450ab321b040c62d65f1d40cf07371bc8ed348f6b",
+      "podcastId": "trumpistisk bogklub",
+      "stableKey": "trumpistisk-bogklub-b5c2992be9",
+      "expectedTitle": "Trumpistisk Bogklub",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://medie.information.dk/s--eFDSzSFm--/ar_1:1,c_thumb,w_256/f_auto/q_auto/v1/main/redaktion/851b1c58b317b43926e86bd3fe0c2b89",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/trumpistisk-bogklub-b5c2992be9.webp (SHA-256 963607339c26db2727f41cb450ab321b040c62d65f1d40cf07371bc8ed348f6b; 256×256). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "trumpistisk-bogklub-b5c2992be9",
+        "appPodcastKey": "trumpistisk bogklub",
+        "title": "Trumpistisk Bogklub",
+        "publisher": "Information",
+        "originalImageUrl": "https://medie.information.dk/s--eFDSzSFm--/ar_1:1,c_thumb,w_256/f_auto/q_auto/v1/main/redaktion/851b1c58b317b43926e86bd3fe0c2b89"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_foerste_raekke_75ca0edf8e_source.jpg",
+      "sourceSha256": "7636702c88e4a209eef3922ec151df436c113a81dd22771cc904a13d53b79ae3",
+      "podcastId": "første række",
+      "stableKey": "foerste-raekke-75ca0edf8e",
+      "expectedTitle": "Første række",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "https://api.podvertise.fm/uploads/podcast-the-megyn-kelly-show-mza_602213930944272333.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/foerste-raekke-75ca0edf8e.jpg (SHA-256 7636702c88e4a209eef3922ec151df436c113a81dd22771cc904a13d53b79ae3; 268×268). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "foerste-raekke-75ca0edf8e",
+        "appPodcastKey": "første række",
+        "title": "Første række",
+        "publisher": "DR",
+        "originalImageUrl": "https://api.podvertise.fm/uploads/podcast-the-megyn-kelly-show-mza_602213930944272333.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_arnesen_og_lerby_05f990c743_source.jpg",
+      "sourceSha256": "c888eae0b90d5826240497219201239e0e67ddb2f2e9ba62aaf40ad101902ad3",
+      "podcastId": "arnesen og lerby",
+      "stableKey": "arnesen-og-lerby-05f990c743",
+      "expectedTitle": "Arnesen & Lerby",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1ff436069b700eac97058e2679",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/arnesen-og-lerby-05f990c743.jpg (SHA-256 c888eae0b90d5826240497219201239e0e67ddb2f2e9ba62aaf40ad101902ad3; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "arnesen-og-lerby-05f990c743",
+        "appPodcastKey": "arnesen og lerby",
+        "title": "Arnesen & Lerby",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1ff436069b700eac97058e2679"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_babylon_9fe3b18c44_source.jpg",
+      "sourceSha256": "2c751c8317ac7cc4c132d4b5aaefb9cdb6f5e04cf6181b462999c196b1bdc482",
+      "podcastId": "babylon",
+      "stableKey": "babylon-9fe3b18c44",
+      "expectedTitle": "Babylon",
+      "expectedPublisher": "Loud",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f27cd16379e9afbe8b3109b86",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/babylon-9fe3b18c44.jpg (SHA-256 2c751c8317ac7cc4c132d4b5aaefb9cdb6f5e04cf6181b462999c196b1bdc482; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "babylon-9fe3b18c44",
+        "appPodcastKey": "babylon",
+        "title": "Babylon",
+        "publisher": "Loud",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f27cd16379e9afbe8b3109b86"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_bernstein_cigaretetui_d6184e0a0d_source.jpg",
+      "sourceSha256": "70a860357e791f6c36880ac338307ff83ac316e73e7214950922c2a440ca9a5d",
+      "podcastId": "bernstein cigaretetui",
+      "stableKey": "bernstein-cigaretetui-d6184e0a0d",
+      "expectedTitle": "Bernstein cigaretetui",
+      "expectedPublisher": "R8dio",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f7881891066649b3cbc49c3e6",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/bernstein-cigaretetui-d6184e0a0d.jpg (SHA-256 70a860357e791f6c36880ac338307ff83ac316e73e7214950922c2a440ca9a5d; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "bernstein-cigaretetui-d6184e0a0d",
+        "appPodcastKey": "bernstein cigaretetui",
+        "title": "Bernstein cigaretetui",
+        "publisher": "R8dio",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f7881891066649b3cbc49c3e6"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_breaking_news_from_pod_save_america_50447f48b4_source.webp",
+      "sourceSha256": "2a51027d382a598190de7bf3ac204c535dc17f3da3bc59bd80b2e949b42f3b50",
+      "podcastId": "breaking news from pod save america",
+      "stableKey": "breaking-news-from-pod-save-america-50447f48b4",
+      "expectedTitle": "Breaking News from Pod Save America",
+      "expectedPublisher": "Crooked Media",
+      "expectedImageUrl": "https://img.poddtoppen.se/breaking-news-from-pod-save-america-wX_X6B8EzqPx-1775340087.jpg?height=300&width=300",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/breaking-news-from-pod-save-america-50447f48b4.webp (SHA-256 2a51027d382a598190de7bf3ac204c535dc17f3da3bc59bd80b2e949b42f3b50; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "breaking-news-from-pod-save-america-50447f48b4",
+        "appPodcastKey": "breaking news from pod save america",
+        "title": "Breaking News from Pod Save America",
+        "publisher": "Crooked Media",
+        "originalImageUrl": "https://img.poddtoppen.se/breaking-news-from-pod-save-america-wX_X6B8EzqPx-1775340087.jpg?height=300&width=300"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_boern_under_himlen_78287debf2_source.webp",
+      "sourceSha256": "82c2be857b130596d03f17fae39c113b84867431cdb427cc2c063c1403022bbd",
+      "podcastId": "børn under himlen",
+      "stableKey": "boern-under-himlen-78287debf2",
+      "expectedTitle": "Børn under himlen",
+      "expectedPublisher": "Jyllands-Posten",
+      "expectedImageUrl": "https://imgproxy.jyllands-posten.dk/FFfVCMXW8g5iLa4uw-q-NZz2pt8tWwTv3-5y55FFfyo/size:300/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL2QvcHJvZ3JhbXMvODdlNDgxMTUtZDBjZS00ZTliLTgzZjAtYWU1YjAxMjQ0ZTBhL2U1ZDc5ZTAxLWJmNzktNDczNC05NzFmLWIzZDIwMGEwZjk2ZC9pbWFnZS5qcGc_dD0xNzY4MzgzOTc1JnNpemU9TWVkaXVt",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/boern-under-himlen-78287debf2.webp (SHA-256 82c2be857b130596d03f17fae39c113b84867431cdb427cc2c063c1403022bbd; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "boern-under-himlen-78287debf2",
+        "appPodcastKey": "børn under himlen",
+        "title": "Børn under himlen",
+        "publisher": "Jyllands-Posten",
+        "originalImageUrl": "https://imgproxy.jyllands-posten.dk/FFfVCMXW8g5iLa4uw-q-NZz2pt8tWwTv3-5y55FFfyo/size:300/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL2QvcHJvZ3JhbXMvODdlNDgxMTUtZDBjZS00ZTliLTgzZjAtYWU1YjAxMjQ0ZTBhL2U1ZDc5ZTAxLWJmNzktNDczNC05NzFmLWIzZDIwMGEwZjk2ZC9pbWFnZS5qcGc_dD0xNzY4MzgzOTc1JnNpemU9TWVkaXVt"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_danmarks_titanic_8309ba03e1_source.jpg",
+      "sourceSha256": "27318f1a45c79e541bfaf8ea627b0c9365bf5bebf7d97a848b4d64cea050c1df",
+      "podcastId": "danmarks titanic",
+      "stableKey": "danmarks-titanic-8309ba03e1",
+      "expectedTitle": "Danmarks Titanic",
+      "expectedPublisher": "Saga Talks",
+      "expectedImageUrl": "https://imgcdn.saxo.com/_9788728362433",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/danmarks-titanic-8309ba03e1.jpg (SHA-256 27318f1a45c79e541bfaf8ea627b0c9365bf5bebf7d97a848b4d64cea050c1df; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "danmarks-titanic-8309ba03e1",
+        "appPodcastKey": "Danmarks Titanic",
+        "title": "Danmarks Titanic",
+        "publisher": "Saga Talks",
+        "originalImageUrl": "https://imgcdn.saxo.com/_9788728362433"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_danskertjek_58a247455b_source.jpg",
+      "sourceSha256": "275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89",
+      "podcastId": "danskertjek",
+      "stableKey": "danskertjek-58a247455b",
+      "expectedTitle": "Danskertjek",
+      "expectedPublisher": "Media o",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/danskertjek-58a247455b.jpg (SHA-256 275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "danskertjek-58a247455b",
+        "appPodcastKey": "danskertjek",
+        "title": "Danskertjek",
+        "publisher": "Media o",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_den_danske_seriemorder_3e32b2d3d6_source.jpg",
+      "sourceSha256": "478a80f1a8aafe156051246fc9ee688d73ba67602a8b7d975b0619d886551a3a",
+      "podcastId": "den danske seriemorder",
+      "stableKey": "den-danske-seriemorder-3e32b2d3d6",
+      "expectedTitle": "Den danske seriemorder",
+      "expectedPublisher": "Mofibo",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f099164f823318fcd06ed5e9c",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/den-danske-seriemorder-3e32b2d3d6.jpg (SHA-256 478a80f1a8aafe156051246fc9ee688d73ba67602a8b7d975b0619d886551a3a; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "den-danske-seriemorder-3e32b2d3d6",
+        "appPodcastKey": "den danske seriemorder",
+        "title": "Den danske seriemorder",
+        "publisher": "Mofibo",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f099164f823318fcd06ed5e9c"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_den_man_tugter_ef80bd7b94_source.webp",
+      "sourceSha256": "da112d4ed36e01734115ab11231b0ba0d1e4bc1fe5efed73cf5775e99a5463cd",
+      "podcastId": "den man tugter",
+      "stableKey": "den-man-tugter-ef80bd7b94",
+      "expectedTitle": "Den man tugter",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b7/58/f8/b758f888-b60f-3fbf-ff99-67d7b572667d/mza_17850805066023533990.jpeg/300x300bb.webp",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/den-man-tugter-ef80bd7b94.webp (SHA-256 da112d4ed36e01734115ab11231b0ba0d1e4bc1fe5efed73cf5775e99a5463cd; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "den-man-tugter-ef80bd7b94",
+        "appPodcastKey": "den man tugter",
+        "title": "Den man tugter",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b7/58/f8/b758f888-b60f-3fbf-ff99-67d7b572667d/mza_17850805066023533990.jpeg/300x300bb.webp"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_den_sorte_liste_796da39a28_source.jpg",
+      "sourceSha256": "8ab26e27117cce4e4868a173eac2b8186790fd3e9af3328ee4ac5f5f65857568",
+      "podcastId": "den sorte liste",
+      "stableKey": "den-sorte-liste-796da39a28",
+      "expectedTitle": "Den Sorte Liste",
+      "expectedPublisher": "Ekstra Bladet",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f7eeae7729783453c6d53704b",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/den-sorte-liste-796da39a28.jpg (SHA-256 8ab26e27117cce4e4868a173eac2b8186790fd3e9af3328ee4ac5f5f65857568; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "den-sorte-liste-796da39a28",
+        "appPodcastKey": "den sorte liste",
+        "title": "Den Sorte Liste",
+        "publisher": "Ekstra Bladet",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f7eeae7729783453c6d53704b"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_den_uafhaengige_250eb1f1c8_source.jpg",
+      "sourceSha256": "8800c8fa078df647516661275c802ded4031517f3c8ecd528f3145b563e2c158",
+      "podcastId": "den uafhængige",
+      "stableKey": "den-uafhaengige-250eb1f1c8",
+      "expectedTitle": "Den Uafhængige",
+      "expectedPublisher": "Den uafhængige",
+      "expectedImageUrl": "https://is3-ssl.mzstatic.com/image/thumb/Podcasts122/v4/33/d3/1a/33d31a25-7f60-dba2-4960-8b0127df29ba/mza_4405695858180014253.jpg/300x300bb-75.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/den-uafhaengige-250eb1f1c8.jpg (SHA-256 8800c8fa078df647516661275c802ded4031517f3c8ecd528f3145b563e2c158; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "den-uafhaengige-250eb1f1c8",
+        "appPodcastKey": "den uafhængige",
+        "title": "Den Uafhængige",
+        "publisher": "Den uafhængige",
+        "originalImageUrl": "https://is3-ssl.mzstatic.com/image/thumb/Podcasts122/v4/33/d3/1a/33d31a25-7f60-dba2-4960-8b0127df29ba/mza_4405695858180014253.jpg/300x300bb-75.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_devil_in_the_desert_089e134b35_source.webp",
+      "sourceSha256": "85679ba7292dd597bacc8040c22c42dca4547ee3b73cd99480903da2bc718b48",
+      "podcastId": "devil in the desert",
+      "stableKey": "devil-in-the-desert-089e134b35",
+      "expectedTitle": "Devil in the Desert",
+      "expectedPublisher": "ABC News",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a0/d8/c8/a0d8c8fd-81f4-dc58-edb6-b2edbdef94fd/mza_784304221520151471.jpg/300x300bb.webp",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/devil-in-the-desert-089e134b35.webp (SHA-256 85679ba7292dd597bacc8040c22c42dca4547ee3b73cd99480903da2bc718b48; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "devil-in-the-desert-089e134b35",
+        "appPodcastKey": "devil in the desert",
+        "title": "Devil in the Desert",
+        "publisher": "ABC News",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a0/d8/c8/a0d8c8fd-81f4-dc58-edb6-b2edbdef94fd/mza_784304221520151471.jpg/300x300bb.webp"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_drengen_pa_knallerten_ecb811ffab_source.jpg",
+      "sourceSha256": "b641cf9f0dd1faf694bd6319945f04c16ca6c5e86cfe503a095d2cd76c29c2d2",
+      "podcastId": "drengen pa knallerten",
+      "stableKey": "drengen-pa-knallerten-ecb811ffab",
+      "expectedTitle": "Drengen på knallerten",
+      "expectedPublisher": "Third Ear / Politiken",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f92d8ab1b93440fee523ce539",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/drengen-pa-knallerten-ecb811ffab.jpg (SHA-256 b641cf9f0dd1faf694bd6319945f04c16ca6c5e86cfe503a095d2cd76c29c2d2; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "drengen-pa-knallerten-ecb811ffab",
+        "appPodcastKey": "drengen pa knallerten",
+        "title": "Drengen på knallerten",
+        "publisher": "Third Ear",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f92d8ab1b93440fee523ce539"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_famoese_fangeflugter_flugten_fra_alcatraz_a821c9a536_source.jpg",
+      "sourceSha256": "68b784c8aa60bea2a5dd985487c13c7a84527c0568bad4bd03271ebf4b075b90",
+      "podcastId": "famøse fangeflugter flugten fra alcatraz",
+      "stableKey": "famoese-fangeflugter-flugten-fra-alcatraz-a821c9a536",
+      "expectedTitle": "Famøse fangeflugter: flugten fra alcatraz",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://multimediaserver.gyldendal.dk/GyldendalDk/CoverFace/W300/9788702389777",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/famoese-fangeflugter-flugten-fra-alcatraz-a821c9a536.jpg (SHA-256 68b784c8aa60bea2a5dd985487c13c7a84527c0568bad4bd03271ebf4b075b90; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "famoese-fangeflugter-flugten-fra-alcatraz-a821c9a536",
+        "appPodcastKey": "famøse fangeflugter flugten fra alcatraz",
+        "title": "Famøse fangeflugter: flugten fra alcatraz",
+        "publisher": "Podimo",
+        "originalImageUrl": "https://multimediaserver.gyldendal.dk/GyldendalDk/CoverFace/W300/9788702389777"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_fodbold_var_vaerre_i_70_erne_3b29d4ae8b_source.jpg",
+      "sourceSha256": "275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89",
+      "podcastId": "fodbold var værre i 70 erne",
+      "stableKey": "fodbold-var-vaerre-i-70-erne-3b29d4ae8b",
+      "expectedTitle": "Fodbold var værre i 70'erne",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/fodbold-var-vaerre-i-70-erne-3b29d4ae8b.jpg (SHA-256 275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "fodbold-var-vaerre-i-70-erne-3b29d4ae8b",
+        "appPodcastKey": "fodbold var værre i 70 erne",
+        "title": "Fodbold var værre i 70'erne",
+        "publisher": "Mediano",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_fodboldministeriet_5adf851abd_source.jpg",
+      "sourceSha256": "ae71d993128649bc78617d9be7532bba3c3e3e7bec0dfbcd9a276545b5dbc92c",
+      "podcastId": "fodboldministeriet",
+      "stableKey": "fodboldministeriet-5adf851abd",
+      "expectedTitle": "Fodboldministeriet",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f8f707c6c2c51653e4f678072",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/fodboldministeriet-5adf851abd.jpg (SHA-256 ae71d993128649bc78617d9be7532bba3c3e3e7bec0dfbcd9a276545b5dbc92c; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "fodboldministeriet-5adf851abd",
+        "appPodcastKey": "fodboldministeriet",
+        "title": "Fodboldministeriet",
+        "publisher": "Mediano",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f8f707c6c2c51653e4f678072"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_fa_mere_eventyr_ind_i_hverdagen_1cfa5c7da0_source.webp",
+      "sourceSha256": "f3df78ece5254f9acbf585a25e7040e78ac91e2a5b9b7d7258ac35d02e81f6f6",
+      "podcastId": "fa mere eventyr ind i hverdagen",
+      "stableKey": "fa-mere-eventyr-ind-i-hverdagen-1cfa5c7da0",
+      "expectedTitle": "Få mere eventyr ind i hverdagen",
+      "expectedPublisher": "Morten Münster",
+      "expectedImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ff/82/c8/ff82c896-036d-ee8b-c89e-123e4f08e22f/mza_6905422698558998385.jpg/300x300bb.webp",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/fa-mere-eventyr-ind-i-hverdagen-1cfa5c7da0.webp (SHA-256 f3df78ece5254f9acbf585a25e7040e78ac91e2a5b9b7d7258ac35d02e81f6f6; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "fa-mere-eventyr-ind-i-hverdagen-1cfa5c7da0",
+        "appPodcastKey": "fa mere eventyr ind i hverdagen",
+        "title": "Få mere eventyr ind i hverdagen",
+        "publisher": "Morten Münster",
+        "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ff/82/c8/ff82c896-036d-ee8b-c89e-123e4f08e22f/mza_6905422698558998385.jpg/300x300bb.webp"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_gianni_infantino_5b1cffee4c_source.jpg",
+      "sourceSha256": "d0ada410e3da1842c81053df9d4bd685fd58847daaa59a71f6c3264045c93fe5",
+      "podcastId": "gianni infantino",
+      "stableKey": "gianni-infantino-5b1cffee4c",
+      "expectedTitle": "Gianni Infantino",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2026/05/Gianni_playerkort.png?fit=crop&height=300&width=300",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/gianni-infantino-5b1cffee4c.jpg (SHA-256 d0ada410e3da1842c81053df9d4bd685fd58847daaa59a71f6c3264045c93fe5; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "gianni-infantino-5b1cffee4c",
+        "appPodcastKey": "gianni infantino",
+        "title": "Gianni Infantino",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2026/05/Gianni_playerkort.png?fit=crop&height=300&width=300"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_guldnalen_aa5e77b662_source.jpg",
+      "sourceSha256": "a2c09ed12a5317303d3b541b33494f1be18a1462e3a9838f3bc45d57648c8b9f",
+      "podcastId": "guldnalen",
+      "stableKey": "guldnalen-aa5e77b662",
+      "expectedTitle": "Guldnålen",
+      "expectedPublisher": "SpilXperten",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1fc6a6de8c69aa0d176fa6b820",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/guldnalen-aa5e77b662.jpg (SHA-256 a2c09ed12a5317303d3b541b33494f1be18a1462e3a9838f3bc45d57648c8b9f; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "guldnalen-aa5e77b662",
+        "appPodcastKey": "guldnalen",
+        "title": "Guldnålen",
+        "publisher": "SpilXperten",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1fc6a6de8c69aa0d176fa6b820"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_hindenburgluftkatastrofen_f1f010c18d_source.jpg",
+      "sourceSha256": "27318f1a45c79e541bfaf8ea627b0c9365bf5bebf7d97a848b4d64cea050c1df",
+      "podcastId": "hindenburgluftkatastrofen",
+      "stableKey": "hindenburgluftkatastrofen-f1f010c18d",
+      "expectedTitle": "Hindenburgluftkatastrofen",
+      "expectedPublisher": "Saga Talks",
+      "expectedImageUrl": "https://imgcdn.saxo.com/_9788728362433",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/hindenburgluftkatastrofen-f1f010c18d.jpg (SHA-256 27318f1a45c79e541bfaf8ea627b0c9365bf5bebf7d97a848b4d64cea050c1df; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "hindenburgluftkatastrofen-f1f010c18d",
+        "appPodcastKey": "Hindenburgluftkatastrofen",
+        "title": "Hindenburgluftkatastrofen",
+        "publisher": "Saga Talks",
+        "originalImageUrl": "https://imgcdn.saxo.com/_9788728362433"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_hjemvendt_943e477097_source.jpg",
+      "sourceSha256": "d98c16d0bf271cb38cf38f3d5120c455be1987f3b9323c8e90221e0bd52bbe15",
+      "podcastId": "hjemvendt",
+      "stableKey": "hjemvendt-943e477097",
+      "expectedTitle": "Hjemvendt",
+      "expectedPublisher": "Mia Nørbak",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f98f5ea0d41c7be77d0e26948",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/hjemvendt-943e477097.jpg (SHA-256 d98c16d0bf271cb38cf38f3d5120c455be1987f3b9323c8e90221e0bd52bbe15; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "hjemvendt-943e477097",
+        "appPodcastKey": "hjemvendt",
+        "title": "Hjemvendt",
+        "publisher": "Mia Nørbak",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f98f5ea0d41c7be77d0e26948"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_jeff_bezos_84696fb646_source.jpg",
+      "sourceSha256": "eff26aefc355a1c5ca02487437abffc338755626b74b8b0b0b8c4a0859d8488c",
+      "podcastId": "jeff bezos",
+      "stableKey": "jeff-bezos-84696fb646",
+      "expectedTitle": "Jeff Bezos",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2026/06/jeff_bezos_playerkort.png?fit=crop&height=300&width=300",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/jeff-bezos-84696fb646.jpg (SHA-256 eff26aefc355a1c5ca02487437abffc338755626b74b8b0b0b8c4a0859d8488c; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "jeff-bezos-84696fb646",
+        "appPodcastKey": "jeff bezos",
+        "title": "Jeff Bezos",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2026/06/jeff_bezos_playerkort.png?fit=crop&height=300&width=300"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_jeffrey_epstein_cdc050c326_source.jpg",
+      "sourceSha256": "f028c71ecab42cc85d08d44c4c55f535c01b01ebca4e97c2355929d420747a28",
+      "podcastId": "jeffrey epstein",
+      "stableKey": "jeffrey-epstein-cdc050c326",
+      "expectedTitle": "Jeffrey Epstein",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2026/04/epstein_featurekort.png?fit=crop&height=300&width=300",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/jeffrey-epstein-cdc050c326.jpg (SHA-256 f028c71ecab42cc85d08d44c4c55f535c01b01ebca4e97c2355929d420747a28; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "jeffrey-epstein-cdc050c326",
+        "appPodcastKey": "jeffrey epstein",
+        "title": "Jeffrey Epstein",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2026/04/epstein_featurekort.png?fit=crop&height=300&width=300"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_jubilee_50279190d0_source.jpg",
+      "sourceSha256": "a532504ec5d627d642edde09bc9dc41f8d208846f2085fa14a1b8ae605195721",
+      "podcastId": "jubilee",
+      "stableKey": "jubilee-50279190d0",
+      "expectedTitle": "Jubilee",
+      "expectedPublisher": "Jubilee",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f7ce8f1adef1b2b511010b170",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/jubilee-50279190d0.jpg (SHA-256 a532504ec5d627d642edde09bc9dc41f8d208846f2085fa14a1b8ae605195721; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "jubilee-50279190d0",
+        "appPodcastKey": "jubilee",
+        "title": "Jubilee",
+        "publisher": "Jubilee",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f7ce8f1adef1b2b511010b170"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_kongeraekken_e80526c83d_source.jpg",
+      "sourceSha256": "43411291299a5bc8289c032180d9cc6c419b1754555f39740a31224c4938223c",
+      "podcastId": "kongerækken",
+      "stableKey": "kongeraekken-e80526c83d",
+      "expectedTitle": "Kongerækken",
+      "expectedPublisher": "Politiken",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f3687013b50645922c786da95",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/kongeraekken-e80526c83d.jpg (SHA-256 43411291299a5bc8289c032180d9cc6c419b1754555f39740a31224c4938223c; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "kongeraekken-e80526c83d",
+        "appPodcastKey": "kongerækken",
+        "title": "Kongerækken",
+        "publisher": "Politiken",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f3687013b50645922c786da95"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_kummefryseren_572ec6984a_source.jpg",
+      "sourceSha256": "79a6a389ed563340511dda85fc6f041c80f549aba603a465eb47c8e3f060d2ec",
+      "podcastId": "kummefryseren",
+      "stableKey": "kummefryseren-572ec6984a",
+      "expectedTitle": "Kummefryseren",
+      "expectedPublisher": "Third Ear / Politiken",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f7354304cc1df2e9d58304fa3",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/kummefryseren-572ec6984a.jpg (SHA-256 79a6a389ed563340511dda85fc6f041c80f549aba603a465eb47c8e3f060d2ec; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "kummefryseren-572ec6984a",
+        "appPodcastKey": "kummefryseren",
+        "title": "Kummefryseren",
+        "publisher": "Third Ear",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f7354304cc1df2e9d58304fa3"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_langsomme_samtaler_41ddebb17b_source.jpg",
+      "sourceSha256": "25f3fc0c2494af15ddd3fffe3da01e3eae4ef247622d30fb7f6181c593133a25",
+      "podcastId": "langsomme samtaler",
+      "stableKey": "langsomme-samtaler-41ddebb17b",
+      "expectedTitle": "Langsomme samtaler",
+      "expectedPublisher": "Information",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f58b3648366be59c3c7ca7077",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/langsomme-samtaler-41ddebb17b.jpg (SHA-256 25f3fc0c2494af15ddd3fffe3da01e3eae4ef247622d30fb7f6181c593133a25; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "langsomme-samtaler-41ddebb17b",
+        "appPodcastKey": "langsomme samtaler",
+        "title": "Langsomme samtaler",
+        "publisher": "Information",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f58b3648366be59c3c7ca7077"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_mediano_1_division_aeddcf29e8_source.jpg",
+      "sourceSha256": "275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89",
+      "podcastId": "mediano 1 division",
+      "stableKey": "mediano-1-division-aeddcf29e8",
+      "expectedTitle": "Mediano 1. division",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/mediano-1-division-aeddcf29e8.jpg (SHA-256 275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "mediano-1-division-aeddcf29e8",
+        "appPodcastKey": "mediano 1 division",
+        "title": "Mediano 1. division",
+        "publisher": "Mediano",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_mediano_bossword_11de7f510c_source.jpg",
+      "sourceSha256": "275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89",
+      "podcastId": "mediano bossword",
+      "stableKey": "mediano-bossword-11de7f510c",
+      "expectedTitle": "Mediano Bossword",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/mediano-bossword-11de7f510c.jpg (SHA-256 275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "mediano-bossword-11de7f510c",
+        "appPodcastKey": "mediano bossword",
+        "title": "Mediano Bossword",
+        "publisher": "Mediano",
+        "originalImageUrl": "https://i.scdn.co/image/ab67656300005f1f1bb1ecfb8287fffafd8f9c21"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_mette_frederiksen_7d4c0daf45_source.jpg",
+      "sourceSha256": "7d5635fb28d921cfddd43589f3a2fa1b8f97900d584a2bae9691ee9a00ac9ea3",
+      "podcastId": "mette frederiksen anne pilegaard",
+      "stableKey": "mette-frederiksen-7d4c0daf45",
+      "expectedTitle": "Mette Frederiksen",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2026/03/Mette_magtfuld_feature.png?fit=crop&height=300&width=300",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/mette-frederiksen-7d4c0daf45.jpg (SHA-256 7d5635fb28d921cfddd43589f3a2fa1b8f97900d584a2bae9691ee9a00ac9ea3; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "mette-frederiksen-7d4c0daf45",
+        "appPodcastKey": "mette frederiksen",
+        "title": "Mette Frederiksen",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2026/03/Mette_magtfuld_feature.png?fit=crop&height=300&width=300"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/upscale100_modi_0a16bea956_source.jpg",
+      "sourceSha256": "eb0b15dc7879236a6a1f9715f62a3932c894329c14a86139133e3b87186bda96",
+      "podcastId": "modi",
+      "stableKey": "modi-0a16bea956",
+      "expectedTitle": "Modi",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2026/01/Modi-player.png?fit=crop&height=300&width=300",
+      "verdict": "VERIFIED",
+      "evidence": "Eksakt katalogpost kontrolleret for Podcast-ID, titel, udgiver og aktuelt Billedlink. Kilde er byte-identisk med det eksisterende manifest-original data/covers/original/modi-0a16bea956.jpg (SHA-256 eb0b15dc7879236a6a1f9715f62a3932c894329c14a86139133e3b87186bda96; 300×300). Kildevalg: current-manifest-original; den viste artworkidentitet bevares. Manuel intake opskalerer til 1400×1400 sRGB med LANCZOS uden beskæring, ny grafik eller genereret detalje.",
+      "legacyReview": {
+        "stableKey": "modi-0a16bea956",
+        "appPodcastKey": "modi",
+        "title": "Modi",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2026/01/Modi-player.png?fit=crop&height=300&width=300"
+      }
     }
   ]
 }
