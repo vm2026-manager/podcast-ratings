@@ -51,6 +51,42 @@ class IntakeTests(unittest.TestCase):
         self.assertNotIn('-', Path(path).name)
         self.assertEqual((self.root / self.source).read_bytes(), self.content)
 
+    def test_explicit_legacy_review_updates_exact_entry_and_preserves_its_stable_key(self):
+        legacy = {
+            'stableKey': 'sport-legacy-123',
+            'appPodcastKey': 'Sport & Perspektiv',
+            'title': 'Sport & Perspektiv',
+            'publisher': 'Mediano',
+            'originalImageUrl': 'data/covers/old-sport.jpg'
+        }
+        self.manifest['podcasts'] = [{**legacy, 'podcastId': None, 'variants': {}}]
+        registration = self.reg['registrations'][0]
+        registration['stableKey'] = legacy['stableKey']
+        registration['legacyReview'] = deepcopy(legacy)
+        self.run_intake()
+        after = json.loads((self.root / MANIFEST).read_text(encoding='utf-8'))
+        entry = after['podcasts'][0]
+        self.assertEqual(len(after['podcasts']), 1)
+        self.assertEqual(entry['stableKey'], legacy['stableKey'])
+        self.assertEqual(entry['appPodcastKey'], legacy['appPodcastKey'])
+        self.assertEqual(entry['podcastId'], 'sport-id')
+        self.assertTrue(entry['manualOverride'])
+
+    def test_explicit_legacy_review_rejects_changed_identity_without_writes(self):
+        legacy = {
+            'stableKey': 'sport-legacy-123',
+            'appPodcastKey': 'Sport & Perspektiv',
+            'title': 'Sport & Perspektiv',
+            'publisher': 'Mediano',
+            'originalImageUrl': 'data/covers/old-sport.jpg'
+        }
+        self.manifest['podcasts'] = [{**legacy, 'podcastId': None, 'variants': {}}]
+        registration = self.reg['registrations'][0]
+        registration['stableKey'] = legacy['stableKey']
+        registration['legacyReview'] = deepcopy(legacy)
+        registration['legacyReview']['originalImageUrl'] = 'data/covers/changed.jpg'
+        self.rejects_without_writes('Reviewed legacy identity changed')
+
     def test_owner_approved_editorial_cover_is_bound_by_exact_id_and_checksum(self):
         self.rows[0]['Billedlink'] = self.source
         self.reg['registrations'][0]['expectedImageUrl'] = ''

@@ -50,16 +50,18 @@ All mappings and image inputs are validated before any writes. Invalid registrat
 
 Every source is processed separately with full-image containment, embedded sRGB and 1400x1400 PNG output. Output filenames use underscores and omit dimensions. Non-square art gets transparent padding; no crop, new text, composite or image generation. Existing encoded files are checksum-validated on repeat runs to avoid differences between encoder versions. Existing conflicting legacy manifest entries require explicit review rather than title-based replacement.
 
+For a reviewed legacy entry that must keep its existing stable key, a registration may include `legacyReview` with the exact current `stableKey`, `appPodcastKey`, `title`, `publisher` and `originalImageUrl` values from that manifest entry. Intake checks this full tuple, verifies the title against the one exact canonical `Podcast-ID` row, rejects any second entry for that ID, and adds the canonical `podcastId` while preserving the legacy stable key. This is an explicit, checksum-bound identity migration; it never chooses an entry from a title or filename alone. Registrations without `legacyReview` retain the stricter existing conflict behavior.
+
 ## Verification
 
-- `python scripts/test_manual_cover_intake.py`: 19 tests PASS (duplicates, missing IDs, duplicate catalogue rows, title/ID conflicts, ambiguous and unknown files, checksums, traversal, output collision/corruption, image format, containment, dry-run, idempotency and all-input preflight).
-- `node scripts/test-manual-cover-intake.mjs`: PASS; executes actual frontend cover and rating-key functions, verifies three exact-ID covers, distinct Jennings identities, unchanged rating keys/ratings and unrelated cover resolution.
+- `python scripts/test_manual_cover_intake.py`: 25 tests PASS (duplicates, missing IDs, duplicate catalogue rows, title/ID conflicts, exact reviewed legacy-entry migration, ambiguous and unknown files, checksums, traversal, output collision/corruption, image format, containment, dry-run, idempotency and all-input preflight).
+- `node scripts/test-manual-cover-intake.mjs`: PASS; executes actual frontend cover and rating-key functions, verifies exact-ID covers including seven low-resolution cover updates, distinct Jennings identities, unchanged rating keys/ratings and unrelated cover resolution.
 - `node scripts/critical-regression-gate.mjs`: PASS, including cover identity/freshness, rating hydration, canonical and historical identity, ranking isolation and Explore checks.
 - `node scripts/test-own-rating-ranking.mjs`: PASS.
 - `node scripts/test-explore-clusters.mjs`: PASS.
 - `node scripts/test-explore-cluster-ui-integration.mjs`: PASS.
 - Full original eight-file inbox copied into an isolated dry-run fixture: three verified, all five unresolved reported, expected exit 2, no writes to original checkout.
-- Three final PNGs visually inspected; artwork, Danish characters, logos and composition preserved.
+- Seven new 1400×1400 cover PNGs visually inspected; source artwork, text, logos and composition preserved without generated detail.
 - `git diff --check`: PASS.
 - Extra `node scripts/test-community-ranking-load-safety.mjs`: existing FAIL at line 88 (`error` vs `ready`). Reproduced using only the unchanged base-commit app.js and test in a temporary directory. Left untouched as unrelated scope.
 

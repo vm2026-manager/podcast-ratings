@@ -76,12 +76,41 @@ def validate(root, rows, manifest, registry):
         content = path.read_bytes()
         if digest(content) != reg.get('sourceSha256'):
             raise ValueError(f'Source checksum changed; re-review artwork: {source}')
-        existing = [e for e in entries if e.get('stableKey') == key or e.get('podcastId') == pid or e.get('Podcast-ID') == pid]
-        if len(existing) > 1:
-            raise ValueError(f'Duplicate manifest identity: {pid}')
-        old = existing[0] if existing else None
-        if old and (old.get('stableKey') != key or old.get('podcastId') != pid or old.get('title') != row['Titel'] or old.get('publisher') != row['Udgiver']):
-            raise ValueError(f'Conflicting manifest identity: {pid}')
+        legacy_review = reg.get('legacyReview')
+        if legacy_review is not None:
+            required = ('stableKey', 'appPodcastKey', 'title', 'publisher', 'originalImageUrl')
+            if not isinstance(legacy_review, dict) or any(field not in legacy_review for field in required):
+                raise ValueError(f'Incomplete explicit legacy identity review: {pid}')
+            if legacy_review['stableKey'] != key:
+                raise ValueError(f'Legacy stableKey must be preserved: {pid}')
+            legacy_matches = [e for e in entries if e.get('stableKey') == legacy_review['stableKey']]
+            if len(legacy_matches) != 1:
+                raise ValueError(f'Expected exactly one reviewed legacy manifest entry: {pid}')
+            old = legacy_matches[0]
+            stable_fields = ('stableKey', 'appPodcastKey', 'title', 'publisher')
+            already_applied_master = f"assets/podcast-covers/manual-originals/{key.replace('-', '_')}.png"
+            already_applied = (
+                old.get('podcastId') == pid and old.get('manualOverride') is True
+                and old.get('manualIntakeSourcePath') == source
+                and old.get('manualIntakeSourceChecksum') == reg.get('sourceSha256')
+                and old.get('manualSourcePath') == already_applied_master
+                and old.get('originalImageUrl') == already_applied_master
+            )
+            if any(old.get(field) != legacy_review[field] for field in stable_fields) or not (
+                old.get('originalImageUrl') == legacy_review['originalImageUrl'] or already_applied
+            ):
+                raise ValueError(f'Reviewed legacy identity changed: {pid}')
+            if old.get('title') != row['Titel'] or old.get('podcastId') not in (None, pid):
+                raise ValueError(f'Conflicting legacy title or canonical identity: {pid}')
+            if any(e is not old and (e.get('podcastId') == pid or e.get('Podcast-ID') == pid) for e in entries):
+                raise ValueError(f'Duplicate canonical manifest identity: {pid}')
+        else:
+            existing = [e for e in entries if e.get('stableKey') == key or e.get('podcastId') == pid or e.get('Podcast-ID') == pid]
+            if len(existing) > 1:
+                raise ValueError(f'Duplicate manifest identity: {pid}')
+            old = existing[0] if existing else None
+            if old and (old.get('stableKey') != key or old.get('podcastId') != pid or old.get('title') != row['Titel'] or old.get('publisher') != row['Udgiver']):
+                raise ValueError(f'Conflicting manifest identity: {pid}')
         # Legacy entries require explicit review, never title-based replacement.
         if any(e is not old and (e.get('title') == row['Titel'] or e.get('appPodcastKey') == pid or e.get('manualIntakeSourcePath') == source) for e in entries):
             raise ValueError(f'Existing manifest evidence requires review: {pid}')
@@ -188,7 +217,7 @@ def prepare(root, rows, manifest, registry, apply=False):
         entry = deepcopy(old) if old else dict(stableKey=key, podcastId=pid, appPodcastKey=pid, title=row['Titel'], publisher=row['Udgiver'], host=row.get('Vært', ''))
         for field in ('manualSeriesOverride', 'manualSeries', 'manualSeriesSourcePath'):
             entry.pop(field, None)
-        entry.update(manualOverride=True, sourceKind='manual', manualSourcePath=master,
+        entry.update(podcastId=pid, manualOverride=True, sourceKind='manual', manualSourcePath=master,
                      manualIntakeSourcePath=reg['sourcePath'], manualIntakeSourceChecksum=digest(content),
                      originalImageUrl=master, sourceChecksum=digest(png), successfulSourceChecksum=digest(png),
                      sourceFormat='PNG', sourceWidth=1400, sourceHeight=1400, sourceHasTransparency=transparent,

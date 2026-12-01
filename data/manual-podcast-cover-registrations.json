@@ -91,6 +91,132 @@
       "verdict": "VERIFIED",
       "evidence": "The user supplied this Kort fortalt artwork with the Allan Reese subtitle explicitly for the Spiller til Spiller catalogue entry. Exact catalogue ID catalogue-v1-32f9ccff and legacy manifest key kort-fortalt-19ed8f3afe independently match the catalogue title, publisher and previous image URL.",
       "artworkKind": "OWNER_APPROVED_EDITORIAL"
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/katastrofe_eksplosionen_kilde.jpg",
+      "sourceSha256": "92af92c0001525143868edafb62686ec5697be958c3fb650f6b88a5c716416b7",
+      "podcastId": "eksplosionen der maske ændrede verden",
+      "stableKey": "eksplosionen-der-maske-aendrede-verden-848eded8cb",
+      "expectedTitle": "Eksplosionen der (måske) ændrede verden",
+      "expectedPublisher": "Saga Talks",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkON1rcrQa_890PGQ4_b5yM7FhfmAzNmZWlw&s",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. Source is the byte-preserved image downloaded from that row’s displayed cover during the low-resolution audit; inspected visually against the current artwork (640x640). This registration explicitly updates legacy manifest stableKey eksplosionen-der-maske-aendrede-verden-848eded8cb after matching exact title and source metadata. For this catalogue item the larger 640x640 official KATASTROFE image from Passagerflyet was chosen; after LANCZOS comparison at 224x224, channel-average absolute pixel difference to the 225px catalogue cover is 4.2, and the title/logo/composition match.",
+      "legacyReview": {
+        "stableKey": "eksplosionen-der-maske-aendrede-verden-848eded8cb",
+        "appPodcastKey": "Eksplosionen der (måske) ændrede verden",
+        "title": "Eksplosionen der (måske) ændrede verden",
+        "publisher": "Saga Talks",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkON1rcrQa_890PGQ4_b5yM7FhfmAzNmZWlw&s"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/europa_rundt_med_hebo_kilde.webp",
+      "sourceSha256": "10c81699984ec100ad5203c37e138199530dad7f0e868dd2e18a66406e17733a",
+      "podcastId": "europa rundt med hebo",
+      "stableKey": "europa-rundt-med-hebo-5c8f1ce431",
+      "expectedTitle": "Europa rundt med Hebo",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjh6HZzWNn_zg0UXCy0WpILurOU3gZZ6QmNTWmFPLG55EMKn2MIXzkQF0&s=10",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. Source is the byte-preserved image downloaded from that row’s displayed cover during the low-resolution audit; inspected visually against the current artwork (225x225). This registration explicitly updates legacy manifest stableKey europa-rundt-med-hebo-5c8f1ce431 after matching exact title and source metadata.",
+      "legacyReview": {
+        "stableKey": "europa-rundt-med-hebo-5c8f1ce431",
+        "appPodcastKey": "europa rundt med hebo",
+        "title": "Europa rundt med Hebo",
+        "publisher": "Mediano",
+        "originalImageUrl": "data/covers/447-europa-rundt-med-hebo.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/souplesse_kilde.webp",
+      "sourceSha256": "10c81699984ec100ad5203c37e138199530dad7f0e868dd2e18a66406e17733a",
+      "podcastId": "souplesse",
+      "stableKey": "souplesse-e7ce486a2f",
+      "expectedTitle": "Souplesse",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu9Up368TqMmFNT0XGZyKtSl5DM9RqgB_pgmGse-GtKg&s",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. Source is the byte-preserved image downloaded from that row’s displayed cover during the low-resolution audit; inspected visually against the current artwork (225x225). This registration explicitly updates legacy manifest stableKey souplesse-e7ce486a2f after matching exact title and source metadata.",
+      "legacyReview": {
+        "stableKey": "souplesse-e7ce486a2f",
+        "appPodcastKey": "souplesse",
+        "title": "Souplesse",
+        "publisher": "Mediano",
+        "originalImageUrl": "data/covers/452-souplesse.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/fodbold_var_bedre_i_90_erne_kilde.webp",
+      "sourceSha256": "10c81699984ec100ad5203c37e138199530dad7f0e868dd2e18a66406e17733a",
+      "podcastId": "fodbold var bedre i 90 erne",
+      "stableKey": "fodbold-var-bedre-i-90-erne-3470a2d794",
+      "expectedTitle": "Fodbold var bedre i 90'erne",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjh6HZzWNn_zg0UXCy0WpILurOU3gZZ6QmNTWmFPLG55EMKn2MIXzkQF0&s=10",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. Source is the byte-preserved image downloaded from that row’s displayed cover during the low-resolution audit; inspected visually against the current artwork (225x225). This registration explicitly updates legacy manifest stableKey fodbold-var-bedre-i-90-erne-3470a2d794 after matching exact title and source metadata.",
+      "legacyReview": {
+        "stableKey": "fodbold-var-bedre-i-90-erne-3470a2d794",
+        "appPodcastKey": "fodbold var bedre i 90 erne",
+        "title": "Fodbold var bedre i 90'erne",
+        "publisher": "Mediano",
+        "originalImageUrl": "data/covers/461-fodbold-var-bedre-i-90-erne.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/reality_tjek_kilde.webp",
+      "sourceSha256": "348814470789d16d60694ce32b0f59d7dafa3f19f0a75fac0475862011ed2596",
+      "podcastId": "reality tjek",
+      "stableKey": "reality-tjek-9e2c0099bf",
+      "expectedTitle": "Reality tjek",
+      "expectedPublisher": "Acast",
+      "expectedImageUrl": "data/covers/390-reality-tjek.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. Source is the byte-preserved image downloaded from that row’s displayed cover during the low-resolution audit; inspected visually against the current artwork (225x225). This registration explicitly updates legacy manifest stableKey reality-tjek-9e2c0099bf after matching exact title and source metadata.",
+      "legacyReview": {
+        "stableKey": "reality-tjek-9e2c0099bf",
+        "appPodcastKey": "reality tjek",
+        "title": "Reality tjek",
+        "publisher": "Acast",
+        "originalImageUrl": "data/covers/369-reality-tjek.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/peter_og_profeterne_kilde.webp",
+      "sourceSha256": "ddfd2f58006720ba8fa1ba69b8e0dfc6343b4188b6d572e7f45fe6701d2eca01",
+      "podcastId": "peter og profeterne",
+      "stableKey": "peter-og-profeterne-44e1324e38",
+      "expectedTitle": "Peter og Profeterne",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "data/covers/490-peter-og-profeterne.jpg",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. Source is the byte-preserved image downloaded from that row’s displayed cover during the low-resolution audit; inspected visually against the current artwork (225x225). This registration explicitly updates legacy manifest stableKey peter-og-profeterne-44e1324e38 after matching exact title and source metadata.",
+      "legacyReview": {
+        "stableKey": "peter-og-profeterne-44e1324e38",
+        "appPodcastKey": "peter og profeterne",
+        "title": "Peter og Profeterne",
+        "publisher": "DR",
+        "originalImageUrl": "data/covers/472-peter-og-profeterne.jpg"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/troels_bech_i_en_samtale_kilde.jpg",
+      "sourceSha256": "d6953eb98d8fe8fa5a791eb83a3386e0571ee64de1ebf9906aaba53dc7c90cfb",
+      "podcastId": "troels bech i en samtale",
+      "stableKey": "troels-bech-i-en-samtale-cf8ae363b2",
+      "expectedTitle": "Troels Bech i en samtale",
+      "expectedPublisher": "Mediano",
+      "expectedImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrbnfQ2SxjaARht9wOXEac_J60HeGFhBUbug&s",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue row matched by Podcast-ID, title, publisher and Billedlink. The source bytes are the existing manifest's original image for this visible canonical Mediano series (225x225 JPEG, checksum verified) and its artwork was inspected against the live cover. This explicitly updates the reviewed legacy entry while preserving its stableKey troels-bech-i-en-samtale-cf8ae363b2.",
+      "legacyReview": {
+        "stableKey": "troels-bech-i-en-samtale-cf8ae363b2",
+        "appPodcastKey": "troels bech i en samtale",
+        "title": "Troels Bech i en samtale",
+        "publisher": "Mediano",
+        "originalImageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrbnfQ2SxjaARht9wOXEac_J60HeGFhBUbug&s"
+      }
     }
   ]
 }
