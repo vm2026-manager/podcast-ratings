@@ -615,42 +615,6 @@
       }
     },
     {
-      "sourcePath": "assets/podcast-covers/manual-inbox/next20_bedraget_491d8841a4_source.jpg",
-      "sourceSha256": "f627b0143f17db0e23d192487b38e1939a549ba0db61c593eca8f35b672d055b",
-      "podcastId": "bedraget",
-      "stableKey": "bedraget-491d8841a4",
-      "expectedTitle": "Bedraget",
-      "expectedPublisher": "Mayday Press",
-      "expectedImageUrl": "https://i.scdn.co/image/ab6765630000ba8a7e18e9153df1b4bcde7849f5",
-      "verdict": "VERIFIED",
-      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. The current signed Podimo Billedlink returned HTTP 404. The exact-title, exact-publisher legacy original was preserved; no higher-resolution official artwork was available during source review. Source file is 640x640 pixels. No crop, generated details, overlays or text added.",
-      "legacyReview": {
-        "stableKey": "bedraget-491d8841a4",
-        "appPodcastKey": "bedraget",
-        "title": "Bedraget",
-        "publisher": "Mayday Press",
-        "originalImageUrl": "https://i.scdn.co/image/ab6765630000ba8a7e18e9153df1b4bcde7849f5"
-      }
-    },
-    {
-      "sourcePath": "assets/podcast-covers/manual-inbox/next20_hvem_er_phlake_625363786d_source.jpg",
-      "sourceSha256": "6d08f04397c293216804e9aa06388f10c8c25359332fdd6f949c7ae50d1fe765",
-      "podcastId": "hvem er phlake",
-      "stableKey": "hvem-er-phlake-625363786d",
-      "expectedTitle": "Hvem er Phlake?",
-      "expectedPublisher": "DR",
-      "expectedImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:67ecccfb1c128984740a04c6?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29",
-      "verdict": "VERIFIED",
-      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official DR image resource as the catalogue Billedlink, delivered with a 1400x1400 Resize parameter; visually matches the 720px source (mean per-channel absolute pixel difference 1.917). Source file is 1400x1400 pixels. No crop, generated details, overlays or text added.",
-      "legacyReview": {
-        "stableKey": "hvem-er-phlake-625363786d",
-        "appPodcastKey": "hvem er phlake",
-        "title": "Hvem er Phlake?",
-        "publisher": "DR",
-        "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:67ecccfb1c128984740a04c6?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29"
-      }
-    },
-    {
       "sourcePath": "assets/podcast-covers/manual-inbox/next20_mors_afskedsbrev_7cca9a3b77_source.jpg",
       "sourceSha256": "c36601350bdc81b8b74e147f7254d7c43e06c4f5bd7004be155f43de4e8d72ac",
       "podcastId": "mors afskedsbrev",
@@ -666,24 +630,6 @@
         "title": "Mors afskedsbrev",
         "publisher": "DR",
         "originalImageUrl": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6926eaf9f813fbba9054e08f?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29"
-      }
-    },
-    {
-      "sourcePath": "assets/podcast-covers/manual-inbox/next20_hammer_og_bruchmann_d8c8e42cf0_source.jpg",
-      "sourceSha256": "fa174b8098312a41c62a1db197e2c049f296c137db6b34503e2b7ad24a6e59ac",
-      "podcastId": "hammer og bruchmann",
-      "stableKey": "hammer-og-bruchmann-d8c8e42cf0",
-      "expectedTitle": "Hammer & Brüchmann",
-      "expectedPublisher": "Mediano",
-      "expectedImageUrl": "https://images.squarespace-cdn.com/content/v1/573c1b7d01dbae9b52cd0936/1676058582397-PIOU7SJK0F908M1NZJUG/Hammer+%26+Br%C3%BCchmann+2.jpg?format=750w",
-      "verdict": "VERIFIED",
-      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink validated; source artwork visually checked. Same official Mediano Squarespace image resource as the catalogue Billedlink, with format=1500w instead of 750w; visually matches the source (mean per-channel absolute pixel difference 1.868). Source file is 1500x1500 pixels. No crop, generated details, overlays or text added.",
-      "legacyReview": {
-        "stableKey": "hammer-og-bruchmann-d8c8e42cf0",
-        "appPodcastKey": "hammer og bruchmann",
-        "title": "Hammer & Brüchmann",
-        "publisher": "Mediano",
-        "originalImageUrl": "https://images.squarespace-cdn.com/content/v1/573c1b7d01dbae9b52cd0936/1676058582397-PIOU7SJK0F908M1NZJUG/Hammer+%26+Br%C3%BCchmann+2.jpg?format=750w"
       }
     },
     {
@@ -754,6 +700,60 @@
         "stableKey": "den-store-illusion-jho-low-f89bcc1bcf",
         "appPodcastKey": "den store illusion jho low",
         "title": "Den store illusion: Jho Low",
+        "publisher": "Radio IIII",
+        "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_112_for_knuste_hjerter_source.webp",
+      "sourceSha256": "74c759db3e94c20a3db16dcc297984faedcb6fcec983f161a04f6f01ae6e2816",
+      "podcastId": "112 for knuste hjerter",
+      "stableKey": "112-for-knuste-hjerter-5ce74f9201",
+      "expectedTitle": "112 for knuste hjerter",
+      "expectedPublisher": "Podimo",
+      "expectedImageUrl": "https://img.podimo.com/images/6c40e818-0b02-45d4-808e-c3828c077ca0?w=400&h=400&s=lP0KX6QVBoAJNUotaIV3dhkvP6E=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink checked. Podimo signed Billedlink returns 404; the exact legacy local source remains available and visually matches the current cover. No higher-resolution official artwork was available.",
+      "legacyReview": {
+        "stableKey": "112-for-knuste-hjerter-5ce74f9201",
+        "appPodcastKey": "112 for knuste hjerter",
+        "title": "112 for knuste hjerter",
+        "publisher": "24/syv",
+        "originalImageUrl": "https://img.podimo.com/images/6c40e818-0b02-45d4-808e-c3828c077ca0?w=400&h=400&s=lP0KX6QVBoAJNUotaIV3dhkvP6E="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_om_sondagen_graeder_vi_source.webp",
+      "sourceSha256": "c82343554297893593bd4fa4ae8f2807c6ac910d8d744018f630acfd68129236",
+      "podcastId": "om søndagen græder vi",
+      "stableKey": "om-soendagen-graeder-vi-de82aa8c2f",
+      "expectedTitle": "Om Søndagen Græder Vi",
+      "expectedPublisher": null,
+      "expectedImageUrl": "https://img.podimo.com/images/14c1f558-f6c9-4af9-b266-7cb0a3ecbd50?w=400&h=400&s=4-D38-hrvj4DY_4qGo6WNUymklU=",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title and Billedlink checked. Podimo signed Billedlink returns 404; the exact legacy local source remains available and visually matches the current cover. No higher-resolution official artwork was available.",
+      "legacyReview": {
+        "stableKey": "om-soendagen-graeder-vi-de82aa8c2f",
+        "appPodcastKey": "om søndagen græder vi",
+        "title": "Om Søndagen Græder Vi",
+        "publisher": "",
+        "originalImageUrl": "https://img.podimo.com/images/14c1f558-f6c9-4af9-b266-7cb0a3ecbd50?w=400&h=400&s=4-D38-hrvj4DY_4qGo6WNUymklU="
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/next20_efter_epstein_filerne_source.jpg",
+      "sourceSha256": "fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d",
+      "podcastId": "efter epstein filerne",
+      "stableKey": "efter-epstein-filerne-5fb09ddddb",
+      "expectedTitle": "Efter Epstein-filerne",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop",
+      "verdict": "VERIFIED",
+      "evidence": "Exact current catalogue Podcast-ID, title, publisher and Billedlink checked. Uses the current official RADIO IIII Krimiland image resource at 2000x2000, visually identical to the existing generic artwork; no episode-specific artwork was found.",
+      "legacyReview": {
+        "stableKey": "efter-epstein-filerne-5fb09ddddb",
+        "appPodcastKey": "efter epstein filerne",
+        "title": "Efter Epstein-filerne",
         "publisher": "Radio IIII",
         "originalImageUrl": "https://radio4data.imgix.net/2024/08/krimiland_podcastikon.png?width=1000&height=1000&fit=crop"
       }

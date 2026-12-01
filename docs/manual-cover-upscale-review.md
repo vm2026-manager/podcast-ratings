@@ -49,7 +49,7 @@ Intake producerer ensartede 1400×1400 sRGB PNG-filer med LANCZOS og uden beskæ
 
 ## Næste tyve laveste coverkvaliteter — 2026-12-01
 
-Efter de foregående 17 coveropdateringer blev de næste synlige podcast valgt ved at sortere den oprindelige manifestkvalitet stigende (D før C før B), derefter originalens pixelareal og alfabetisk titel ved lighed. Det gav 12 D-covers (11 på 400×400 og ét på 447×447), fire C-covers (640–750 px) og fire B-covers på 1000×1000 px. Udvalget bruger katalogets faktiske visningsliste; allerede manuelle covers og skjulte historiske aliaser er udeladt.
+Efter de foregående 17 coveropdateringer blev de næste synlige podcast valgt ved at sortere den oprindelige manifestkvalitet stigende (D før C før B), derefter originalens pixelareal og alfabetisk titel ved lighed. Ved publiceringskontrollen viste GitHub, at Bedraget, Hvem er Phlake? og Hammer & Brüchmann var nødvendige verificerede originaler for Instagram-planens 15 kandidater. Deres eksisterende covers blev derfor bevaret. Tre næste kandidater — 112 for knuste hjerter, Om Søndagen Græder Vi og Efter Epstein-filerne — erstattede dem, så batchen fortsat indeholder 20 nye covers. Det endelige batch består af 14 D-covers (13 på 400×400 og ét på 447×447), ét C-cover på 720×720 og fem B-covers på 1000×1000 px eller derover. Udvalget bruger katalogets faktiske visningsliste; allerede manuelle covers og skjulte historiske aliaser er udeladt.
 
 | Podcast-ID | Titel | Klasse | Brugt kilde | Format | SHA-256 |
 |---|---|---:|---:|---|---|
@@ -65,18 +65,18 @@ Efter de foregående 17 coveropdateringer blev de næste synlige podcast valgt v
 | `wichmaskinen` | Wichmaskinen | D | 400×400 | WEBP | `303d4260b2ad3fb9663eaf70cffff88cdc655dd4d419426476a5d583e125e178` |
 | `ypg` | YPG | D | 400×400 | WEBP | `b40c40f5f73ece7d413e68d4c1628337b981120c72471dc36b1e7e565d63f71f` |
 | `krigen pa isen` | Krigen på isen | D | 800×800 | WEBP | `9563cb370b6cef0f8740e3594c3715afca64775bac98238a1f9db683fcfe1bcb` |
-| `bedraget` | Bedraget | C | 640×640 | JPEG | `f627b0143f17db0e23d192487b38e1939a549ba0db61c593eca8f35b672d055b` |
-| `hvem er phlake` | Hvem er Phlake? | C | 1400×1400 | JPEG | `6d08f04397c293216804e9aa06388f10c8c25359332fdd6f949c7ae50d1fe765` |
 | `mors afskedsbrev` | Mors afskedsbrev | C | 1400×1400 | JPEG | `c36601350bdc81b8b74e147f7254d7c43e06c4f5bd7004be155f43de4e8d72ac` |
-| `hammer og bruchmann` | Hammer & Brüchmann | C | 1500×1500 | JPEG | `fa174b8098312a41c62a1db197e2c049f296c137db6b34503e2b7ad24a6e59ac` |
+| `112 for knuste hjerter` | 112 for knuste hjerter | D | 400×400 | WEBP | `74c759db3e94c20a3db16dcc297984faedcb6fcec983f161a04f6f01ae6e2816` |
+| `om søndagen græder vi` | Om Søndagen Græder Vi | D | 400×400 | WEBP | `c82343554297893593bd4fa4ae8f2807c6ac910d8d744018f630acfd68129236` |
 | `albert speer hitlers kæledægge undgik galgen` | Albert Speer – Hitlers kæledægge undgik galgen | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
 | `den store illusion billy mcfarland og fyre festival` | Den store illusion: Billy McFarland og Fyre Festival | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
 | `den store illusion gregor macgregor` | Den store illusion: Gregor MacGregor | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
 | `den store illusion jho low` | Den store illusion: Jho Low | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
+| `efter epstein filerne` | Efter Epstein-filerne | B | 2000×2000 | JPEG | `fc15942e8a8bf5226b18b051c01f655984666cf93be4b6a88cf35a325ceaab2d` |
 
-For Panser og På flugt fra min stalker blev identiske 1200×1200 billeder fra de eksakte Apple Podcasts/Podimo lister brugt. Krigen på isen bruger sit aktuelle Apple Podcasts Billedlink ved 800×800. Hvem er Phlake? og Mors afskedsbrev bruger samme DR-billedressource i 1400×1400-levering; Hammer & Brøchmann bruger samme Mediano Squarespace-billede i 1500×1500. Fire RADIO IIII/Radio4 entries deler den samme Krimiland-ikonsti, hentet ved 2000×2000 i stedet for 1000×1000. Alle varianter blev visuelt sammenlignet med katalog-/legacybilledet.
+For Panser og På flugt fra min stalker blev identiske 1200×1200 billeder fra de eksakte Apple Podcasts/Podimo lister brugt. Krigen på isen bruger sit aktuelle Apple Podcasts Billedlink ved 800×800. Mors afskedsbrev bruger samme DR-billedressource i 1400×1400-levering. Fem RADIO IIII/Radio4 entries deler den samme Krimiland-ikonsti, hentet ved 2000×2000 i stedet for 1000×1000. Alle varianter blev visuelt sammenlignet med katalog-/legacybilledet.
 
-De ni øvrige Podimo-covers havde signerede billedlinks, som returnerede 404. Deres eksisterende identitetskontrollerede 400×400 WEBP-originaler blev brugt. Apple-søgeresultater for Wichmaskinen og Uopklaret viste andre motiver og blev afvist; de indgår ikke som kilder. Bedraget beholdt sin eksakte 640×640 Spotify-kilde, fordi ingen større variant blev fundet.
+Flere Podimo-covers havde signerede billedlinks, som returnerede 404. Deres eksisterende identitetskontrollerede WEBP-originaler blev brugt. Apple-søgeresultater for Wichmaskinen og Uopklaret viste andre motiver og blev afvist; de indgår ikke som kilder. Bedraget, Hvem er Phlake? og Hammer & Brüchmann beholdt deres eksisterende verificerede lokale covers.
 
 Alle kilder køres gennem den checksum-bundne intake til 1400×1400 sRGB PNG, uden beskæring, ny tekst, grafik eller genereret detalje. Kilder i 400–1000 px bliver større filer, men opskalering genskaber ikke tabte detaljer. Katalog-ID, titel, udgiver, Billedlink og legacy identity er kontrolleret eksakt for samtlige tyve.
 

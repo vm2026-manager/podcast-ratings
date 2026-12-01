@@ -65,8 +65,8 @@ const upscaleIds = [
   'lundin pa livstid',
   'panser', 'pa flugt fra min stalker', 'romantik pa hotellet', 'saftigt',
   'single igen sæson 3', 'swipe match date', 'transferguru', 'uopklaret',
-  'voxen', 'wichmaskinen', 'ypg', 'krigen pa isen', 'bedraget',
-  'hvem er phlake', 'mors afskedsbrev', 'hammer og bruchmann',
+  'voxen', 'wichmaskinen', 'ypg', 'krigen pa isen', 'mors afskedsbrev',
+  '112 for knuste hjerter', 'om søndagen græder vi', 'efter epstein filerne',
   'albert speer hitlers kæledægge undgik galgen',
   'den store illusion billy mcfarland og fyre festival',
   'den store illusion gregor macgregor', 'den store illusion jho low'
