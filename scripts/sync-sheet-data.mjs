@@ -171,6 +171,7 @@ const __dirname = path.dirname(__filename);
 const repoRoot = path.resolve(__dirname, "..");
 const FRIHEDSBREVET_PODCASTS_PATH = path.join(repoRoot, "scripts", "frihedsbrevet-newsletter-podcasts.json");
 const FRIHEDSBREVET_EPISODES_PATH = path.join(repoRoot, "data", "frihedsbrevet-episodes");
+const FRIHEDSBREVET_COVERS_PATH = path.join(repoRoot, "data", "frihedsbrevet-covers.json");
 const FRIHEDSBREVET_NEWSLETTER_SLUGS = Object.freeze({
   "fri politik": "fri-politik", "fri finans": "fri-finans", "fri kultur": "fri-kultur",
   "fri tænkning": "fri-taenkning", "fri stat": "fri-stat", "fri bandit": "fri-bandit", "fri forsvar": "fri-forsvar"
@@ -728,8 +729,23 @@ function filterPodcastRows(rows) {
 }
 
 async function applyLatestFrihedsbrevetCovers(rows) {
+  let latestCovers = {};
+  try {
+    const coverArchive = JSON.parse(await readFile(FRIHEDSBREVET_COVERS_PATH, "utf8"));
+    if (coverArchive?.schemaVersion === 1 && coverArchive?.sourceArchive === "https://frihedsbrevet.dk/artikler/" &&
+        coverArchive.covers && typeof coverArchive.covers === "object" && !Array.isArray(coverArchive.covers)) {
+      latestCovers = coverArchive.covers;
+    }
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
   return Promise.all(rows.map(async (row) => {
-    const slug = FRIHEDSBREVET_NEWSLETTER_SLUGS[normalizeText(row["Podcast-ID"])];
+    const podcastId = normalizeText(row["Podcast-ID"]);
+    const cover = latestCovers[podcastId];
+    if (cover?.imageUrl && cover?.publishedDate && cover?.articleUrl) {
+      return { ...row, Billedlink: cover.imageUrl };
+    }
+    const slug = FRIHEDSBREVET_NEWSLETTER_SLUGS[podcastId];
     if (!slug) return row;
     try {
       const sidecar = JSON.parse(await readFile(path.join(FRIHEDSBREVET_EPISODES_PATH, `${slug}.json`), "utf8"));

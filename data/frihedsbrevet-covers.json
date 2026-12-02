@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "sourceArchive": "https://frihedsbrevet.dk/artikler/",
+  "covers": {
+    "fri bandit": {
+      "podcastId": "fri bandit",
+      "title": "Tidligere minkavler har udsigt til kæmpe nedluknings-erstatning: Nu er han dømt for hvidvask gennem handel med minkskind",
+      "publishedDate": "2026-09-24",
+      "articleUrl": "https://frihedsbrevet.dk/tidligere-minkavler-har-udsigt-til-kmpe-nedluknings-erstatning-nu-er-han-dmt-for-hvidvask-gennem-handel-med-minkskind/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/09/20201211-175510-L-6365x4243ma-1536x1536.webp"
+    },
+    "fri finans": {
+      "podcastId": "fri finans",
+      "title": "Den danske forbindelse: Mystisk guldhandler og eks-rocker viklet ind i historiens største kryptovaluta-svindelnummer",
+      "publishedDate": "2026-11-30",
+      "articleUrl": "https://frihedsbrevet.dk/den-danske-forbindelse-mystisk-guldhandler-og-eks-rocker-viklet-ind-i-historiens-strste-kryptovaluta-svindelnummer/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/11/pengevask-Recovered-1-1536x1494.webp"
+    },
+    "fri forsvar": {
+      "podcastId": "fri forsvar",
+      "title": "Frihedsbrevet erfarer: Politiet og FE afskrev mystisk kassevogn i dronesagen med det samme",
+      "publishedDate": "2026-11-10",
+      "articleUrl": "https://frihedsbrevet.dk/frihedsbrevet-erfarer-politiet-og-fe-afskrev-mystisk-kassevogn-i-dronesagen-med-det-samme-2/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/11/20261001-200323-L-8640x5760ma-1536x1536.webp"
+    },
+    "fri kultur": {
+      "podcastId": "fri kultur",
+      "title": "Dokumenter fra Rigsarkivet kaster nyt lys over Kirsten Schwalbes fortid i nazistpartiet: Havde lokal lederrolle og var et “trofast medlem”",
+      "publishedDate": "2026-11-16",
+      "articleUrl": "https://frihedsbrevet.dk/dokumenter-fra-rigsarkivet-kaster-nyt-lys-over-kirsten-schwalbes-fortid-i-nazistpartiet-havde-lokal-lederrolle-og-var-et-trofast-medlem-3/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/11/20250310-071349-L-7179x4786ma-1536x1536.webp"
+    },
+    "fri politik": {
+      "podcastId": "fri politik",
+      "title": "Det er grooming, sagde Rubin. Det er gensidig kærlighed, sagde Fonseca",
+      "publishedDate": "2026-12-02",
+      "articleUrl": "https://frihedsbrevet.dk/det-er-grooming-sagde-rubin-det-er-gensidig-krlighed-sagde-fonseca/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/12/20261201-120458-L-6112x4075ma-1536x1536.webp"
+    },
+    "fri stat": {
+      "podcastId": "fri stat",
+      "title": "Kommunal sagsbehandler samarbejdede med bostedsdronning: “Lugter langt væk af returkommission”",
+      "publishedDate": "2026-12-01",
+      "articleUrl": "https://frihedsbrevet.dk/kommunal-sagsbehandler-samarbejdede-med-bostedsdronning-lugter-langt-vk-af-returkommission/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/11/MB2048-1536x1523.webp"
+    },
+    "fri tænkning": {
+      "podcastId": "fri tænkning",
+      "title": "Amerikansk ekspert: Vi er på røven, og det vil tage en generation eller to at rette op på det",
+      "publishedDate": "2026-11-28",
+      "articleUrl": "https://frihedsbrevet.dk/amerikansk-ekspert-vi-er-p-rven-og-det-vil-tage-en-generation-eller-to-at-rette-op-p-det/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/11/20261119-095848-6-6530x4354ma-1-1536x1536.webp"
+    }
+  }
+}
