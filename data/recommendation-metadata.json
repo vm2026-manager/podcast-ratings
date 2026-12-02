@@ -2,7 +2,7 @@
   "version": 1,
   "source": {
     "path": "data/podcasts.json",
-    "generatedAt": "2026-12-01T20:43:42.715Z",
+    "generatedAt": "2026-12-02T04:58:20.927Z",
     "count": 1545,
     "topicAliases": "config/recommendation-topic-aliases.json",
     "topicAliasVersion": 1,
