@@ -14856,12 +14856,35 @@ function renderPodcastEpisodeOverviewRows(podcast) {
     return `<tr><td colspan="4" class="podcast-detail-sheet__episode-table-state">Der er endnu ingen episoder at vise.</td></tr>`;
   }
 
+  const frihedsbrevetArticleSources = {
+    "fri politik": { source: "frihedsbrevet_fri-politik_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-politik/" },
+    "fri finans": { source: "frihedsbrevet_fri-finans_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-finans/" },
+    "fri kultur": { source: "frihedsbrevet_fri-kultur_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-kultur/" },
+    "fri tænkning": { source: "frihedsbrevet_fri-taenkning_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-taenkning/" },
+    "fri stat": { source: "frihedsbrevet_fri-stat_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-stat/" },
+    "fri bandit": { source: "frihedsbrevet_fri-bandit_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-bandit/" },
+    "fri forsvar": { source: "frihedsbrevet_fri-forsvar_article", overview: "https://frihedsbrevet.dk/nyhedsbrev/fri-forsvar/" }
+  };
+  const frihedsbrevetSource = frihedsbrevetArticleSources[podcast?.podcastId];
+
   return allEpisodes
     .slice(0, episodeState.workspaceVisibleCount || EPISODE_WORKSPACE_PAGE_SIZE)
     .map((episode, index) => {
       const rateableFriMadsArticle = friMadsWorkspace && isFriMadsRateableArticleEpisode(podcast, episode);
       const metadataOnlyArticle = friMadsWorkspace && episode?.contentKind === "article" &&
         episode?.metadataOnly === true && episode?.rateable === false && episode?.playable === false;
+      const articleMetadata = episode?.metadata && typeof episode.metadata === "object" ? episode.metadata : {};
+      const articleUrl = String(episode?.episode_url || "").trim();
+      const frihedsbrevetArticleLink = Boolean(frihedsbrevetSource &&
+        episode?.podcast_key === podcast?.podcastId && episode?.source === frihedsbrevetSource.source &&
+        episode?.is_active === true && articleMetadata.format === "frihedsbrevet_article" &&
+        articleMetadata.podcast_id === podcast?.podcastId && articleMetadata.source_overview === frihedsbrevetSource.overview &&
+        articleMetadata.release_id === `${podcast?.podcastId}:${articleUrl}` && articleMetadata.canonical_url === articleUrl &&
+        articleMetadata.content_kind === "article" && articleMetadata.access_type === "paid" &&
+        articleMetadata.metadata_only === true && articleMetadata.playable === false && articleMetadata.rateable === true &&
+        episode?.external_guid === articleUrl && episode?.external_episode_id === null &&
+        episode?.audio_url === null && episode?.duration_seconds === null &&
+        /^https:\/\/frihedsbrevet\.dk\/[^?#]+\/$/iu.test(articleUrl));
       const unavailableFriMadsEpisode = friMadsWorkspace && !metadataOnlyArticle && !rateableFriMadsArticle;
       const episodeId = metadataOnlyArticle || unavailableFriMadsEpisode ? "" : getEpisodeKey(episode);
       const episodeNumber = Number(episode.releaseNumber || episode.metadata?.release_number || episode.episode_number || getAppleSeasonEpisodeNumber(episode)?.episode || index + 1);
@@ -14899,7 +14922,7 @@ function renderPodcastEpisodeOverviewRows(podcast) {
           }
           <td data-label="Episode" data-published-date="${escapeHtml(publicationDate)}"${isManualEpisodeList ? ` data-mobile-episode-label="Afsnit ${escapeHtml(String(episodeNumber))}"` : ""}>
             <strong class="episode-title${titleLengthClass}">${escapeHtml(title)}</strong>
-            ${metadataOnlyArticle || rateableFriMadsArticle ? `<a class="podcast-detail-sheet__episode-source" href="${escapeHtml(episode.canonicalUrl || episode.episode_url)}" target="_blank" rel="noopener noreferrer">Lyt hos Frihedsbrevet</a>` : ""}
+            ${metadataOnlyArticle || rateableFriMadsArticle || frihedsbrevetArticleLink ? `<a class="podcast-detail-sheet__episode-source" href="${escapeHtml(episode.canonicalUrl || episode.episode_url)}" target="_blank" rel="noopener noreferrer">${frihedsbrevetArticleLink ? "Læs hos Frihedsbrevet" : "Lyt hos Frihedsbrevet"}</a>` : ""}
             ${getOfficialMedianoEpisodeSourceUrl(episode.episode_url) ? `<a class="podcast-detail-sheet__episode-source" href="${escapeHtml(getOfficialMedianoEpisodeSourceUrl(episode.episode_url))}" target="_blank" rel="noopener noreferrer">Officiel kilde</a>` : ""}
             ${editorialScore === null ? "" : `<span class="podcast-detail-sheet__episode-editorial-score">Podcastlistens vurdering: <strong>${escapeHtml(formatCompactRating(editorialScore))}/10</strong></span>`}
           </td>
