@@ -3097,6 +3097,25 @@
         "publisher": "Radio IIII",
         "originalImageUrl": "https://radio4data.imgix.net/2026/01/Modi-player.png?fit=crop&height=300&width=300"
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/bitcoin_bedraget_owner.png",
+      "sourceSha256": "d37c7c97c11462597f956cb0f461439846601c2441a326ffaab5b5d3a20c0e52",
+      "podcastId": "bitcoin bedraget",
+      "stableKey": "bitcoin-bedraget-9b99520baf",
+      "expectedTitle": "Bitcoin-bedraget",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner supplied this exact artwork and directed its replacement for the canonical Podcast-ID bitcoin bedraget across podcastlisten.dk. The artwork is classified as owner-approved editorial, not as official DR artwork.",
+      "legacyReview": {
+        "stableKey": "bitcoin-bedraget-9b99520baf",
+        "appPodcastKey": "Bitcoin-bedraget",
+        "title": "Bitcoin-bedraget",
+        "publisher": "DR",
+        "originalImageUrl": "assets/podcast-covers/manual-originals/bitcoin-bedraget-9b99520baf.png"
+      }
     }
   ]
 }
