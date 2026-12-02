@@ -235,3 +235,10 @@ Manuelt tilfældigt stikprøvetjek efter opskalering: **Drengen på knallerten**
 | `mediano bossword` | Mediano Bossword | 300×300 | `275325d058558a3b690b2db24d7250a925e7b283e1f6d534165dbe5718fdac89` |
 | `mette frederiksen anne pilegaard` | Mette Frederiksen | 300×300 | `7d5635fb28d921cfddd43589f3a2fa1b8f97900d584a2bae9691ee9a00ac9ea3` |
 | `modi` | Modi | 300×300 | `eb0b15dc7879236a6a1f9715f62a3932c894329c14a86139133e3b87186bda96` |
+
+
+## Bitcoin-bedraget owner-supplied cover replacement — 2026-12-02
+
+The owner supplied Bitcoin presset mod ryggen.png for the exact canonical Podcast-ID bitcoin bedraget (title Bitcoin-bedraget, publisher DR, catalogue ID catalogue-v1-5276537b). Source asset assets/podcast-covers/manual-inbox/bitcoin_bedraget_owner.png is a 1254×1254 RGB PNG; SHA-256 d37c7c97c11462597f956cb0f461439846601c2441a326ffaab5b5d3a20c0e52. This is owner-approved editorial artwork, not a claim that the image was supplied by DR.
+
+The previous manifest cover hashes were verified against all five referenced files before replacement. The historical stable key bitcoin-bedraget-9b99520baf and its title/publisher identity are preserved with an exact legacyReview; the updated entry now also carries the canonical Podcast-ID. The normal manual-cover intake embeds sRGB and creates a full-image 1400×1400 PNG without cropping or adding detail. Generated output SHA-256: 9197378c4b208cca6c3deaea31c9c41f668c4ed45a3a957a8f883d12a105091a. The app resolves this entry by canonical Podcast-ID before its legacy-key fallback, so the shared manifest source updates the podcast cover across site views. No catalogue row, rating, episode or source URL was changed.
