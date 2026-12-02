@@ -7,7 +7,10 @@ import { FRIHEDSBREVET_NEWSLETTERS } from "../supabase/functions/import-podcast-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
 const outputDirectory = path.join(repoRoot, "data", "frihedsbrevet-episodes");
+const coversPath = path.join(repoRoot, "data", "frihedsbrevet-covers.json");
 const MAX_BACKFILL_PAGES_PER_RUN = 8;
+const MAX_COVER_SCAN_PAGES = 20;
+const ARTICLE_ARCHIVE_URL = "https://frihedsbrevet.dk/artikler/";
 const USER_AGENT = "Podcastlisten episode indexer/1.0 (+https://podcastlisten.dk/)";
 
 function normalizedLabel(value) {
@@ -80,6 +83,55 @@ async function parsePage(html, newsletter) {
   return { cardCount: cards.length, items };
 }
 
+function parseArticleArchivePage(html) {
+  const cards = [...html.matchAll(/<a\b[^>]*class=["'][^"']*post-card[^"']*["'][^>]*>[\s\S]*?<\/a>/giu)].map((match) => match[0]);
+  const items = [];
+  for (const card of cards) {
+    const category = card.match(/<p\b[^>]*class=["'][^"']*(?:post-card-category--title|post-card__category__title|category__title)[^"']*["'][^>]*>([\s\S]*?)<\/p>/iu)?.[1];
+    if (!category) continue;
+    const newsletter = FRIHEDSBREVET_NEWSLETTERS.find((entry) => normalizedLabel(entry.displayName) === normalizedLabel(category));
+    if (!newsletter) continue;
+
+    const href = htmlAttribute(card.match(/<a\b[^>]*>/iu)?.[0] || "", "href");
+    const title = card.match(/<h[23]\b[^>]*class=["'][^"']*(?:post-card-headline|post-card__title|c-post-card__title)[^"']*["'][^>]*>([\s\S]*?)<\/h[23]>/iu)?.[1];
+    const dateText = [...card.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/giu)]
+      .map((match) => decodeHtml(match[1]))
+      .find((value) => /\b\d{1,2}\.\s+[\p{L}]+\s+\d{4}\b/iu.test(value));
+    const imageTag = card.match(/<img\b[^>]*class=["'][^"']*(?:c-post-teaser__image|post-card__image)[^"']*["'][^>]*>/iu)?.[0]
+      || card.match(/<img\b[^>]*>/iu)?.[0] || "";
+    const imageCandidates = htmlAttribute(imageTag, "srcset")
+      .split(/,\s*/u)
+      .map((candidate) => {
+        const match = candidate.trim().match(/^(.+?)\s+(\d+)w$/u);
+        return match ? { url: match[1].trim(), width: Number(match[2]) } : null;
+      })
+      .filter(Boolean)
+      .sort((left, right) => right.width - left.width);
+    const displayImage = imageCandidates.find((candidate) => candidate.width <= 1600)
+      || imageCandidates[imageCandidates.length - 1];
+    const imageSource = displayImage?.url || htmlAttribute(imageTag, "src");
+    let url;
+    try { url = new URL(decodeHtml(href || ""), ARTICLE_ARCHIVE_URL); } catch { continue; }
+    const cleanTitle = decodeHtml(title || "");
+    const publishedAt = parseDate(dateText);
+    if (url.protocol !== "https:" || url.origin !== "https://frihedsbrevet.dk" || url.search || url.hash ||
+        !/^\/[a-z\d][^?#]*\/$/iu.test(url.pathname) || !cleanTitle || !publishedAt || !imageSource) {
+      continue;
+    }
+    const image = new URL(decodeHtml(imageSource), ARTICLE_ARCHIVE_URL);
+    if (image.protocol !== "https:" || image.origin !== "https://frihedsbrevet.dk" ||
+        image.search || image.hash || !image.pathname.startsWith("/app/uploads/")) continue;
+    items.push({
+      podcastId: newsletter.podcastKey,
+      title: cleanTitle,
+      publishedDate: publishedAt.slice(0, 10),
+      articleUrl: url.href,
+      imageUrl: image.href
+    });
+  }
+  return items;
+}
+
 async function fetchPage(url) {
   const response = await fetch(url, {
     headers: { "user-agent": USER_AGENT, "cache-control": "no-cache" },
@@ -150,6 +202,30 @@ async function updateNewsletter(newsletter) {
   console.log(`${newsletter.displayName}: ${items.length} articles; ${nextPage === null ? "archive complete" : `backfill continues at page ${nextPage}`}`);
 }
 
+async function updateLatestCovers() {
+  const latestByPodcast = new Map();
+  for (let page = 1; page <= MAX_COVER_SCAN_PAGES; page += 1) {
+    const pageUrl = page === 1 ? ARTICLE_ARCHIVE_URL : new URL(`page/${page}/`, ARTICLE_ARCHIVE_URL).href;
+    const items = parseArticleArchivePage(await fetchPage(pageUrl));
+    for (const item of items) {
+      const current = latestByPodcast.get(item.podcastId);
+      if (!current || item.publishedDate > current.publishedDate) latestByPodcast.set(item.podcastId, item);
+    }
+    if (latestByPodcast.size === FRIHEDSBREVET_NEWSLETTERS.length) break;
+  }
+
+  const missing = FRIHEDSBREVET_NEWSLETTERS.filter((newsletter) => !latestByPodcast.has(newsletter.podcastKey));
+  if (missing.length) {
+    throw new Error(`Could not find latest format articles for: ${missing.map((newsletter) => newsletter.displayName).join(", ")}`);
+  }
+  const covers = Object.fromEntries([...latestByPodcast.entries()].sort(([left], [right]) => left.localeCompare(right, "da")));
+  await writeFile(coversPath, `${JSON.stringify({ schemaVersion: 1, sourceArchive: ARTICLE_ARCHIVE_URL, covers }, null, 2)}\n`, "utf8");
+  for (const [podcastId, cover] of Object.entries(covers)) {
+    console.log(`${podcastId}: latest article cover ${cover.publishedDate} ${cover.imageUrl}`);
+  }
+}
+
 for (const newsletter of FRIHEDSBREVET_NEWSLETTERS) {
   await updateNewsletter(newsletter);
 }
+await updateLatestCovers();
