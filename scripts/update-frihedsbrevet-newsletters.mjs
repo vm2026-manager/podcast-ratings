@@ -155,12 +155,31 @@ async function readPrevious(newsletter) {
   }
 }
 
-async function updateNewsletter(newsletter) {
+async function updateNewsletter(newsletter, articleArchiveItems) {
   const previous = await readPrevious(newsletter);
-  const byUrl = new Map((previous?.items || []).map((item) => [item.canonicalUrl, item]));
+  // Older Fri Politik sidecars predate imageUrl being required. Normalize those
+  // archived rows so one legacy item cannot invalidate the entire feed.
+  const byUrl = new Map((previous?.items || []).map((item) => [item.canonicalUrl, {
+    ...item,
+    imageUrl: item.imageUrl ?? null
+  }]));
   const latest = await parsePage(await fetchPage(newsletter.overviewUrl), newsletter);
   if (!latest.items.length) throw new Error(`No ${newsletter.displayName} articles were found on its overview page`);
   for (const item of latest.items) byUrl.set(item.canonicalUrl, item);
+
+  // The format pages are incomplete archives. The main article archive is the
+  // authoritative, continuously updated source for recent articles in each
+  // Frihedsbrevet format, including Fri Stat and Fri Politik.
+  for (const item of articleArchiveItems) {
+    const previousItem = byUrl.get(item.articleUrl);
+    byUrl.set(item.articleUrl, {
+      releaseId: `${newsletter.podcastKey}:${item.articleUrl}`,
+      title: item.title,
+      publishedDate: item.publishedDate,
+      canonicalUrl: item.articleUrl,
+      imageUrl: item.imageUrl ?? previousItem?.imageUrl ?? null
+    });
+  }
 
   let nextPage = !previous
     ? 2
@@ -202,12 +221,14 @@ async function updateNewsletter(newsletter) {
   console.log(`${newsletter.displayName}: ${items.length} articles; ${nextPage === null ? "archive complete" : `backfill continues at page ${nextPage}`}`);
 }
 
-async function updateLatestCovers() {
+async function scanArticleArchive() {
   const latestByPodcast = new Map();
+  const itemsByPodcast = new Map(FRIHEDSBREVET_NEWSLETTERS.map((newsletter) => [newsletter.podcastKey, []]));
   for (let page = 1; page <= MAX_COVER_SCAN_PAGES; page += 1) {
     const pageUrl = page === 1 ? ARTICLE_ARCHIVE_URL : new URL(`page/${page}/`, ARTICLE_ARCHIVE_URL).href;
     const items = parseArticleArchivePage(await fetchPage(pageUrl));
     for (const item of items) {
+      itemsByPodcast.get(item.podcastId)?.push(item);
       const current = latestByPodcast.get(item.podcastId);
       if (!current || item.publishedDate > current.publishedDate) latestByPodcast.set(item.podcastId, item);
     }
@@ -218,6 +239,10 @@ async function updateLatestCovers() {
   if (missing.length) {
     throw new Error(`Could not find latest format articles for: ${missing.map((newsletter) => newsletter.displayName).join(", ")}`);
   }
+  return { latestByPodcast, itemsByPodcast };
+}
+
+async function writeLatestCovers(latestByPodcast) {
   const covers = Object.fromEntries([...latestByPodcast.entries()].sort(([left], [right]) => left.localeCompare(right, "da")));
   await writeFile(coversPath, `${JSON.stringify({ schemaVersion: 1, sourceArchive: ARTICLE_ARCHIVE_URL, covers }, null, 2)}\n`, "utf8");
   for (const [podcastId, cover] of Object.entries(covers)) {
@@ -225,7 +250,14 @@ async function updateLatestCovers() {
   }
 }
 
+const articleArchive = await scanArticleArchive();
 for (const newsletter of FRIHEDSBREVET_NEWSLETTERS) {
-  await updateNewsletter(newsletter);
+  const archiveItems = articleArchive.itemsByPodcast.get(newsletter.podcastKey) || [];
+  const latestArchiveItem = articleArchive.latestByPodcast.get(newsletter.podcastKey);
+  if (latestArchiveItem && !archiveItems.some((item) => item.articleUrl === latestArchiveItem.articleUrl)) {
+    archiveItems.push(latestArchiveItem);
+  }
+  console.log(`${newsletter.displayName}: found ${archiveItems.length} recent main-archive articles; latest ${latestArchiveItem?.publishedDate || "unknown"}`);
+  await updateNewsletter(newsletter, archiveItems);
 }
-await updateLatestCovers();
+await writeLatestCovers(articleArchive.latestByPodcast);
