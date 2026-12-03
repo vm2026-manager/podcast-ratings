@@ -10,7 +10,8 @@
     "16122692744",
     "16122692745",
     "16122692746",
-    "16122692747"
+    "16122692747",
+    "16122692748"
   ],
   "records": [
     {
@@ -48,14 +49,30 @@
       "host": "Per Lysholt",
       "source_host_credit": "Vært: Per Lysholt",
       "needs_editorial_review": true
+    },
+    {
+      "discovery_key": "narkokongens fald",
+      "podcast_id": "djaevlen-auto-v1-72619b38",
+      "title": "Narkokongens fald",
+      "hovedserie": "Djævlen i detaljen",
+      "publisher": "DR",
+      "cover": "https://api.dr.dk/podcasts/v1/images/urn:dr:podcast:image:66f271c4b75d19480fa40d01.jpg",
+      "source_episode_guid": "16122702648",
+      "source_url": "https://www.dr.dk/lyd/special-radio/djaevlen-i-detaljen/djaevlen-i-detaljen-2026/narkokongens-fald-1-3-bossernes-boss-16122692648",
+      "source_description": "I en spartansk indrettet fængselscelle sidder en 75-årig mand med et dødt øje, armen i slynge og en iltmaske liggende på sengen. På overfladen ligner han mange andre ældre mænd, man kunne møde på et plejehjem. Men under den skrøbelige facade gemmer sig en af underverdenens mest kyniske og beregnende skikkelser med ufatteligt mange menneskers blod på hænderne. I Djævlen i detaljen opruller vi hele historien om mexicanske Félix Gallardo, kendt som El Jefe de Jefes - bossernes boss. Det er historien om manden, der skabte det moderne narkokartel, gennemsyrede en hel stat med korruption og byggede det enorme smuglerimperium, som stadig trækker blodige spor fra Mexico og ud i resten af verden i dag. Vært: Per Lysholt. Gæst: Magnus Boding Tilrettelæggere: Bo Norström Weile og Per Lysholt. Lyddesign: Hjalte Lehmann. Redaktør: Bo Norström Weile Skriv til detaljen@dr.dk. Produceret for DR af Filt CPH.",
+      "host": "Per Lysholt",
+      "source_host_credit": "Vært: Per Lysholt",
+      "needs_editorial_review": true
     }
   ],
   "processed_full_production_numbers": [
     "16122692642",
-    "16122692647"
+    "16122692647",
+    "16122692648"
   ],
   "processed_full_guids": [
     "16122702642",
-    "16122702647"
+    "16122702647",
+    "16122702648"
   ]
 }
