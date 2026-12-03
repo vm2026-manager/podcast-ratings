@@ -44,12 +44,15 @@ assert(!appSource.includes("getEpisodeDatabaseReadKeys"), "Midlertidig read-key 
 const groupSeasonReadStart = appSource.indexOf("async function ensureKirstenDisplayGroupRatingEditState(");
 const groupSeasonReadEnd = appSource.indexOf("\nfunction getPodcastDetailEpisodeRatingState(", groupSeasonReadStart);
 const groupSeasonRead = appSource.slice(groupSeasonReadStart, groupSeasonReadEnd);
+const episodeFeedReadStart = appSource.indexOf("async function loadEpisodeFeed(");
+const episodeFeedReadEnd = appSource.indexOf("\nfunction toggleEpisodeFeedExpanded(", episodeFeedReadStart);
+const episodeFeedRead = appSource.slice(episodeFeedReadStart, episodeFeedReadEnd);
 assert(
   /\.from\("user_ratings"\)[\s\S]*?\.eq\("user_id", request\.userId\)[\s\S]*?\.in\("podcast_key", memberKeys\)/u.test(groupSeasonRead),
   "Kirsten season verification may read only the current user's exact season keys"
 );
 assert(
-  !appSource.replace(groupSeasonRead, "").includes('.in("podcast_key",'),
+  !appSource.replace(groupSeasonRead, "").replace(episodeFeedRead, "").includes('.in("podcast_key",'),
   "Episode parent-rating reads must not use a multi-key podcast-key filter"
 );
 const canonicalReadFilter = '.eq("podcast_key", getEpisodeDatabasePodcastKey(config))';

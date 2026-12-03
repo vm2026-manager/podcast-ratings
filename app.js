@@ -78,6 +78,9 @@ const HOME_COMMUNITY_MIN_RATING = 6;
 const HOME_COMMUNITY_PRIMARY_MIN_COUNT = 3;
 const HOME_COMMUNITY_SECONDARY_MIN_COUNT = 2;
 const AUTO_EXPAND_DELAY_MS = 900;
+const EPISODE_FOLLOW_TABLE = "user_episode_follows";
+const EPISODE_FEED_MAX_AGE_MS = 5 * 24 * 60 * 60 * 1000;
+const EPISODE_FEED_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
 const SEO_PILOT_PODCAST_IDS = new Set([
   "mørkeland", "genstart", "millionærklubben", "sagen genabnet",
   "borgerlig tabloid", "det vi taler om", "langt fra løgnen", "mads og a holdet",
@@ -8894,6 +8897,7 @@ function createDesktopRankingTableRowElement(podcast, displayRank = null) {
       <button class="favorite-button" type="button" aria-label="Gem som favorit" data-tooltip="Gem til senere">
         <span aria-hidden="true"></span>
       </button>
+      ${getEpisodeFollowButtonMarkup(podcast, "desktop-ranking-row__follow")}
     </span>
   `;
 
@@ -9716,6 +9720,14 @@ async function refreshSupabaseStatePreservingCurrentUserState() {
   render();
 }
 
+function startEpisodeFeedAutoRefresh() {
+  if (episodeFeedRefreshTimer) return;
+  episodeFeedRefreshTimer = window.setInterval(() => {
+    if (document.visibilityState !== "visible" || !document.body.classList.contains("page-forside")) return;
+    void loadEpisodeFeed();
+  }, EPISODE_FEED_REFRESH_INTERVAL_MS);
+}
+
 async function initSupabase() {
   state.authConfigured = hasSupabaseConfig();
   renderAuthPanel();
@@ -10437,6 +10449,8 @@ async function saveActiveEpisodeRating() {
       if (!saveLocalEpisodeRating(podcastKey, episodeId, numericValue)) {
         throw new Error("Kunne ikke gemme episodevurderingen lokalt.");
       }
+      if (typeof episodeFeedRatedIds !== "undefined") episodeFeedRatedIds.add(episodeId);
+      if (typeof renderEpisodeFeed === "function") renderEpisodeFeed();
       if (episodeRatingContext.canSyncParent) {
         await synchronizeEpisodeDerivedParentRating(
           podcastKey,
@@ -10466,6 +10480,8 @@ async function saveActiveEpisodeRating() {
     if (error) throw error;
 
     episodeState.userRatingsById[episodeId] = numericValue;
+    if (typeof episodeFeedRatedIds !== "undefined") episodeFeedRatedIds.add(episodeId);
+    if (typeof renderEpisodeFeed === "function") renderEpisodeFeed();
     if (episodeState.parentUserRatingsResolvedFor === userId) {
       episodeState.parentUserRatingsById[episodeId] = numericValue;
     }
@@ -10657,6 +10673,8 @@ async function deleteActiveEpisodeRating() {
       if (!deleteLocalEpisodeRating(podcastKey, episodeId)) {
         throw new Error("Kunne ikke fjerne episodevurderingen lokalt.");
       }
+      if (typeof episodeFeedRatedIds !== "undefined") episodeFeedRatedIds.delete(episodeId);
+      if (typeof renderEpisodeFeed === "function") renderEpisodeFeed();
       closeRatingDialog();
       updatePodcastEpisodeOverviewRatingRow(episodeId);
       updateOpenEpisodeDetailScores();
@@ -10683,6 +10701,8 @@ async function deleteActiveEpisodeRating() {
     if (error) throw error;
 
     episodeState.userRatingsById[episodeId] = null;
+    if (typeof episodeFeedRatedIds !== "undefined") episodeFeedRatedIds.delete(episodeId);
+    if (typeof renderEpisodeFeed === "function") renderEpisodeFeed();
     if (episodeState.parentUserRatingsResolvedFor === userId) {
       delete episodeState.parentUserRatingsById[episodeId];
     }
@@ -12188,6 +12208,372 @@ function getMainSeriesPodcasts(mainSeries) {
       if (placementDelta !== 0) return placementDelta;
       return normalizeText(a.title).localeCompare(normalizeText(b.title), "da");
     });
+}
+
+let episodeFeedRows = [];
+let episodeFeedLoading = false;
+let episodeFeedError = "";
+let episodeFeedExpanded = false;
+let episodeFeedLoadedFor = "";
+let episodeFeedFetchedAt = 0;
+let episodeFeedRefreshTimer = null;
+let userEpisodeFollowKeys = new Set();
+let episodeFeedRatedIds = new Set();
+let userEpisodeFollowsLoadedFor = "";
+let userEpisodeFollowsLoading = false;
+
+function isEpisodeFeedRecent(episode, now = Date.now()) {
+  const publishedAt = Date.parse(episode?.published_at || "");
+  return Number.isFinite(publishedAt) && now - publishedAt <= EPISODE_FEED_MAX_AGE_MS;
+}
+
+function isMedianoEpisodeFollowPodcast(podcast) {
+  return normalizeComparable(podcast?.publisher) === "mediano";
+}
+
+function isPodcastEpisodeFollowEligible(podcast) {
+  if (!podcast) return false;
+  if (podcastSupportsEpisodes(podcast) || isMedianoEpisodeFollowPodcast(podcast)) return true;
+  return Boolean(normalizeText(podcast.mainSeries) && getMainSeriesPodcasts(podcast.mainSeries).length > 1);
+}
+
+function getPodcastEpisodeFollowKey(podcast) {
+  const podcastKey = getPodcastKey(podcast);
+  if (!podcastKey) return "";
+  const mainSeries = normalizeText(podcast?.mainSeries);
+  if (!mainSeries || isMedianoEpisodeFollowPodcast(podcast)) return `podcast:${podcastKey}`;
+  return getMainSeriesPodcasts(mainSeries).length > 1
+    ? `series:${normalizeComparable(mainSeries)}`
+    : `podcast:${podcastKey}`;
+}
+
+function isPodcastEpisodeFollowed(podcast) {
+  const key = getPodcastEpisodeFollowKey(podcast);
+  return Boolean(key && userEpisodeFollowKeys.has(key));
+}
+
+function getFollowedEpisodePodcasts() {
+  const podcasts = new Map();
+  userEpisodeFollowKeys.forEach((subscriptionKey) => {
+    if (subscriptionKey.startsWith("series:")) {
+      getMainSeriesPodcasts(subscriptionKey.slice("series:".length)).forEach((podcast) => {
+        podcasts.set(getPodcastKey(podcast), podcast);
+      });
+      return;
+    }
+    const key = subscriptionKey.startsWith("podcast:")
+      ? subscriptionKey.slice("podcast:".length)
+      : "";
+    const podcast = state.podcastByKey[key];
+    if (podcast) podcasts.set(getPodcastKey(podcast), podcast);
+  });
+  return Array.from(podcasts.values());
+}
+
+async function fetchUserEpisodeFollows({ force = false } = {}) {
+  const userId = state.authUser?.id || "";
+  if (!userId || !state.supabase) {
+    userEpisodeFollowKeys = new Set();
+    userEpisodeFollowsLoadedFor = "";
+    renderEpisodeFeed();
+    updateEpisodeFollowButtons();
+    return;
+  }
+  if (!force && userEpisodeFollowsLoadedFor === userId) return;
+  if (userEpisodeFollowsLoading) return;
+
+  const request = getUserScopedRequestContext();
+  userEpisodeFollowsLoading = true;
+  try {
+    const { data, error } = await state.supabase
+      .from(EPISODE_FOLLOW_TABLE)
+      .select("subscription_key")
+      .eq("user_id", userId);
+    if (error) throw error;
+    if (!isCurrentUserScopedRequest(request)) return;
+    userEpisodeFollowKeys = new Set((data || []).map((row) => normalizeText(row.subscription_key)).filter(Boolean));
+    userEpisodeFollowsLoadedFor = userId;
+    episodeFeedLoadedFor = "";
+    renderEpisodeFeed();
+    updateEpisodeFollowButtons();
+    if (userEpisodeFollowKeys.size) void loadEpisodeFeed({ force: true });
+  } catch (error) {
+    if (!isCurrentUserScopedRequest(request)) return;
+    console.error("Kunne ikke hente podcastfølgninger.", error);
+    userEpisodeFollowsLoadedFor = "";
+    showInlineToast("Dine podcastfølgninger kunne ikke indlæses.");
+  } finally {
+    userEpisodeFollowsLoading = false;
+  }
+}
+
+function getEpisodeFollowButtonMarkup(podcast, extraClass = "") {
+  if (!isPodcastEpisodeFollowEligible(podcast)) return "";
+  const key = getPodcastKey(podcast);
+  const followed = isPodcastEpisodeFollowed(podcast);
+  const subject = normalizeText(podcast.mainSeries) && !isMedianoEpisodeFollowPodcast(podcast)
+    ? podcast.mainSeries
+    : podcast.title;
+  return `<button class="episode-follow-bell${followed ? " is-following" : ""}${extraClass ? ` ${extraClass}` : ""}" type="button" data-action="toggle-episode-follow" data-podcast-id="${escapeHtml(key)}" aria-pressed="${followed}" aria-label="${followed ? "Stop med at følge" : "Følg nye episoder fra"} ${escapeHtml(subject)}" title="${followed ? "Du følger nye episoder" : "Følg nye episoder"}" data-tooltip="${followed ? "Du følger nye episoder" : "Følg nye episoder"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button>`;
+}
+
+function updateEpisodeFollowButtons() {
+  document.querySelectorAll('[data-action="toggle-episode-follow"][data-podcast-id]').forEach((button) => {
+    const podcast = state.podcastByKey[button.dataset.podcastId];
+    if (!podcast) return;
+    const followed = isPodcastEpisodeFollowed(podcast);
+    const subject = normalizeText(podcast.mainSeries) && !isMedianoEpisodeFollowPodcast(podcast)
+      ? podcast.mainSeries
+      : podcast.title;
+    button.classList.toggle("is-following", followed);
+    button.setAttribute("aria-pressed", String(followed));
+    button.setAttribute("aria-label", `${followed ? "Stop med at følge" : "Følg nye episoder fra"} ${subject}`);
+    button.title = followed ? "Du følger nye episoder" : "Følg nye episoder";
+    button.dataset.tooltip = followed ? "Du følger nye episoder" : "Følg nye episoder";
+  });
+}
+
+async function toggleEpisodeFollow(podcast, button = null) {
+  if (!isLoggedIn()) {
+    showAuthPrompt("login");
+    setAuthMessage("Log ind for at følge nye episoder på dine enheder.", "warning", "dialog");
+    return;
+  }
+  if (!state.supabase || !podcast || !isPodcastEpisodeFollowEligible(podcast)) return;
+  const subscriptionKey = getPodcastEpisodeFollowKey(podcast);
+  if (!subscriptionKey) return;
+  const wasFollowing = userEpisodeFollowKeys.has(subscriptionKey);
+  const userId = state.authUser.id;
+  const request = getUserScopedRequestContext();
+  button?.classList.remove("is-confirming");
+  if (button) {
+    void button.offsetWidth;
+    button.classList.add("is-confirming");
+    window.setTimeout(() => button.classList.remove("is-confirming"), 520);
+  }
+
+  if (wasFollowing) userEpisodeFollowKeys.delete(subscriptionKey);
+  else userEpisodeFollowKeys.add(subscriptionKey);
+  episodeFeedLoadedFor = "";
+  episodeFeedRows = [];
+  episodeFeedError = "";
+  renderEpisodeFeed();
+  updateEpisodeFollowButtons();
+
+  try {
+    const query = state.supabase.from(EPISODE_FOLLOW_TABLE);
+    const result = wasFollowing
+      ? await query.delete().eq("user_id", userId).eq("subscription_key", subscriptionKey)
+      : await query.upsert({ user_id: userId, subscription_key: subscriptionKey }, { onConflict: "user_id,subscription_key", ignoreDuplicates: true });
+    if (result.error) throw result.error;
+    if (!isCurrentUserScopedRequest(request)) return;
+    showInlineToast(wasFollowing ? "Du følger ikke længere nye episoder herfra." : "Du får nu nye episoder herfra i dit podcastfeed.");
+    if (userEpisodeFollowKeys.size) void loadEpisodeFeed({ force: true });
+  } catch (error) {
+    if (!isCurrentUserScopedRequest(request)) return;
+    console.error("Kunne ikke opdatere podcastfølgningen.", error);
+    if (wasFollowing) userEpisodeFollowKeys.add(subscriptionKey);
+    else userEpisodeFollowKeys.delete(subscriptionKey);
+    renderEpisodeFeed();
+    updateEpisodeFollowButtons();
+    if (userEpisodeFollowKeys.size) void loadEpisodeFeed({ force: true });
+    showInlineToast("Følgningen kunne ikke gemmes. Prøv igen.");
+  }
+}
+
+function renderEpisodeFeedRows(episodes) {
+  return episodes.map((episode, index) => {
+    const podcast = state.podcastByKey[normalizeText(episode.followDisplayPodcastKey || episode.podcast_key)];
+    const title = normalizeText(podcast?.title) || getEpisodePodcastDisplayName(episode.podcast_key);
+    const publisher = getPodcastDetailPublisherLabel(podcast) || normalizeText(podcast?.publisher) || "Podcast";
+    const cover = episode.image_url || (podcast ? getPodcastImageSources(podcast)[0] : "") || "";
+    const link = getEpisodeLink(episode);
+    const date = formatEpisodeFeedDate(episode.published_at);
+    const linkAttrs = link ? `href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"';
+    const episodeId = getEpisodeKey(episode);
+    return `<article class="episode-feed-row${index === 0 ? " is-newest" : ""}">${cover ? `<img class="episode-feed-row__cover" src="${escapeHtml(cover)}" alt="" loading="lazy" />` : `<span class="episode-feed-row__cover episode-feed-row__cover--empty" aria-hidden="true">♫</span>`}<div class="episode-feed-row__copy"><a class="episode-feed-row__title" ${linkAttrs}>${escapeHtml(episode.title || "Episode uden titel")}</a><div class="episode-feed-row__meta"><button type="button" data-episode-feed-podcast="${escapeHtml(getPodcastKey(podcast) || "")}">${escapeHtml(title)}</button><span>${escapeHtml(publisher)}</span></div></div><time class="episode-feed-row__date" datetime="${escapeHtml(episode.published_at || "")}"><span>${index === 0 ? "Senest udgivet" : "Udgivet"}</span>${escapeHtml(date)}</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen" ${linkAttrs}><span aria-hidden="true">▶</span> Lyt hos ${escapeHtml(publisher)}</a><button type="button" class="episode-feed-row__rate" data-episode-feed-rate="${escapeHtml(episodeId)}">Vurdér</button></div></article>`;
+  }).join("");
+}
+
+function renderEpisodeFeed() {
+  const section = elements.pageIntroPanel?.querySelector(".episode-feed");
+  if (!section) return;
+  if (state.authUser && userEpisodeFollowsLoadedFor !== state.authUser.id && !userEpisodeFollowsLoading) {
+    void fetchUserEpisodeFollows();
+  }
+  const isReady = state.authUser && userEpisodeFollowsLoadedFor === state.authUser.id;
+  if (!isReady || userEpisodeFollowKeys.size === 0) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  const visible = episodeFeedRows.filter((episode) =>
+    isEpisodeFeedRecent(episode) && !episodeFeedRatedIds.has(getEpisodeKey(episode)) &&
+    getEpisodeUserRating(getEpisodeKey(episode)) === null
+  );
+  const list = section.querySelector("[data-episode-feed-list]");
+  const status = section.querySelector("[data-episode-feed-status]");
+  const allButton = section.querySelector("[data-episode-feed-all]");
+  if (episodeFeedLoading && !episodeFeedRows.length) {
+    status.textContent = "Henter nye episoder …";
+    status.hidden = false;
+  } else if (episodeFeedError) {
+    status.textContent = episodeFeedError;
+    status.hidden = false;
+  } else if (!visible.length) {
+    status.textContent = "Ingen nye episoder fra de seneste fem dage.";
+    status.hidden = false;
+  } else status.hidden = true;
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const expandedCount = isMobile ? 6 : 10;
+  list.innerHTML = renderEpisodeFeedRows(visible.slice(0, episodeFeedExpanded ? expandedCount : 3));
+  list.classList.toggle("is-expanded", episodeFeedExpanded);
+  allButton.hidden = visible.length <= 3;
+  allButton.textContent = episodeFeedExpanded ? "Vis færre" : "Se alle";
+  allButton.setAttribute("aria-expanded", String(episodeFeedExpanded));
+  list.querySelectorAll("[data-episode-feed-podcast]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const podcast = state.podcastByKey[button.dataset.episodeFeedPodcast];
+      if (podcast) openPodcastDetailSheet(podcast, button, { allowDesktop: true });
+    });
+  });
+  list.querySelectorAll("[data-episode-feed-rate]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const episode = episodeFeedRows.find((row) => getEpisodeKey(row) === button.dataset.episodeFeedRate);
+      if (episode) openEpisodeRatingDialog(episode);
+    });
+  });
+  allButton.onclick = toggleEpisodeFeedExpanded;
+}
+
+function formatEpisodeFeedDate(value) {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return "Udgivet";
+  const now = new Date();
+  const day = (item) => new Date(item.getFullYear(), item.getMonth(), item.getDate()).getTime();
+  const daysAgo = Math.round((day(now) - day(date)) / 86400000);
+  if (daysAgo === 0) return "I dag";
+  if (daysAgo === 1) return "I går";
+  return formatEpisodeDate(value);
+}
+
+async function loadEpisodeFeed({ force = false } = {}) {
+  const section = elements.pageIntroPanel?.querySelector(".episode-feed");
+  if (!section || !state.authUser || userEpisodeFollowKeys.size === 0 || !state.supabase) {
+    renderEpisodeFeed();
+    return;
+  }
+  if (episodeFeedLoading) return;
+  const userId = state.authUser.id;
+  const request = getUserScopedRequestContext();
+  const signature = `${userId}|${Array.from(userEpisodeFollowKeys).sort().join("|")}`;
+  if (!force && signature === episodeFeedLoadedFor && Date.now() - episodeFeedFetchedAt < EPISODE_FEED_REFRESH_INTERVAL_MS) {
+    renderEpisodeFeed();
+    return;
+  }
+
+  const followed = getFollowedEpisodePodcasts();
+  const followedByDatabaseKey = new Map();
+  followed.forEach((podcast) => {
+    const config = getEpisodePodcastConfig(podcast);
+    const databaseKey = getEpisodeDatabasePodcastKey(config || podcast);
+    if (databaseKey) followedByDatabaseKey.set(normalizeMatchKey(databaseKey), podcast);
+  });
+  const databaseKeys = Array.from(new Set(Array.from(followedByDatabaseKey.values()).map((podcast) => {
+    const config = getEpisodePodcastConfig(podcast);
+    return getEpisodeDatabasePodcastKey(config || podcast);
+  }).filter(Boolean)));
+  const cutoff = new Date(Date.now() - EPISODE_FEED_MAX_AGE_MS).toISOString();
+  episodeFeedLoading = true;
+  episodeFeedError = "";
+  renderEpisodeFeed();
+  try {
+    const batches = [];
+    if (databaseKeys.length) {
+      const { data, error } = await state.supabase.from("podcast_episodes")
+        .select("id,podcast_key,source,title,published_at,episode_url,audio_url,image_url,is_active,metadata")
+        .in("podcast_key", databaseKeys).eq("is_active", true)
+        .gte("published_at", cutoff).order("published_at", { ascending: false }).limit(500);
+      if (error) throw error;
+      batches.push(data || []);
+    }
+    const sourceGroups = [
+      { key: "bakspejl", mainSeries: "Bakspejl", sources: ["sheet_la_riots_rss", "dr_lyd_bakspejl_full"] },
+      { key: "djaevlen i detaljen", mainSeries: "Djævlen i detaljen", sources: ["sheet_danmarks_vaerste_massemorder_rss", "dr_lyd_djaevlen_full"] }
+    ].filter((group) => userEpisodeFollowKeys.has(`series:${group.key}`));
+    const sources = Array.from(new Set(sourceGroups.flatMap((group) => group.sources)));
+    if (sources.length) {
+      const { data, error } = await state.supabase.from("podcast_episodes")
+        .select("id,podcast_key,source,title,published_at,episode_url,audio_url,image_url,is_active,metadata")
+        .in("source", sources).eq("is_active", true)
+        .gte("published_at", cutoff).order("published_at", { ascending: false }).limit(500);
+      if (error) throw error;
+      batches.push((data || []).map((episode) => {
+        const group = sourceGroups.find((candidate) => candidate.sources.includes(episode.source));
+        const representative = group ? getMainSeriesPodcasts(group.mainSeries)[0] : null;
+        return { ...episode, followDisplayPodcastKey: representative ? getPodcastKey(representative) : episode.podcast_key };
+      }));
+    }
+    const seen = new Set();
+    const merged = batches.flat().filter((episode) => {
+      if (!isRateablePodcastEpisode(episode)) return false;
+      const id = getEpisodeKey(episode);
+      if (!id || seen.has(id)) return false;
+      seen.add(id);
+      if (!episode.followDisplayPodcastKey) {
+        const podcast = followedByDatabaseKey.get(normalizeMatchKey(episode.podcast_key)) ||
+          state.podcasts.find((candidate) => normalizeMatchKey(getEpisodeDatabasePodcastKey(getEpisodePodcastConfig(candidate) || candidate)) === normalizeMatchKey(episode.podcast_key));
+        if (podcast) episode.followDisplayPodcastKey = getPodcastKey(podcast);
+      }
+      return true;
+    }).sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0)).slice(0, 100);
+    const episodeIds = getEpisodeIdsForQuery(merged);
+    const ratedIds = new Set();
+    if (state.authUser && episodeIds.length) {
+      const { data, error } = await state.supabase.from("episode_ratings")
+        .select("episode_id,rating").eq("user_id", userId).in("episode_id", episodeIds);
+      if (error) throw error;
+      (data || []).forEach((item) => {
+        ratedIds.add(normalizeText(item.episode_id));
+        const episode = merged.find((candidate) => getEpisodeKey(candidate) === normalizeText(item.episode_id));
+        if (episode) {
+          const episodeState = getPodcastEpisodeState(episode.podcast_key);
+          episodeState.userRatingsById[normalizeText(item.episode_id)] = parseNumber(item.rating);
+        }
+      });
+    }
+    if (!isCurrentUserScopedRequest(request)) return;
+    episodeFeedRatedIds = ratedIds;
+    episodeFeedRows = merged;
+    episodeFeedLoadedFor = signature;
+    episodeFeedFetchedAt = Date.now();
+  } catch (error) {
+    if (!isCurrentUserScopedRequest(request)) return;
+    console.error("Kunne ikke indlæse podcastfeedet.", error);
+    episodeFeedError = "Nye episoder kunne ikke hentes lige nu.";
+  } finally {
+    episodeFeedLoading = false;
+    renderEpisodeFeed();
+  }
+}
+
+function toggleEpisodeFeedExpanded() {
+  const list = elements.pageIntroPanel?.querySelector("[data-episode-feed-list]");
+  if (!list) return;
+  const startHeight = list.getBoundingClientRect().height;
+  list.getAnimations().forEach((animation) => animation.cancel());
+  episodeFeedExpanded = !episodeFeedExpanded;
+  renderEpisodeFeed();
+  const targetHeight = Math.min(list.scrollHeight, window.matchMedia("(max-width: 768px)").matches ? list.scrollHeight : episodeFeedExpanded ? 640 : 390);
+  if (!startHeight || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const animation = list.animate([{ height: `${startHeight}px` }, { height: `${targetHeight}px` }], { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" });
+  animation.onfinish = () => {
+    if (episodeFeedExpanded && !window.matchMedia("(max-width: 768px)").matches) {
+      list.style.height = `${targetHeight}px`;
+    } else {
+      list.style.removeProperty("height");
+    }
+  };
 }
 
 function averageNumbers(values) {
@@ -17018,7 +17404,7 @@ function renderPodcastDetailSheetContent(
   const externalLinkMarkup = hasLink
     ? `<a class="podcast-detail-sheet__header-link" href="${escapeHtml(podcast.link)}" target="_blank" rel="noopener noreferrer" aria-label="Link til podcasten" title="Link til podcasten" data-tooltip="Link til podcasten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-9 9"></path><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4"></path></svg></a>`
     : "";
-  const headerActionMarkup = `<span class="podcast-detail-sheet__header-action-icons"><button class="favorite-button podcast-detail-sheet__header-favorite" type="button" data-podcast-detail-favorite aria-label="Gem til senere" title="Gem til senere" data-tooltip="Gem til senere"><span aria-hidden="true"></span></button>${externalLinkMarkup}</span>`;
+  const headerActionMarkup = `<span class="podcast-detail-sheet__header-action-icons"><button class="favorite-button podcast-detail-sheet__header-favorite" type="button" data-podcast-detail-favorite aria-label="Gem til senere" title="Gem til senere" data-tooltip="Gem til senere"><span aria-hidden="true"></span></button>${getEpisodeFollowButtonMarkup(podcast, "podcast-detail-sheet__header-follow")}${externalLinkMarkup}</span>`;
   const reviewStatusMarkup = hasPodcastlistenReview
     ? `<button class="podcast-detail-sheet__review-status" type="button" data-podcast-detail-review><span class="podcast-detail-sheet__review-status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span><span><strong>Podcastlisten har anmeldt</strong><small>Læs den redaktionelle anmeldelse</small></span></button>`
     : `<div class="podcast-detail-sheet__review-status" aria-label="Ingen anmeldelse endnu"><span class="podcast-detail-sheet__review-status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span><span><strong>Ingen anmeldelse endnu</strong><small>Podcastlisten har ikke anmeldt podcasten</small></span></div>`;
@@ -17221,6 +17607,14 @@ function renderPodcastDetailSheetContent(
       await handleFavoriteToggle(event, podcast);
     });
   });
+  content.querySelectorAll('[data-action="toggle-episode-follow"]').forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      void toggleEpisodeFollow(podcast, button);
+    });
+  });
+  updateEpisodeFollowButtons();
 
   const detailEpisodeConfig = getEpisodePodcastConfig(podcast);
   const hasManualEpisodeList = !detailEpisodeConfig && podcastHasManualEpisodeList(podcast);
@@ -20254,6 +20648,18 @@ function clearUserScopedState({ clearUi = false } = {}) {
   state.savedPodcastKeys = new Set();
   state.savedPodcastMetaByKey = {};
   state.personalizationUserStateStatus = "idle";
+  userEpisodeFollowKeys = new Set();
+  userEpisodeFollowsLoadedFor = "";
+  userEpisodeFollowsLoading = false;
+  episodeFeedRows = [];
+  episodeFeedRatedIds = new Set();
+  episodeFeedLoadedFor = "";
+  episodeFeedFetchedAt = 0;
+  episodeFeedError = "";
+  episodeFeedExpanded = false;
+  episodeFeedLoading = false;
+  window.clearInterval(episodeFeedRefreshTimer);
+  episodeFeedRefreshTimer = null;
   Object.values(state.podcastEpisodesByKey).forEach((episodeState) => {
     episodeState.userRatingsById = {};
     episodeState.userRatingError = "";
@@ -27185,6 +27591,18 @@ function renderRoute() {
           <div class="home-genres__grid"></div>
         </section>
       </div>
+      <section class="episode-feed" aria-labelledby="episodeFeedHeading" hidden>
+        <div class="episode-feed__heading">
+          <div>
+            <p class="episode-feed__eyebrow">Dit podcastfeed</p>
+            <h2 id="episodeFeedHeading">Nye episoder fra podcasts, du følger</h2>
+            <p>Seneste udgivelser samlet ét sted.</p>
+          </div>
+          <button class="episode-feed__all" type="button" data-episode-feed-all aria-expanded="false" aria-controls="episodeFeedList">Se alle</button>
+        </div>
+        <div class="episode-feed__list" id="episodeFeedList" data-episode-feed-list></div>
+        <p class="episode-feed__status" data-episode-feed-status role="status" aria-live="polite" hidden></p>
+      </section>
       ${
         showHomeCommunityCta
           ? `
@@ -27254,6 +27672,12 @@ function renderRoute() {
     renderHomeGenres(
       elements.pageIntroPanel.querySelector(".home-genres__grid")
     );
+
+    renderEpisodeFeed();
+    startEpisodeFeedAutoRefresh();
+    if (state.authUser && userEpisodeFollowsLoadedFor === state.authUser.id && userEpisodeFollowKeys.size) {
+      void loadEpisodeFeed();
+    }
 
     elements.pageIntroPanel
       .querySelector("[data-home-genres-all]")
@@ -27445,6 +27869,13 @@ function handlePodcastGridClick(event) {
     event.preventDefault();
     event.stopPropagation();
     setDesktopPublisherFilter(actionTarget.dataset.value || "");
+    return;
+  }
+
+  if (action === "toggle-episode-follow") {
+    event.preventDefault();
+    event.stopPropagation();
+    void toggleEpisodeFollow(podcast, actionTarget);
     return;
   }
 
@@ -27962,6 +28393,22 @@ function setupEvents() {
   };
   window.addEventListener("hashchange", handleRouteHistoryChange);
   window.addEventListener("popstate", handleRouteHistoryChange);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && document.body.classList.contains("page-forside")) {
+      void loadEpisodeFeed();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    const button = event.target instanceof Element
+      ? event.target.closest('[data-action="toggle-episode-follow"][data-podcast-id]')
+      : null;
+    if (!button) return;
+    const podcast = state.podcastByKey[button.dataset.podcastId];
+    if (!podcast) return;
+    event.preventDefault();
+    event.stopPropagation();
+    void toggleEpisodeFollow(podcast, button);
+  });
 
   elements.pageLinks.forEach((link) => {
     link.addEventListener("click", () => {
