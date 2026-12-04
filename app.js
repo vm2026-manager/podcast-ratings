@@ -28008,6 +28008,20 @@ function renderDesktopHomeFooter(container = elements.pageIntroPanel) {
       <button type="button" data-footer-info="about">Om Podcastlisten.dk</button>
       <a href="mailto:podcastlisten.dk@gmail.com">Kontakt</a>
       <a href="mailto:podcastlisten.dk@gmail.com?subject=Annoncering%20p%C3%A5%20Podcastlisten.dk">Annoncering</a>
+      <a
+        class="desktop-home-footer__instagram"
+        href="https://www.instagram.com/podcastlisten.dk/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Følg Podcastlisten på Instagram (åbner i en ny fane)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle class="desktop-home-footer__instagram-dot" cx="17.5" cy="6.5" r="1"></circle>
+        </svg>
+        <span>Instagram</span>
+      </a>
       <button type="button" data-footer-info="privacy">Privatliv</button>
       <button type="button" data-footer-info="terms">Vilk&aring;r</button>
     </nav>
