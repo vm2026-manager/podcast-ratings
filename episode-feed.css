@@ -21,8 +21,8 @@
 .episode-feed__heading > div > p:last-child { margin: 5px 0 0; color: #796e64; font-size: .91rem; }
 .episode-feed__all { flex: 0 0 auto; min-width: 94px; min-height: 44px; padding: 9px 18px; border: 1px solid #ffc5a6; border-radius: 999px; background: #fffaf6; color: #a53d0c; font: inherit; font-weight: 800; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .episode-feed__all:hover { border-color: #ff5c16; background: #fff0e6; }
-.episode-feed__list { display: grid; min-width: 0; }
-.episode-feed__list.is-expanded { max-height: 640px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.episode-feed__list { display: grid; min-width: 0; overflow-y: auto; overflow-anchor: none; scrollbar-gutter: stable; }
+.episode-feed__list.is-expanded { max-height: 640px; overflow-y: auto; overscroll-behavior: contain; }
 .episode-feed-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) 150px 275px; align-items: center; gap: 14px; min-width: 0; padding: 14px 0; border-top: 1px solid #eee0d4; }
 .episode-feed-row.is-newest { border-left: 3px solid #ff5c16; padding-left: 12px; background: linear-gradient(90deg, rgba(255, 239, 226, .58), transparent 44%); }
 .episode-feed-row__cover { display: block; width: 58px; height: 58px; border-radius: 12px; object-fit: cover; box-shadow: 0 4px 11px rgba(47, 33, 22, .12); }
@@ -71,6 +71,7 @@
   .episode-feed-row__date span { font-size: .58rem; }
   .episode-feed-row__actions { grid-column: 1 / -1; justify-content: stretch; gap: 8px; }
   .episode-feed-row__listen, .episode-feed-row__rate { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 8px 9px; font-size: .78rem; }
+  .episode-feed__list { overflow-y: visible; scrollbar-gutter: auto; }
   .episode-feed__list.is-expanded { max-height: none; overflow: visible; }
 }
 @media (max-width: 360px) {

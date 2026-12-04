@@ -12391,9 +12391,11 @@ function renderEpisodeFeedRows(episodes) {
     const date = formatEpisodeFeedDate(episode.published_at);
     const linkAttrs = link ? `href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"';
     const episodeId = getEpisodeKey(episode);
-    return `<article class="episode-feed-row${index === 0 ? " is-newest" : ""}">${cover ? `<img class="episode-feed-row__cover" src="${escapeHtml(cover)}" alt="" loading="lazy" />` : `<span class="episode-feed-row__cover episode-feed-row__cover--empty" aria-hidden="true">♫</span>`}<div class="episode-feed-row__copy"><a class="episode-feed-row__title" ${linkAttrs}>${escapeHtml(episode.title || "Episode uden titel")}</a><div class="episode-feed-row__meta"><button type="button" data-episode-feed-podcast="${escapeHtml(getPodcastKey(podcast) || "")}">${escapeHtml(title)}</button><span>${escapeHtml(publisher)}</span></div></div><time class="episode-feed-row__date" datetime="${escapeHtml(episode.published_at || "")}"><span>${index === 0 ? "Senest udgivet" : "Udgivet"}</span>${escapeHtml(date)}</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen" ${linkAttrs}><span aria-hidden="true">▶</span> Lyt hos ${escapeHtml(publisher)}</a><button type="button" class="episode-feed-row__rate" data-episode-feed-rate="${escapeHtml(episodeId)}">Vurdér</button></div></article>`;
+    return `<article class="episode-feed-row${index === 0 ? " is-newest" : ""}" data-episode-feed-key="${escapeHtml(episodeId)}">${cover ? `<img class="episode-feed-row__cover" src="${escapeHtml(cover)}" alt="" loading="lazy" />` : `<span class="episode-feed-row__cover episode-feed-row__cover--empty" aria-hidden="true">♫</span>`}<div class="episode-feed-row__copy"><a class="episode-feed-row__title" ${linkAttrs}>${escapeHtml(episode.title || "Episode uden titel")}</a><div class="episode-feed-row__meta"><button type="button" data-episode-feed-podcast="${escapeHtml(getPodcastKey(podcast) || "")}">${escapeHtml(title)}</button><span>${escapeHtml(publisher)}</span></div></div><time class="episode-feed-row__date" datetime="${escapeHtml(episode.published_at || "")}"><span>${index === 0 ? "Senest udgivet" : "Udgivet"}</span>${escapeHtml(date)}</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen" ${linkAttrs}><span aria-hidden="true">▶</span> Lyt hos ${escapeHtml(publisher)}</a><button type="button" class="episode-feed-row__rate" data-episode-feed-rate="${escapeHtml(episodeId)}">Vurdér</button></div></article>`;
   }).join("");
 }
+
+let episodeFeedCollapsePending = false;
 
 function renderEpisodeFeed() {
   const section = elements.pageIntroPanel?.querySelector(".episode-feed");
@@ -12426,22 +12428,34 @@ function renderEpisodeFeed() {
   } else status.hidden = true;
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
   const expandedCount = isMobile ? 6 : 10;
-  list.innerHTML = renderEpisodeFeedRows(visible.slice(0, episodeFeedExpanded ? expandedCount : 3));
+  const rowsToShow = episodeFeedExpanded || episodeFeedCollapsePending ? expandedCount : 3;
+  const template = document.createElement("template");
+  template.innerHTML = renderEpisodeFeedRows(visible.slice(0, rowsToShow));
+  const desiredRows = Array.from(template.content.children);
+  desiredRows.forEach((row, index) => {
+    const current = Array.from(list.children).find((candidate) => candidate.dataset.episodeFeedKey === row.dataset.episodeFeedKey);
+    if (current && current.outerHTML === row.outerHTML) row = current;
+    else if (current) current.replaceWith(row);
+    const atIndex = list.children[index];
+    if (atIndex !== row) list.insertBefore(row, atIndex || null);
+  });
+  while (list.children.length > desiredRows.length) list.lastElementChild.remove();
   list.classList.toggle("is-expanded", episodeFeedExpanded);
+  list.classList.toggle("is-collapsing", episodeFeedCollapsePending);
   allButton.hidden = visible.length <= 3;
   allButton.textContent = episodeFeedExpanded ? "Vis færre" : "Se alle";
   allButton.setAttribute("aria-expanded", String(episodeFeedExpanded));
   list.querySelectorAll("[data-episode-feed-podcast]").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.onclick = () => {
       const podcast = state.podcastByKey[button.dataset.episodeFeedPodcast];
       if (podcast) openPodcastDetailSheet(podcast, button, { allowDesktop: true });
-    });
+    };
   });
   list.querySelectorAll("[data-episode-feed-rate]").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.onclick = () => {
       const episode = episodeFeedRows.find((row) => getEpisodeKey(row) === button.dataset.episodeFeedRate);
       if (episode) openEpisodeRatingDialog(episode);
-    });
+    };
   });
   allButton.onclick = toggleEpisodeFeedExpanded;
 }
@@ -12560,18 +12574,50 @@ async function loadEpisodeFeed({ force = false } = {}) {
 function toggleEpisodeFeedExpanded() {
   const list = elements.pageIntroPanel?.querySelector("[data-episode-feed-list]");
   if (!list) return;
+  const wasExpanded = episodeFeedExpanded;
   const startHeight = list.getBoundingClientRect().height;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const animationToken = Number(list.dataset.animationToken || 0) + 1;
+  list.dataset.animationToken = String(animationToken);
   list.getAnimations().forEach((animation) => animation.cancel());
-  episodeFeedExpanded = !episodeFeedExpanded;
+  list.scrollTop = 0;
+  list.style.height = `${startHeight}px`;
+  list.style.overflow = "hidden";
+  episodeFeedCollapsePending = wasExpanded;
+  episodeFeedExpanded = !wasExpanded;
   renderEpisodeFeed();
-  const targetHeight = Math.min(list.scrollHeight, window.matchMedia("(max-width: 768px)").matches ? list.scrollHeight : episodeFeedExpanded ? 640 : 390);
-  if (!startHeight || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const animation = list.animate([{ height: `${startHeight}px` }, { height: `${targetHeight}px` }], { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" });
+
+  const firstThree = Array.from(list.children).slice(0, 3);
+  const collapsedHeight = firstThree.length
+    ? firstThree[firstThree.length - 1].getBoundingClientRect().bottom - list.getBoundingClientRect().top
+    : 0;
+  const targetHeight = episodeFeedExpanded
+    ? (isMobile ? list.scrollHeight : Math.min(list.scrollHeight, 640))
+    : collapsedHeight;
+  if (!startHeight || !targetHeight || reduceMotion) {
+    episodeFeedCollapsePending = false;
+    renderEpisodeFeed();
+    list.style.removeProperty("height");
+    list.style.removeProperty("overflow");
+    return;
+  }
+
+  const animation = list.animate(
+    [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
+    { duration: 300, easing: "cubic-bezier(.22, 1, .36, 1)" }
+  );
   animation.onfinish = () => {
-    if (episodeFeedExpanded && !window.matchMedia("(max-width: 768px)").matches) {
-      list.style.height = `${targetHeight}px`;
+    if (Number(list.dataset.animationToken) !== animationToken) return;
+    if (episodeFeedExpanded) {
+      if (isMobile) list.style.removeProperty("height");
+      else list.style.height = `${targetHeight}px`;
+      list.style.removeProperty("overflow");
     } else {
+      episodeFeedCollapsePending = false;
+      renderEpisodeFeed();
       list.style.removeProperty("height");
+      list.style.removeProperty("overflow");
     }
   };
 }
