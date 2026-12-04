@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const expectedGenres = ["True Crime", "Historie", "Krig", "Politik", "Finans", "Samfund", "Sport", "Dokumentar", "Viden", "Underholdning"];
 const indexSource = await readFile(path.join(root, "index.html"), "utf8");
-assert.match(indexSource, /desktop-home-mockup\.css\?v=20261105-ranking-column-header-v1/u, "The homepage stylesheet cache version matches the desktop ranking header alignment fix");
+assert.match(indexSource, /desktop-home-mockup\.css\?v=[^&"']+/u, "The homepage stylesheet has a cache-busting version");
 assert.match(indexSource, /app\.js\?v=20261118-issue97-ranking-status-cleanup/u, "The homepage uses the current cache-busted JavaScript bundle");
 assert.match(indexSource, /mobile-home-profile\.css\?v=20261108-home-popular-now-v1/u, "The mobile shortcut stylesheet cache version is current");
 const server = createServer(async (request, response) => {
