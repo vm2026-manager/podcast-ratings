@@ -34,16 +34,18 @@ assert.match(app, /duration:\s*300,\s*easing:\s*"cubic-bezier\(\.22, 1, \.36, 1\
   "feed height uses a smooth, consistent animation duration");
 assert.match(app, /button\.onclick\s*=\s*\(\)\s*=>/u,
   "re-rendering reused episode cards replaces click handlers instead of stacking them");
-assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-smooth-v6/u,
+assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-smooth-v7/u,
   "homepage requests the updated feed stylesheet");
 assert.match(index, /episode-feed-smooth-20261204-v1=1/u,
   "homepage requests the updated feed renderer");
-assert.match(index, /episode-feed-mobile-spacing-20261204-v1=1/u,
+assert.match(index, /episode-feed-mobile-spacing-20261204-v2=1/u,
   "homepage requests the updated mobile feed renderer");
 assert.match(app, /<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3\.5v9l7-4\.5-7-4\.5Z"><\/path><\/svg><span>Lyt hos \$\{escapeHtml\(publisher\)\}<\/span>/u,
   "listen action uses a crisp inline SVG icon rather than a platform-dependent text glyph");
-assert.match(css, /html body\.page-forside #pageIntroPanel \.episode-feed\s*\{[^}]*width: calc\(100% \+ var\(--home-mobile-pad, 14px\) \+ var\(--home-mobile-pad, 14px\)\)/u,
-  "mobile feed cancels the duplicated inset from the page shell and intro panel");
+assert.match(css, /\.episode-feed-row__title\s*\{[^}]*-webkit-line-clamp:\s*2/u,
+  "mobile episode headings are limited to two lines");
+assert.match(css, /html body\.page-forside #pageIntroPanel \.episode-feed\s*\{[^}]*width: calc\(100% \+ 40px\)[^}]*margin-left: -20px/u,
+  "mobile feed shares the homepage genre section's 20px side bleed");
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -55,20 +57,23 @@ try {
       * { box-sizing: border-box; }
       body { margin: 0; font: 16px Arial, sans-serif; }
       .page-shell { padding-inline: 14px; }
-      #pageIntroPanel { --home-mobile-pad: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-inline: 14px; }
+      .content-shell { min-width: 0; }
+      #pageIntroPanel { --home-mobile-pad: 14px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-inline: 20px; }
       .home-hero { order: 1; min-height: 100px; }
       .home-quick-cards { order: 2; min-height: 60px; }
       .home-primary-row { order: 4; min-height: 60px; }
-      .home-secondary-row { display: contents; }
-      .home-genres { order: 3; min-height: 60px; }
+      .home-secondary-row { order: 3; min-height: 60px; }
+      .home-genres { box-sizing: border-box; min-height: 60px; width: calc(100% + 40px); margin-inline: -20px; }
+      .home-genres__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .home-genres-card { min-width: 0; height: 50px; border: 1px solid #e7d7c6; border-radius: 14px; }
       .home-popular { order: 6; min-height: 40px; }
       .episode-feed-row__cover { width: 58px; height: 58px; background: #f8e6d7; }
       .episode-feed-row__actions > * { min-width: 0; }
-    </style></head><body class="page-forside"><main class="page-shell"><div id="pageIntroPanel">
+    </style></head><body class="page-forside"><main class="page-shell"><main class="content-shell"><div id="pageIntroPanel" class="page-intro-panel">
       <div class="home-hero">Hero</div><div class="home-quick-cards">Genveje</div>
       <div class="home-primary-row">Ugens anbefaling</div>
-      <div class="home-secondary-row"><section class="home-genres">Top i genrer</section></div>
-      <section class="episode-feed"><div class="episode-feed__heading"><div><h2>Nye episoder</h2></div><button class="episode-feed__all">Se alle</button></div><div class="episode-feed__list">
+      <div class="home-secondary-row"><section class="home-genres"><div class="home-genres__grid"><div class="home-genres-card"></div><div class="home-genres-card"></div><div class="home-genres-card"></div></div></section></div>
+      <section class="episode-feed"><div class="episode-feed__heading"><div><h2>Nye episoder fra podcasts, du følger</h2></div><button class="episode-feed__all">Se alle</button></div><div class="episode-feed__list">
         ${Array.from({ length: 10 }, (_, index) => {
           const publisher = ["DR", "RADIO IIII", "Jyllands-Posten"][index % 3];
           return `<article class="episode-feed-row"><span class="episode-feed-row__cover"></span><div class="episode-feed-row__copy"><a class="episode-feed-row__title">En titel, der gerne må være lang og gå over flere linjer</a></div><time class="episode-feed-row__date"><span>Udgivet</span>2. december 2026</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5-7-4.5Z"></path></svg><span>Lyt hos ${publisher}</span></a><button class="episode-feed-row__rate">Vurdér</button></div></article>`;
@@ -76,11 +81,11 @@ try {
       </div></section>
       <section class="home-popular">Populært</section>
       <button class="episode-follow-bell is-following"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button>
-    </div></main></body></html>`);
+      </div></main></main></body></html>`);
 
     const geometry = await page.evaluate(() => {
       const panel = document.querySelector("#pageIntroPanel");
-      const shell = document.querySelector(".page-shell");
+      const genreSection = panel.querySelector(".home-genres");
       const list = panel.querySelector(".episode-feed__list");
       const rows = [...list.children];
       rows.slice(3).forEach((row) => row.remove());
@@ -102,7 +107,13 @@ try {
         hero: top(".home-hero"), quick: top(".home-quick-cards"), genres: top(".home-genres"),
         feed: top(".episode-feed"), featured: top(".home-primary-row"), dates,
         feedLeft: Math.round(panel.querySelector(".episode-feed").getBoundingClientRect().left),
-        shellContentLeft: Math.round(shell.getBoundingClientRect().left + 14),
+        feedRight: Math.round(panel.querySelector(".episode-feed").getBoundingClientRect().right),
+        genreLeft: Math.round(genreSection.getBoundingClientRect().left),
+        genreRight: Math.round(genreSection.getBoundingClientRect().right),
+        titleLineHeight: Number.parseFloat(getComputedStyle(panel.querySelector(".episode-feed__heading h2")).lineHeight),
+        sectionTitleHeight: Math.round(panel.querySelector(".episode-feed__heading h2").getBoundingClientRect().height),
+        episodeTitleLineHeight: Number.parseFloat(getComputedStyle(panel.querySelector(".episode-feed-row__title")).lineHeight),
+        episodeTitleHeight: Math.round(panel.querySelector(".episode-feed-row__title").getBoundingClientRect().height),
         listenHeight: Math.round(listen.getBoundingClientRect().height),
         listenRadius: getComputedStyle(listen).borderRadius,
         listenIconWidth: Math.round(listenIcon.getBoundingClientRect().width),
@@ -126,8 +137,14 @@ try {
     if (width > 768) assert.match(geometry.scrollbarGutter, /stable/u, `${width}px episode list reserves a stable scrollbar gutter`);
     else {
       assert.equal(geometry.scrollbarGutter, "auto", `${width}px mobile feed has no internal scrollbar gutter`);
-      assert.equal(geometry.feedLeft, geometry.shellContentLeft,
-        `${width}px mobile feed aligns with the other homepage content instead of receiving a double inset`);
+      assert.equal(geometry.feedLeft, geometry.genreLeft,
+        `${width}px mobile feed aligns with the genre section's left edge`);
+      assert.equal(geometry.feedRight, geometry.genreRight,
+        `${width}px mobile feed aligns with the genre section's right edge`);
+      assert.ok(geometry.sectionTitleHeight <= geometry.titleLineHeight * 2 + 1,
+        `${width}px mobile feed heading occupies at most two lines`);
+      assert.ok(geometry.episodeTitleHeight <= geometry.episodeTitleLineHeight * 2 + 1,
+        `${width}px mobile episode titles occupy at most two lines`);
       assert.ok(geometry.listenHeight >= 50, `${width}px mobile listen and rate actions have comfortable tap targets`);
       assert.equal(geometry.listenRadius, "14px", `${width}px mobile listen action matches the rate button shape`);
       assert.ok(geometry.listenIconWidth >= 15, `${width}px mobile listen action renders its SVG play icon`);
