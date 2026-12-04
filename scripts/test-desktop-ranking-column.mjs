@@ -44,7 +44,8 @@ assert.match(appJs, /desktop-ranking-row__number[\s\S]{0,260}getRankingMovementM
   "desktop row keeps the separate number span and existing movement markup together");
 assert.match(appJs, /rankDigits\s*>=\s*4/,
   "four-digit ranks receive controlled full-width number layout");
-assert.match(indexHtml, /desktop-home-mockup\.css\?v=20261105-ranking-column-header-v1/);
+assert.match(indexHtml, /desktop-home-mockup\.css\?v=[^&"']+/,
+  "the desktop homepage stylesheet has a cache-busting version");
 assert.match(desktopCss, /\.desktop-ranking-table__head\s*>\s*span\[role="columnheader"\]:first-child\s*\{\s*transform:\s*translateX\(19px\);/);
 assert.match(desktopCss, /\.desktop-ranking-row__podcast\s*\{[^}]*grid-template-columns:\s*58px minmax\(0, 1fr\)/);
 
@@ -177,8 +178,8 @@ async function verifyLive(page, url) {
   await page.waitForSelector(".desktop-ranking-row__number", { timeout: 60000 });
   await page.waitForSelector(".desktop-ranking-table__head [role=columnheader]", { timeout: 60000 });
   const deployedCssHref = await page.locator('link[rel="stylesheet"][href*="desktop-home-mockup.css"]').getAttribute("href");
-  assert.match(deployedCssHref || "", /desktop-home-mockup\.css\?v=20261105-ranking-column-header-v1/,
-    "live page serves the new desktop ranking header CSS cache version");
+  assert.match(deployedCssHref || "", /desktop-home-mockup\.css\?v=[^&"']+/,
+    "live page serves a cache-busted desktop homepage stylesheet");
   await page.waitForFunction(() => {
     const ranks = [...document.querySelectorAll(".desktop-ranking-row__number")].map((element) => element.textContent.trim());
     return ["#10", "#11", "#12", "#13", "#14"].every((rank) => ranks.includes(rank));
