@@ -30,6 +30,7 @@ const checks = [
   ["Episode feed configuration coverage", ["--experimental-strip-types", "scripts/test-episode-feed-coverage.mjs"]],
   ["Production-sized runtime feed-config CPU and duplicate-identity guard", ["--experimental-strip-types", "scripts/test-runtime-feed-config-performance.mjs"]],
   ["Episode import lifecycle and one-episode frontend eligibility", ["scripts/test-episode-import-lifecycle.mjs"]],
+  ["Followed episode feed homepage position and filled bell state", ["scripts/test-episode-feed-home-order.mjs"]],
   ["Fri Mads metadata-only discovery and exact URL identity", ["scripts/test-fri-mads-discovery.mjs"]],
   ["Fri Mads rateable article episode identity and idempotent import", ["--experimental-strip-types", "scripts/test-fri-mads-episode-rating.mjs"]],
   ["Dobbeltliv and 112 For Parforhold exact-source imports", ["--experimental-strip-types", "scripts/test-dobbeltliv-112-for-parforhold-import.mjs"]],
