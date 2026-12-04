@@ -97,6 +97,7 @@ const checks = [
   ["popular-now six-hour immutable public snapshot and responsive DOM stability in Chromium", ["scripts/test-popular-now-snapshot.mjs"]],
   ["cross-field podcast search across headers and ranking", ["scripts/test-cross-field-search.mjs"]],
   ["homepage layout clipping, alignment, genre access and responsive bounds", ["scripts/test-home-layout-regression.mjs"]],
+  ["Instagram footer link is accessible and responsive", ["scripts/test-instagram-footer-link.mjs"]],
   ["community ranking load safety", ["scripts/test-community-ranking-load-safety.mjs"]],
   ["ranking episode-derived own-rating lock", ["scripts/test-ranking-episode-rating-lock.mjs"]],
   ["mobile home search stays open during data refresh", ["scripts/test-mobile-home-search-overlay-lifecycle.mjs"]],

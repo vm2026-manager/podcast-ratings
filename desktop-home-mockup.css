@@ -8002,6 +8002,78 @@ html body #podcastDetailSheet .podcast-detail-sheet__related-copy small {
   }
 }
 
+html body.page-forside .desktop-home-footer__instagram {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 38px !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(196, 170, 146, 0.72) !important;
+  border-radius: 999px !important;
+  color: #9f3c10 !important;
+  background: rgba(255, 252, 247, 0.7) !important;
+  font: 800 0.75rem / 1 "Manrope", sans-serif !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+html body.page-forside .desktop-home-footer__instagram::after { display: none !important; }
+html body.page-forside .desktop-home-footer__instagram svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+html body.page-forside .desktop-home-footer__instagram .desktop-home-footer__instagram-dot {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+html body.page-forside .desktop-home-footer__instagram:hover,
+html body.page-forside .desktop-home-footer__instagram:focus-visible {
+  border-color: #ff5c16 !important;
+  color: #c74813 !important;
+  background: #fff0e5 !important;
+}
+html body.page-forside .desktop-home-footer__instagram:focus-visible {
+  outline: 2px solid #a74116 !important;
+  outline-offset: 3px !important;
+}
+
+@media (max-width: 1100px) {
+  html body.page-forside #pageIntroPanel > .desktop-home-footer {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 8px 0 0 !important;
+    padding: 12px 0 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(190, 172, 153, 0.45) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html body.page-forside .desktop-home-footer__brand,
+  html body.page-forside .desktop-home-footer__mail,
+  html body.page-forside .desktop-home-footer__dialog,
+  html body.page-forside .desktop-home-footer__nav > :not(.desktop-home-footer__instagram) {
+    display: none !important;
+  }
+
+  html body.page-forside .desktop-home-footer__nav {
+    display: flex !important;
+    justify-content: center !important;
+  }
+}
+
 /* =========================================================
    FORSIDE – POPULÆRT BLANDT BRUGERE
    Det afsluttende desktopafsnit: hele covers med kortinfo nedenunder.

@@ -134,6 +134,7 @@ html body .mobile-home-search-overlay { display: none; }
   }
 }
 
+
 /* MOBILE RANKING COLLAPSIBLE FILTERS */
 @media (max-width: 768px) {
   body.page-ranglister .ranking-main-column {
@@ -978,4 +979,85 @@ body.page-ranglister .ranking-search-inspiration__next:focus-visible {
   html body.page-ranglister.ranking-keyboard-open .site-nav {
     display: none !important;
   }
+
+  html body.page-ranglister .ranking-layout .site-footer {
+    display: flex !important;
+    order: 12 !important;
+    justify-content: center !important;
+    margin: 4px 0 0 !important;
+    padding: 8px 0 84px !important;
+  }
+
+  html body.page-ranglister .ranking-layout .site-footer .visitor-counter {
+    display: none !important;
+  }
+
+  html body.page-ranglister .ranking-layout .site-footer__instagram {
+    margin: 0 auto !important;
+  }
 }
+
+/* Keep the compact Instagram footer available on tablet ranking layouts too. */
+@media (max-width: 1100px) {
+  html body.page-ranglister .ranking-layout .site-footer {
+    display: flex !important;
+    order: 12 !important;
+    justify-content: center !important;
+    margin: 4px 0 0 !important;
+    padding: 8px 0 84px !important;
+  }
+
+  html body.page-ranglister .ranking-layout .site-footer .visitor-counter {
+    display: none !important;
+  }
+
+  html body.page-ranglister .ranking-layout .site-footer__instagram {
+    margin: 0 auto !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  html body.page-ranglister .ranking-layout .site-footer {
+    display: flex !important;
+    justify-content: center !important;
+  }
+}
+
+html body.page-ranglister .site-footer__instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 8px 0 0 10px;
+  padding: 7px 13px;
+  border: 1px solid rgba(223, 211, 196, 0.9);
+  border-radius: 999px;
+  color: #a74116;
+  background: rgba(255, 255, 255, 0.52);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+html body.page-ranglister .site-footer__instagram svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html body.page-ranglister .site-footer__instagram .site-footer__instagram-dot { fill: currentColor; stroke: none; }
+html body.page-ranglister .site-footer__instagram:hover,
+html body.page-ranglister .site-footer__instagram:focus-visible {
+  border-color: #f45a12;
+  color: #c74813;
+  background: #fff0e5;
+}
+html body.page-ranglister .site-footer__instagram:focus-visible { outline: 2px solid #a74116; outline-offset: 3px; }
