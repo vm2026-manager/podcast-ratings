@@ -34,10 +34,16 @@ assert.match(app, /duration:\s*300,\s*easing:\s*"cubic-bezier\(\.22, 1, \.36, 1\
   "feed height uses a smooth, consistent animation duration");
 assert.match(app, /button\.onclick\s*=\s*\(\)\s*=>/u,
   "re-rendering reused episode cards replaces click handlers instead of stacking them");
-assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-smooth-v5/u,
+assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-smooth-v6/u,
   "homepage requests the updated feed stylesheet");
 assert.match(index, /episode-feed-smooth-20261204-v1=1/u,
   "homepage requests the updated feed renderer");
+assert.match(index, /episode-feed-mobile-spacing-20261204-v1=1/u,
+  "homepage requests the updated mobile feed renderer");
+assert.match(app, /<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3\.5v9l7-4\.5-7-4\.5Z"><\/path><\/svg><span>Lyt hos \$\{escapeHtml\(publisher\)\}<\/span>/u,
+  "listen action uses a crisp inline SVG icon rather than a platform-dependent text glyph");
+assert.match(css, /html body\.page-forside #pageIntroPanel \.episode-feed\s*\{[^}]*width: calc\(100% \+ var\(--home-mobile-pad, 14px\) \+ var\(--home-mobile-pad, 14px\)\)/u,
+  "mobile feed cancels the duplicated inset from the page shell and intro panel");
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -47,30 +53,34 @@ try {
     await page.setContent(`<!doctype html><html><head><style>
       ${css}
       * { box-sizing: border-box; }
-      body { margin: 0; padding: 16px; font: 16px Arial, sans-serif; }
-      #pageIntroPanel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      body { margin: 0; font: 16px Arial, sans-serif; }
+      .page-shell { padding-inline: 14px; }
+      #pageIntroPanel { --home-mobile-pad: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-inline: 14px; }
       .home-hero { order: 1; min-height: 100px; }
       .home-quick-cards { order: 2; min-height: 60px; }
       .home-primary-row { order: 4; min-height: 60px; }
       .home-secondary-row { display: contents; }
       .home-genres { order: 3; min-height: 60px; }
+      .home-popular { order: 6; min-height: 40px; }
       .episode-feed-row__cover { width: 58px; height: 58px; background: #f8e6d7; }
       .episode-feed-row__actions > * { min-width: 0; }
-    </style></head><body><main id="pageIntroPanel">
+    </style></head><body class="page-forside"><main class="page-shell"><div id="pageIntroPanel">
       <div class="home-hero">Hero</div><div class="home-quick-cards">Genveje</div>
       <div class="home-primary-row">Ugens anbefaling</div>
       <div class="home-secondary-row"><section class="home-genres">Top i genrer</section></div>
       <section class="episode-feed"><div class="episode-feed__heading"><div><h2>Nye episoder</h2></div><button class="episode-feed__all">Se alle</button></div><div class="episode-feed__list">
         ${Array.from({ length: 10 }, (_, index) => {
           const publisher = ["DR", "RADIO IIII", "Jyllands-Posten"][index % 3];
-          return `<article class="episode-feed-row"><span class="episode-feed-row__cover"></span><div class="episode-feed-row__copy"><a class="episode-feed-row__title">En titel, der gerne må være lang og gå over flere linjer</a></div><time class="episode-feed-row__date"><span>Udgivet</span>2. december 2026</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen">▶ Lyt hos ${publisher}</a><button class="episode-feed-row__rate">Vurdér</button></div></article>`;
+          return `<article class="episode-feed-row"><span class="episode-feed-row__cover"></span><div class="episode-feed-row__copy"><a class="episode-feed-row__title">En titel, der gerne må være lang og gå over flere linjer</a></div><time class="episode-feed-row__date"><span>Udgivet</span>2. december 2026</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5-7-4.5Z"></path></svg><span>Lyt hos ${publisher}</span></a><button class="episode-feed-row__rate">Vurdér</button></div></article>`;
         }).join("")}
       </div></section>
+      <section class="home-popular">Populært</section>
       <button class="episode-follow-bell is-following"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button>
-    </main></body></html>`);
+    </div></main></body></html>`);
 
     const geometry = await page.evaluate(() => {
       const panel = document.querySelector("#pageIntroPanel");
+      const shell = document.querySelector(".page-shell");
       const list = panel.querySelector(".episode-feed__list");
       const rows = [...list.children];
       rows.slice(3).forEach((row) => row.remove());
@@ -85,10 +95,18 @@ try {
       const top = (selector) => Math.round(panel.querySelector(selector).getBoundingClientRect().top);
       const dates = [...panel.querySelectorAll(".episode-feed-row__date")].map((el) => Math.round(el.getBoundingClientRect().left));
       const actions = [...panel.querySelectorAll(".episode-feed-row__actions")].map((el) => el.getBoundingClientRect());
+      const listen = panel.querySelector(".episode-feed-row__listen");
+      const listenIcon = listen.querySelector("svg");
       const bell = panel.querySelector(".episode-follow-bell");
       return {
         hero: top(".home-hero"), quick: top(".home-quick-cards"), genres: top(".home-genres"),
         feed: top(".episode-feed"), featured: top(".home-primary-row"), dates,
+        feedLeft: Math.round(panel.querySelector(".episode-feed").getBoundingClientRect().left),
+        shellContentLeft: Math.round(shell.getBoundingClientRect().left + 14),
+        listenHeight: Math.round(listen.getBoundingClientRect().height),
+        listenRadius: getComputedStyle(listen).borderRadius,
+        listenIconWidth: Math.round(listenIcon.getBoundingClientRect().width),
+        listenColor: getComputedStyle(listen).color,
         actionsWithinViewport: actions.every((rect) => rect.right <= document.documentElement.clientWidth),
         documentWidth: document.documentElement.scrollWidth,
         bellFill: getComputedStyle(bell.querySelector("path")).fill,
@@ -106,7 +124,15 @@ try {
     assert.deepEqual(geometry.expandedRows, geometry.collapsedRows,
       `${width}px the first three episode cards keep the same size when the feed expands`);
     if (width > 768) assert.match(geometry.scrollbarGutter, /stable/u, `${width}px episode list reserves a stable scrollbar gutter`);
-    else assert.equal(geometry.scrollbarGutter, "auto", `${width}px mobile feed has no internal scrollbar gutter`);
+    else {
+      assert.equal(geometry.scrollbarGutter, "auto", `${width}px mobile feed has no internal scrollbar gutter`);
+      assert.equal(geometry.feedLeft, geometry.shellContentLeft,
+        `${width}px mobile feed aligns with the other homepage content instead of receiving a double inset`);
+      assert.ok(geometry.listenHeight >= 50, `${width}px mobile listen and rate actions have comfortable tap targets`);
+      assert.equal(geometry.listenRadius, "14px", `${width}px mobile listen action matches the rate button shape`);
+      assert.ok(geometry.listenIconWidth >= 15, `${width}px mobile listen action renders its SVG play icon`);
+      assert.equal(geometry.listenColor, "rgb(244, 90, 18)", `${width}px mobile listen action uses the site's orange text color`);
+    }
   }
 } finally {
   await browser.close();
