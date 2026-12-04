@@ -22,8 +22,22 @@ assert.match(css, /\.episode-follow-bell\.is-following\s+svg\s+path:first-child\
   "followed bell body is filled");
 assert.match(css, /\.episode-feed-row\s*\{[^}]*grid-template-columns:\s*58px minmax\(0, 1fr\) 150px 275px/u,
   "desktop date and action columns have stable widths regardless of publisher text");
-assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-layout-follow-fill-v4/u,
+assert.match(css, /\.episode-feed__list\s*\{[^}]*scrollbar-gutter:\s*stable/u,
+  "episode rows reserve scrollbar space before expansion so the first rows do not reflow");
+assert.match(app, /data-episode-feed-key="\$\{escapeHtml\(episodeId\)\}"/u,
+  "episode rows have stable keys so expand/collapse reuses existing cards");
+assert.match(app, /current\.outerHTML === row\.outerHTML/u,
+  "unchanged episode cards keep their existing DOM nodes across feed renders");
+assert.match(app, /episodeFeedCollapsePending\s*=\s*wasExpanded/u,
+  "collapse keeps expanded rows mounted until the height animation completes");
+assert.match(app, /duration:\s*300,\s*easing:\s*"cubic-bezier\(\.22, 1, \.36, 1\)"/u,
+  "feed height uses a smooth, consistent animation duration");
+assert.match(app, /button\.onclick\s*=\s*\(\)\s*=>/u,
+  "re-rendering reused episode cards replaces click handlers instead of stacking them");
+assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-smooth-v5/u,
   "homepage requests the updated feed stylesheet");
+assert.match(index, /episode-feed-smooth-20261204-v1=1/u,
+  "homepage requests the updated feed renderer");
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -47,13 +61,27 @@ try {
       <div class="home-primary-row">Ugens anbefaling</div>
       <div class="home-secondary-row"><section class="home-genres">Top i genrer</section></div>
       <section class="episode-feed"><div class="episode-feed__heading"><div><h2>Nye episoder</h2></div><button class="episode-feed__all">Se alle</button></div><div class="episode-feed__list">
-        ${["DR", "RADIO IIII", "Jyllands-Posten"].map((publisher) => `<article class="episode-feed-row"><span class="episode-feed-row__cover"></span><div class="episode-feed-row__copy"><a class="episode-feed-row__title">En titel, der gerne må være lang og gå over flere linjer</a></div><time class="episode-feed-row__date"><span>Udgivet</span>2. december 2026</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen">▶ Lyt hos ${publisher}</a><button class="episode-feed-row__rate">Vurdér</button></div></article>`).join("")}
+        ${Array.from({ length: 10 }, (_, index) => {
+          const publisher = ["DR", "RADIO IIII", "Jyllands-Posten"][index % 3];
+          return `<article class="episode-feed-row"><span class="episode-feed-row__cover"></span><div class="episode-feed-row__copy"><a class="episode-feed-row__title">En titel, der gerne må være lang og gå over flere linjer</a></div><time class="episode-feed-row__date"><span>Udgivet</span>2. december 2026</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen">▶ Lyt hos ${publisher}</a><button class="episode-feed-row__rate">Vurdér</button></div></article>`;
+        }).join("")}
       </div></section>
       <button class="episode-follow-bell is-following"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg></button>
     </main></body></html>`);
 
     const geometry = await page.evaluate(() => {
       const panel = document.querySelector("#pageIntroPanel");
+      const list = panel.querySelector(".episode-feed__list");
+      const rows = [...list.children];
+      rows.slice(3).forEach((row) => row.remove());
+      const firstThree = () => rows.slice(0, 3).map((row) => {
+        const rect = row.getBoundingClientRect();
+        return [Math.round(rect.width * 10) / 10, Math.round(rect.height * 10) / 10];
+      });
+      const collapsedRows = firstThree();
+      list.classList.add("is-expanded");
+      rows.slice(3).forEach((row) => list.append(row));
+      const expandedRows = firstThree();
       const top = (selector) => Math.round(panel.querySelector(selector).getBoundingClientRect().top);
       const dates = [...panel.querySelectorAll(".episode-feed-row__date")].map((el) => Math.round(el.getBoundingClientRect().left));
       const actions = [...panel.querySelectorAll(".episode-feed-row__actions")].map((el) => el.getBoundingClientRect());
@@ -63,7 +91,9 @@ try {
         feed: top(".episode-feed"), featured: top(".home-primary-row"), dates,
         actionsWithinViewport: actions.every((rect) => rect.right <= document.documentElement.clientWidth),
         documentWidth: document.documentElement.scrollWidth,
-        bellFill: getComputedStyle(bell.querySelector("path")).fill
+        bellFill: getComputedStyle(bell.querySelector("path")).fill,
+        collapsedRows, expandedRows,
+        scrollbarGutter: getComputedStyle(list).scrollbarGutter
       };
     });
     assert.ok(geometry.feed > geometry.hero && geometry.feed > geometry.quick && geometry.feed > geometry.genres,
@@ -73,6 +103,10 @@ try {
     assert.ok(geometry.actionsWithinViewport, `${width}px listen/rate actions remain within the viewport`);
     assert.ok(geometry.documentWidth <= width, `${width}px page has no horizontal overflow`);
     assert.equal(geometry.bellFill, "rgb(244, 81, 11)", `${width}px followed bell is orange-filled`);
+    assert.deepEqual(geometry.expandedRows, geometry.collapsedRows,
+      `${width}px the first three episode cards keep the same size when the feed expands`);
+    if (width > 768) assert.match(geometry.scrollbarGutter, /stable/u, `${width}px episode list reserves a stable scrollbar gutter`);
+    else assert.equal(geometry.scrollbarGutter, "auto", `${width}px mobile feed has no internal scrollbar gutter`);
   }
 } finally {
   await browser.close();
