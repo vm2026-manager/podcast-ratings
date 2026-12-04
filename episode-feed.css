@@ -57,21 +57,34 @@
 }
 @media (max-width: 768px) {
   html body.page-forside #pageIntroPanel .episode-feed {
-    width: calc(100% + var(--home-mobile-pad, 14px) + var(--home-mobile-pad, 14px));
-    margin-left: calc(0px - var(--home-mobile-pad, 14px));
-    margin-right: calc(0px - var(--home-mobile-pad, 14px));
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-right: -20px;
   }
   .episode-feed { gap: 10px; margin: 0 0 20px; padding: 16px 14px; border-radius: 20px; }
   html body.page-forside #pageIntroPanel .episode-feed { margin-bottom: 20px; }
   .episode-feed__heading { align-items: flex-start; gap: 8px; }
-  .episode-feed__heading h2 { font-size: 1.35rem; }
+  .episode-feed__heading h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 1.35rem;
+  }
   .episode-feed__heading > div > p:last-child { font-size: .78rem; }
   .episode-feed__all { min-width: 0; min-height: 40px; padding: 7px 13px; font-size: .82rem; }
   .episode-feed-row { grid-template-columns: 54px minmax(0, 1fr); gap: 8px 11px; padding: 13px 0; }
   .episode-feed-row.is-newest { padding-left: 8px; }
   .episode-feed-row__cover { grid-row: 1 / span 2; width: 54px; height: 54px; border-radius: 11px; }
   .episode-feed-row__copy { gap: 3px; }
-  .episode-feed-row__title { font-size: .91rem; line-height: 1.3; }
+  .episode-feed-row__title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: .91rem;
+    line-height: 1.3;
+  }
   .episode-feed-row__meta { gap: 3px 7px; font-size: .73rem; }
   .episode-feed-row__date { grid-column: 2; display: flex; align-items: baseline; gap: 6px; font-size: .75rem; }
   .episode-feed-row__date span { font-size: .58rem; }
