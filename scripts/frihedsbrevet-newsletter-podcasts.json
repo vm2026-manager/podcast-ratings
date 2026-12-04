@@ -12,6 +12,9 @@
       "Kort beskrivelse": "Frihedsbrevets journalistik om dansk politik og Christiansborg.",
       "Lang beskrivelse": "Artikler fra Frihedsbrevets Fri Politik-redaktion om dansk politik, Christiansborg og de mennesker og beslutninger, der former samfundet.",
       "Podcast-ID": "fri politik",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-politik/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Samfund",
       "Emner": "Dansk politik; Christiansborg; samfund"
     },
@@ -27,6 +30,9 @@
       "Kort beskrivelse": "Frihedsbrevets journalistik om økonomi, virksomheder og finans.",
       "Lang beskrivelse": "Artikler fra Frihedsbrevets Fri Finans-redaktion om økonomi, virksomheder, investeringer og magten bag pengene.",
       "Podcast-ID": "fri finans",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-finans/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Samfund",
       "Emner": "Økonomi; virksomheder; finans"
     },
@@ -42,6 +48,9 @@
       "Kort beskrivelse": "Frihedsbrevets journalistik om kultur, medier og kendte miljøer.",
       "Lang beskrivelse": "Artikler fra Frihedsbrevets Fri Kultur-redaktion om kulturliv, medier, kunstnere og de historier, der præger offentligheden.",
       "Podcast-ID": "fri kultur",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-kultur/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Samfund",
       "Emner": "Kultur; medier; kunst"
     },
@@ -57,6 +66,9 @@
       "Kort beskrivelse": "Debat og idéer fra Frihedsbrevets Fri Tænkning-redaktion.",
       "Lang beskrivelse": "Artikler og kommentarer fra Frihedsbrevets Fri Tænkning-redaktion om idéer, politik, ytringsfrihed og samfundsudvikling.",
       "Podcast-ID": "fri tænkning",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-taenkning/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Politik",
       "Emner": "Debat; idéer; ytringsfrihed"
     },
@@ -72,6 +84,9 @@
       "Kort beskrivelse": "Frihedsbrevets undersøgende journalistik om staten og den offentlige sektor.",
       "Lang beskrivelse": "Artikler fra Frihedsbrevets Fri Stat-redaktion om myndigheder, velfærd, den offentlige sektor og mødet mellem borgere og staten.",
       "Podcast-ID": "fri stat",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-stat/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Politik",
       "Emner": "Staten; myndigheder; offentlig sektor"
     },
@@ -86,6 +101,9 @@
       "Kort beskrivelse": "Frihedsbrevets journalistik om kriminalitet, bander og svindel.",
       "Lang beskrivelse": "Artikler fra Frihedsbrevets Fri Bandit-redaktion om organiseret kriminalitet, bander, svindel og andre historier fra den kriminelle underverden.",
       "Podcast-ID": "fri bandit",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-bandit/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Dokumentar",
       "Emner": "Kriminalitet; bander; svindel"
     },
@@ -101,6 +119,9 @@
       "Kort beskrivelse": "Frihedsbrevets journalistik om forsvar, sikkerhed og militærpolitik.",
       "Lang beskrivelse": "Artikler fra Frihedsbrevets Fri Forsvar-redaktion om Forsvaret, sikkerhedspolitik, militære beslutninger og forsvarsindustrien.",
       "Podcast-ID": "fri forsvar",
+      "Adgang": "Betaling",
+      "Kilde": "https://frihedsbrevet.dk/nyhedsbrev/fri-forsvar/",
+      "Tjekket dato": "2026-12-04",
       "2. genre": "Samfund",
       "Emner": "Forsvar; sikkerhedspolitik; militær"
     }
