@@ -13331,6 +13331,7 @@ function getEpisodePodcastConfig(podcastOrKey) {
   const podcast =
     typeof podcastOrKey === "object" ? podcastOrKey : resolvePodcastByStoredKey(podcastOrKey);
   const podcastId = getPodcastId(podcast);
+  if (podcastId === "borgen unplugged") return null;
   const episodeKey = getEpisodePodcastKey(podcastOrKey);
   const rawKey = typeof podcastOrKey === "string" ? normalizeText(podcastOrKey) : "";
   const displayGroupEpisode = getDisplayGroupEpisodeSeason(podcastOrKey);
