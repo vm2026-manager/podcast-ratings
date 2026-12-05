@@ -12,6 +12,13 @@
   },
   "items": [
     {
+      "releaseId": "fri tænkning:https://frihedsbrevet.dk/historiker-nationalisterne-har-alt-for-stor-indflydelse-i-ukraine/",
+      "title": "Historiker: Nationalisterne har alt for stor indflydelse i Ukraine",
+      "publishedDate": "2026-12-05",
+      "canonicalUrl": "https://frihedsbrevet.dk/historiker-nationalisterne-har-alt-for-stor-indflydelse-i-ukraine/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/12/20230923-000931-1-5801x4080ma-1536x1536.webp"
+    },
+    {
       "releaseId": "fri tænkning:https://frihedsbrevet.dk/amerikansk-ekspert-vi-er-p-rven-og-det-vil-tage-en-generation-eller-to-at-rette-op-p-det/",
       "title": "Amerikansk ekspert: Vi er på røven, og det vil tage en generation eller to at rette op på det",
       "publishedDate": "2026-11-28",
@@ -68,11 +75,25 @@
       "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/09/Frame-143725269-4-1536x1536.webp"
     },
     {
+      "releaseId": "fri tænkning:https://frihedsbrevet.dk/amerikansk-filosof-jagten-p-identitet-gr-os-mindre-frie/",
+      "title": "Amerikansk filosof: Jagten på identitet gør os mindre frie",
+      "publishedDate": "2026-08-08",
+      "canonicalUrl": "https://frihedsbrevet.dk/amerikansk-filosof-jagten-p-identitet-gr-os-mindre-frie/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/08/u3663637347_httpss.mj_.runSK3QRN9BqmE_-ar_11_-video_1_0c51aaa3c42-8c4f-4457-93b3-168f5c9187b3_0.webp"
+    },
+    {
       "releaseId": "fri tænkning:https://frihedsbrevet.dk/journalister-m-gerne-g-hrdt-til-putin-men-helst-ikke-zelenskyj/",
       "title": "Journalister må gerne gå hårdt til Putin – men helst ikke Zelenskyj",
       "publishedDate": "2026-08-01",
       "canonicalUrl": "https://frihedsbrevet.dk/journalister-m-gerne-g-hrdt-til-putin-men-helst-ikke-zelenskyj/",
       "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/07/13109a460w-2839x1890ma-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri tænkning:https://frihedsbrevet.dk/i-vestlige-medier-svirrer-det-med-rygter-om-et-kup-mod-putin-passer-det/",
+      "title": "I vestlige medier svirrer det med rygter om et kup mod Putin – passer det?",
+      "publishedDate": "2026-05-16",
+      "canonicalUrl": "https://frihedsbrevet.dk/i-vestlige-medier-svirrer-det-med-rygter-om-et-kup-mod-putin-passer-det/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2024/07/saaam.jpg"
     },
     {
       "releaseId": "fri tænkning:https://frihedsbrevet.dk/amerikansk-idehistoriker-vi-lever-i-den-ulselige-tidsalder/",

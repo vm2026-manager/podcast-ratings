@@ -13370,6 +13370,7 @@ function getEpisodePodcastConfig(podcastOrKey) {
   const podcast =
     typeof podcastOrKey === "object" ? podcastOrKey : resolvePodcastByStoredKey(podcastOrKey);
   const podcastId = getPodcastId(podcast);
+  if (podcastId === "borgen unplugged") return null;
   const episodeKey = getEpisodePodcastKey(podcastOrKey);
   const rawKey = typeof podcastOrKey === "string" ? normalizeText(podcastOrKey) : "";
   const displayGroupEpisode = getDisplayGroupEpisodeSeason(podcastOrKey);
@@ -13420,6 +13421,11 @@ function getEpisodePodcastConfig(podcastOrKey) {
     normalizeMatchKey(mainSeries) === normalizeMatchKey("Djævlen i detaljen");
   const isDjaevlenAutoDiscoveredId = /^djaevlen-auto-v1-[a-f0-9]{8}$/i.test(podcastId);
   const isEstablishedDjaevlenEpisodeId = podcastId === "dræberurten";
+  if (
+    isDjaevlenMainSeries &&
+    !isDjaevlenAutoDiscoveredId &&
+    !isEstablishedDjaevlenEpisodeId
+  ) return null;
   if (
     isDjaevlenMainSeries &&
     (isDjaevlenAutoDiscoveredId || isEstablishedDjaevlenEpisodeId)
