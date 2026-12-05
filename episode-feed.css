@@ -36,7 +36,8 @@
 .episode-feed-row__date span { color: #897a6d; font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .episode-feed-row__actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .episode-feed-row__listen, .episode-feed-row__rate { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 13px; border: 1px solid #ffc5a6; border-radius: 12px; background: #fffaf6; color: #a53d0c; font: inherit; font-size: .82rem; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
-.episode-feed-row__listen { white-space: normal; }
+.episode-feed-row__listen { max-width: 184px; white-space: normal; }
+.episode-feed-row__listen svg { flex: 0 0 16px; width: 16px; height: 16px; fill: currentColor; }
 .episode-feed-row__listen:hover, .episode-feed-row__rate:hover { background: #fff0e6; }
 .episode-feed-row__rate { border-color: #f4510b; background: #f4510b; color: white; }
 .episode-feed-row__rate:hover { background: #d94308; }
@@ -97,13 +98,13 @@
     border-radius: 14px;
     font: 900 .82rem / 1.12 "Manrope", sans-serif;
   }
+  .episode-feed-row__listen { max-width: none; }
   .episode-feed-row__listen {
     border-color: rgba(244, 90, 18, .24);
     background: rgba(255, 253, 249, .84);
     color: #f45a12;
     box-shadow: none;
   }
-  .episode-feed-row__listen svg { flex: 0 0 16px; width: 16px; height: 16px; fill: currentColor; }
   .episode-feed-row__rate { border-color: #f45a12; background: #f45a12; }
   .episode-feed__list { overflow-y: visible; scrollbar-gutter: auto; }
   .episode-feed__list.is-expanded { max-height: none; overflow: visible; }
