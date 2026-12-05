@@ -1062,9 +1062,10 @@ html body.page-ranglister .site-footer__instagram:focus-visible {
 }
 html body.page-ranglister .site-footer__instagram:focus-visible { outline: 2px solid #a74116; outline-offset: 3px; }
 
-/* Hide Instagram on the mobile homepage; keep the desktop footer link. */
+/* Hide Instagram on phone widths; leave the desktop footer link visible. */
 @media (max-width: 768px) {
-  html body.page-forside .site-footer__instagram {
+  html body .site-footer__instagram {
     display: none !important;
+    visibility: hidden !important;
   }
 }
