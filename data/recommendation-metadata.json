@@ -2,8 +2,8 @@
   "version": 1,
   "source": {
     "path": "data/podcasts.json",
-    "generatedAt": "2026-12-02T04:58:20.927Z",
-    "count": 1545,
+    "generatedAt": "2026-12-05T03:49:11.111Z",
+    "count": 1554,
     "topicAliases": "config/recommendation-topic-aliases.json",
     "topicAliasVersion": 1,
     "genreMapping": "config/recommendation-genre-mapping.json",
@@ -11,54 +11,54 @@
     "stableIdMethod": "frontend-normalized-title",
     "recommendationIdMethod": "metadata-fingerprint-sha256-128-v1"
   },
-  "count": 1545,
+  "count": 1554,
   "summary": {
-    "podcasts": 1545,
-    "validPrimaryGenres": 1524,
-    "invalidPrimaryGenres": 21,
-    "genreEligibleBeforeMapping": 1293,
-    "genreEligibleAfterMapping": 1524,
-    "recommendationMetadataEligibleBeforeMapping": 1290,
-    "recommendationMetadataEligibleAfterMapping": 1521,
-    "primaryGenreMappingNative": 1293,
+    "podcasts": 1554,
+    "validPrimaryGenres": 1532,
+    "invalidPrimaryGenres": 22,
+    "genreEligibleBeforeMapping": 1301,
+    "genreEligibleAfterMapping": 1532,
+    "recommendationMetadataEligibleBeforeMapping": 1298,
+    "recommendationMetadataEligibleAfterMapping": 1529,
+    "primaryGenreMappingNative": 1301,
     "primaryGenreMappingCapitalization": 101,
     "primaryGenreMappingSpelling": 0,
     "primaryGenreMappingDirect": 130,
     "primaryGenreMappingConditionalDefault": 0,
-    "primaryGenreMappingUnmapped": 21,
+    "primaryGenreMappingUnmapped": 22,
     "uniqueUnmappedPrimaryGenres": 14,
     "conditionalGenreReviews": 0,
-    "withSecondaryGenre": 1304,
+    "withSecondaryGenre": 1312,
     "withTertiaryGenre": 0,
-    "withRawTopics": 1540,
-    "withCanonicalTopics": 1540,
-    "topicEligible": 1540,
-    "genreEligible": 1524,
-    "recommendationMetadataEligible": 1521,
+    "withRawTopics": 1548,
+    "withCanonicalTopics": 1548,
+    "topicEligible": 1548,
+    "genreEligible": 1532,
+    "recommendationMetadataEligible": 1529,
     "approvedAliases": 17,
     "podcastsWithAliasApplied": 102,
-    "rawTopicOccurrences": 5964,
-    "rawUniqueTopicForms": 3501,
-    "canonicalTopicOccurrences": 5964,
-    "canonicalUniqueTopics": 3222,
-    "normalizedTopicIdentities": 3222,
-    "topicVariantGroups": 278,
-    "topicCollisionGroups": 261,
+    "rawTopicOccurrences": 6024,
+    "rawUniqueTopicForms": 3533,
+    "canonicalTopicOccurrences": 6024,
+    "canonicalUniqueTopics": 3251,
+    "normalizedTopicIdentities": 3251,
+    "topicVariantGroups": 281,
+    "topicCollisionGroups": 264,
     "approvedAliasTopicGroups": 17,
-    "safeTopicCollisionGroups": 261,
+    "safeTopicCollisionGroups": 264,
     "unsafeTopicCollisionGroups": 0,
-    "podcastsAffectedByTopicNormalization": 432,
+    "podcastsAffectedByTopicNormalization": 435,
     "withinPodcastTopicDuplicatesRemoved": 0,
-    "canonicalTopicsUsedOnce": 2330,
-    "canonicalTopicsAtLeastThree": 452,
-    "canonicalTopicsAtLeastFive": 212,
+    "canonicalTopicsUsedOnce": 2354,
+    "canonicalTopicsAtLeastThree": 461,
+    "canonicalTopicsAtLeastFive": 214,
     "canonicalTopicsAtLeastTen": 63,
-    "possibleStandaloneRows": 424,
+    "possibleStandaloneRows": 432,
     "topicKeyCollisions": 0,
-    "uniqueExistingIds": 1537,
+    "uniqueExistingIds": 1546,
     "duplicateStableIdValues": 8,
     "podcastsSharingStableId": 16,
-    "uniqueRecommendationIds": 1545,
+    "uniqueRecommendationIds": 1554,
     "recommendationIdCollisions": 0,
     "exactDuplicateGroups": 1,
     "likelyDuplicateGroups": 2,
@@ -3446,7 +3446,7 @@
         "naturressourcer"
       ],
       "topicsCanonical": [
-        "Grøn omstilling",
+        "grøn omstilling",
         "klimapolitik",
         "grøn økonomi",
         "naturressourcer"
@@ -5971,7 +5971,7 @@
         "valgkampe"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "Det Hvide Hus",
         "valgkampe"
       ],
@@ -16800,7 +16800,7 @@
       "topicsCanonical": [
         "Kendisnyheder",
         "reality-tv",
-        "Sladder",
+        "sladder",
         "skandaler",
         "royale",
         "popkultur"
@@ -19305,7 +19305,7 @@
         "Dansk politik",
         "mediemagt",
         "politiske interviews",
-        "Sladder"
+        "sladder"
       ],
       "topicKeys": [
         "dansk-politik",
@@ -20176,7 +20176,7 @@
         "Amerikanske valgkampe",
         "kampagnestrategi",
         "meningsmålinger",
-        "Amerikansk politik"
+        "amerikansk politik"
       ],
       "topicKeys": [
         "amerikanske-valgkampe",
@@ -20586,7 +20586,7 @@
         "økonomiske analyser"
       ],
       "topicsCanonical": [
-        "Arbejdsmarked",
+        "arbejdsmarked",
         "beskæftigelse",
         "arbejdsmiljø",
         "økonomiske analyser"
@@ -20702,7 +20702,7 @@
         "USA's samfund"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "amerikanske valg",
         "Amerikansk kultur",
         "USA's samfund"
@@ -21755,7 +21755,7 @@
         "USA"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "Donald Trump",
         "sociale medier",
         "MAGA",
@@ -24751,7 +24751,7 @@
         "USA's samfund"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "Amerikansk popkultur",
         "kulturkampe",
         "USA's samfund"
@@ -32027,7 +32027,7 @@
       ],
       "topicsCanonical": [
         "Aktuelle nyheder",
-        "Amerikansk politik",
+        "amerikansk politik",
         "international politik",
         "nyhedsbaggrund"
       ],
@@ -34044,7 +34044,7 @@
       ],
       "topicsCanonical": [
         "Klimakrisen",
-        "Grøn omstilling",
+        "grøn omstilling",
         "klimapolitik",
         "klimavidenskab"
       ],
@@ -34160,7 +34160,7 @@
         "amerikansk historie"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "USA's samfund",
         "kulturkampe",
         "amerikansk historie"
@@ -34241,7 +34241,7 @@
         "Kunstig intelligens",
         "teknologimagt",
         "digitalisering",
-        "Arbejdsmarked"
+        "arbejdsmarked"
       ],
       "topicKeys": [
         "kunstig-intelligens",
@@ -34463,7 +34463,7 @@
         "grøn teknologi"
       ],
       "topicsCanonical": [
-        "Grøn omstilling",
+        "grøn omstilling",
         "Klimaløsninger",
         "miljøpolitik",
         "grøn teknologi"
@@ -34621,7 +34621,7 @@
       "topicsCanonical": [
         "Klimaangst",
         "fremtidshåb",
-        "Grøn omstilling",
+        "grøn omstilling",
         "mental trivsel"
       ],
       "topicKeys": [
@@ -35433,7 +35433,7 @@
         "internationale forhold"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "Mediekritik",
         "kulturkampe",
         "internationale forhold"
@@ -35474,7 +35474,7 @@
       ],
       "topicsCanonical": [
         "Aktuelle nyheder",
-        "Amerikansk politik",
+        "amerikansk politik",
         "internationale nyheder"
       ],
       "topicKeys": [
@@ -35590,7 +35590,7 @@
       "topicsCanonical": [
         "Amerikansk konservatisme",
         "kulturkampe",
-        "Amerikansk politik",
+        "amerikansk politik",
         "mediedebat"
       ],
       "topicKeys": [
@@ -35702,7 +35702,7 @@
       ],
       "topicsCanonical": [
         "Aktuelle nyheder",
-        "Amerikansk politik",
+        "amerikansk politik",
         "internationale begivenheder"
       ],
       "topicKeys": [
@@ -36283,7 +36283,7 @@
         "politisk kommunikation"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "Demokraterne",
         "valgkampe",
         "politisk kommunikation"
@@ -36598,7 +36598,7 @@
         "Startups",
         "venturekapital",
         "Silicon Valley",
-        "Amerikansk politik"
+        "amerikansk politik"
       ],
       "topicKeys": [
         "startups",
@@ -36636,7 +36636,7 @@
       "topicsCanonical": [
         "Amerikansk konservatisme",
         "kulturkampe",
-        "Amerikansk politik",
+        "amerikansk politik",
         "Mediekritik"
       ],
       "topicKeys": [
@@ -36676,7 +36676,7 @@
       ],
       "topicsCanonical": [
         "erhvervsliv",
-        "Amerikansk politik",
+        "amerikansk politik",
         "iværksætteri",
         "økonomi"
       ],
@@ -36716,7 +36716,7 @@
       "topicsCanonical": [
         "Aktuelle nyheder",
         "nyhedsbaggrund",
-        "Amerikansk politik",
+        "amerikansk politik",
         "internationale konflikter"
       ],
       "topicKeys": [
@@ -36870,7 +36870,7 @@
         "Demokraterne"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "breaking news",
         "valgkampe",
         "Demokraterne"
@@ -36987,7 +36987,7 @@
         "retssager"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "medier",
         "kulturkampe",
         "retssager"
@@ -37027,7 +37027,7 @@
       ],
       "topicsCanonical": [
         "politiske idéer",
-        "Amerikansk politik",
+        "amerikansk politik",
         "Samfundsforandringer",
         "magt"
       ],
@@ -49488,7 +49488,7 @@
         "geopolitik"
       ],
       "topicsCanonical": [
-        "Amerikansk politik",
+        "amerikansk politik",
         "Donald Trump",
         "USA",
         "geopolitik"
@@ -59459,6 +59459,402 @@
       "metadataIssues": []
     },
     {
+      "id": "har du set",
+      "recommendationId": "rec-har-du-set-741d860b3984247a85af12b06df8cf09",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Har du set?",
+      "mainSeries": "",
+      "primaryGenreRaw": "Underholdning",
+      "primaryGenre": "Underholdning",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Underholdning",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Anders Hemmingsen",
+        "Anna Mathiesen",
+        "virale videoer",
+        "sociale medier",
+        "TikTok",
+        "internetkultur",
+        "kendisstof",
+        "memes"
+      ],
+      "topicsCanonical": [
+        "Anders Hemmingsen",
+        "Anna Mathiesen",
+        "virale videoer",
+        "sociale medier",
+        "TikTok",
+        "internetkultur",
+        "kendisstof",
+        "memes"
+      ],
+      "topicKeys": [
+        "anders-hemmingsen",
+        "anna-mathiesen",
+        "virale-videoer",
+        "sociale-medier",
+        "tiktok",
+        "internetkultur",
+        "kendisstof",
+        "memes"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "svesken pa disken",
+      "recommendationId": "rec-svesken-paa-disken-348dac067a05da571e8bc6423a960fe1",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Svesken på disken",
+      "mainSeries": "",
+      "primaryGenreRaw": "Politik",
+      "primaryGenre": "Politik",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Politik",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "3F BJMF",
+        "fagbevægelsen",
+        "Det Faglige Hus",
+        "arbejdsmarked",
+        "fagforeninger",
+        "a-kasse",
+        "ejendomsspekulation"
+      ],
+      "topicsCanonical": [
+        "3F BJMF",
+        "fagbevægelsen",
+        "Det Faglige Hus",
+        "arbejdsmarked",
+        "fagforeninger",
+        "a-kasse",
+        "ejendomsspekulation"
+      ],
+      "topicKeys": [
+        "3f-bjmf",
+        "fagbevaegelsen",
+        "det-faglige-hus",
+        "arbejdsmarked",
+        "fagforeninger",
+        "a-kasse",
+        "ejendomsspekulation"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "ægte landbrug",
+      "recommendationId": "rec-aegte-landbrug-bb23c184881cd32a57b5f6b77ed8a322",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Ægte Landbrug",
+      "mainSeries": "",
+      "primaryGenreRaw": "Politik",
+      "primaryGenre": "Politik",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Politik",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Landbrugspolitik",
+        "svineproduktion",
+        "dyrevelfærd",
+        "MRSA",
+        "naturbeskyttelse",
+        "EU-landbrugsstøtte",
+        "grøn omstilling"
+      ],
+      "topicsCanonical": [
+        "Landbrugspolitik",
+        "svineproduktion",
+        "dyrevelfærd",
+        "MRSA",
+        "naturbeskyttelse",
+        "EU-landbrugsstøtte",
+        "grøn omstilling"
+      ],
+      "topicKeys": [
+        "landbrugspolitik",
+        "svineproduktion",
+        "dyrevelfaerd",
+        "mrsa",
+        "naturbeskyttelse",
+        "eu-landbrugsstoette",
+        "groen-omstilling"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "god bless america",
+      "recommendationId": "rec-god-bless-america-56d4a1621411c20a7cb6dc1204e1b3c4",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "God bless America",
+      "mainSeries": "",
+      "primaryGenreRaw": "Politik",
+      "primaryGenre": "Politik",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Politik",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "USA",
+        "amerikansk politik",
+        "dansk-amerikanske relationer",
+        "kulturkamp",
+        "demokrati",
+        "internationale forhold",
+        "Donald Trump"
+      ],
+      "topicsCanonical": [
+        "USA",
+        "amerikansk politik",
+        "dansk-amerikanske relationer",
+        "kulturkamp",
+        "demokrati",
+        "internationale forhold",
+        "Donald Trump"
+      ],
+      "topicKeys": [
+        "usa",
+        "amerikansk-politik",
+        "dansk-amerikanske-relationer",
+        "kulturkamp",
+        "demokrati",
+        "internationale-forhold",
+        "donald-trump"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "kommentarfeltet",
+      "recommendationId": "rec-kommentarfeltet-b39da68c75a2585e5a445c5647d43d08",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Kommentarfeltet",
+      "mainSeries": "",
+      "primaryGenreRaw": "Underholdning",
+      "primaryGenre": "Underholdning",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Underholdning",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Influencere",
+        "sociale medier",
+        "sladder",
+        "internetdramaer",
+        "kendiskultur",
+        "virale trends",
+        "popkultur"
+      ],
+      "topicsCanonical": [
+        "influencere",
+        "sociale medier",
+        "sladder",
+        "internetdramaer",
+        "kendiskultur",
+        "virale trends",
+        "popkultur"
+      ],
+      "topicKeys": [
+        "influencere",
+        "sociale-medier",
+        "sladder",
+        "internetdramaer",
+        "kendiskultur",
+        "virale-trends",
+        "popkultur"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "skyggeminister",
+      "recommendationId": "rec-skyggeminister-92f254c4e6dcff7619be6bc05113d90a",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Skyggeminister",
+      "mainSeries": "",
+      "primaryGenreRaw": "Politik",
+      "primaryGenre": "Politik",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Politik",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Regeringen",
+        "Christiansborg",
+        "reformer",
+        "offentlig forvaltning",
+        "sundhedspolitik",
+        "forsvar",
+        "boligpolitik",
+        "skattepolitik"
+      ],
+      "topicsCanonical": [
+        "Regeringen",
+        "Christiansborg",
+        "reformer",
+        "offentlig forvaltning",
+        "sundhedspolitik",
+        "Forsvar",
+        "boligpolitik",
+        "skattepolitik"
+      ],
+      "topicKeys": [
+        "regeringen",
+        "christiansborg",
+        "reformer",
+        "offentlig-forvaltning",
+        "sundhedspolitik",
+        "forsvar",
+        "boligpolitik",
+        "skattepolitik"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "ponys dagbog",
+      "recommendationId": "rec-ponys-dagbog-34c1454800410ee38dce3719abe0a576",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Ponys dagbog",
+      "mainSeries": "",
+      "primaryGenreRaw": "Samfund",
+      "primaryGenre": "Samfund",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Samfund",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Underholdning",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Singleliv",
+        "dating",
+        "kærlighed",
+        "sex",
+        "relationer",
+        "kropsidealer",
+        "selvværd",
+        "afvisning"
+      ],
+      "topicsCanonical": [
+        "Singleliv",
+        "dating",
+        "kærlighed",
+        "Sex",
+        "relationer",
+        "kropsidealer",
+        "selvværd",
+        "afvisning"
+      ],
+      "topicKeys": [
+        "singleliv",
+        "dating",
+        "kaerlighed",
+        "sex",
+        "relationer",
+        "kropsidealer",
+        "selvvaerd",
+        "afvisning"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "syg i hovedet",
+      "recommendationId": "rec-syg-i-hovedet-24cc2f8a6ff90e797756ec0375b69e17",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Syg i hovedet",
+      "mainSeries": "",
+      "primaryGenreRaw": "Samfund",
+      "primaryGenre": "Samfund",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Samfund",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Viden",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Psykiatri",
+        "psykiske lidelser",
+        "personlighedsforstyrrelser",
+        "diagnosticering",
+        "narcissisme",
+        "borderline",
+        "selvforståelse",
+        "mental sundhed"
+      ],
+      "topicsCanonical": [
+        "psykiatri",
+        "psykiske lidelser",
+        "personlighedsforstyrrelser",
+        "diagnosticering",
+        "narcissisme",
+        "borderline",
+        "selvforståelse",
+        "mental sundhed"
+      ],
+      "topicKeys": [
+        "psykiatri",
+        "psykiske-lidelser",
+        "personlighedsforstyrrelser",
+        "diagnosticering",
+        "narcissisme",
+        "borderline",
+        "selvforstaaelse",
+        "mental-sundhed"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
       "id": "fri politik",
       "recommendationId": "rec-fri-politik-ac329cf203fd6a9141a85ac665c4ea75",
       "recommendationIdentityBasis": "title+link",
@@ -59835,6 +60231,33 @@
       "recommendationIdentityBasis": "title+link",
       "identityDuplicateGroup": "",
       "title": "Den fjernstyrede bombebil",
+      "mainSeries": "Djævlen i detaljen",
+      "primaryGenreRaw": "",
+      "primaryGenre": "",
+      "primaryGenreValid": false,
+      "primaryGenreMappingType": "unmapped",
+      "primaryGenreMappingSource": "",
+      "primaryGenreNeedsReview": true,
+      "primaryGenreReviewReason": "unmapped_primary_genre",
+      "secondaryGenre": "",
+      "secondaryGenreValid": true,
+      "topicsRaw": [],
+      "topicsCanonical": [],
+      "topicKeys": [],
+      "topicEligible": false,
+      "genreEligible": false,
+      "recommendationMetadataEligible": false,
+      "metadataIssues": [
+        "invalid_primary_genre",
+        "missing_topics"
+      ]
+    },
+    {
+      "id": "narkokongens fald",
+      "recommendationId": "rec-narkokongens-fald-b0ff52dc1904c9253988cc6b913ce236",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Narkokongens fald",
       "mainSeries": "Djævlen i detaljen",
       "primaryGenreRaw": "",
       "primaryGenre": "",
