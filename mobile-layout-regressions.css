@@ -1061,3 +1061,10 @@ html body.page-ranglister .site-footer__instagram:focus-visible {
   background: #fff0e5;
 }
 html body.page-ranglister .site-footer__instagram:focus-visible { outline: 2px solid #a74116; outline-offset: 3px; }
+
+/* Hide Instagram on the mobile homepage; keep the desktop footer link. */
+@media (max-width: 768px) {
+  html body.page-forside .site-footer__instagram {
+    display: none !important;
+  }
+}
