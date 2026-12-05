@@ -1717,6 +1717,11 @@ function getHeaderSearchMatches(rawQuery) {
         rankingQuery,
         getRankingSearchFields(podcast).titleTokenSequences
       );
+      const hostSequenceMatch = rankingSearchQueryHasOrderedFieldPrefixMatch(
+        rankingQuery,
+        getRankingSearchHostTokenSequences(podcast),
+        2
+      );
       let score = 0;
       let matchLabel = "";
 
@@ -1744,7 +1749,7 @@ function getHeaderSearchMatches(rawQuery) {
       } else if (matchesField(fields.memberAliases)) {
         score = 340;
         matchLabel = "Titel";
-      } else if (matchesField(fields.host)) {
+      } else if (hostSequenceMatch || matchesField(fields.host)) {
         score = 300;
         matchLabel = "Vært";
       } else if (matchesField(fields.mainSeries)) {
@@ -2817,6 +2822,7 @@ const rankingSearchStopWords = new Set([
 ]);
 const rankingSearchFieldCache = new WeakMap();
 const rankingSearchTitleTokenSequenceCache = new WeakMap();
+const rankingSearchHostTokenSequenceCache = new WeakMap();
 const rankingSearchQueryCache = new Map();
 const RANKING_SEARCH_EMPTY_TOPIC_TOKEN_SET = new Set();
 
@@ -2998,6 +3004,23 @@ function getRankingSearchTitleTokenSequences(podcast) {
   return sequences;
 }
 
+function getRankingSearchHostTokenSequences(podcast) {
+  const cached = rankingSearchHostTokenSequenceCache.get(podcast);
+  if (cached) return cached;
+
+  const normalizedHost = normalizeSearchValue(podcast?.host);
+  const hostVariants = [...new Set([
+    normalizedHost,
+    normalizedHost.replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa"),
+    normalizedHost.replace(/[æå]/g, "a").replace(/ø/g, "o")
+  ])];
+  const sequences = hostVariants
+    .map((hostVariant) => hostVariant.split(" ").filter(Boolean))
+    .filter((tokens) => tokens.length > 0);
+  rankingSearchHostTokenSequenceCache.set(podcast, sequences);
+  return sequences;
+}
+
 function getRankingSearchFields(podcast) {
   const cached = rankingSearchFieldCache.get(podcast);
   if (cached) return cached;
@@ -3122,32 +3145,37 @@ function rankingSearchTokenHasShortTitlePrefixMatch(queryToken, titlePrefixToken
   return false;
 }
 
-function rankingSearchQueryHasOrderedTitlePrefixMatch(query, titleTokenSequences) {
+function rankingSearchQueryHasOrderedFieldPrefixMatch(query, tokenSequences, minimumFinalTokenLength = 1) {
   if (!query || query.rawTokens.length < 2) return false;
   const finalToken = query.rawTokens.at(-1);
   if (
     !finalToken ||
+    finalToken.length < minimumFinalTokenLength ||
     finalToken.length > 3 ||
     /^\d+$/u.test(finalToken) ||
     (finalToken.length >= 2 && /^[ivxlcdm]+$/iu.test(finalToken))
   ) return false;
 
   const queryTokenVariants = query.titleTokenVariants || getSearchQueryTokenVariants(query.normalized);
-  return titleTokenSequences.some((titleTokens) => {
-    if (titleTokens.length < queryTokenVariants.length) return false;
-    for (let offset = 0; offset <= titleTokens.length - queryTokenVariants.length; offset += 1) {
+  return tokenSequences.some((tokens) => {
+    if (tokens.length < queryTokenVariants.length) return false;
+    for (let offset = 0; offset <= tokens.length - queryTokenVariants.length; offset += 1) {
       const precedingTokensMatch = queryTokenVariants.slice(0, -1).every((tokenVariants, index) =>
-        tokenVariants.some((variant) => variant.readable === titleTokens[offset + index])
+        tokenVariants.some((variant) => variant.readable === tokens[offset + index])
       );
       if (!precedingTokensMatch) continue;
 
-      const titleToken = titleTokens[offset + queryTokenVariants.length - 1];
+      const titleToken = tokens[offset + queryTokenVariants.length - 1];
       if (queryTokenVariants.at(-1).some((variant) =>
         variant.readable.length <= 3 && titleToken.startsWith(variant.readable)
       )) return true;
     }
     return false;
   });
+}
+
+function rankingSearchQueryHasOrderedTitlePrefixMatch(query, titleTokenSequences) {
+  return rankingSearchQueryHasOrderedFieldPrefixMatch(query, titleTokenSequences);
 }
 
 function rankingSearchTokenMatchesFieldVariants(queryToken, fieldVariants) {
@@ -3246,6 +3274,17 @@ function matchesRankingEnhancedSearch(podcast, searchTerm) {
       getRankingSearchTitleTokenSequences(podcast)
     );
   }
+  if (
+    query.rawTokens.length > 1 &&
+    query.canonicalTokens.length === query.rawTokens.length &&
+    finalQueryToken.length >= 2 &&
+    finalQueryToken.length <= 3 &&
+    rankingSearchQueryHasOrderedFieldPrefixMatch(
+      query,
+      getRankingSearchHostTokenSequences(podcast),
+      2
+    )
+  ) return true;
   if (
     query.rawTokens.length > 1 &&
     query.canonicalTokens.length === query.rawTokens.length &&

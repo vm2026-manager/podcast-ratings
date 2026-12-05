@@ -115,6 +115,18 @@ try {
       genericTitleWord: matchesRankingEnhancedSearch({ title: "Hobbitten" }, "ho"),
       noGenericSubstring: matchesRankingEnhancedSearch({ title: "Hobbitten" }, "ob")
     };
+    const hostPrefixTarget = getRankingCandidates().find((podcast) => getPodcastId(podcast) === "ikke et ord om politik");
+    const hostPrefixQueries = ["Morten me", "Morten mes", "Morten mess"];
+    const hostPrefixSearch = Object.fromEntries(hostPrefixQueries.map((query) => {
+      state.searchTerm = query;
+      const rankingMatches = getFilteredPodcasts().filter((podcast) => matchesRankingEnhancedSearch(podcast, query));
+      const headerTarget = getHeaderSearchMatches(query).find(({ podcast }) => getPodcastId(podcast) === "ikke et ord om politik");
+      return [query, {
+        ranking: rankingMatches.some((podcast) => getPodcastId(podcast) === "ikke et ord om politik"),
+        header: Boolean(headerTarget),
+        label: headerTarget?.matchLabel || null
+      }];
+    }));
     const sigTarget = getRankingCandidates().find((podcast) => getPodcastId(podcast) === "sig det løgn");
     const numericTarget = getRankingCandidates().find((podcast) => getPodcastId(podcast) === "112 for knuste hjerter");
     const ampersandTarget = getRankingCandidates().find((podcast) => podcast.title === "Q&CO");
@@ -185,6 +197,12 @@ try {
       noMidWordTitleMatch: matchesRankingEnhancedSearch({ title: "Ukolonien" }, "loni"),
       noShortHostOnlyMatch: matchesRankingEnhancedSearch({ title: "Kolonien", host: "Martin Grønne" }, "mar"),
       noTwoLetterHostPrefixCollision: matchesRankingEnhancedSearch({ title: "Kolonien", host: "Martin Grønne" }, "kolonien ma"),
+      noOneLetterHostPrefix: matchesRankingEnhancedSearch({ title: "Podcast", host: "Morten Messerschmidt" }, "Morten m"),
+      noCrossFieldHostPrefix: matchesRankingEnhancedSearch({ title: "Morten", host: "Messerschmidt" }, "Morten me"),
+      noMisorderedHostPrefix: matchesRankingEnhancedSearch({ title: "Podcast", host: "Morten Messerschmidt" }, "Messerschmidt mo"),
+      noUnrelatedHostPrefix: matchesRankingEnhancedSearch({ title: "Podcast", host: "Martin Grønne" }, "Morten me"),
+      noShortGeneralHostPrefix: matchesRankingEnhancedSearch({ title: "Podcast", host: "Morten Messerschmidt" }, "mor"),
+      fourLetterGeneralHostPrefix: matchesRankingEnhancedSearch({ title: "Podcast", host: "Morten Messerschmidt" }, "mort"),
       noTwoLetterSubstring: matchesRankingEnhancedSearch({ title: "Tyran: Enver Hoxha" }, "ox"),
       noShortQuery: matchesRankingEnhancedSearch({ title: "Martin Tamm Andersen" }, "m"),
       noOneLetterPrefix: matchesRankingEnhancedSearch({ title: "Hoxha" }, "h"),
@@ -235,7 +253,7 @@ try {
     clearActiveFilter();
     state.searchTerm = "";
     const afterFilterRating = getRankingCandidates().find((podcast) => getPodcastId(podcast) === "krig").ratingValue;
-    return { bakspejlTitles, bakspejl: bakspejl.map(({ title, host, mainSeries }) => ({ title, host, mainSeries })), bakspejlRanking, bakspejlQueryTitles, bakspejlHeader, queries, header, ranking, shortTitleSearch, shortTwoLetterTitleSearch, sigTarget: sigTarget && { id: getPodcastId(sigTarget), title: sigTarget.title }, numberSearch, specialCharacterSearch, sigTypeaheadQueries, sigTypeahead, shortMiddleTitleSequences, negative, aliases, secondWarQueries, secondWarResults, secondWarRatings, firstWarQuery, coldWarQueries, coldWarResults, sovietIds, berlinWallResults, broadKoldResults, worldWarAmbiguity, matchingGenreFilter, nonmatchingGenreFilter, rating, afterFilterRating };
+    return { bakspejlTitles, bakspejl: bakspejl.map(({ title, host, mainSeries }) => ({ title, host, mainSeries })), bakspejlRanking, bakspejlQueryTitles, bakspejlHeader, queries, header, ranking, shortTitleSearch, shortTwoLetterTitleSearch, hostPrefixTarget: hostPrefixTarget && { id: getPodcastId(hostPrefixTarget), title: hostPrefixTarget.title, host: hostPrefixTarget.host }, hostPrefixSearch, sigTarget: sigTarget && { id: getPodcastId(sigTarget), title: sigTarget.title }, numberSearch, specialCharacterSearch, sigTypeaheadQueries, sigTypeahead, shortMiddleTitleSequences, negative, aliases, secondWarQueries, secondWarResults, secondWarRatings, firstWarQuery, coldWarQueries, coldWarResults, sovietIds, berlinWallResults, broadKoldResults, worldWarAmbiguity, matchingGenreFilter, nonmatchingGenreFilter, rating, afterFilterRating };
   });
   assert.ok(results.bakspejl.length > 0, `catalogue must contain verified Bakspejl titles and Martin Grønne: ${JSON.stringify(results.bakspejl)}`);
   assert.deepEqual(results.bakspejl.map(({ title }) => title).sort(), results.bakspejlTitles.slice().sort(), "both current Bakspejl title rows retain Martin Grønne as the verified host");
@@ -257,6 +275,12 @@ try {
     assert.equal(matches.headerFirst, true, `short title prefix ranks the canonical podcast first in header suggestions: ${query}`);
   }
   assert.deepEqual(results.shortTwoLetterTitleSearch, { ranking: true, header: true, genericTitleWord: true, noGenericSubstring: false });
+  assert.deepEqual(results.hostPrefixTarget, { id: "ikke et ord om politik", title: "Ikke Et Ord Om Politik", host: "Morten Messerschmidt" }, "host-prefix regression uses the existing catalogue podcast and host");
+  for (const [query, matches] of Object.entries(results.hostPrefixSearch)) {
+    assert.equal(matches.ranking, true, `short ordered host prefix matches in ranking search: ${query}`);
+    assert.equal(matches.header, true, `short ordered host prefix appears in header search: ${query}`);
+    assert.equal(matches.label, "Vært", `host-prefix result is labelled Vært: ${query}`);
+  }
   assert.deepEqual(results.sigTarget, { id: "sig det løgn", title: "Sig det' løgn" }, "the typeahead regression is anchored to the actual catalogue identity");
   assert.deepEqual(results.numberSearch.catalogueTarget, { id: "112 for knuste hjerter", title: "112 for knuste hjerter" }, "the number regression is anchored to the existing catalogue identity");
   assert.equal(results.numberSearch.ranking112, true, "a complete numeric title word matches without requiring the whole title");
@@ -299,7 +323,7 @@ try {
   }
   assert.ok(results.shortMiddleTitleSequences.length >= 3, `several catalog titles with short middle words stay searchable as ordered typeahead prefixes: ${JSON.stringify(results.shortMiddleTitleSequences)}`);
   assert.equal(new Set(results.shortMiddleTitleSequences.map(({ id }) => id)).size, results.shortMiddleTitleSequences.length, "typeahead examples use distinct canonical podcast identities");
-  assert.deepEqual(results.negative, { ranking: false, header: false, noFuzzyIdentity: false, noSubstringAcrossFields: false, noShortPrefixCollision: false, noMidWordTitleMatch: false, noShortHostOnlyMatch: false, noTwoLetterHostPrefixCollision: false, noTwoLetterSubstring: false, noShortQuery: false, noOneLetterPrefix: false, noTwoLetterMultiwordPrefix: false, noStopWordCrossFieldCombination: false, noUnrelatedSigTitle: false, noRomanPrefixInTitleSequence: false, noNumericPrefixInTitleSequence: false, noShortStopWord: false, noShortNumericOrRoman: false });
+  assert.deepEqual(results.negative, { ranking: false, header: false, noFuzzyIdentity: false, noSubstringAcrossFields: false, noShortPrefixCollision: false, noMidWordTitleMatch: false, noShortHostOnlyMatch: false, noTwoLetterHostPrefixCollision: false, noOneLetterHostPrefix: false, noCrossFieldHostPrefix: false, noMisorderedHostPrefix: false, noUnrelatedHostPrefix: false, noShortGeneralHostPrefix: false, fourLetterGeneralHostPrefix: true, noTwoLetterSubstring: false, noShortQuery: false, noOneLetterPrefix: false, noTwoLetterMultiwordPrefix: false, noStopWordCrossFieldCombination: false, noUnrelatedSigTitle: false, noRomanPrefixInTitleSequence: false, noNumericPrefixInTitleSequence: false, noShortStopWord: false, noShortNumericOrRoman: false });
   assert.deepEqual(results.aliases, { radio24: true, radio4: true, danish: true });
   assert.ok(results.secondWarQueries.every((query) => results.secondWarResults[query].length > 0), "all WWII partial and complete queries find actual catalogue entries");
   for (const query of results.secondWarQueries.slice(1)) {
@@ -421,6 +445,20 @@ try {
   await page.keyboard.press("Escape");
   await page.locator("#podcastDetailSheet.is-hidden").waitFor({ state: "attached" });
   assert.equal(await desktopSearchInput.inputValue(), "", "opening a desktop result clears the old query");
+  await desktopSearchInput.fill("Morten me");
+  await page.waitForFunction(() => headerSearchState.matches.some(({ podcast }) => getPodcastId(podcast) === "ikke et ord om politik"));
+  const desktopHostMatch = await page.evaluate(() => {
+    const index = headerSearchState.matches.findIndex(({ podcast }) => getPodcastId(podcast) === "ikke et ord om politik");
+    return { index, label: headerSearchState.matches[index]?.matchLabel || null, focused: document.activeElement?.id === "desktopHeaderSearchInput" };
+  });
+  assert.equal(desktopHostMatch.label, "Vært", "desktop host-prefix suggestion is labelled Vært");
+  assert.equal(desktopHostMatch.focused, true, "desktop search input retains focus while showing host suggestions");
+  for (let index = 0; index <= desktopHostMatch.index; index += 1) await desktopSearchInput.press("ArrowDown");
+  await desktopSearchInput.press("Enter");
+  await page.locator("#podcastDetailSheet:not(.is-hidden)").waitFor({ state: "visible" });
+  assert.ok((await page.locator("#podcastDetailSheet").innerText()).includes("Ikke Et Ord Om Politik"), "desktop keyboard navigation opens the host-prefix result");
+  await page.keyboard.press("Escape");
+  await page.locator("#podcastDetailSheet.is-hidden").waitFor({ state: "attached" });
 
   const rankingPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   rankingPage.on("pageerror", (error) => { throw error; });
@@ -612,6 +650,41 @@ try {
   await mobileSearchInput.press("Enter");
   await page.locator("#podcastDetailSheet:not(.is-hidden)").waitFor({ state: "visible" });
   assert.ok((await page.locator("#podcastDetailSheet").innerText()).includes("Sig det' løgn"), "mobile Enter opens the selected title-sequence match");
+  await page.keyboard.press("Escape");
+  await page.locator("#podcastDetailSheet.is-hidden").waitFor({ state: "attached" });
+
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.locator("[data-home-podcast-search-input]").focus();
+    const hostSearchInput = page.locator("#mobileHomeSearchOverlayInput");
+    await hostSearchInput.waitFor({ state: "visible" });
+    await hostSearchInput.fill("Morten me");
+    await page.waitForFunction(() => mobileHomeSearchOverlayState.matches.some(({ podcast }) => getPodcastId(podcast) === "ikke et ord om politik"));
+    const hostMatch = await page.evaluate(() => {
+      const match = mobileHomeSearchOverlayState.matches.find(({ podcast }) => getPodcastId(podcast) === "ikke et ord om politik");
+      return {
+        label: match?.matchLabel || null,
+        focused: document.activeElement?.id === "mobileHomeSearchOverlayInput",
+        documentWidth: document.documentElement.scrollWidth,
+        suggestionCount: document.querySelectorAll("#mobileHomeSearchOverlayResults [data-mobile-home-search-index]").length
+      };
+    });
+    assert.equal(hostMatch.label, "Vært", `mobile host search retains the Vært label at ${width}px`);
+    assert.equal(hostMatch.focused, true, `mobile search input receives focus at ${width}px`);
+    assert.ok(hostMatch.documentWidth <= width + 1, `mobile host results fit ${width}px without horizontal overflow: ${JSON.stringify(hostMatch)}`);
+    assert.ok(hostMatch.suggestionCount > 0, `mobile host results render at ${width}px`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#mobileHomeSearchOverlayInput").press("ArrowDown");
+  const mobileHostActiveIndex = await page.evaluate(() => mobileHomeSearchOverlayState.activeIndex);
+  const mobileHostTargetIndex = await page.evaluate(() => mobileHomeSearchOverlayState.matches.findIndex(({ podcast }) => getPodcastId(podcast) === "ikke et ord om politik"));
+  for (let index = mobileHostActiveIndex; index < mobileHostTargetIndex; index += 1) {
+    await page.locator("#mobileHomeSearchOverlayInput").press("ArrowDown");
+  }
+  assert.ok(await page.locator("#mobileHomeSearchOverlayInput").getAttribute("aria-activedescendant"), "mobile keyboard navigation activates the host-prefix result");
+  await page.locator("#mobileHomeSearchOverlayInput").press("Enter");
+  await page.locator("#podcastDetailSheet:not(.is-hidden)").waitFor({ state: "visible" });
+  assert.ok((await page.locator("#podcastDetailSheet").innerText()).includes("Ikke Et Ord Om Politik"), "mobile Enter opens the host-prefix result");
   await page.keyboard.press("Escape");
   await page.locator("#podcastDetailSheet.is-hidden").waitFor({ state: "attached" });
   console.log(`Cross-field podcast search regression: PASS (${JSON.stringify({ ...searchPerformance, coldHeaderMs: Number(searchPerformance.coldHeaderMs.toFixed(1)), visibleSuggestionMs: Number(searchPerformance.visibleSuggestionMs.toFixed(1)), warmAverageHeaderMs: Number(searchPerformance.warmAverageHeaderMs.toFixed(1)) })})`);
