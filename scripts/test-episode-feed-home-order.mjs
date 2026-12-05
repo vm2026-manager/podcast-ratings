@@ -34,12 +34,18 @@ assert.match(app, /duration:\s*300,\s*easing:\s*"cubic-bezier\(\.22, 1, \.36, 1\
   "feed height uses a smooth, consistent animation duration");
 assert.match(app, /button\.onclick\s*=\s*\(\)\s*=>/u,
   "re-rendering reused episode cards replaces click handlers instead of stacking them");
-assert.match(index, /episode-feed\.css\?v=20261204-pc-mobile-episode-feed-smooth-v7/u,
+assert.match(index, /episode-feed\.css\?v=20261205-pc-mobile-episode-feed-listen-icon-v8/u,
   "homepage requests the updated feed stylesheet");
 assert.match(index, /episode-feed-smooth-20261204-v1=1/u,
   "homepage requests the updated feed renderer");
 assert.match(index, /episode-feed-mobile-spacing-20261204-v2=1/u,
   "homepage requests the updated mobile feed renderer");
+assert.match(index, /episode-feed-listen-icon-20261205-v1=1/u,
+  "homepage requests the fixed-size episode listen icon");
+assert.match(css, /\.episode-feed-row__listen\s+svg\s*\{[^}]*flex:\s*0 0 16px[^}]*width:\s*16px[^}]*height:\s*16px[^}]*fill:\s*currentColor/u,
+  "listen icon stays a compact 16px at desktop, tablet and mobile widths");
+assert.match(css, /\.episode-feed-row__listen\s*\{[^}]*max-width:\s*184px/u,
+  "desktop listen actions cap their width even for long publisher names");
 assert.match(app, /<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3\.5v9l7-4\.5-7-4\.5Z"><\/path><\/svg><span>Lyt hos \$\{escapeHtml\(publisher\)\}<\/span>/u,
   "listen action uses a crisp inline SVG icon rather than a platform-dependent text glyph");
 assert.match(css, /\.episode-feed-row__title\s*\{[^}]*-webkit-line-clamp:\s*2/u,
@@ -75,7 +81,7 @@ try {
       <div class="home-secondary-row"><section class="home-genres"><div class="home-genres__grid"><div class="home-genres-card"></div><div class="home-genres-card"></div><div class="home-genres-card"></div></div></section></div>
       <section class="episode-feed"><div class="episode-feed__heading"><div><h2>Nye episoder fra podcasts, du følger</h2></div><button class="episode-feed__all">Se alle</button></div><div class="episode-feed__list">
         ${Array.from({ length: 10 }, (_, index) => {
-          const publisher = ["DR", "RADIO IIII", "Jyllands-Posten"][index % 3];
+          const publisher = ["Tipsbladet Lyd", "DR", "RADIO IIII", "Jyllands-Posten"][index % 4];
           return `<article class="episode-feed-row"><span class="episode-feed-row__cover"></span><div class="episode-feed-row__copy"><a class="episode-feed-row__title">En titel, der gerne må være lang og gå over flere linjer</a></div><time class="episode-feed-row__date"><span>Udgivet</span>2. december 2026</time><div class="episode-feed-row__actions"><a class="episode-feed-row__listen"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5-7-4.5Z"></path></svg><span>Lyt hos ${publisher}</span></a><button class="episode-feed-row__rate">Vurdér</button></div></article>`;
         }).join("")}
       </div></section>
@@ -117,6 +123,8 @@ try {
         listenHeight: Math.round(listen.getBoundingClientRect().height),
         listenRadius: getComputedStyle(listen).borderRadius,
         listenIconWidth: Math.round(listenIcon.getBoundingClientRect().width),
+        listenIconHeight: Math.round(listenIcon.getBoundingClientRect().height),
+        listenButtonWidth: Math.round(listen.getBoundingClientRect().width),
         listenColor: getComputedStyle(listen).color,
         actionsWithinViewport: actions.every((rect) => rect.right <= document.documentElement.clientWidth),
         documentWidth: document.documentElement.scrollWidth,
@@ -130,6 +138,10 @@ try {
     assert.ok(geometry.feed < geometry.featured, `${width}px feed appears before the weekly recommendation`);
     assert.equal(new Set(geometry.dates).size, 1, `${width}px release dates share one aligned column`);
     assert.ok(geometry.actionsWithinViewport, `${width}px listen/rate actions remain within the viewport`);
+    assert.equal(geometry.listenIconWidth, 16, `${width}px listen icon has a fixed 16px width`);
+    assert.equal(geometry.listenIconHeight, 16, `${width}px listen icon has a fixed 16px height`);
+    if (width > 768) assert.ok(geometry.listenButtonWidth <= 184,
+      `${width}px long publisher name stays inside the desktop/tablet listen button width cap`);
     assert.ok(geometry.documentWidth <= width, `${width}px page has no horizontal overflow`);
     assert.equal(geometry.bellFill, "rgb(244, 81, 11)", `${width}px followed bell is orange-filled`);
     assert.deepEqual(geometry.expandedRows, geometry.collapsedRows,
