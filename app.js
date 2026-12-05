@@ -13384,6 +13384,11 @@ function getEpisodePodcastConfig(podcastOrKey) {
   const isEstablishedDjaevlenEpisodeId = podcastId === "dræberurten";
   if (
     isDjaevlenMainSeries &&
+    !isDjaevlenAutoDiscoveredId &&
+    !isEstablishedDjaevlenEpisodeId
+  ) return null;
+  if (
+    isDjaevlenMainSeries &&
     (isDjaevlenAutoDiscoveredId || isEstablishedDjaevlenEpisodeId)
   ) {
     return {
