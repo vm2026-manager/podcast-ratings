@@ -1062,8 +1062,9 @@ html body.page-ranglister .site-footer__instagram:focus-visible {
 }
 html body.page-ranglister .site-footer__instagram:focus-visible { outline: 2px solid #a74116; outline-offset: 3px; }
 
-/* Hide Instagram only while the mobile homepage hero is active. */
+/* Hide both homepage Instagram placements on mobile; leave ranking pages untouched. */
 @media (max-width: 768px) {
+  html body.page-forside .desktop-home-footer__instagram,
   html body:has(#pageIntroPanel:not(.is-hidden) .home-hero) .site-footer__instagram {
     display: none !important;
     visibility: hidden !important;

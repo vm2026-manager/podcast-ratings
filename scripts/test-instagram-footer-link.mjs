@@ -58,6 +58,7 @@ try {
       const footer = getComputedStyle(link.closest(".desktop-home-footer"));
       return {
         visible: rect.width > 0 && rect.height > 0 && getComputedStyle(link).visibility === "visible",
+        display: getComputedStyle(link).display,
         footerDisplay: footer.display,
         width: rect.width,
         right: rect.right,
@@ -66,8 +67,13 @@ try {
         accessibleName: link.getAttribute("aria-label")
       };
     });
-    assert.ok(home.visible, `${width}px homepage Instagram link is visible`);
-    assert.ok(home.width >= 44 && home.right <= width, `${width}px homepage Instagram link has a tappable target without overflow`);
+    const shouldBeVisible = width > 768;
+    assert.equal(home.visible, shouldBeVisible, `${width}px homepage Instagram link matches the mobile/desktop visibility rule`);
+    if (shouldBeVisible) {
+      assert.ok(home.width >= 44 && home.right <= width, `${width}px homepage Instagram link has a tappable target without overflow`);
+    } else {
+      assert.equal(home.display, "none", `${width}px homepage Instagram link is removed from the mobile layout`);
+    }
     assert.equal(home.href, instagramHref, `${width}px homepage link destination is exact`);
     assert.equal(home.rel, "noopener noreferrer", `${width}px homepage link is safe in a new tab`);
     assert.match(home.accessibleName, /Podcastlisten på Instagram/u, `${width}px link has an accessible name`);
@@ -104,4 +110,4 @@ try {
   await browser.close();
 }
 
-console.log("Instagram footer link passed desktop/tablet/mobile visibility, exact destination, safe target, accessible label, touch target and overflow checks.");
+console.log("Instagram link passed mobile homepage hiding, desktop homepage visibility, ranking footer visibility, exact destination, safe target, accessible label, touch target and overflow checks.");
