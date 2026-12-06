@@ -25684,16 +25684,51 @@ function getHomeHeroPodcasts(
     cachedHomeHeroPodcasts?.limit === limit;
   if (cacheMatches) return cachedHomeHeroPodcasts.items;
 
-  const items = selectRotatingItems(
-    getPodcastlistenTopPodcasts(HOME_HERO_POOL_LIMIT),
-    limit,
-    {
+  const targetCount = Math.max(0, Math.floor(Number(limit) || 0));
+  const topPodcasts = getPodcastlistenTopPodcasts(HOME_HERO_POOL_LIMIT);
+  const familiarAnchors = ["genstart", "mørkeland"]
+    .map((titleKey) =>
+      state.podcasts.find(
+        (podcast) =>
+          String(podcast?.title || "").toLowerCase() === titleKey &&
+          Boolean(podcast.image)
+      )
+    )
+    .filter(Boolean);
+  let items;
+
+  if (!familiarAnchors.length) {
+    items = selectRotatingItems(topPodcasts, targetCount, {
       sectionKey: "home-editorial-hero",
       hourKey: hourBucket,
       avoidAdjacentMainSeries: true,
       circular: true
-    }
-  );
+    });
+  } else {
+    const anchors = [...new Map(
+      familiarAnchors.map((podcast) => [
+        String(podcast.title || "").toLowerCase(),
+        podcast
+      ])
+    ).values()].slice(0, targetCount);
+    const anchorKeys = new Set(
+      anchors.map((podcast) => String(podcast.title || "").toLowerCase())
+    );
+    const discoveryPool = topPodcasts.filter(
+      (podcast) => !anchorKeys.has(String(podcast?.title || "").toLowerCase())
+    );
+    const discoveries = selectRotatingItems(
+      discoveryPool,
+      targetCount - anchors.length,
+      {
+        sectionKey: "home-editorial-hero-discovery",
+        hourKey: hourBucket,
+        avoidAdjacentMainSeries: true,
+        circular: true
+      }
+    );
+    items = [...anchors, ...discoveries];
+  }
 
   cachedHomeHeroPodcasts = {
     podcasts: state.podcasts,
