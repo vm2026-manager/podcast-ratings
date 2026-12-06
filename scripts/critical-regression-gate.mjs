@@ -17,6 +17,7 @@ const checks = [
   ["homepage community momentum", ["scripts/test-homepage-community-momentum.mjs"]],
   ["homepage startup cache fallback, hero selection, and visible-cover priority", ["scripts/test-homepage-startup-performance.mjs"]],
   ["Static podcast recommendation landing page", ["scripts/test-seo-podcast-anbefalinger.mjs"]],
+  ["safe, isolated recommendation page generator", ["scripts/test-generate-podcast-recommendations-page.mjs"]],
   ["SEO podcast rendering and existing URLs", ["scripts/test-seo-podcast-pages.mjs"]],
   ["SEO podcast landing responsive layout, navigation and keyboard focus", ["scripts/test-seo-podcast-responsive.mjs"]],
   ["SEO generator safety", ["scripts/test-seo-podcast-safety.mjs"]],
