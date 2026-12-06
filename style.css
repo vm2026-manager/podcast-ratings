@@ -30110,3 +30110,9 @@ body.page-ranglister .popular-now-toggle.is-active {
     transform: translateY(-50%) !important;
   }
 }
+/* Hide publisher chips on mobile Explore cards so longer titles have room. */
+@media (max-width: 768px) {
+  html body.page-udforsk .explore-card__publisher {
+    display: none !important;
+  }
+}
