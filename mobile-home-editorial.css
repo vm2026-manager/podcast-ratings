@@ -271,6 +271,7 @@
 /* Use one page gutter for every mobile homepage section; prevent edge clipping. */
 @media (max-width: 768px) {
   html body.page-forside.page-forside #pageIntroPanel .home-hero,
+  html body.page-forside.page-forside #pageIntroPanel .home-featured,
   html body.page-forside.page-forside #pageIntroPanel .home-podcast-search,
   html body.page-forside.page-forside #pageIntroPanel .home-quick-cards,
   html body.page-forside.page-forside #pageIntroPanel .home-popular,
