@@ -25686,35 +25686,49 @@ function getHomeHeroPodcasts(
 
   const targetCount = Math.max(0, Math.floor(Number(limit) || 0));
   const topPodcasts = getPodcastlistenTopPodcasts(HOME_HERO_POOL_LIMIT);
-  const publicPodcasts = getPublicDisplayPodcasts();
   const familiarAnchors = ["genstart", "mørkeland"]
     .map((titleKey) =>
-      publicPodcasts.find(
+      state.podcasts.find(
         (podcast) =>
-          normalizeMatchKey(podcast.title) === titleKey &&
-          Boolean(podcast.image) &&
-          !isOutdatedPodcast(podcast)
+          String(podcast?.title || "").toLowerCase() === titleKey &&
+          Boolean(podcast.image)
       )
     )
     .filter(Boolean);
-  const anchors = [...new Map(
-    familiarAnchors.map((podcast) => [getPodcastKey(podcast), podcast])
-  ).values()].slice(0, targetCount);
-  const anchorKeys = new Set(anchors.map(getPodcastKey));
-  const discoveryPool = topPodcasts.filter(
-    (podcast) => !anchorKeys.has(getPodcastKey(podcast))
-  );
-  const discoveries = selectRotatingItems(
-    discoveryPool,
-    targetCount - anchors.length,
-    {
-      sectionKey: "home-editorial-hero-discovery",
+  let items;
+
+  if (!familiarAnchors.length) {
+    items = selectRotatingItems(topPodcasts, targetCount, {
+      sectionKey: "home-editorial-hero",
       hourKey: hourBucket,
       avoidAdjacentMainSeries: true,
       circular: true
-    }
-  );
-  const items = [...anchors, ...discoveries];
+    });
+  } else {
+    const anchors = [...new Map(
+      familiarAnchors.map((podcast) => [
+        String(podcast.title || "").toLowerCase(),
+        podcast
+      ])
+    ).values()].slice(0, targetCount);
+    const anchorKeys = new Set(
+      anchors.map((podcast) => String(podcast.title || "").toLowerCase())
+    );
+    const discoveryPool = topPodcasts.filter(
+      (podcast) => !anchorKeys.has(String(podcast?.title || "").toLowerCase())
+    );
+    const discoveries = selectRotatingItems(
+      discoveryPool,
+      targetCount - anchors.length,
+      {
+        sectionKey: "home-editorial-hero-discovery",
+        hourKey: hourBucket,
+        avoidAdjacentMainSeries: true,
+        circular: true
+      }
+    );
+    items = [...anchors, ...discoveries];
+  }
 
   cachedHomeHeroPodcasts = {
     podcasts: state.podcasts,
