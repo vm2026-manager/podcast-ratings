@@ -2,7 +2,7 @@
 @media (max-width: 768px) {
   html body.page-forside.page-forside #pageIntroPanel {
     padding-top: max(10px, env(safe-area-inset-top, 0px), var(--mobile-visual-top, 0px)) !important;
-    padding-inline: 20px !important;
+    padding-inline: 14px !important;
     border-top: 0 !important;
   }
 
