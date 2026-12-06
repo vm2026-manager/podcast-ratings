@@ -59,8 +59,8 @@ assert.doesNotMatch(homeCss, /\.(?:home-podcast-guide|podcast-guide-link)\b/, "r
 for (const term of ["podcastforslag", "gode podcasts", "danske podcasts", "Hvilken podcast skal jeg høre?", "Brug forslagene som inspiration"]) assert(html.includes(term));
 
 // Preserve the exact SEO identity introduced in phase 2A.
-assert.equal(title, "Podcast anbefalinger – gode danske podcasts | Podcastlisten");
-assert.equal(description, "Find podcast anbefalinger og forslag til gode danske podcasts. Gå på opdagelse i nyheder, true crime, historie og flere genrer på Podcastlisten.");
+assert.equal(title, "Podcast anbefalinger: 15 gode danske podcasts | Podcastlisten");
+assert.equal(description, "Find din næste podcast blandt 15 forslag i 9 genrer. Læs korte beskrivelser, og udforsk flere danske podcasts efter genre.");
 assert.match(html, /<h1 id="guide-title">Podcast anbefalinger: find din næste podcast<\/h1>/);
 assert.match(html, /Udvalget er podcastforslag, ikke en rangliste over de bedste podcasts/);
 assert.doesNotMatch(html, /<time\b|Opdateret den|dateModified|AggregateRating|ratingCount/iu, "no unverified dates or user aggregates");
