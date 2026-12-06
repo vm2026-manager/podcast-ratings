@@ -2,7 +2,7 @@
 @media (max-width: 768px) {
   html body.page-forside.page-forside #pageIntroPanel {
     padding-top: max(10px, env(safe-area-inset-top, 0px), var(--mobile-visual-top, 0px)) !important;
-    padding-inline: 14px !important;
+    padding-inline: 0 !important;
     border-top: 0 !important;
   }
 
@@ -268,12 +268,18 @@
 }
 
 
-/* Keep the hero edges aligned with the mobile search and card sections. */
+/* Use one page gutter for every mobile homepage section; prevent edge clipping. */
 @media (max-width: 768px) {
-  html body.page-forside.page-forside #pageIntroPanel .home-hero {
+  html body.page-forside.page-forside #pageIntroPanel .home-hero,
+  html body.page-forside.page-forside #pageIntroPanel .home-podcast-search,
+  html body.page-forside.page-forside #pageIntroPanel .home-quick-cards,
+  html body.page-forside.page-forside #pageIntroPanel .home-popular,
+  html body.page-forside.page-forside #pageIntroPanel .home-genres,
+  html body.page-forside.page-forside #pageIntroPanel .home-editorial-latest,
+  html body.page-forside.page-forside #pageIntroPanel .home-community-cta {
     box-sizing: border-box !important;
-    width: calc(100% + 40px) !important;
-    max-width: none !important;
-    margin-inline: -20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
   }
 }
