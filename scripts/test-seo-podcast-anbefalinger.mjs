@@ -24,8 +24,8 @@ const manifest = JSON.parse(await readFile(path.join(root, "data/podcast-cover-m
 const escape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const decode = (value) => value.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
 
-const homepageTitle = "Podcastlisten – podcastanbefalinger og anmeldelser af danske podcasts";
-const homepageDescription = "Find podcastanbefalinger og inspiration til gode danske podcasts. Udforsk anmeldelser, ranglister, episoder og brugervurderinger på Podcastlisten.";
+const homepageTitle = "Podcastlisten – anmeldelser, ranglister og danske podcasts";
+const homepageDescription = "Udforsk danske podcasts, læs anmeldelser, se ranglister og følg nye episoder. Find information og brugervurderinger samlet på Podcastlisten.";
 assert.equal([...home.matchAll(/<title>/g)].length, 1, "homepage has exactly one title");
 assert.equal([...home.matchAll(/name="description"/g)].length, 1, "homepage has exactly one meta description");
 assert.equal([...home.matchAll(/rel="canonical"/g)].length, 1, "homepage has exactly one canonical URL");
@@ -61,7 +61,7 @@ for (const term of ["podcastforslag", "gode podcasts", "danske podcasts", "Hvilk
 // Preserve the exact SEO identity introduced in phase 2A.
 assert.equal(title, "Podcast anbefalinger – gode danske podcasts | Podcastlisten");
 assert.equal(description, "Find podcast anbefalinger og forslag til gode danske podcasts. Gå på opdagelse i nyheder, true crime, historie og flere genrer på Podcastlisten.");
-assert.match(html, /<h1 id="guide-title">Podcastanbefalinger: find din næste podcast<\/h1>/);
+assert.match(html, /<h1 id="guide-title">Podcast anbefalinger: find din næste podcast<\/h1>/);
 assert.match(html, /Udvalget er podcastforslag, ikke en rangliste over de bedste podcasts/);
 assert.doesNotMatch(html, /<time\b|Opdateret den|dateModified|AggregateRating|ratingCount/iu, "no unverified dates or user aggregates");
 assert.match(html, /class="primary-link" href="\/#udforsk">Udforsk alle podcasts på Podcastlisten/);
