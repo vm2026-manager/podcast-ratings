@@ -19544,6 +19544,19 @@ function getMainSeriesTitleMarkup(podcast) {
   `;
 }
 
+function getExploreCardTitleMarkup(podcast) {
+  const title = normalizeText(podcast?.title);
+  const series = normalizeText(podcast?.mainSeries);
+  const normalizedSeries = series.toLocaleLowerCase("da-DK").replace(/…/g, "...");
+
+  if (!series || normalizedSeries === "hvem er...") {
+    return escapeHtml(title);
+  }
+
+  const { titleText } = getMainSeriesTitleParts(podcast);
+  return escapeHtml(titleText || title);
+}
+
 function getMobileTitleLengthClass(title) {
   const length = normalizeText(title).length;
   if (length > 48) return "is-long-title";
@@ -26309,7 +26322,7 @@ function createExplorePodcastCardElement(podcast, { reason = "", extraClassName 
   copy.className = "explore-card__copy";
   copy.innerHTML = `
     <p class="explore-card__genre">${escapeHtml(podcast.genre || "Podcast")}</p>
-    <h3>${getMainSeriesTitleMarkup(podcast)}${getPodcastAccessIndicatorMarkup(podcast)}</h3>
+    <h3>${getExploreCardTitleMarkup(podcast)}${getPodcastAccessIndicatorMarkup(podcast)}</h3>
     ${hostLabel ? `<p class="explore-card__host">${escapeHtml(hostLabel)}</p>` : ""}
     ${publisherLabel ? `<button class="explore-card__publisher" type="button" data-explore-filter="publisher" data-value="${escapeHtml(publisherLabel)}" aria-label="Vis podcasts fra ${escapeHtml(publisherLabel)}">${escapeHtml(publisherLabel)}</button>` : ""}
     ${getExploreScoreMarkup(podcast, "explore-card__rating")}
