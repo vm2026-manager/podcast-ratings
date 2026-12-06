@@ -44,9 +44,10 @@
   }
 
   html body.page-ranglister .ranking-list-panel {
-    width: calc(100% + 28px) !important;
-    max-width: none !important;
-    margin-inline: -14px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
   }
 
   html body.page-ranglister .podcast-card__placement {
