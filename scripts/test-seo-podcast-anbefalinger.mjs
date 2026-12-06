@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { cp, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateSeoPodcastPages, renderSitemap } from "./generate-seo-podcast-pages.mjs";
+import { generateSeoPodcastPages, RECOMMENDATION_LINK_PODCAST_IDS, renderSitemap } from "./generate-seo-podcast-pages.mjs";
 import { validateSitemap } from "./seo-podcast-safety.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -260,5 +260,25 @@ try {
   const original = await snapshots(fixture, files);
   await generateSeoPodcastPages({ root: fixture, write: true });
   assert.deepEqual(await snapshots(fixture, files), original, "generation must preserve the landing page and all sitemap URLs");
+  const scopedFiles = RECOMMENDATION_LINK_PODCAST_IDS.map((id) => {
+    const page = baseline.podcasts.find((candidate) => candidate.id === id);
+    assert(page, `recommendation has an approved canonical page: ${id}`);
+    return `podcast/${page.slug}/index.html`;
+  });
+  for (const file of scopedFiles) {
+    const target = path.join(fixture, file);
+    const content = await readFile(target, "utf8");
+    await writeFile(target, content.replace(/<section aria-labelledby="podcast-recommendations">[\s\S]*?<\/section>/, ""), "utf8");
+  }
+  const allPilotFiles = baseline.podcasts.map((page) => `podcast/${page.slug}/index.html`);
+  const beforeScoped = await snapshots(fixture, allPilotFiles);
+  await generateSeoPodcastPages({ root: fixture, write: true, writePodcastIds: RECOMMENDATION_LINK_PODCAST_IDS });
+  const afterScoped = await snapshots(fixture, allPilotFiles);
+  assert.deepEqual(afterScoped.filter((snapshot, index) => snapshot.content !== beforeScoped[index].content).map((snapshot) => snapshot.file).sort(), [...scopedFiles].sort(), "scoped publication updates only the reviewed recommendation pages");
+  for (const file of scopedFiles) {
+    const content = await readFile(path.join(fixture, file), "utf8");
+    assert.equal([...content.matchAll(/href="\/podcast-anbefalinger\/"/g)].length, 1, `${file} links back to the guide once`);
+  }
+  await assert.rejects(generateSeoPodcastPages({ root: fixture, write: false, writePodcastIds: RECOMMENDATION_LINK_PODCAST_IDS }), /writePodcastIds must be/);
 } finally { await rm(fixture, { recursive: true, force: true }); }
 console.log(`Podcast recommendation landing SEO checks passed: ${seen.size} verified Danish podcasts, 9 sections, ${urls.size} preserved sitemap URLs, zero repository writes.`);

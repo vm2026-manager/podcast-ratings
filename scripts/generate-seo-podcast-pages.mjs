@@ -30,6 +30,14 @@ export const ADDITIONAL_PILOT_PODCAST_IDS = [
 
 export const PILOT_PODCAST_IDS = [...EXISTING_PILOT_PODCAST_IDS, ...ADDITIONAL_PILOT_PODCAST_IDS];
 
+export const RECOMMENDATION_LINK_PODCAST_IDS = [
+  "genstart", "tiden", "danske drabssager", "afhørt", "bomben",
+  "vanvittig verdenshistorie", "fantino og bonde", "mathias helts talkshow", "hva sa",
+  "112 for knuste hjerter", "børsen brænder", "only in america", "transferguru",
+  "kvart i bold", "jagten pa det evige liv"
+];
+const recommendationLinkPodcastIds = new Set(RECOMMENDATION_LINK_PODCAST_IDS);
+
 export function slugFromPodcastId(id) {
   return String(id ?? "").trim().toLowerCase()
     .replace(/'/g, "")
@@ -157,6 +165,9 @@ export function renderPage(data) {
   const related = (data.relatedPages || []).length
     ? `<section aria-labelledby="related"><h2 id="related">Flere podcasts i ${escapeHtml(data.genre || "Podcastlistens katalog")}</h2><ul>${data.relatedPages.map((page) => `<li><a href="/podcast/${page.slug}/">${escapeHtml(page.title)}</a></li>`).join("")}</ul></section>`
     : `<section aria-labelledby="related"><h2 id="related">Udforsk flere podcasts</h2><p><a href="/#udforsk">Find flere podcasts i Podcastlisten</a></p></section>`;
+  const recommendations = recommendationLinkPodcastIds.has(data.id)
+    ? `<section aria-labelledby="podcast-recommendations"><h2 id="podcast-recommendations">Flere podcastforslag</h2><p>Leder du efter din næste podcast? <a href="/podcast-anbefalinger/">Se flere podcastanbefalinger</a>.</p></section>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="da">
   <head>
@@ -178,7 +189,7 @@ export function renderPage(data) {
     <section aria-labelledby="about"><h2 id="about">Om podcasten</h2>
       <p>${escapeHtml(data.description)}</p>
     </section>
-    ${rating}${facts}${related}
+    ${rating}${facts}${related}${recommendations}
     <p><a class="cta" href="/?podcast=${encodeURIComponent(data.id)}">Åbn ${escapeHtml(data.title)} i Podcastlisten</a></p>
     <p><a href="/">Tilbage til Podcastlisten</a></p>
   </main></body>
@@ -236,8 +247,13 @@ export function renderSitemap(pages, existingXml) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["https://podcastlisten.dk/", ...pages.map((page) => page.canonical), TRUE_CRIME_CANONICAL].map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
-export async function generateSeoPodcastPages({ write = false, root = repoRoot } = {}) {
+export async function generateSeoPodcastPages({ write = false, root = repoRoot, writePodcastIds } = {}) {
   if (typeof write !== "boolean") throw new Error("write must be a boolean");
+  if (writePodcastIds !== undefined && (!write || !Array.isArray(writePodcastIds) || !writePodcastIds.length
+      || new Set(writePodcastIds).size !== writePodcastIds.length
+      || writePodcastIds.some((id) => !PILOT_PODCAST_IDS.includes(id)))) {
+    throw new Error("writePodcastIds must be a unique, non-empty subset of approved pilot IDs used with write=true");
+  }
   root = path.resolve(root);
   const baseline = JSON.parse(await readFile(new URL("./seo-podcast-safety-baseline.json", import.meta.url), "utf8"));
   const stateRelative = "scripts/seo-podcast-safety-state.json";
@@ -276,7 +292,12 @@ export async function generateSeoPodcastPages({ write = false, root = repoRoot }
   outputs.push({ relative: "genre/true-crime/index.html", canonical: TRUE_CRIME_CANONICAL, content: renderTrueCrimePage(trueCrimeEntries) });
   outputs.push({ relative: "sitemap.xml", content: sitemapContent });
   outputs.push({ relative: stateRelative, kind: "state", content: JSON.stringify({ catalogueCount: source.rows.length, trueCrimeCount: trueCrimeEntries.length, sitemapUrls }, null, 2) + "\n" });
-  const plan = await prepareSeoPlan({ root, sourceText, existingSitemap, pages, outputs, baseline });
+  const publicationOutputs = writePodcastIds
+    ? outputs.filter((output) => writePodcastIds.includes(output.id))
+    : outputs;
+  if (writePodcastIds && publicationOutputs.length !== writePodcastIds.length) throw new Error("Scoped SEO publication must resolve every requested podcast page");
+  const plan = await prepareSeoPlan({ root, sourceText, existingSitemap, pages, outputs: publicationOutputs, baseline });
+  if (!plan.snapshots.has(stateRelative)) plan.snapshots.set(stateRelative, stateText);
   if (plan.snapshots.get(stateRelative) !== stateText) throw new Error("SEO safety state changed during generation");
   if (write) await publishSeoPlan(plan);
   return pages;
