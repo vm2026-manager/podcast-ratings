@@ -266,3 +266,14 @@
     margin-bottom: 15px !important;
   }
 }
+
+
+/* Keep the hero edges aligned with the mobile search and card sections. */
+@media (max-width: 768px) {
+  html body.page-forside.page-forside #pageIntroPanel .home-hero {
+    box-sizing: border-box !important;
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    margin-inline: -20px !important;
+  }
+}
