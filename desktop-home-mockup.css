@@ -19488,3 +19488,33 @@ html body.page-forside.page-forside #pageIntroPanel .home-genres-card[data-genre
     display: none !important;
   }
 }
+
+/* Let mobile Explore titles use their full height, then place scores below them. */
+@media (max-width: 768px) {
+  html body.page-udforsk .explore-card__copy {
+    grid-template-rows: auto auto !important;
+    row-gap: 4px !important;
+    min-height: 0 !important;
+    align-content: start !important;
+  }
+
+  html body.page-udforsk .explore-card__copy h3,
+  html body.page-udforsk .explore-public-gems .explore-card__copy h3 {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body.page-udforsk .explore-card__rating {
+    grid-row: 2 !important;
+    margin: 3px 0 0 !important;
+    align-self: start !important;
+  }
+}
