@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { ADDITIONAL_PILOT_PODCAST_IDS, assertUniqueSlugs, EXISTING_PILOT_PODCAST_IDS, generateSeoPodcastPages, PILOT_PODCAST_IDS, renderPage, renderTrueCrimePage, resolvePilotPodcasts, slugFromPodcastId, TRUE_CRIME_CANONICAL, trueCrimeData } from "./generate-seo-podcast-pages.mjs";
+import { ADDITIONAL_PILOT_PODCAST_IDS, assertUniqueSlugs, EXISTING_PILOT_PODCAST_IDS, generateSeoPodcastPages, PILOT_PODCAST_IDS, RECOMMENDATION_LINK_PODCAST_IDS, renderPage, renderTrueCrimePage, resolvePilotPodcasts, slugFromPodcastId, TRUE_CRIME_CANONICAL, trueCrimeData } from "./generate-seo-podcast-pages.mjs";
 
 const payload = JSON.parse(await readFile(new URL("../data/podcasts.json", import.meta.url), "utf8"));
 const rows = resolvePilotPodcasts(payload.rows);
@@ -17,6 +17,9 @@ assert.throws(() => assertUniqueSlugs([{ "Podcast-ID": "a!" }, { "Podcast-ID": "
 const pages = await generateSeoPodcastPages({ write: false });
 assert.equal(pages.length, 60);
 assert.equal(EXISTING_PILOT_PODCAST_IDS.length, 30);
+const recommendationHtml = await readFile(new URL("../podcast-anbefalinger/index.html", import.meta.url), "utf8");
+const recommendationIds = [...recommendationHtml.matchAll(/<article class="podcast-card" data-podcast-id="([^"]+)">/g)].map((match) => match[1]);
+assert.deepEqual(RECOMMENDATION_LINK_PODCAST_IDS, recommendationIds, "only the currently curated recommendation pages link to the guide");
 const trueCrimeEntries = trueCrimeData(payload.rows);
 assert.equal(trueCrimeEntries.length, payload.rows.filter((row) => row.Genre === "True Crime").length);
 assert.deepEqual([...new Set(trueCrimeEntries.map((entry) => entry.id))].length, trueCrimeEntries.length);
@@ -30,6 +33,8 @@ const safetyBaseline = JSON.parse(await readFile(new URL("./seo-podcast-safety-b
 assert.deepEqual(safetyBaseline.additionalPodcasts.map((podcast) => podcast.id), ADDITIONAL_PILOT_PODCAST_IDS);
 for (const page of pages) {
   const html = renderPage(page);
+  const recommendationLinkCount = [...html.matchAll(/href="\/podcast-anbefalinger\/"/g)].length;
+  assert.equal(recommendationLinkCount, RECOMMENDATION_LINK_PODCAST_IDS.includes(page.id) ? 1 : 0, `${page.id} has a contextual recommendation link only when it is in the reviewed selection`);
   assert.equal((html.match(/<title>/g) || []).length, 1); assert.equal((html.match(/<h1>/g) || []).length, 1);
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1); assert.equal((html.match(/name="description"/g) || []).length, 1);
   assert(html.includes(page.canonical));
@@ -51,6 +56,8 @@ for (const page of pages) {
   assert.deepEqual(staticLinks, page.relatedPages.map((related) => `/podcast/${related.slug}/`));
   if (!page.relatedPages.length) assert(html.includes('href="/#udforsk"'), `${page.id} links to Podcastlistens discovery view`);
   for (const href of staticLinks) assert(await readFile(new URL(`..${href}index.html`, import.meta.url), "utf8"));
+  const publishedHtml = await readFile(new URL(`../podcast/${page.slug}/index.html`, import.meta.url), "utf8");
+  assert.equal([...publishedHtml.matchAll(/href="\/podcast-anbefalinger\/"/g)].length, recommendationLinkCount, `${page.id} published page matches the reviewed internal link plan`);
   assert(!urls.has(page.canonical)); assert(!titles.has(page.pageTitle)); assert(!metaDescriptions.has(page.metaDescription));
   urls.add(page.canonical); titles.add(page.pageTitle); metaDescriptions.add(page.metaDescription);
 }
