@@ -19482,3 +19482,9 @@ html body.page-forside.page-forside #pageIntroPanel .home-genres-card[data-genre
     font: 800 0.7rem/1.1 "Manrope", sans-serif !important;
   }
 }
+/* Keep publisher chips out of narrow Explore carousels; this file loads after style.css. */
+@media (max-width: 768px) {
+  html body.page-udforsk .explore-card .explore-card__publisher {
+    display: none !important;
+  }
+}
