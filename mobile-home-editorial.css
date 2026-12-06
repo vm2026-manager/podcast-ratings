@@ -277,6 +277,7 @@
   html body.page-forside.page-forside #pageIntroPanel .home-popular,
   html body.page-forside.page-forside #pageIntroPanel .home-genres,
   html body.page-forside.page-forside #pageIntroPanel .home-editorial-latest,
+  html body.page-forside.page-forside #pageIntroPanel .episode-feed,
   html body.page-forside.page-forside #pageIntroPanel .home-community-cta {
     box-sizing: border-box !important;
     width: 100% !important;
