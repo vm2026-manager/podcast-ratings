@@ -10,7 +10,7 @@ Flowet regenererer hverken `/podcast-anbefalinger/` eller de eksisterende SEO-po
 
 ## Mindst risikable næste opgave
 
-Implementér en særskilt generator for **kun** `podcast-anbefalinger/index.html`, med en fast HTML-skabelon og et reviewed udvalg af de nuværende permanente Podcast-ID'er. Vælg ikke podcasts efter ratings, titelmatch eller popularitet, og tilføj ikke automatisk nye URL'er. Bevar den redaktionelle rækkefølge og alle eksisterende canonical-links fra SEO-sikkerhedsregistret.
+En særskilt generator er implementeret for **kun** `podcast-anbefalinger/index.html`, med en fast HTML-skabelon og et fast udvalg af de nuværende permanente Podcast-ID'er. Den vælger ikke podcasts efter ratings, titelmatch eller popularitet og tilføjer ikke automatisk nye URL'er. Den bevarer den redaktionelle rækkefølge og kontrollerer canonical-links mod SEO-sikkerhedsregistret.
 
 Generatoren skal:
 
@@ -25,7 +25,9 @@ Tilføj særskilte tests for dry-run, manglende/duplikerede ID'er, ugyldig score
 
 Først derefter kan katalog-sync kalde generatoren mod det validerede katalog i staging, medtage den ene HTML-fil i samme katalog-PR og køre den fulde gate, også ved opdatering af en eksisterende PR. Test både katalogændringer og uændret katalog. Der skal ikke tilføjes Supabase-kald, nye abonnementer eller direkte publicering til main.
 
-Denne integration bør være en separat PR: skrivelogik, staging, låsning og sync-flowets mulighed for automatisk merge kræver en selvstændig sikkerhedsgennemgang. Indtil da skal ændrede katalogfelter opdateres i en reviewet PR, og den eksisterende katalogsammenligning skal fortsat stoppe ved uoverensstemmelser.
+Den lokale generator kan køres med `node scripts/generate-podcast-recommendations-page.mjs` for dry-run og `node scripts/generate-podcast-recommendations-page.mjs --write` for at opdatere den ene HTML-fil. Testen `node scripts/test-generate-podcast-recommendations-page.mjs` bruger kun midlertidige fixtures og skriver ikke versionsstyrede filer.
+
+Generatoren er endnu ikke integreret i katalog-sync. Den integration er en separat PR: skrivelogik, staging, låsning og sync-flowets mulighed for automatisk merge kræver en selvstændig sikkerhedsgennemgang. Indtil da skal ændrede katalogfelter opdateres i en reviewet PR, og den eksisterende katalogsammenligning skal fortsat stoppe ved uoverensstemmelser.
 
 ## Verificerede ruter
 

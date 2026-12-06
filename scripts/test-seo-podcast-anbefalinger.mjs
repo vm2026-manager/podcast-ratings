@@ -208,7 +208,7 @@ for (const [, encodedId, card] of cards) {
   else assert(!card.includes('class="rating"'), `do not invent ratings: ${id}`);
   for (const [, src] of card.matchAll(/<img[^>]+src="([^"]+)"/g)) {
     assert(src.startsWith("/data/covers/"), "use existing local cover assets");
-    const cover = manifest.podcasts.find((entry) => entry.appPodcastKey === id && entry.title === row.Titel && (entry.originalImageUrl === row.Billedlink || entry.manualOverride === true));
+    const cover = manifest.podcasts.find((entry) => entry.appPodcastKey?.toLowerCase() === id.toLowerCase() && entry.title === row.Titel && (entry.originalImageUrl === row.Billedlink || entry.manualOverride === true));
     assert.equal(src, `/${cover?.variants?.["480"]?.path}`);
     assert((await stat(path.join(root, src))).isFile());
   }
