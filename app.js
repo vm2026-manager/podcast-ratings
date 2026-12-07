@@ -2496,21 +2496,18 @@ function parseNumber(value) {
   return Number.isFinite(number) ? number : null;
 }
 
-function roundRatingToDisplayPrecision(value) {
-  const rating = parseNumber(value);
-  return rating === null ? null : Math.round(rating * 10) / 10;
-}
-
 function formatRating(value) {
-  const rating = roundRatingToDisplayPrecision(value);
+  const rating = parseNumber(value);
   if (rating === null) return "Ikke vurderet";
-  return `${rating.toFixed(1).replace(".", ",")} / 10`;
+  const roundedRating = Math.round(rating * 10) / 10;
+  return `${roundedRating.toFixed(1).replace(".", ",")} / 10`;
 }
 
 function formatCompactRating(value) {
-  const rating = roundRatingToDisplayPrecision(value);
+  const rating = parseNumber(value);
   if (rating === null) return "";
-  return rating.toFixed(1).replace(".", ",");
+  const roundedRating = Math.round(rating * 10) / 10;
+  return roundedRating.toFixed(1).replace(".", ",");
 }
 
 function parseRatingInputValue(value) {
