@@ -852,14 +852,14 @@ const EPISODE_PODCAST_CONFIG = {
     displayName: "En kniv i ryggen",
     source: "omny",
     dataSource: "local",
-    persistence: "local",
+    persistence: "supabase",
     episodeCount: 2,
     teaserExcluded: true
   }
 };
 const MANUAL_CATALOGUE_SOURCE = "manual_catalogue_v1";
 const REVIEWED_LEGACY_MANUAL_CATALOGUE_SOURCE = "manual_sheet";
-const BOMBEN_LEGACY_EPISODE_ID_TO_CANONICAL_ID = Object.freeze({
+const LOCAL_LEGACY_EPISODE_ID_TO_CANONICAL_ID = Object.freeze({
   "bomben-01": "c7599019-1106-5e7e-a5f1-893306e57790",
   "bomben-02": "00a1b3cb-40ae-52de-8276-4d45ebf4f4c0",
   "bomben-03": "c150d333-7b03-5bcc-8c47-48c97e32d48a",
@@ -869,7 +869,9 @@ const BOMBEN_LEGACY_EPISODE_ID_TO_CANONICAL_ID = Object.freeze({
   "bomben-07": "12a33e5c-865a-57fb-8202-d55a2e658c01",
   "bomben-08": "faeb474e-fb2c-50c1-b5d0-bbf8de49ca1b",
   "bomben-09": "9ea45188-e72e-557f-a4bc-7796fa6781e5",
-  "bomben-10": "f5428bc3-1e71-5af6-8363-93cd13708f70"
+  "bomben-10": "f5428bc3-1e71-5af6-8363-93cd13708f70",
+  "en-kniv-i-ryggen-01": "baa4871b-6d40-40d3-a5c1-9812f98d9325",
+  "en-kniv-i-ryggen-02": "124fd82c-845a-4ae5-b04f-8d477b74ee9f"
 });
 const EPISODE_PAGE_SIZE = 20;
 const EPISODE_WORKSPACE_PAGE_SIZE = 16;
@@ -13382,7 +13384,7 @@ function getPodcastManualEpisodes(podcast) {
 
 function resolveManualCatalogueEpisodeFromLocalRow(podcastKey, episode) {
   const legacyEpisodeId = normalizeText(episode?.id);
-  const canonicalEpisodeId = BOMBEN_LEGACY_EPISODE_ID_TO_CANONICAL_ID[legacyEpisodeId] || legacyEpisodeId;
+  const canonicalEpisodeId = LOCAL_LEGACY_EPISODE_ID_TO_CANONICAL_ID[legacyEpisodeId] || legacyEpisodeId;
 
   return {
     ...episode,
