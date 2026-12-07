@@ -2499,13 +2499,15 @@ function parseNumber(value) {
 function formatRating(value) {
   const rating = parseNumber(value);
   if (rating === null) return "Ikke vurderet";
-  return `${rating.toFixed(1).replace(".", ",")} / 10`;
+  const roundedRating = Math.round(rating * 10) / 10;
+  return `${roundedRating.toFixed(1).replace(".", ",")} / 10`;
 }
 
 function formatCompactRating(value) {
   const rating = parseNumber(value);
   if (rating === null) return "";
-  return rating.toFixed(1).replace(".", ",");
+  const roundedRating = Math.round(rating * 10) / 10;
+  return roundedRating.toFixed(1).replace(".", ",");
 }
 
 function parseRatingInputValue(value) {
