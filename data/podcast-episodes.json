@@ -82,6 +82,40 @@
           "editorial_rating": null
         }
       ]
+    },
+    "en kniv i ryggen": {
+      "parentPodcastKey": "en kniv i ryggen",
+      "publishedEpisodeCount": 2,
+      "excludedItems": [
+        {
+          "type": "teaser",
+          "rateable": false
+        }
+      ],
+      "episodes": [
+        {
+          "id": "en-kniv-i-ryggen-01",
+          "podcast_key": "en kniv i ryggen",
+          "episode_number": 1,
+          "title": "Drabsforsøget (1:2)",
+          "description": "Sandie Sørensen er 19 år, da hun bliver kæreste med 21-årige Stephen. Efter to år slår hun op, og kort efter stikker han hende med en kniv. Hun ringer 112. Tilrettelagt af Line Vaaben. Produceret af Kathrine Eggert Wadsholt. Redaktør: Nina Kragh.",
+          "published_at": "2022-11-25T00:00:00.000Z",
+          "duration_seconds": 1140,
+          "episode_url": "https://www.saxo.com/dk/drabsforsoeget-12_podcastepisode_sx95591942",
+          "editorial_rating": null
+        },
+        {
+          "id": "en-kniv-i-ryggen-02",
+          "podcast_key": "en kniv i ryggen",
+          "episode_number": 2,
+          "title": "Overlevelsen (2:2)",
+          "description": "Efter drabsforsøget har 21-årige Sandie stadig en kniv i ryggen. Hun bliver opereret og følger næsten et års genoptræning og en retssag. Tilrettelagt af Line Vaaben. Produceret af Kathrine Eggert Wadsholt. Redaktør: Nina Kragh.",
+          "published_at": "2022-11-25T00:00:00.000Z",
+          "duration_seconds": 1260,
+          "episode_url": "https://www.saxo.com/dk/overlevelsen-22_podcastepisode_sx95591943",
+          "editorial_rating": null
+        }
+      ]
     }
   }
 }

@@ -845,6 +845,16 @@ const EPISODE_PODCAST_CONFIG = {
     persistence: "supabase",
     episodeCount: 10,
     teaserExcluded: true
+  },
+  "en kniv i ryggen": {
+    podcastKey: "en kniv i ryggen",
+    enabled: true,
+    displayName: "En kniv i ryggen",
+    source: "omny",
+    dataSource: "local",
+    persistence: "local",
+    episodeCount: 2,
+    teaserExcluded: true
   }
 };
 const MANUAL_CATALOGUE_SOURCE = "manual_catalogue_v1";
