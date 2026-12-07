@@ -8603,6 +8603,18 @@
         "hasTransparency": false
       },
       "variants": {
+        "480": {
+          "path": "data/covers/480/transferguru-3e4385161b.webp",
+          "requestedWidth": 480,
+          "actualWidth": 480,
+          "actualHeight": 480,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 24962,
+          "checksum": "01bf8bc454f72955c63501a6b3157fd148507229f9b08622fc94a350e50950da",
+          "hasTransparency": false,
+          "quality": 82
+        },
         "1400": {
           "path": "data/covers/1400/transferguru_3e4385161b.png",
           "format": "PNG",
@@ -8615,18 +8627,6 @@
           "requestedWidth": 1400,
           "actualWidth": 1400,
           "actualHeight": 1400
-        },
-        "480": {
-          "path": "data/covers/480/transferguru-3e4385161b.webp",
-          "requestedWidth": 480,
-          "actualWidth": 480,
-          "actualHeight": 480,
-          "format": "WEBP",
-          "contentType": "image/webp",
-          "bytes": 24962,
-          "checksum": "01bf8bc454f72955c63501a6b3157fd148507229f9b08622fc94a350e50950da",
-          "hasTransparency": false,
-          "quality": 82
         }
       },
       "attemptedImageUrl": "https://img.podimo.com/images/58fb45a3-0e0e-453b-88c7-7fd2e5ff0220?w=400&h=400&s=u-vXh6csoKAcVtrxvuxCQ-L3PsM=",
@@ -9207,6 +9207,18 @@
         "hasTransparency": false
       },
       "variants": {
+        "480": {
+          "path": "data/covers/480/112-for-knuste-hjerter-5ce74f9201.webp",
+          "requestedWidth": 480,
+          "actualWidth": 480,
+          "actualHeight": 480,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 32994,
+          "checksum": "a89ead8132bc461a5bc40ff5c09745b0425571a4b95db719a8f7194088ab4a17",
+          "hasTransparency": false,
+          "quality": 82
+        },
         "1400": {
           "path": "data/covers/1400/112_for_knuste_hjerter_5ce74f9201.png",
           "format": "PNG",
@@ -9219,18 +9231,6 @@
           "requestedWidth": 1400,
           "actualWidth": 1400,
           "actualHeight": 1400
-        },
-        "480": {
-          "path": "data/covers/480/112-for-knuste-hjerter-5ce74f9201.webp",
-          "requestedWidth": 480,
-          "actualWidth": 480,
-          "actualHeight": 480,
-          "format": "WEBP",
-          "contentType": "image/webp",
-          "bytes": 32994,
-          "checksum": "a89ead8132bc461a5bc40ff5c09745b0425571a4b95db719a8f7194088ab4a17",
-          "hasTransparency": false,
-          "quality": 82
         }
       },
       "attemptedImageUrl": "https://img.podimo.com/images/6c40e818-0b02-45d4-808e-c3828c077ca0?w=400&h=400&s=lP0KX6QVBoAJNUotaIV3dhkvP6E=",
@@ -75150,6 +75150,170 @@
           "actualHeight": 1400
         }
       }
+    },
+    {
+      "stableKey": "mordet-pa-konsulatet-cc6198d414",
+      "appPodcastKey": "Mordet på konsulatet",
+      "title": "Satellitstatens opstand",
+      "host": "Celine Klint",
+      "publisher": "DR",
+      "mainSeries": "Bakspejl",
+      "genre": "True crime",
+      "sourceRowNumbers": [
+        204
+      ],
+      "originalImageUrl": "assets/podcast-covers/manual-originals/series/series-bakspejl-d847063cb9.png",
+      "isDataUri": false,
+      "sourceKind": "manual-series",
+      "manualOverride": false,
+      "manualSeriesOverride": true,
+      "manualSeries": "Bakspejl",
+      "manualSeriesSourcePath": "assets/podcast-covers/manual-originals/series/series-bakspejl-d847063cb9.png",
+      "sourceFormat": "PNG",
+      "sourceWidth": 1400,
+      "sourceHeight": 1400,
+      "sourceHasTransparency": false,
+      "qualityCategory": "manual-series",
+      "sourceChecksum": "c0c46663f0e301e1008327c7ab08e4e94f37dfea63da6b4db70581d46f7b4224",
+      "successfulSourceChecksum": "c0c46663f0e301e1008327c7ab08e4e94f37dfea63da6b4db70581d46f7b4224",
+      "sourceAuditStatus": "manual-series",
+      "lastAttempt": "2026-08-13T14:12:53Z",
+      "lastSuccess": "2026-08-13T14:12:53Z",
+      "lastError": "",
+      "status": "manual_series_override",
+      "needsPlaceholder": false,
+      "reusedExistingFiles": false,
+      "original": {
+        "path": "data/covers/original/series-bakspejl-d847063cb9.png",
+        "format": "PNG",
+        "contentType": "image/png",
+        "bytes": 1163618,
+        "checksum": "c0c46663f0e301e1008327c7ab08e4e94f37dfea63da6b4db70581d46f7b4224",
+        "width": 1400,
+        "height": 1400,
+        "hasTransparency": false
+      },
+      "variants": {
+        "480": {
+          "path": "data/covers/480/series-bakspejl-d847063cb9.webp",
+          "requestedWidth": 480,
+          "actualWidth": 480,
+          "actualHeight": 480,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 15000,
+          "checksum": "24c112a353a4aff7d2989f68487b89468e04d965bb3e55a07ce7a0e3da860eea",
+          "hasTransparency": false,
+          "quality": 82
+        },
+        "800": {
+          "path": "data/covers/800/series-bakspejl-d847063cb9.webp",
+          "requestedWidth": 800,
+          "actualWidth": 800,
+          "actualHeight": 800,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 33938,
+          "checksum": "9d51585f4373fc3cb19d7e2bc8c304f1b93a93bf4eeea44b06fd83da6c4886ed",
+          "hasTransparency": false,
+          "quality": 88
+        },
+        "1400": {
+          "path": "data/covers/1400/series-bakspejl-d847063cb9.webp",
+          "requestedWidth": 1400,
+          "actualWidth": 1400,
+          "actualHeight": 1400,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 73240,
+          "checksum": "55afd760957ea60bd3fe9c5b52ce7838cd87d8c4563b4a0a9143bbc8328c1583",
+          "hasTransparency": false,
+          "quality": 90
+        }
+      },
+      "podcastId": "bakspejl-auto-v1-57643f26"
+    },
+    {
+      "stableKey": "mordet-pa-konsulatet-cc6198d414",
+      "appPodcastKey": "Mordet på konsulatet",
+      "title": "Den spanske borgerkrig",
+      "host": "Celine Klint",
+      "publisher": "DR",
+      "mainSeries": "Bakspejl",
+      "genre": "True crime",
+      "sourceRowNumbers": [
+        204
+      ],
+      "originalImageUrl": "assets/podcast-covers/manual-originals/series/series-bakspejl-d847063cb9.png",
+      "isDataUri": false,
+      "sourceKind": "manual-series",
+      "manualOverride": false,
+      "manualSeriesOverride": true,
+      "manualSeries": "Bakspejl",
+      "manualSeriesSourcePath": "assets/podcast-covers/manual-originals/series/series-bakspejl-d847063cb9.png",
+      "sourceFormat": "PNG",
+      "sourceWidth": 1400,
+      "sourceHeight": 1400,
+      "sourceHasTransparency": false,
+      "qualityCategory": "manual-series",
+      "sourceChecksum": "c0c46663f0e301e1008327c7ab08e4e94f37dfea63da6b4db70581d46f7b4224",
+      "successfulSourceChecksum": "c0c46663f0e301e1008327c7ab08e4e94f37dfea63da6b4db70581d46f7b4224",
+      "sourceAuditStatus": "manual-series",
+      "lastAttempt": "2026-08-13T14:12:53Z",
+      "lastSuccess": "2026-08-13T14:12:53Z",
+      "lastError": "",
+      "status": "manual_series_override",
+      "needsPlaceholder": false,
+      "reusedExistingFiles": false,
+      "original": {
+        "path": "data/covers/original/series-bakspejl-d847063cb9.png",
+        "format": "PNG",
+        "contentType": "image/png",
+        "bytes": 1163618,
+        "checksum": "c0c46663f0e301e1008327c7ab08e4e94f37dfea63da6b4db70581d46f7b4224",
+        "width": 1400,
+        "height": 1400,
+        "hasTransparency": false
+      },
+      "variants": {
+        "480": {
+          "path": "data/covers/480/series-bakspejl-d847063cb9.webp",
+          "requestedWidth": 480,
+          "actualWidth": 480,
+          "actualHeight": 480,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 15000,
+          "checksum": "24c112a353a4aff7d2989f68487b89468e04d965bb3e55a07ce7a0e3da860eea",
+          "hasTransparency": false,
+          "quality": 82
+        },
+        "800": {
+          "path": "data/covers/800/series-bakspejl-d847063cb9.webp",
+          "requestedWidth": 800,
+          "actualWidth": 800,
+          "actualHeight": 800,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 33938,
+          "checksum": "9d51585f4373fc3cb19d7e2bc8c304f1b93a93bf4eeea44b06fd83da6c4886ed",
+          "hasTransparency": false,
+          "quality": 88
+        },
+        "1400": {
+          "path": "data/covers/1400/series-bakspejl-d847063cb9.webp",
+          "requestedWidth": 1400,
+          "actualWidth": 1400,
+          "actualHeight": 1400,
+          "format": "WEBP",
+          "contentType": "image/webp",
+          "bytes": 73240,
+          "checksum": "55afd760957ea60bd3fe9c5b52ce7838cd87d8c4563b4a0a9143bbc8328c1583",
+          "hasTransparency": false,
+          "quality": 90
+        }
+      },
+      "podcastId": "bakspejl-auto-v1-4962cdc5"
     }
   ]
 }
