@@ -216,6 +216,15 @@ const DER_VAR_ENGANG_ET_MAL_MANUAL_EPISODES = Object.freeze([
 // routing/migration material; their editorial descriptions are reviewed
 // catalogue copy, while their identities and manual episodes remain unchanged.
 const LOCAL_CANONICAL_CATALOGUE_ROWS = Object.freeze([{
+  "Podcast-ID": "whistleblower",
+  Titel: "Whistleblower",
+  Genre: "Sport",
+  Udgiver: "Bold",
+  Link: "https://omny.fm/shows/whistleblower",
+  Feed: "https://www.omnycontent.com/d/playlist/87e48115-d0ce-4e9b-83f0-ae5b01244e0a/9fa499a1-7b16-4617-8d1d-b3d700bd77ae/31c40a6e-1d19-401f-a11f-b3d700bd7b96/podcast.rss",
+  "Kort beskrivelse": "Bolds podcast med afslørende historier fra fodboldens verden fortalt af kilder tæt på sagerne.",
+  "Lang beskrivelse": "Whistleblower fra Bold fortæller afslørende historier fra fodboldens verden med kilder tæt på sagerne."
+}, {
   "Podcast-ID": "magasinet jennings",
   Titel: "Magasinet Jennings",
   Genre: "Sport",
@@ -354,6 +363,16 @@ const MEDIANO_EPISODE_PODCAST_CONFIG = Object.freeze(
 
 const EPISODE_PODCAST_CONFIG = {
   ...MEDIANO_EPISODE_PODCAST_CONFIG,
+  "whistleblower": {
+    podcastKey: "whistleblower",
+    databasePodcastKey: "whistleblower",
+    enabled: true,
+    displayName: "Whistleblower",
+    searchPlaceholder: "Søg i Whistleblower-episoder",
+    source: "bold_whistleblower_rss",
+    episodeSources: ["bold_whistleblower_rss"],
+    persistence: "supabase"
+  },
   "fri mads": {
     podcastKey: "fri mads",
     databasePodcastKey: "fri mads",
