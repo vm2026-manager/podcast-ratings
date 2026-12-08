@@ -41,7 +41,11 @@ const evidenceQueries = [
   { query: "dating", ids: ["single igen sæson 3", "bag om bachelorette sæson 2"] },
   { query: "bander", ids: ["banderelateret", "velfærdsbanderne"] },
   { query: "magtmisbrug", ids: ["politichefens hemmelighed", "i hænderne pa hr doktor"] },
-  { query: "terror", ids: ["døgnet der rystede danmark", "den endeløse krig"] }
+  { query: "terror", ids: ["døgnet der rystede danmark", "den endeløse krig"] },
+  { query: "forældreskab", ids: ["foraeldremodet", "børnepsykologi"] },
+  { query: "sundhed", ids: ["da aids kom til danmark", "jagten pa det evige liv"] },
+  { query: "film", ids: ["vi ser pa det", "verdens bedste film"] },
+  { query: "musik", ids: ["hvem er phlake", "musikmakker"] }
 ];
 
 const server = createServer(async (request, response) => {
@@ -136,6 +140,23 @@ try {
     await desktop.locator("#rankingSearchInspirationItems button").allTextContents(),
     ["Familieliv", "Iværksætteri", "Psykologi"],
     "Space also rotates suggestions"
+  );
+
+  for (let page = 0; page < 7; page += 1) {
+    await next.focus();
+    await desktop.keyboard.press("Enter");
+  }
+  assert.deepEqual(
+    await desktop.locator("#rankingSearchInspirationItems button").allTextContents(),
+    ["Sundhed", "Film & tv", "Musik"],
+    "the final suggestion page includes the new topic groups"
+  );
+  await next.focus();
+  await desktop.keyboard.press("Space");
+  assert.deepEqual(
+    await desktop.locator("#rankingSearchInspirationItems button").allTextContents(),
+    ["Kunstig intelligens", "Parforhold", "Investering"],
+    "the complete suggestion rotation wraps cleanly"
   );
 
   await desktop.locator("#rankingSearchInspirationItems button").first().click();
