@@ -159,6 +159,17 @@ try {
     "the complete suggestion rotation wraps cleanly"
   );
 
+  // Return to Familieliv for the search-selection checks below.
+  for (let page = 0; page < 2; page += 1) {
+    await next.focus();
+    await desktop.keyboard.press("Enter");
+  }
+  assert.deepEqual(
+    await desktop.locator("#rankingSearchInspirationItems button").allTextContents(),
+    ["Familieliv", "Iværksætteri", "Psykologi"],
+    "the rotation can return to the verified search example"
+  );
+
   await desktop.locator("#rankingSearchInspirationItems button").first().click();
   assert.equal(await desktop.evaluate(() => state.rankingSource), verifiedSearches.source, "using a suggestion preserves the selected ranking source");
   assert.equal(await desktop.locator("#searchInput").inputValue(), "familieliv", "a suggestion fills the ranking search");
