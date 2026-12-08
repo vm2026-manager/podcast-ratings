@@ -3808,9 +3808,12 @@ function getPodcastImageSources(podcast) {
   const localSources = Array.isArray(podcast.localCoverVariants)
     ? podcast.localCoverVariants.map((variant) => variant.path)
     : [];
-  const knownCoverSources = getPodcastId(podcast) === "dod i paradis"
+  const podcastId = getPodcastId(podcast);
+  const knownCoverSources = podcastId === "dod i paradis"
     ? ["data/covers/dod-i-paradis-radiofortaellinger-upscaled-1600.jpg"]
-    : [];
+    : podcastId === "leopold ii"
+      ? ["data/covers/leopold-ii-tyran-upscaled-1600.jpg"]
+      : [];
 
   const externalSources = [
     podcast.image,
