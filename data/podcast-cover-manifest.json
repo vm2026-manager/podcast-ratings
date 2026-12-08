@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T10:17:16Z",
+  "generatedAt": "2026-12-08T17:11:19Z",
   "sourceAuditReport": "C:/Users/Administrator/AppData/Local/Temp/podcast-cover-refresh-targets-20260820-213935.json",
   "sourceAuditSha256": "549f8ff384578ee1ed5d953f75a27769cab50d596cf7d80e0b0ac8c95ac5ca35",
   "settings": {
@@ -23,18 +23,18 @@
       "preserveSourceBytes": true
     }
   },
-  "totalPodcasts": 1091,
-  "totalLocalCovers": 1086,
-  "totalVariants": 2403,
-  "totalOriginals": 1086,
-  "totalVariantFileSizeBytes": 343172440,
-  "totalOriginalFileSizeBytes": 715496439,
-  "totalFileSizeBytes": 1058668879,
+  "totalPodcasts": 1093,
+  "totalLocalCovers": 1088,
+  "totalVariants": 2409,
+  "totalOriginals": 1088,
+  "totalVariantFileSizeBytes": 343412928,
+  "totalOriginalFileSizeBytes": 717778545,
+  "totalFileSizeBytes": 1061191473,
   "placeholderPodcasts": 5,
   "variantCounts": {
-    "480": 912,
-    "800": 764,
-    "1400": 727
+    "480": 914,
+    "800": 766,
+    "1400": 729
   },
   "lastRun": {
     "startedAt": "2026-08-20T19:39:46Z",
@@ -4210,31 +4210,31 @@
       "sourceRowNumbers": [
         58
       ],
-      "originalImageUrl": "https://images.squarespace-cdn.com/content/v1/573c1b7d01dbae9b52cd0936/465732f1-9756-40d8-b5b6-dcfbd4e1765b/Super+cover+art.jpg",
+      "originalImageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a2/99/43/a2994354-65db-495b-a620-830563ac5d5f/mza_15750942379067212719.jpg/1400x1400bb.webp",
       "isDataUri": false,
       "sourceKind": "http",
       "sourceFormat": "WEBP",
-      "sourceWidth": 2500,
-      "sourceHeight": 2500,
+      "sourceWidth": 1400,
+      "sourceHeight": 1400,
       "sourceHasTransparency": false,
       "qualityCategory": "targeted_refresh",
-      "sourceChecksum": "80ea454a858e3858c8add163a0105751b8f5ee7d5116f3eb98f6ca4e983bcb7d",
+      "sourceChecksum": "c2349017ece310255c49e6a19692db395cdbbd3f26c674947a117cb4327e9969",
       "sourceAuditStatus": "valid",
-      "lastAttempt": "2026-08-18T17:56:05Z",
-      "successfulSourceChecksum": "80ea454a858e3858c8add163a0105751b8f5ee7d5116f3eb98f6ca4e983bcb7d",
+      "lastAttempt": "2026-12-08T17:11:19Z",
+      "successfulSourceChecksum": "c2349017ece310255c49e6a19692db395cdbbd3f26c674947a117cb4327e9969",
       "status": "success",
       "needsPlaceholder": false,
-      "lastSuccess": "2026-08-18T17:56:05Z",
+      "lastSuccess": "2026-12-08T17:11:19Z",
       "lastError": "",
       "reusedExistingFiles": false,
       "original": {
         "path": "data/covers/original/mediano-moneyball-1abd9a3655.webp",
         "format": "WEBP",
         "contentType": "image/webp",
-        "bytes": 80548,
-        "checksum": "80ea454a858e3858c8add163a0105751b8f5ee7d5116f3eb98f6ca4e983bcb7d",
-        "width": 2500,
-        "height": 2500,
+        "bytes": 35418,
+        "checksum": "c2349017ece310255c49e6a19692db395cdbbd3f26c674947a117cb4327e9969",
+        "width": 1400,
+        "height": 1400,
         "hasTransparency": false
       },
       "variants": {
@@ -4245,8 +4245,8 @@
           "actualHeight": 480,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 11236,
-          "checksum": "5eeccbce948341a3ebfc561ceb4b8706e416621c533d31efce24bbdc67f0fdc2",
+          "bytes": 9478,
+          "checksum": "e338d54e6efd421d6646c2278e1b60b3ca6a4b5b2cae46b3d9f53e4dd1389f28",
           "hasTransparency": false,
           "quality": 82
         },
@@ -4257,8 +4257,8 @@
           "actualHeight": 800,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 23120,
-          "checksum": "ea390984c1dfcf9b7924c7e8ab86e3bfdf89bb6765b6c0d7931953bd905d382b",
+          "bytes": 22210,
+          "checksum": "594cc8a188c5f0268a01375d26275782f58acba2a4667d62f812ba6d304be7be",
           "hasTransparency": false,
           "quality": 88
         },
@@ -4269,8 +4269,8 @@
           "actualHeight": 1400,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 45220,
-          "checksum": "077e3fc4fddeef4bf683a4431da28341259efb8add2384da9c65321e4e6556f7",
+          "bytes": 44020,
+          "checksum": "1cf855e27c7c554c5e16af1d1782d3c9f7618962be10f0f64ed423f7d411e9bb",
           "hasTransparency": false,
           "quality": 90
         }
@@ -75315,5 +75315,8 @@
       },
       "podcastId": "bakspejl-auto-v1-4962cdc5"
     }
-  ]
+  ],
+  "originalFileSizeBytes": 717778545,
+  "variantFileSizeBytes": 343412928,
+  "fileSizeBytes": 1061191473
 }
