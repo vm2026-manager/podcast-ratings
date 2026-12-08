@@ -2810,7 +2810,13 @@ const RANKING_SEARCH_INSPIRATION = Object.freeze([
   { label: "Forældreskab", query: "forældreskab" },
   { label: "Sundhed", query: "sundhed" },
   { label: "Film & tv", query: "film" },
-  { label: "Musik", query: "musik" }
+  { label: "Musik", query: "musik" },
+  { label: "Dansk politik", query: "dansk politik" },
+  { label: "Venskab", query: "venskab" },
+  { label: "Historiske kriminalsager", query: "historiske kriminalsager" },
+  { label: "Popkultur", query: "popkultur" },
+  { label: "Amerikansk politik", query: "amerikansk politik" },
+  { label: "Rejser", query: "rejser" }
 ]);
 const RANKING_SEARCH_INSPIRATION_PAGE_SIZE = 3;
 let rankingSearchInspirationOffset = 0;
