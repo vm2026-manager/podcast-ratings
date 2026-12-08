@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T10:17:16Z",
+  "generatedAt": "2026-12-08T17:02:19Z",
   "sourceAuditReport": "C:/Users/Administrator/AppData/Local/Temp/podcast-cover-refresh-targets-20260820-213935.json",
   "sourceAuditSha256": "549f8ff384578ee1ed5d953f75a27769cab50d596cf7d80e0b0ac8c95ac5ca35",
   "settings": {
@@ -23,18 +23,18 @@
       "preserveSourceBytes": true
     }
   },
-  "totalPodcasts": 1091,
-  "totalLocalCovers": 1086,
-  "totalVariants": 2403,
-  "totalOriginals": 1086,
-  "totalVariantFileSizeBytes": 343172440,
-  "totalOriginalFileSizeBytes": 715496439,
-  "totalFileSizeBytes": 1058668879,
+  "totalPodcasts": 1093,
+  "totalLocalCovers": 1088,
+  "totalVariants": 2407,
+  "totalOriginals": 1088,
+  "totalVariantFileSizeBytes": 343341496,
+  "totalOriginalFileSizeBytes": 717748574,
+  "totalFileSizeBytes": 1061090070,
   "placeholderPodcasts": 5,
   "variantCounts": {
-    "480": 912,
-    "800": 764,
-    "1400": 727
+    "480": 914,
+    "800": 765,
+    "1400": 728
   },
   "lastRun": {
     "startedAt": "2026-08-20T19:39:46Z",
@@ -4210,69 +4210,45 @@
       "sourceRowNumbers": [
         58
       ],
-      "originalImageUrl": "https://images.squarespace-cdn.com/content/v1/573c1b7d01dbae9b52cd0936/465732f1-9756-40d8-b5b6-dcfbd4e1765b/Super+cover+art.jpg",
+      "originalImageUrl": "https://podcastlisten.dk/data/covers/058-mediano-moneyball.jpg",
       "isDataUri": false,
       "sourceKind": "http",
-      "sourceFormat": "WEBP",
-      "sourceWidth": 2500,
-      "sourceHeight": 2500,
+      "sourceFormat": "JPEG",
+      "sourceWidth": 225,
+      "sourceHeight": 225,
       "sourceHasTransparency": false,
       "qualityCategory": "targeted_refresh",
-      "sourceChecksum": "80ea454a858e3858c8add163a0105751b8f5ee7d5116f3eb98f6ca4e983bcb7d",
+      "sourceChecksum": "d6953eb98d8fe8fa5a791eb83a3386e0571ee64de1ebf9906aaba53dc7c90cfb",
       "sourceAuditStatus": "valid",
-      "lastAttempt": "2026-08-18T17:56:05Z",
-      "successfulSourceChecksum": "80ea454a858e3858c8add163a0105751b8f5ee7d5116f3eb98f6ca4e983bcb7d",
+      "lastAttempt": "2026-12-08T17:02:19Z",
+      "successfulSourceChecksum": "d6953eb98d8fe8fa5a791eb83a3386e0571ee64de1ebf9906aaba53dc7c90cfb",
       "status": "success",
       "needsPlaceholder": false,
-      "lastSuccess": "2026-08-18T17:56:05Z",
+      "lastSuccess": "2026-12-08T17:02:19Z",
       "lastError": "",
       "reusedExistingFiles": false,
       "original": {
-        "path": "data/covers/original/mediano-moneyball-1abd9a3655.webp",
-        "format": "WEBP",
-        "contentType": "image/webp",
-        "bytes": 80548,
-        "checksum": "80ea454a858e3858c8add163a0105751b8f5ee7d5116f3eb98f6ca4e983bcb7d",
-        "width": 2500,
-        "height": 2500,
+        "path": "data/covers/original/mediano-moneyball-1abd9a3655.jpg",
+        "format": "JPEG",
+        "contentType": "image/jpeg",
+        "bytes": 5447,
+        "checksum": "d6953eb98d8fe8fa5a791eb83a3386e0571ee64de1ebf9906aaba53dc7c90cfb",
+        "width": 225,
+        "height": 225,
         "hasTransparency": false
       },
       "variants": {
         "480": {
           "path": "data/covers/480/mediano-moneyball-1abd9a3655.webp",
           "requestedWidth": 480,
-          "actualWidth": 480,
-          "actualHeight": 480,
+          "actualWidth": 225,
+          "actualHeight": 225,
           "format": "WEBP",
           "contentType": "image/webp",
-          "bytes": 11236,
-          "checksum": "5eeccbce948341a3ebfc561ceb4b8706e416621c533d31efce24bbdc67f0fdc2",
+          "bytes": 4276,
+          "checksum": "10c81699984ec100ad5203c37e138199530dad7f0e868dd2e18a66406e17733a",
           "hasTransparency": false,
           "quality": 82
-        },
-        "800": {
-          "path": "data/covers/800/mediano-moneyball-1abd9a3655.webp",
-          "requestedWidth": 800,
-          "actualWidth": 800,
-          "actualHeight": 800,
-          "format": "WEBP",
-          "contentType": "image/webp",
-          "bytes": 23120,
-          "checksum": "ea390984c1dfcf9b7924c7e8ab86e3bfdf89bb6765b6c0d7931953bd905d382b",
-          "hasTransparency": false,
-          "quality": 88
-        },
-        "1400": {
-          "path": "data/covers/1400/mediano-moneyball-1abd9a3655.webp",
-          "requestedWidth": 1400,
-          "actualWidth": 1400,
-          "actualHeight": 1400,
-          "format": "WEBP",
-          "contentType": "image/webp",
-          "bytes": 45220,
-          "checksum": "077e3fc4fddeef4bf683a4431da28341259efb8add2384da9c65321e4e6556f7",
-          "hasTransparency": false,
-          "quality": 90
         }
       }
     },
@@ -75315,5 +75291,8 @@
       },
       "podcastId": "bakspejl-auto-v1-4962cdc5"
     }
-  ]
+  ],
+  "originalFileSizeBytes": 717748574,
+  "variantFileSizeBytes": 343341496,
+  "fileSizeBytes": 1061090070
 }
