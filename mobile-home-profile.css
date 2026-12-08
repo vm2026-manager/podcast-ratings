@@ -634,3 +634,85 @@
     text-align: center !important;
   }
 }
+
+
+@media (max-width: 768px) {
+  html body.page-profil .profile-stats--overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+
+  html body.page-profil .profile-stats--overview .profile-stat-card {
+    grid-column: auto !important;
+    min-width: 0 !important;
+    min-height: 84px !important;
+    height: 84px !important;
+    padding: 6px 3px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 21px minmax(0, 1fr) 16px !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: 2px !important;
+    border: 1px solid rgba(225, 207, 190, .84) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 253, 249, .9) !important;
+    box-shadow: 0 6px 16px rgba(76, 52, 30, .045) !important;
+    text-align: center !important;
+  }
+
+  html body.page-profil .profile-stats--overview .profile-stat-card::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  html body.page-profil .profile-stats--overview .profile-stat-card__icon {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 21px !important;
+    height: 21px !important;
+    margin: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    color: #ff5c16 !important;
+    font-size: .88rem !important;
+    line-height: 1 !important;
+  }
+
+  html body.page-profil .profile-stats--overview .profile-stat-card__icon svg {
+    width: 17px !important;
+    height: 17px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  html body.page-profil .profile-stats--overview .profile-stat-card strong,
+  html body.page-profil .profile-stats--overview .profile-stat-card__text-value {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: #171411 !important;
+    font-size: clamp(.86rem, 3.8vw, 1.05rem) !important;
+    font-weight: 850 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  html body.page-profil .profile-stats--overview .profile-stat-card__label {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    color: #74695f !important;
+    font-size: .55rem !important;
+    font-weight: 750 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}

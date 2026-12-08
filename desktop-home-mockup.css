@@ -12089,7 +12089,7 @@ html body.page-udforsk .explore-card__host + .explore-card__publisher {
     min-height: 174px !important;
     padding: 22px 16px !important;
     display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     align-items: stretch !important;
     background: linear-gradient(135deg, #fffdf9, #fff8f1) !important;
   }

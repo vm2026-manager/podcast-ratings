@@ -12404,6 +12404,11 @@ function getEpisodeFollowButtonMarkup(podcast, extraClass = "") {
 }
 
 function updateEpisodeFollowButtons() {
+  const followedCount = getFollowedEpisodePodcasts().length;
+  document.querySelectorAll("[data-profile-followed-count]").forEach((element) => {
+    element.textContent = String(followedCount);
+  });
+
   document.querySelectorAll('[data-action="toggle-episode-follow"][data-podcast-id]').forEach((button) => {
     const podcast = state.podcastByKey[button.dataset.podcastId];
     if (!podcast) return;
@@ -22035,6 +22040,8 @@ function getProfileStatIconMarkup(type) {
       '<svg viewBox="0 0 24 24" focusable="false"><path d="M6.5 4.5h11v15L12 16.2l-5.5 3.3v-15Z"></path></svg>',
     submitted:
       '<svg viewBox="0 0 24 24" focusable="false"><path d="M6 4.5h8l4 4v11H6Z"></path><path d="M14 4.5v4h4"></path><path d="M9 14h6"></path><path d="M12 11v6"></path></svg>',
+    followed:
+      '<svg viewBox="0 0 24 24" focusable="false"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>',
     genre:
       '<svg viewBox="0 0 24 24" focusable="false"><path d="M4.5 11.2V5.5h5.7l8.8 8.8-5.7 5.7Z"></path><circle cx="8.2" cy="8.2" r="1.2"></circle></svg>',
     average:
@@ -22626,6 +22633,7 @@ function renderProfilePage() {
   const ratedPodcasts = getProfileRatedPodcasts();
   const ratingCount = Object.keys(state.userRatingsByKey).length;
   const savedCount = state.savedPodcastKeys.size;
+  const followedPodcastCount = getFollowedEpisodePodcasts().length;
   if (isProfileSavedRoute()) {
     state.profileSavedExpanded = true;
   }
@@ -22700,6 +22708,11 @@ function renderProfilePage() {
             <strong data-profile-saved-count>${savedCount}</strong>
             <span class="profile-stat-card__label">Gemte podcasts</span>
           </button>
+          <article class="profile-stat-card profile-stat-card--followed">
+            <span class="profile-stat-card__icon" aria-hidden="true">${getProfileStatIconMarkup("followed")}</span>
+            <strong data-profile-followed-count>${followedPodcastCount}</strong>
+            <span class="profile-stat-card__label">Fulgte podcasts</span>
+          </article>
           <button class="profile-stat-card profile-stat-card--suggestions profile-stat-card--action" type="button" data-profile-scroll="profileSuggestions">
             <span class="profile-stat-card__icon" aria-hidden="true">${getProfileStatIconMarkup("submitted")}</span>
             <strong data-profile-suggestions-stat-count>${suggestionCount === null ? "&ndash;" : suggestionCount}</strong>
@@ -22848,6 +22861,11 @@ function renderProfilePage() {
             <strong data-profile-saved-count>${savedCount}</strong>
             <span class="profile-stat-card__label">Gemte</span>
           </button>
+          <article class="profile-stat-card profile-stat-card--followed">
+            <span class="profile-stat-card__icon" aria-hidden="true">${getProfileStatIconMarkup("followed")}</span>
+            <strong data-profile-followed-count>${followedPodcastCount}</strong>
+            <span class="profile-stat-card__label">Fulgte podcasts</span>
+          </article>
           <button class="profile-stat-card profile-stat-card--suggestions profile-stat-card--action" type="button" data-profile-scroll="profileSuggestions">
             <span class="profile-stat-card__icon" aria-hidden="true">${getProfileStatIconMarkup("submittedMobile")}</span>
             <strong data-profile-suggestions-stat-count>${suggestionCount === null ? "&ndash;" : suggestionCount}</strong>
