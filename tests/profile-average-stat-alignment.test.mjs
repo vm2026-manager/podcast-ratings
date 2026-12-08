@@ -4,41 +4,17 @@ import { readFile } from "node:fs/promises";
 
 const mobileStyles = await readFile(new URL("../mobile-home-profile.css", import.meta.url), "utf8");
 const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const finalMobileBlock = mobileStyles.slice(mobileStyles.lastIndexOf("@media (max-width: 768px) {"));
+const profileStart = app.indexOf("function renderProfilePage() {");
+const profileEnd = app.indexOf("\nfunction ", profileStart + 20);
+const profile = app.slice(profileStart, profileEnd);
+const mobileStats = profile.match(/<div class="profile-stats profile-stats--overview"[\s\S]*?<\/div>\s*<a class="profile-header__edit"/)?.[0] || "";
 
-test("mobile average rating label and value are centered in the text column", () => {
-  assert.match(
-    mobileStyles,
-    /@media \(max-width: 768px\)[\s\S]*?html body\.page-profil \.profile-stat-card--average \.profile-stat-card__label,\s*html body\.page-profil \.profile-stat-card--average strong\s*\{\s*justify-self: stretch !important;\s*text-align: center !important;\s*\}/
-  );
-  assert.match(
-    mobileStyles,
-    /html body\.page-profil \.profile-stat-card--average \{\s*grid-template-columns: 32px minmax\(0, 1fr\) !important;\s*column-gap: 8px !important;/
-  );
-  assert.match(
-    mobileStyles,
-    /html body\.page-profil \.profile-stat-card--genre \.profile-stat-card__icon,\s*html body\.page-profil \.profile-stat-card--average \.profile-stat-card__icon\s*\{\s*grid-column: 1 !important;\s*grid-row: 1 \/ -1 !important;/
-  );
-});
-
-test("mobile profile fits six stats while preserving genre card content layout", () => {
-  assert.match(
-    mobileStyles,
-    /html body\.page-profil \.profile-stat-card--genre,\s*html body\.page-profil \.profile-stat-card--average\s*\{\s*grid-column: span 3 !important;\s*min-width: 0 !important;\s*min-height: 78px !important;\s*height: 78px !important;\s*padding: 8px !important;\s*display: grid !important;\s*grid-template-columns: 26px minmax\(0, 1fr\) !important;\s*grid-template-rows: auto auto !important;\s*column-gap: 7px !important;\s*row-gap: 3px !important;\s*align-content: center !important;\s*align-items: center !important;\s*justify-items: start !important;/
-  );
-  assert.match(
-    mobileStyles,
-    /html body\.page-profil \.profile-stat-card--genre strong,\s*html body\.page-profil \.profile-stat-card--average strong\s*\{\s*grid-column: 2 !important;\s*grid-row: 2 !important;[\s\S]*?text-align: left !important;\s*white-space: nowrap !important;/
-  );
-  assert.match(
-    mobileStyles,
-    /html body\.page-profil \.profile-stats--overview \{\s*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\) !important;\s*gap: 7px !important;\s*\}/
-  );
-  assert.match(
-    mobileStyles,
-    /html body\.page-profil \.profile-stats--overview \.profile-stat-card--genre,\s*html body\.page-profil \.profile-stats--overview \.profile-stat-card--average \{\s*grid-column: span 2 !important;/
-  );
-  assert.match(
-    index,
-    /href="mobile-home-profile\.css\?v=20261108-home-popular-now-v1&profile-follow-count-20261208=1"/
-  );
+test("mobile profile statistics use six matching cards without duplicate labels", () => {
+  assert.match(finalMobileBlock, /profile-stats--overview \{\s*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\) !important;/);
+  assert.match(finalMobileBlock, /profile-stats--overview \.profile-stat-card \{[\s\S]*?min-height: 88px !important;\s*height: 88px !important;/);
+  assert.match(finalMobileBlock, /profile-stats--overview \.profile-stat-card__label::after \{\s*display: none !important;\s*content: none !important;/);
+  assert.equal((mobileStats.match(/class="profile-stat-card(?:\s|")/g) || []).length, 6);
+  assert.match(index, /href="mobile-home-profile\.css\?[^"]*profile-stat-layout-20261208=1"/);
 });
