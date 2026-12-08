@@ -1130,6 +1130,7 @@ const state = {
   coverManifestByKey: {},
   coverMetaByPrimarySrc: {},
   coverManifestWarningShown: false,
+  failedImageSources: new Set(),
   allReviews: [],
   featuredReviews: [],
   featuredReviewByKey: {},
@@ -3724,21 +3725,29 @@ function getImageCandidates(image, alt = "") {
       responsiveMeta = getResponsiveCoverMeta(src);
     }
 
-    addImageCandidate(candidates, src);
+    if (!state.failedImageSources.has(src)) {
+      addImageCandidate(candidates, src);
+    }
 
     if (src.startsWith("http://")) {
       const secureSrc = `https://${src.slice("http://".length)}`;
-      addImageCandidate(candidates, secureSrc);
+      if (!state.failedImageSources.has(secureSrc)) {
+        addImageCandidate(candidates, secureSrc);
+      }
     }
 
     getLocalCoverFallbacks(src).forEach((candidate) => {
-      addImageCandidate(candidates, candidate);
+      if (!state.failedImageSources.has(candidate)) {
+        addImageCandidate(candidates, candidate);
+      }
     });
 
     if (responsiveMeta?.externalSources?.length) {
       responsiveMeta.externalSources.forEach((externalSource) => {
         const normalizedExternal = normalizeImageSource(externalSource);
-        addImageCandidate(candidates, normalizedExternal);
+        if (normalizedExternal && !state.failedImageSources.has(normalizedExternal)) {
+          addImageCandidate(candidates, normalizedExternal);
+        }
       });
     }
   });
@@ -3834,6 +3843,10 @@ function loadImageWithFallback(img, image, alt, { onLoad, onFail, cacheVersion =
 
   const tryNextCandidate = () => {
     const failedSrc = normalizeText(img.currentSrc || activeSrc);
+    if (failedSrc && !failedSrc.startsWith("data:image/svg+xml")) {
+      state.failedImageSources.add(failedSrc);
+    }
+
     const nextSrc = candidates[index];
     index += 1;
 
@@ -29450,6 +29463,7 @@ function applyPodcastDataRefresh(podcastRows, featuredRows, coverManifestLookup 
 
   state.podcasts = deduplicatePodcasts(currentCataloguePodcasts);
   state.coverManifestByKey = coverManifestLookup;
+  state.failedImageSources.clear();
   applyLocalCoverManifest(state.podcasts, coverManifestLookup);
   const lookups = buildPodcastLookups(state.podcasts);
   state.podcastById = lookups.byId;
