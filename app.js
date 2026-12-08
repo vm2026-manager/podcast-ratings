@@ -12404,7 +12404,7 @@ function getEpisodeFollowButtonMarkup(podcast, extraClass = "") {
 }
 
 function updateEpisodeFollowButtons() {
-  const followedCount = getFollowedEpisodePodcasts().length;
+  const followedCount = userEpisodeFollowKeys.size;
   document.querySelectorAll("[data-profile-followed-count]").forEach((element) => {
     element.textContent = String(followedCount);
   });
@@ -22633,7 +22633,7 @@ function renderProfilePage() {
   const ratedPodcasts = getProfileRatedPodcasts();
   const ratingCount = Object.keys(state.userRatingsByKey).length;
   const savedCount = state.savedPodcastKeys.size;
-  const followedPodcastCount = getFollowedEpisodePodcasts().length;
+  const followedPodcastCount = userEpisodeFollowKeys.size;
   if (isProfileSavedRoute()) {
     state.profileSavedExpanded = true;
   }
