@@ -1,7 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { jsonResponse, runEpisodeImport, runEpisodeImports, safeErrorMessage, selectAppleFeedKeys, selectNormalFeedKeys, selectNormalFeedShard, validateImportRequest } from "./core.ts";
-import { dryRunConfigError, runAppleDryRun, runFriMadsArticleDryRun, runFrihedsbrevetNewsletterDryRun, runPodimoDryRun, runRssDryRun } from "./dry-run.ts";
+import { dryRunConfigError, runAppleDryRun, runFriMadsArticleDryRun, runFrihedsbrevetNewsletterDryRun, runFrihedsbrevetPodcastDryRun, runPodimoDryRun, runRssDryRun } from "./dry-run.ts";
 import { FRIHEDSBREVET_NEWSLETTERS } from "./frihedsbrevet-newsletters.mjs";
+import { FRIHEDSBREVET_PODCASTS } from "./frihedsbrevet-podcasts.mjs";
 import { createSupabaseImportRepository } from "./repository.ts";
 import { loadRuntimeFeedConfigs } from "./runtime-feed-config.ts";
 
@@ -65,6 +66,8 @@ Deno.serve(async (request) => {
         : config.format === "fri_mads_article_json" ? await runFriMadsArticleDryRun(config)
         : config.format === "frihedsbrevet_article_json" ? await runFrihedsbrevetNewsletterDryRun(config,
           FRIHEDSBREVET_NEWSLETTERS.find((entry) => entry.slug === config.frihedsbrevet_newsletter_slug)!)
+        : config.format === "frihedsbrevet_podcast_json" ? await runFrihedsbrevetPodcastDryRun(config,
+          FRIHEDSBREVET_PODCASTS.find((entry) => entry.slug === config.frihedsbrevet_podcast_slug)!)
         : config.format === "rss" ? await runRssDryRun(config, undefined, undefined, {
           ...(config.auto_verified_rss ? {
             repository: createSupabaseImportRepository(createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {

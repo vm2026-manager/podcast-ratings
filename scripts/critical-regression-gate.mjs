@@ -33,6 +33,7 @@ const checks = [
   ["Episode import lifecycle and one-episode frontend eligibility", ["scripts/test-episode-import-lifecycle.mjs"]],
   ["Followed episode feed homepage position and filled bell state", ["scripts/test-episode-feed-home-order.mjs"]],
   ["Fri Mads metadata-only discovery and exact URL identity", ["scripts/test-fri-mads-discovery.mjs"]],
+  ["Frihedsbrevet Eksterne Affærer official archive, handoff and reciprocal source dedupe", ["--experimental-strip-types", "scripts/test-frihedsbrevet-podcast-import.mjs"]],
   ["Fri Mads rateable article episode identity and idempotent import", ["--experimental-strip-types", "scripts/test-fri-mads-episode-rating.mjs"]],
   ["Dobbeltliv and 112 For Parforhold exact-source imports", ["--experimental-strip-types", "scripts/test-dobbeltliv-112-for-parforhold-import.mjs"]],
   ["Bounded production episode post-import monitoring", ["--experimental-strip-types", "scripts/test-episode-feed-post-import.mjs"]],

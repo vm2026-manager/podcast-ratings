@@ -4,6 +4,7 @@ import { matchesExplicitTitlePrefix, MEDIANO_SITE_RSS_URL } from "./mediano-rout
 import { syncManualPodimoEpisodes } from "./manual-podimo.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
 import { FRIHEDSBREVET_NEWSLETTERS, parseFrihedsbrevetNewsletterSidecar } from "./frihedsbrevet-newsletters.mjs";
+import { FRIHEDSBREVET_PODCASTS, parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
 
 export const FEED_TIMEOUT_MS = 15000;
 const AUTO_RSS_TIMEOUT_MS = 7000;
@@ -1320,6 +1321,10 @@ export async function runEpisodeImport(options: {
         const newsletter = FRIHEDSBREVET_NEWSLETTERS.find((entry) => entry.slug === config.frihedsbrevet_newsletter_slug);
         if (!newsletter) throw new Error("Frihedsbrevet newsletter config is invalid");
         mapped = parseFrihedsbrevetNewsletterSidecar(content, config, newsletter, now());
+      } else if (config.format === "frihedsbrevet_podcast_json") {
+        const podcast = FRIHEDSBREVET_PODCASTS.find((entry) => entry.slug === config.frihedsbrevet_podcast_slug);
+        if (!podcast) throw new Error("Frihedsbrevet podcast config is invalid");
+        mapped = parseFrihedsbrevetPodcastSidecar(content, config, podcast, now());
       } else if (config.format === "apple_podcasts_html") {
         mapped = await mapApplePodcastHtmlEpisodes({
           showHtml: content,

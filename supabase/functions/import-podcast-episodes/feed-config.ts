@@ -9,8 +9,9 @@ import {
   HISTORIEN_OM_ALT_PODIMO_UNRESOLVED_GUIDS
 } from "./historien-om-alt-podimo-identity.ts";
 import { FRIHEDSBREVET_NEWSLETTERS } from "./frihedsbrevet-newsletters.mjs";
+import { FRIHEDSBREVET_PODCASTS } from "./frihedsbrevet-podcasts.mjs";
 
-export type FeedFormat = "rss" | "radio4_json" | "dr_lyd_next_data" | "apple_podcasts_html" | "podimo_graphql" | "fri_mads_article_json" | "frihedsbrevet_article_json";
+export type FeedFormat = "rss" | "radio4_json" | "dr_lyd_next_data" | "apple_podcasts_html" | "podimo_graphql" | "fri_mads_article_json" | "frihedsbrevet_article_json" | "frihedsbrevet_podcast_json";
 
 export type FeedRouteMatcher = {
   // Regular expressions are evaluated against normalized, case-folded text.
@@ -119,6 +120,7 @@ export type FeedConfig = {
     future_episode_not_before: string;
   };
   frihedsbrevet_newsletter_slug?: string;
+  frihedsbrevet_podcast_slug?: string;
 };
 
 export type FeedConfigMap = Record<string, FeedConfig>;
@@ -149,6 +151,18 @@ export const FEED_CONFIGS: FeedConfigMap = {
       feed_url: newsletter.feedUrl,
       format: "frihedsbrevet_article_json" as const,
       frihedsbrevet_newsletter_slug: newsletter.slug,
+      dedupe_by_episode_url_globally: true
+    }
+  ])),
+  ...Object.fromEntries(FRIHEDSBREVET_PODCASTS.map((podcast) => [
+    `frihedsbrevet_${podcast.slug.replace(/-/gu, "_")}`,
+    {
+      podcast_key: podcast.podcastKey,
+      source: podcast.source,
+      feed_url: podcast.feedUrl,
+      format: "frihedsbrevet_podcast_json" as const,
+      frihedsbrevet_podcast_slug: podcast.slug,
+      dedupe_by_episode_url_with_sources: ["apple_podcasts_6818511364"],
       dedupe_by_episode_url_globally: true
     }
   ])),
@@ -341,6 +355,15 @@ export const FEED_CONFIGS: FeedConfigMap = {
     feed_url: "https://podcasts.apple.com/dk/podcast/id1575533784",
     apple_show_id: "1575533784",
     enabled: true
+  },
+  "apple_6818511364": {
+    podcast_key: "eksterne affaerer r8dio frihedsbrevet",
+    source: "apple_podcasts_6818511364",
+    format: "apple_podcasts_html",
+    feed_url: "https://podcasts.apple.com/dk/podcast/id6818511364",
+    apple_show_id: "6818511364",
+    enabled: true,
+    dedupe_by_episode_url_with_sources: ["frihedsbrevet_eksterne_affaerer_official"]
   },
   "genstart": {
     podcast_key: "genstart",

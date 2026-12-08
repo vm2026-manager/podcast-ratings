@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeHtml, parseDate } from "../supabase/functions/import-podcast-episodes/frihedsbrevet-newsletters.mjs";
 import { FRIHEDSBREVET_NEWSLETTERS } from "../supabase/functions/import-podcast-episodes/frihedsbrevet-newsletters.mjs";
+import { FRIHEDSBREVET_PODCASTS, parseFrihedsbrevetPodcastArchive, buildFrihedsbrevetPodcastSidecar } from "../supabase/functions/import-podcast-episodes/frihedsbrevet-podcasts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -250,6 +251,35 @@ async function writeLatestCovers(latestByPodcast) {
   }
 }
 
+async function updateFrihedsbrevetPodcasts() {
+  for (const podcast of FRIHEDSBREVET_PODCASTS) {
+    const outputPath = path.join(outputDirectory, `${podcast.slug}.json`);
+    let previous = null;
+    try {
+      previous = JSON.parse(await readFile(outputPath, "utf8"));
+      if (previous?.podcastId !== podcast.podcastKey || previous?.podcastSlug !== podcast.slug ||
+          previous?.sourceOverview !== podcast.overviewUrl || !Array.isArray(previous.items)) {
+        throw new Error(`Existing ${podcast.displayName} podcast sidecar has a conflicting identity`);
+      }
+    } catch (error) {
+      if (error?.code !== "ENOENT") throw error;
+    }
+
+    const latest = parseFrihedsbrevetPodcastArchive(await fetchPage(podcast.overviewUrl), podcast);
+    const byUrl = new Map((previous?.items || []).map((item) => [item.canonicalUrl, item]));
+    for (const item of latest) byUrl.set(item.canonicalUrl, item);
+    const items = [...byUrl.values()].sort((left, right) =>
+      right.publishedDate.localeCompare(left.publishedDate) || left.canonicalUrl.localeCompare(right.canonicalUrl));
+    const currentItems = items.filter((item) => item.publishedDate >= podcast.minimumImportDate);
+    if (currentItems.length < 2 || !currentItems.some((item) => item.publishedDate >= "2026-12-01")) {
+      throw new Error(`${podcast.displayName} official page did not expose the expected recent episode archive`);
+    }
+    await mkdir(outputDirectory, { recursive: true });
+    await writeFile(outputPath, `${JSON.stringify(buildFrihedsbrevetPodcastSidecar(items, podcast), null, 2)}\n`, "utf8");
+    console.log(`${podcast.displayName}: ${items.length} official episodes; ${currentItems.length} at or after handoff ${podcast.minimumImportDate}; latest ${items[0].publishedDate} ${items[0].title}`);
+  }
+}
+
 const articleArchive = await scanArticleArchive();
 for (const newsletter of FRIHEDSBREVET_NEWSLETTERS) {
   const archiveItems = articleArchive.itemsByPodcast.get(newsletter.podcastKey) || [];
@@ -261,3 +291,4 @@ for (const newsletter of FRIHEDSBREVET_NEWSLETTERS) {
   await updateNewsletter(newsletter, archiveItems);
 }
 await writeLatestCovers(articleArchive.latestByPodcast);
+await updateFrihedsbrevetPodcasts();
