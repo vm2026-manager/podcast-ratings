@@ -163,6 +163,14 @@ export const FEED_CONFIGS: FeedConfigMap = {
     // identities still require owner approval before activation.
     enabled: false
   },
+  podimo_gangster: {
+    podcast_key: "gangster",
+    source: "podimo_gangster",
+    feed_url: "https://graphql.podimo.com/graphql",
+    format: "podimo_graphql",
+    podcast_id: "e340d4b5-6e16-488b-961e-3624a058c077",
+    podimo_show_url: "https://open.podimo.com/podcast/e340d4b5-6e16-488b-961e-3624a058c077"
+  },
   podimo_styr_pa_historien: {
     podcast_key: "styr på historien",
     source: "podimo_styr_pa_historien",
