@@ -45,7 +45,13 @@ const evidenceQueries = [
   { query: "forældreskab", ids: ["foraeldremodet", "børnepsykologi"] },
   { query: "sundhed", ids: ["da aids kom til danmark", "jagten pa det evige liv"] },
   { query: "film", ids: ["vi ser pa det", "verdens bedste film"] },
-  { query: "musik", ids: ["hvem er phlake", "musikmakker"] }
+  { query: "musik", ids: ["hvem er phlake", "musikmakker"] },
+  { query: "dansk politik", ids: ["den korte podcast", "verdens klogeste land"] },
+  { query: "venskab", ids: ["bryllupsgaesterne", "nu snakker vi om det"] },
+  { query: "historiske kriminalsager", ids: ["menneskedyret", "ringbindsattentatet"] },
+  { query: "popkultur", ids: ["fik du set", "saftigt"] },
+  { query: "amerikansk politik", ids: ["slottet og sumpen", "amerikanske tilstande"] },
+  { query: "rejser", ids: ["mads fisker", "reddet af izmail"] }
 ];
 
 const server = createServer(async (request, response) => {
@@ -142,13 +148,13 @@ try {
     "Space also rotates suggestions"
   );
 
-  for (let page = 0; page < 7; page += 1) {
+  for (let page = 0; page < 9; page += 1) {
     await next.focus();
     await desktop.keyboard.press("Enter");
   }
   assert.deepEqual(
     await desktop.locator("#rankingSearchInspirationItems button").allTextContents(),
-    ["Sundhed", "Film & tv", "Musik"],
+    ["Popkultur", "Amerikansk politik", "Rejser"],
     "the final suggestion page includes the new topic groups"
   );
   await next.focus();
