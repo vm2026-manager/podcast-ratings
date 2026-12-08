@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Update Frihedsbrevet article archives before scheduled episode imports
+      - name: Update Frihedsbrevet article and podcast archives before scheduled episode imports
         shell: bash
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
