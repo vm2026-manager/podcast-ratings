@@ -2806,7 +2806,11 @@ const RANKING_SEARCH_INSPIRATION = Object.freeze([
   { label: "Dating", query: "dating" },
   { label: "Bander", query: "bander" },
   { label: "Magtmisbrug", query: "magtmisbrug" },
-  { label: "Terror", query: "terror" }
+  { label: "Terror", query: "terror" },
+  { label: "Forældreskab", query: "forældreskab" },
+  { label: "Sundhed", query: "sundhed" },
+  { label: "Film & tv", query: "film" },
+  { label: "Musik", query: "musik" }
 ]);
 const RANKING_SEARCH_INSPIRATION_PAGE_SIZE = 3;
 let rankingSearchInspirationOffset = 0;
