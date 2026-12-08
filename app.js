@@ -1130,7 +1130,6 @@ const state = {
   coverManifestByKey: {},
   coverMetaByPrimarySrc: {},
   coverManifestWarningShown: false,
-  failedImageSources: new Set(),
   allReviews: [],
   featuredReviews: [],
   featuredReviewByKey: {},
@@ -3725,29 +3724,21 @@ function getImageCandidates(image, alt = "") {
       responsiveMeta = getResponsiveCoverMeta(src);
     }
 
-    if (!state.failedImageSources.has(src)) {
-      addImageCandidate(candidates, src);
-    }
+    addImageCandidate(candidates, src);
 
     if (src.startsWith("http://")) {
       const secureSrc = `https://${src.slice("http://".length)}`;
-      if (!state.failedImageSources.has(secureSrc)) {
-        addImageCandidate(candidates, secureSrc);
-      }
+      addImageCandidate(candidates, secureSrc);
     }
 
     getLocalCoverFallbacks(src).forEach((candidate) => {
-      if (!state.failedImageSources.has(candidate)) {
-        addImageCandidate(candidates, candidate);
-      }
+      addImageCandidate(candidates, candidate);
     });
 
     if (responsiveMeta?.externalSources?.length) {
       responsiveMeta.externalSources.forEach((externalSource) => {
         const normalizedExternal = normalizeImageSource(externalSource);
-        if (normalizedExternal && !state.failedImageSources.has(normalizedExternal)) {
-          addImageCandidate(candidates, normalizedExternal);
-        }
+        addImageCandidate(candidates, normalizedExternal);
       });
     }
   });
@@ -3802,6 +3793,9 @@ function getPodcastImageSources(podcast) {
   const localSources = Array.isArray(podcast.localCoverVariants)
     ? podcast.localCoverVariants.map((variant) => variant.path)
     : [];
+  const knownCoverSources = getPodcastId(podcast) === "dod i paradis"
+    ? ["data/covers/dod-i-paradis-radiofortaellinger-upscaled-1600.jpg"]
+    : [];
 
   const externalSources = [
     podcast.image,
@@ -3813,6 +3807,7 @@ function getPodcastImageSources(podcast) {
       [
         tyranSquareImage,
         tyranSquareImageFallback,
+        ...knownCoverSources,
         ...(podcast.preferExternalCoverSource ? externalSources : localSources),
         ...(podcast.preferExternalCoverSource ? localSources : externalSources)
       ]
@@ -3839,10 +3834,6 @@ function loadImageWithFallback(img, image, alt, { onLoad, onFail, cacheVersion =
 
   const tryNextCandidate = () => {
     const failedSrc = normalizeText(img.currentSrc || activeSrc);
-    if (failedSrc && !failedSrc.startsWith("data:image/svg+xml")) {
-      state.failedImageSources.add(failedSrc);
-    }
-
     const nextSrc = candidates[index];
     index += 1;
 
@@ -29459,7 +29450,6 @@ function applyPodcastDataRefresh(podcastRows, featuredRows, coverManifestLookup 
 
   state.podcasts = deduplicatePodcasts(currentCataloguePodcasts);
   state.coverManifestByKey = coverManifestLookup;
-  state.failedImageSources.clear();
   applyLocalCoverManifest(state.podcasts, coverManifestLookup);
   const lookups = buildPodcastLookups(state.podcasts);
   state.podcastById = lookups.byId;
