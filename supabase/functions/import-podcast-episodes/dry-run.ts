@@ -2,8 +2,8 @@ import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
 import { fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
-import { parseFrihedsbrevetNewsletterSidecar } from "./frihedsbrevet-newsletters.mjs";
-import { parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
+import { frihedsbrevetArticleArchivePageUrl, parseFrihedsbrevetNewsletterArchivePage } from "./frihedsbrevet-newsletters.mjs";
+import { buildFrihedsbrevetPodcastSidecar, parseFrihedsbrevetPodcastArchive, parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
 
 const SAMPLE_SIZE = 5;
 
@@ -21,7 +21,9 @@ export async function runFrihedsbrevetPodcastDryRun(
   fetchText: (url: string) => Promise<string> = fetchFeedText,
   now = new Date().toISOString()
 ) {
-  const mapped = parseFrihedsbrevetPodcastSidecar(await fetchText(config.feed_url), config, podcast, now);
+  const archive = parseFrihedsbrevetPodcastArchive(await fetchText(podcast.overviewUrl), podcast);
+  const sidecar = buildFrihedsbrevetPodcastSidecar(archive, podcast);
+  const mapped = parseFrihedsbrevetPodcastSidecar(JSON.stringify(sidecar), config, podcast, now);
   return {
     status: "success",
     source: config.source,
@@ -54,7 +56,11 @@ export async function runFrihedsbrevetNewsletterDryRun(
   fetchText: (url: string) => Promise<string> = fetchFeedText,
   now = new Date().toISOString()
 ) {
-  const mapped = parseFrihedsbrevetNewsletterSidecar(await fetchText(config.feed_url), config, newsletter, now);
+  let mapped = parseFrihedsbrevetNewsletterArchivePage(await fetchText(frihedsbrevetArticleArchivePageUrl(1)), config, newsletter, now);
+  for (let page = 2; !mapped.episodes.length && page <= 20; page += 1) {
+    mapped = parseFrihedsbrevetNewsletterArchivePage(await fetchText(frihedsbrevetArticleArchivePageUrl(page)), config, newsletter, now);
+  }
+  if (!mapped.episodes.length) throw new Error(`Frihedsbrevet ${newsletter.displayName} archive has no current articles`);
   return {
     status: "success",
     source: config.source,
