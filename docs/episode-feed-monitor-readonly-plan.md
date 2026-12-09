@@ -6,8 +6,10 @@ GitHub secret, import, backfill, or database write has been applied.
 
 ## Current production controls
 
-The existing daily `episode-feed-coverage.yml` job remains the only schedule
-(06:37 UTC). It continues the offline catalogue-to-adapter audit, then compares
+The existing `episode-feed-coverage.yml` workflow runs read-only coverage at
+05:30, 11:30, and 17:30 Copenhagen time in both CET and CEST. Frihedsbrevet
+source sidecars are refreshed in the same windows by `sync-sheet-data.yml`.
+The monitor continues the offline catalogue-to-adapter audit, then compares
 only exact Podcast-IDs whose catalogue Feed was added/changed/removed or whose
 static adapter mapping changed. Runtime routing changes without exact ID scope
 are reported as a review warning and do not trigger a broad query.

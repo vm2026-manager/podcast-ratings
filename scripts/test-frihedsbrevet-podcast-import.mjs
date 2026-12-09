@@ -63,8 +63,10 @@ assert.equal(selectAppleFeedKeys(runtime.configs).includes("apple_6818511364"), 
 assert.equal(selectNormalFeedKeys(runtime.configs).includes("apple_6818511364"), false);
 const workflow = await readFile(new URL("../.github/workflows/sync-sheet-data.yml", import.meta.url), "utf8");
 assert.match(workflow, /05:3\*\|05:4\*\|05:5\*\|11:3\*\|11:4\*\|11:5\*\|17:3\*\|17:4\*\|17:5\*/u);
-assert.match(workflow, /cron: "7,37 \* \* \* \*"/u);
+assert.match(workflow, /cron: "7,30 \* \* \* \*"/u);
 assert.match(workflow, /node scripts\/update-frihedsbrevet-newsletters\.mjs/u);
+assert.match(workflow, /node scripts\/discover-fri-mads-releases\.mjs --dry-run --report-file/u);
+assert.match(workflow, /data\/fri-mads-articles\.json/u);
 
 const existingHistory = Array.from({ length: 8 }, (_, index) => ({
   id: `existing-${index}`,
