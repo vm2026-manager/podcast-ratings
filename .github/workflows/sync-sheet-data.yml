@@ -43,7 +43,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             local_slot="$(TZ=Europe/Copenhagen date +'%H:%M')"
             case "$local_slot" in
-              05:0*|05:1*|05:2[0-9]|11:0*|11:1*|11:2[0-9]|17:0*|17:1*|17:2[0-9]) ;;
+              05:3*|05:4*|05:5*|11:3*|11:4*|11:5*|17:3*|17:4*|17:5*) ;;
               *) echo "Outside the three Copenhagen crawl windows; skipping Frihedsbrevet."; exit 0 ;;
             esac
           fi

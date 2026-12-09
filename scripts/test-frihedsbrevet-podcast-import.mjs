@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { FRIHEDSBREVET_PODCASTS, parseFrihedsbrevetPodcastArchive, buildFrihedsbrevetPodcastSidecar, parseFrihedsbrevetPodcastSidecar } from "../supabase/functions/import-podcast-episodes/frihedsbrevet-podcasts.mjs";
 import { FEED_CONFIGS } from "../supabase/functions/import-podcast-episodes/feed-config.ts";
+import { FRIHEDSBREVET_ARTICLE_ARCHIVE_URL, FRIHEDSBREVET_NEWSLETTERS, parseFrihedsbrevetNewsletterArchivePage } from "../supabase/functions/import-podcast-episodes/frihedsbrevet-newsletters.mjs";
 import { mergeSheetFeedConfigs } from "../supabase/functions/import-podcast-episodes/runtime-feed-config.ts";
 import { runEpisodeImport, selectAppleFeedKeys, selectNormalFeedKeys } from "../supabase/functions/import-podcast-episodes/core.ts";
+import { runFrihedsbrevetNewsletterDryRun, runFrihedsbrevetPodcastDryRun } from "../supabase/functions/import-podcast-episodes/dry-run.ts";
 
 const podcast = FRIHEDSBREVET_PODCASTS[0];
 const card = ({ id, uuid, title, number, date, path, podcastId = podcast.podcastId }) => `
@@ -60,7 +62,8 @@ assert.equal(selectNormalFeedKeys(runtime.configs).includes("frihedsbrevet_ekste
 assert.equal(selectAppleFeedKeys(runtime.configs).includes("apple_6818511364"), true);
 assert.equal(selectNormalFeedKeys(runtime.configs).includes("apple_6818511364"), false);
 const workflow = await readFile(new URL("../.github/workflows/sync-sheet-data.yml", import.meta.url), "utf8");
-assert.match(workflow, /05:0\*\|05:1\*\|05:2\[0-9\]\|11:0\*\|11:1\*\|11:2\[0-9\]\|17:0\*\|17:1\*\|17:2\[0-9\]/u);
+assert.match(workflow, /05:3\*\|05:4\*\|05:5\*\|11:3\*\|11:4\*\|11:5\*\|17:3\*\|17:4\*\|17:5\*/u);
+assert.match(workflow, /cron: "7,37 \* \* \* \*"/u);
 assert.match(workflow, /node scripts\/update-frihedsbrevet-newsletters\.mjs/u);
 
 const existingHistory = Array.from({ length: 8 }, (_, index) => ({
@@ -79,6 +82,7 @@ const existingHistory = Array.from({ length: 8 }, (_, index) => ({
 const historyBefore = JSON.stringify(existingHistory);
 const writes = [];
 const updatedRuns = [];
+const fetchedUrls = [];
 const repository = {
   createImportRun: async () => ({ id: "dry-local-run" }),
   loadExistingEpisodes: async () => existingHistory,
@@ -90,7 +94,7 @@ const importResult = await runEpisodeImport({
   feedKey: "frihedsbrevet_eksterne_affaerer",
   repository,
   feedConfigs: FEED_CONFIGS,
-  fetchText: async () => payload,
+  fetchText: async (url) => { fetchedUrls.push(url); return newCard + middleCard + oldCard; },
   now: () => "2026-12-08T00:00:00.000Z"
 });
 assert.equal(importResult.status, "success");
@@ -98,6 +102,57 @@ assert.equal(importResult.inserted_count, 2);
 assert.equal(importResult.updated_count, 0);
 assert.deepEqual(writes.map(({ external_episode_id }) => external_episode_id), ["1310", "1304"]);
 assert.ok(writes.every(({ source }) => source === podcast.source));
+assert.deepEqual(fetchedUrls, [podcast.overviewUrl], "production import reads the official live overview instead of an unpublished sidecar URL");
 assert.equal(JSON.stringify(existingHistory), historyBefore, "existing Apple identities and their rating-bearing UUIDs remain untouched");
 assert.equal(updatedRuns[0].status, "success");
+const dryRunUrls = [];
+const dryRun = await runFrihedsbrevetPodcastDryRun(config, podcast, async (url) => {
+  dryRunUrls.push(url);
+  return newCard + middleCard + oldCard;
+}, "2026-12-08T00:00:00.000Z");
+assert.deepEqual(dryRunUrls, [podcast.overviewUrl], "dry run also validates the same official live source");
+assert.equal(dryRun.status, "success");
+assert.equal(dryRun.valid_count, 2);
+
+const friPolitik = FRIHEDSBREVET_NEWSLETTERS.find(({ slug }) => slug === "fri-politik");
+const friPolitikConfig = FEED_CONFIGS.frihedsbrevet_fri_politik;
+const articleHtml = `<a class="post-card" href="/ny-test-artikel/"><p class="post-card-category--title">Fri Politik</p><h3 class="post-card-headline">Ny artikel med Mette</h3><span>8. december 2026</span><img class="post-card__image" src="/app/uploads/2026/12/test.jpg" /></a>`;
+const liveArticle = parseFrihedsbrevetNewsletterArchivePage(articleHtml, friPolitikConfig, friPolitik, "2026-12-09T00:00:00.000Z");
+assert.equal(liveArticle.episodes.length, 1);
+assert.equal(liveArticle.episodes[0].external_guid, "https://frihedsbrevet.dk/ny-test-artikel/");
+assert.equal(liveArticle.episodes[0].title, "Ny artikel med Mette");
+const articleUrls = [];
+const articleDryRun = await runFrihedsbrevetNewsletterDryRun(friPolitikConfig, friPolitik, async (url) => {
+  articleUrls.push(url);
+  return articleHtml;
+}, "2026-12-09T00:00:00.000Z");
+assert.deepEqual(articleUrls, [FRIHEDSBREVET_ARTICLE_ARCHIVE_URL]);
+assert.equal(articleDryRun.valid_count, 1);
+const articleWrites = [];
+const articleImport = await runEpisodeImport({
+  feedKey: "frihedsbrevet_fri_politik",
+  repository: {
+    createImportRun: async () => ({ id: "fri-politik-run" }),
+    loadExistingEpisodes: async () => [],
+    upsertEpisodes: async (rows) => { articleWrites.push(...rows); },
+    updateImportRun: async () => {}
+  },
+  feedConfigs: FEED_CONFIGS,
+  fetchText: async (url) => { articleUrls.push(url); return articleHtml; },
+  now: () => "2026-12-09T00:00:00.000Z"
+});
+assert.equal(articleImport.status, "success");
+assert.equal(articleImport.inserted_count, 1);
+assert.deepEqual(articleWrites.map(({ external_guid }) => external_guid), ["https://frihedsbrevet.dk/ny-test-artikel/"]);
+assert.ok(articleUrls.every((url) => url === FRIHEDSBREVET_ARTICLE_ARCHIVE_URL), "live article importer and dry run read the official article archive");
+const friBandit = FRIHEDSBREVET_NEWSLETTERS.find(({ slug }) => slug === "fri-bandit");
+const friBanditConfig = FEED_CONFIGS.frihedsbrevet_fri_bandit;
+const banditHtml = `<a class="post-card" href="/ny-fri-bandit-artikel/"><p class="post-card-category--title">Fri Bandit</p><h3 class="post-card-headline">Ny fri bandit artikel</h3><span>8. december 2026</span><img src="/app/uploads/2026/12/bandit.jpg" /></a>`;
+const archivePages = [];
+const banditDryRun = await runFrihedsbrevetNewsletterDryRun(friBanditConfig, friBandit, async (url) => {
+  archivePages.push(url);
+  return url === FRIHEDSBREVET_ARTICLE_ARCHIVE_URL ? "<html></html>" : banditHtml;
+}, "2026-12-09T00:00:00.000Z");
+assert.deepEqual(archivePages, [FRIHEDSBREVET_ARTICLE_ARCHIVE_URL, `${FRIHEDSBREVET_ARTICLE_ARCHIVE_URL}page/2/`]);
+assert.equal(banditDryRun.valid_count, 1, "formats outside the first archive page are found by bounded pagination");
 console.log("Frihedsbrevet Eksterne Affærer source identity, handoff, metadata classification, and reciprocal dedupe passed");

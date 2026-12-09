@@ -12,6 +12,7 @@ export const FRIHEDSBREVET_NEWSLETTERS = Object.freeze([
   overviewUrl: `https://frihedsbrevet.dk/nyhedsbrev/${newsletter.slug}/`,
   feedUrl: `https://podcastlisten.dk/data/frihedsbrevet-episodes/${newsletter.slug}.json`
 })));
+export const FRIHEDSBREVET_ARTICLE_ARCHIVE_URL = "https://frihedsbrevet.dk/artikler/";
 
 const EXPECTED_SIDECAR_KEYS = [
   "schemaVersion", "podcastId", "newsletterSlug", "sourceOverview", "accessType",
@@ -47,6 +48,131 @@ function decodeHtml(value) {
     .replace(/&amp;/giu, "&").replace(/&quot;/giu, '"').replace(/&#39;|&apos;/giu, "'")
     .replace(/&lt;/giu, "<").replace(/&gt;/giu, ">")
     .replace(/\u00ad/gu, "").replace(/[\u00a0\s]+/gu, " ").trim();
+}
+
+function htmlAttribute(tag, name) {
+  return tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "iu"))?.[1] || "";
+}
+
+function normalizedLabel(value) {
+  return decodeHtml(value).normalize("NFC").toLocaleLowerCase("da-DK").replace(/\s+/gu, " ").trim();
+}
+
+export function parseFrihedsbrevetNewsletterOverview(content, config, newsletter, now = new Date().toISOString()) {
+  if (config.podcast_key !== newsletter.podcastKey || config.source !== newsletter.source ||
+      config.frihedsbrevet_newsletter_slug !== newsletter.slug) {
+    throw new Error("Frihedsbrevet newsletter live source identity mismatch");
+  }
+  const cards = [...String(content).matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/giu)].map((match) => match[0]);
+  const items = [];
+  const seen = new Set();
+  for (const card of cards) {
+    const category = card.match(/<p\b[^>]*class=["'][^"']*post-card-category--title[^"']*["'][^>]*>([\s\S]*?)<\/p>/iu)?.[1];
+    if (!category || normalizedLabel(category) !== normalizedLabel(newsletter.displayName)) continue;
+    const href = card.match(/<a\b[^>]*class=["'][^"']*post-card-link[^"']*["'][^>]*href=["']([^"']+)["']/iu)?.[1]
+      || card.match(/<a\b[^>]*href=["']([^"']+)["'][^>]*class=["'][^"']*post-card-link[^"']*["']/iu)?.[1];
+    const titleHtml = card.match(/<h3\b[^>]*class=["'][^"']*post-card-headline[^"']*["'][^>]*>([\s\S]*?)<\/h3>/iu)?.[1] || "";
+    const dateText = [...card.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/giu)]
+      .map((match) => decodeHtml(match[1])).find((value) => /\b\d{1,2}\.\s+[\p{L}]+\s+\d{4}\b/iu.test(value));
+    const imageTag = card.match(/<img\b[^>]*>/iu)?.[0] || "";
+    const imageCandidates = htmlAttribute(imageTag, "srcset").split(/,\s*/u).map((candidate) => {
+      const match = candidate.trim().match(/^(.+?)\s+(\d+)w$/u);
+      return match ? { url: match[1].trim(), width: Number(match[2]) } : null;
+    }).filter(Boolean).sort((left, right) => right.width - left.width);
+    const imageSource = imageCandidates.find((candidate) => candidate.width <= 1600)?.url
+      || imageCandidates.at(-1)?.url || htmlAttribute(imageTag, "src");
+    const title = decodeHtml(titleHtml);
+    const published = parseDate(dateText);
+    let url;
+    let imageUrl = null;
+    try { url = new URL(decodeHtml(href || ""), newsletter.overviewUrl); } catch { url = null; }
+    if (imageSource) {
+      try { imageUrl = new URL(decodeHtml(imageSource), newsletter.overviewUrl); } catch { imageUrl = null; }
+    }
+    if (!url || url.protocol !== "https:" || url.origin !== "https://frihedsbrevet.dk" || url.port ||
+        url.username || url.password || url.search || url.hash || !/^\/[a-z\d][^?#]*\/$/iu.test(url.pathname) ||
+        !title || !published || (imageSource && (!imageUrl || imageUrl.protocol !== "https:" ||
+          imageUrl.origin !== "https://frihedsbrevet.dk" || imageUrl.port || imageUrl.search || imageUrl.hash ||
+          !imageUrl.pathname.startsWith("/app/uploads/"))) || seen.has(url.href)) {
+      throw new Error(`Frihedsbrevet ${newsletter.displayName} overview contains an invalid article card`);
+    }
+    seen.add(url.href);
+    items.push({
+      releaseId: `${newsletter.podcastKey}:${url.href}`,
+      title,
+      publishedDate: published.slice(0, 10),
+      canonicalUrl: url.href,
+      imageUrl: imageUrl?.href || null
+    });
+  }
+  if (!items.length) throw new Error(`Frihedsbrevet ${newsletter.displayName} overview returned no validated article cards`);
+  const sidecar = {
+    schemaVersion: 1,
+    podcastId: newsletter.podcastKey,
+    newsletterSlug: newsletter.slug,
+    sourceOverview: newsletter.overviewUrl,
+    accessType: "paid",
+    contentKind: "article",
+    metadataOnly: true,
+    playable: false,
+    crawlState: { nextPage: null },
+    items
+  };
+  return parseFrihedsbrevetNewsletterSidecar(JSON.stringify(sidecar), config, newsletter, now);
+}
+
+export function frihedsbrevetArticleArchivePageUrl(page) {
+  if (!Number.isSafeInteger(page) || page < 1 || page > 20) throw new Error("Frihedsbrevet archive page is outside its scan bound");
+  return page === 1 ? FRIHEDSBREVET_ARTICLE_ARCHIVE_URL : new URL(`page/${page}/`, FRIHEDSBREVET_ARTICLE_ARCHIVE_URL).href;
+}
+
+export function parseFrihedsbrevetNewsletterArchivePage(content, config, newsletter, now = new Date().toISOString()) {
+  if (config.podcast_key !== newsletter.podcastKey || config.source !== newsletter.source ||
+      config.frihedsbrevet_newsletter_slug !== newsletter.slug) {
+    throw new Error("Frihedsbrevet newsletter archive identity mismatch");
+  }
+  const cards = [...String(content).matchAll(/<a\b[^>]*class=["'][^"']*post-card[^"']*["'][^>]*>[\s\S]*?<\/a>/giu)].map((match) => match[0]);
+  const items = [];
+  const seen = new Set();
+  for (const card of cards) {
+    const category = card.match(/<p\b[^>]*class=["'][^"']*(?:post-card-category--title|post-card__category__title|category__title)[^"']*["'][^>]*>([\s\S]*?)<\/p>/iu)?.[1];
+    if (!category || normalizedLabel(category) !== normalizedLabel(newsletter.displayName)) continue;
+    const openingTag = card.match(/<a\b[^>]*>/iu)?.[0] || "";
+    const href = htmlAttribute(openingTag, "href");
+    const titleHtml = card.match(/<h[23]\b[^>]*class=["'][^"']*(?:post-card-headline|post-card__title|c-post-card__title)[^"']*["'][^>]*>([\s\S]*?)<\/h[23]>/iu)?.[1] || "";
+    const dateText = [...card.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/giu)]
+      .map((match) => decodeHtml(match[1])).find((value) => /\b\d{1,2}\.\s+[\p{L}]+\s+\d{4}\b/iu.test(value));
+    const imageTag = card.match(/<img\b[^>]*class=["'][^"']*(?:c-post-teaser__image|post-card__image)[^"']*["'][^>]*>/iu)?.[0]
+      || card.match(/<img\b[^>]*>/iu)?.[0] || "";
+    const imageCandidates = htmlAttribute(imageTag, "srcset").split(/,\s*/u).map((candidate) => {
+      const match = candidate.trim().match(/^(.+?)\s+(\d+)w$/u);
+      return match ? { url: match[1].trim(), width: Number(match[2]) } : null;
+    }).filter(Boolean).sort((left, right) => right.width - left.width);
+    const imageSource = imageCandidates.find((candidate) => candidate.width <= 1600)?.url
+      || imageCandidates.at(-1)?.url || htmlAttribute(imageTag, "src");
+    const title = decodeHtml(titleHtml);
+    const published = parseDate(dateText);
+    let url;
+    let imageUrl;
+    try { url = new URL(decodeHtml(href || ""), FRIHEDSBREVET_ARTICLE_ARCHIVE_URL); } catch { url = null; }
+    try { imageUrl = new URL(decodeHtml(imageSource || ""), FRIHEDSBREVET_ARTICLE_ARCHIVE_URL); } catch { imageUrl = null; }
+    if (!url || !title || !published || !imageSource || !imageUrl ||
+        url.protocol !== "https:" || url.origin !== "https://frihedsbrevet.dk" || url.port || url.username || url.password ||
+        url.search || url.hash || !/^\/[a-z\d][^?#]*\/$/iu.test(url.pathname) ||
+        imageUrl.protocol !== "https:" || imageUrl.origin !== "https://frihedsbrevet.dk" || imageUrl.port ||
+        imageUrl.username || imageUrl.password || imageUrl.search || imageUrl.hash || !imageUrl.pathname.startsWith("/app/uploads/") ||
+        seen.has(url.href)) {
+      throw new Error(`Frihedsbrevet ${newsletter.displayName} archive contains an invalid article card`);
+    }
+    seen.add(url.href);
+    items.push({ releaseId: `${newsletter.podcastKey}:${url.href}`, title, publishedDate: published.slice(0, 10),
+      canonicalUrl: url.href, imageUrl: imageUrl.href });
+  }
+  if (!items.length) return { fetched_count: 0, episodes: [], errors: [], warnings: [] };
+  const sidecar = { schemaVersion: 1, podcastId: newsletter.podcastKey, newsletterSlug: newsletter.slug,
+    sourceOverview: newsletter.overviewUrl, accessType: "paid", contentKind: "article", metadataOnly: true,
+    playable: false, crawlState: { nextPage: null }, items };
+  return parseFrihedsbrevetNewsletterSidecar(JSON.stringify(sidecar), config, newsletter, now);
 }
 
 export function parseFrihedsbrevetNewsletterSidecar(content, config, newsletter, now = new Date().toISOString()) {

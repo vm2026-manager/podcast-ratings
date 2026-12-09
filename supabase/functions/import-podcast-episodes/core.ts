@@ -3,8 +3,8 @@ import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
 import { matchesExplicitTitlePrefix, MEDIANO_SITE_RSS_URL } from "./mediano-routing.mjs";
 import { syncManualPodimoEpisodes } from "./manual-podimo.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
-import { FRIHEDSBREVET_NEWSLETTERS, parseFrihedsbrevetNewsletterSidecar } from "./frihedsbrevet-newsletters.mjs";
-import { FRIHEDSBREVET_PODCASTS, parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
+import { FRIHEDSBREVET_NEWSLETTERS, frihedsbrevetArticleArchivePageUrl, parseFrihedsbrevetNewsletterArchivePage } from "./frihedsbrevet-newsletters.mjs";
+import { buildFrihedsbrevetPodcastSidecar, FRIHEDSBREVET_PODCASTS, parseFrihedsbrevetPodcastArchive, parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
 
 export const FEED_TIMEOUT_MS = 15000;
 const AUTO_RSS_TIMEOUT_MS = 7000;
@@ -1312,19 +1312,30 @@ export async function runEpisodeImport(options: {
       }
     } else {
       const fetcher = options.fetchText || (config.auto_verified_rss ? fetchAutoVerifiedRssText : fetchFeedText);
+      const fetchUrl = config.format === "frihedsbrevet_article_json"
+        ? frihedsbrevetArticleArchivePageUrl(1)
+        : config.format === "frihedsbrevet_podcast_json"
+        ? FRIHEDSBREVET_PODCASTS.find((entry) => entry.slug === config.frihedsbrevet_podcast_slug)?.overviewUrl || config.feed_url
+        : config.feed_url;
       const content = options.fetchText
-        ? await options.fetchText(config.feed_url)
-        : await fetcher(config.feed_url);
+        ? await options.fetchText(fetchUrl)
+        : await fetcher(fetchUrl);
       if (config.format === "fri_mads_article_json") {
         mapped = parseFriMadsArticleSidecar(content, config, now());
       } else if (config.format === "frihedsbrevet_article_json") {
         const newsletter = FRIHEDSBREVET_NEWSLETTERS.find((entry) => entry.slug === config.frihedsbrevet_newsletter_slug);
         if (!newsletter) throw new Error("Frihedsbrevet newsletter config is invalid");
-        mapped = parseFrihedsbrevetNewsletterSidecar(content, config, newsletter, now());
+        mapped = parseFrihedsbrevetNewsletterArchivePage(content, config, newsletter, now());
+        for (let page = 2; !mapped.episodes.length && page <= 20; page += 1) {
+          const archivePage = await fetcher(frihedsbrevetArticleArchivePageUrl(page));
+          mapped = parseFrihedsbrevetNewsletterArchivePage(archivePage, config, newsletter, now());
+        }
+        if (!mapped.episodes.length) throw new Error(`Frihedsbrevet ${newsletter.displayName} archive has no current articles`);
       } else if (config.format === "frihedsbrevet_podcast_json") {
         const podcast = FRIHEDSBREVET_PODCASTS.find((entry) => entry.slug === config.frihedsbrevet_podcast_slug);
         if (!podcast) throw new Error("Frihedsbrevet podcast config is invalid");
-        mapped = parseFrihedsbrevetPodcastSidecar(content, config, podcast, now());
+        const archive = parseFrihedsbrevetPodcastArchive(content, podcast);
+        mapped = parseFrihedsbrevetPodcastSidecar(JSON.stringify(buildFrihedsbrevetPodcastSidecar(archive, podcast)), config, podcast, now());
       } else if (config.format === "apple_podcasts_html") {
         mapped = await mapApplePodcastHtmlEpisodes({
           showHtml: content,

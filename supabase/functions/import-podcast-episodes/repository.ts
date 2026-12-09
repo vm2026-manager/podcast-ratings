@@ -4,6 +4,7 @@ import { BATCH_SIZE, chunk, type ImportRepository, type PodcastEpisodeRow } from
 // for a 200-item PostgREST filter to exceed the gateway request-target limit.
 // Preserve every URL and every historical identity check; only chunk size changes.
 const CROSS_SOURCE_EPISODE_URL_BATCH_SIZE = 20;
+const EXISTING_EPISODE_GUID_BATCH_SIZE = 20;
 const POSTGREST_PGRST303_RETRIES = 1;
 
 type PostgrestReadResult = {
@@ -62,7 +63,10 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
 
     async loadExistingEpisodes(source: string, externalGuids: string[], episodeUrls: string[] = [], additionalSources: string[] = [], podcastKeys: string[] = [], globalUrlLookup = false) {
       const rows: PodcastEpisodeRow[] = [];
-      for (const guidBatch of chunk(externalGuids, BATCH_SIZE)) {
+      // Canonical Frihedsbrevet permalinks are long external GUIDs. Bound this
+      // filter independently from write batch size to keep PostgREST request
+      // targets below gateway limits for complete article pages.
+      for (const guidBatch of chunk(externalGuids, EXISTING_EPISODE_GUID_BATCH_SIZE)) {
         const { data, error } = await readWithPgrst303Retry(() => client
           .from("podcast_episodes")
           .select(SELECT_FIELDS)
