@@ -12,7 +12,7 @@ on:
     paths:
       - ".github/workflows/sync-sheet-data.yml"
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7,30 * * * *"
 
 permissions:
   actions: read
@@ -48,6 +48,21 @@ jobs:
             esac
           fi
           node scripts/update-frihedsbrevet-newsletters.mjs
+
+      - name: Discover Fri Mads in the shared Frihedsbrevet crawl windows
+        env:
+          FRI_MADS_DISCOVERY_REPORT_FILE: ${{ runner.temp }}/fri-mads-discovery.json
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            local_slot="$(TZ=Europe/Copenhagen date +'%H:%M')"
+            case "$local_slot" in
+              05:3*|05:4*|05:5*|11:3*|11:4*|11:5*|17:3*|17:4*|17:5*) ;;
+              *) echo "Outside the three Copenhagen crawl windows; skipping Fri Mads."; exit 0 ;;
+            esac
+          fi
+          node scripts/discover-fri-mads-releases.mjs --dry-run --report-file "$FRI_MADS_DISCOVERY_REPORT_FILE"
+          node scripts/update-fri-mads-article-sidecar.mjs --report-file "$FRI_MADS_DISCOVERY_REPORT_FILE"
 
       - name: Generate staged JSON from Google Sheets
         run: node scripts/sync-sheet-data.mjs --output-dir .sync-stage
@@ -131,7 +146,7 @@ jobs:
       - name: Detect catalogue changes
         id: catalogue
         run: |
-          if git diff --quiet -- data/podcasts.json data/featured-reviews.json data/explore-clusters.json data/frihedsbrevet-episodes data/frihedsbrevet-covers.json; then
+          if git diff --quiet -- data/podcasts.json data/featured-reviews.json data/explore-clusters.json data/frihedsbrevet-episodes data/frihedsbrevet-covers.json data/fri-mads-articles.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -199,6 +214,7 @@ jobs:
             data/explore-clusters.json
             data/frihedsbrevet-episodes/
             data/frihedsbrevet-covers.json
+            data/fri-mads-articles.json
             data/recommendation-metadata.json
             data/podcast-similarity-product-v1.3.json
             data/covers/
