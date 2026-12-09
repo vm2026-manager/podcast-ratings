@@ -25,6 +25,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install chromium
+      - run: node scripts/test-episode-feed-app-links.mjs
       - run: node scripts/critical-regression-gate.mjs
       - name: Verify Fri Mads sidecar and profile view after the cold-search gate
         run: |
