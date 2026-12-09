@@ -3,8 +3,8 @@ name: Episode feed adapter and production coverage
 on:
   workflow_dispatch:
   schedule:
-    # UTC slots that cover 05:37, 11:37, and 17:37 in Copenhagen in both CET and CEST.
-    - cron: "37 3,4,9,10,15,16 * * *"
+    # UTC slots that cover 05:30, 11:30, and 17:30 in Copenhagen in both CET and CEST.
+    - cron: "30 3,4,9,10,15,16 * * *"
   push:
     branches:
       - main
