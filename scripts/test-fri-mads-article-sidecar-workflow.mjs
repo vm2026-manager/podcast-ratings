@@ -9,7 +9,7 @@ const sidecarTrigger = source.indexOf('"data/fri-mads-articles.json"');
 const dailyScheduleCount = (source.match(/cron:/gu) || []).length;
 
 assert.equal(dailyScheduleCount, 1, "the workflow keeps one UTC schedule with a Copenhagen-local gate");
-assert.match(source, /cron:\s*"37 3,4,9,10,15,16 \* \* \*"/u,
+assert.match(source, /cron:\s*"30 3,4,9,10,15,16 \* \* \*"/u,
   "UTC triggers cover the same three Copenhagen-local discovery windows in CET and CEST");
 assert.match(source, /schedule_gate:[\s\S]*?TZ=Europe\/Copenhagen date \+'%H:%M'[\s\S]*?05:3\*\|05:4\*\|05:5\*\|11:3\*\|11:4\*\|11:5\*\|17:3\*\|17:4\*\|17:5\*/u,
   "the light schedule gate selects only 05:30, 11:30, and 17:30 Copenhagen windows");
