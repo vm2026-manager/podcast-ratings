@@ -23,6 +23,22 @@ function recordFor(id) {
 }
 const candidates = Object.keys(VERIFIED_DR_SERIES_METADATA).map(recordFor);
 const tyranRegistry = JSON.parse(await readFile(new URL("../data/auto-discovered-tyran.json", import.meta.url), "utf8"));
+const discoveredRegistries = await Promise.all(
+  ["bakspejl", "djaevlen"].map(async (series) =>
+    JSON.parse(await readFile(new URL(`../data/auto-discovered-${series}.json`, import.meta.url), "utf8"))
+  )
+);
+const discoveredRecords = discoveredRegistries.flatMap((registry) => registry.records || []);
+const currentStagingCandidates = [
+  ...discoveredRecords.filter((record) => VERIFIED_DR_SERIES_METADATA[record.podcast_id] ||
+    (record.source_episode_guid && record.source_url && record.source_description)),
+  ...tyranRegistry.records,
+];
+assert.doesNotThrow(() => buildStagingPlan({
+  headers: STAGING_HEADERS,
+  existingRows: [],
+  candidates: currentStagingCandidates,
+}), "all current DR staging candidates must have a verifiable official full-episode source");
 
 class MockStaging {
   constructor(rows = []) { this.rows = structuredClone(rows); this.appendCalls = 0; this.writeCalls = 0; this.writeStartRows = []; this.updateCalls = 0; this.failAfterAppend = false; this.failBeforeAppend = false; this.mutateOldRow = false; this.mutateAppend = false; }
