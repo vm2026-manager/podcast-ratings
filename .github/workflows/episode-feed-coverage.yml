@@ -3,7 +3,8 @@ name: Episode feed adapter and production coverage
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 6 * * *"
+    # UTC slots that cover 05:37, 11:37, and 17:37 in Copenhagen in both CET and CEST.
+    - cron: "37 3,4,9,10,15,16 * * *"
   push:
     branches:
       - main
@@ -40,7 +41,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  schedule_gate:
+    runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.local-window.outputs.proceed }}
+    steps:
+      - name: Select the three Copenhagen Fri Mads discovery windows
+        id: local-window
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          local_slot="$(TZ=Europe/Copenhagen date +'%H:%M')"
+          case "$local_slot" in
+            05:3*|05:4*|05:5*|11:3*|11:4*|11:5*|17:3*|17:4*|17:5*)
+              echo "proceed=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Outside the three Copenhagen Fri Mads discovery windows; skipping the coverage job."
+              echo "proceed=false" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
   coverage:
+    needs: schedule_gate
+    if: github.event_name != 'schedule' || needs.schedule_gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
