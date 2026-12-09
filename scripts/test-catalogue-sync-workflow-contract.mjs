@@ -25,7 +25,7 @@ const intakeStep = workflow.indexOf("Validate incomplete catalogue intake");
 const identityGateStep = workflow.indexOf("Hard podcast identity integrity gate");
 assert(intakeStep >= 0 && intakeStep < identityGateStep, "incomplete intake is validated before the unchanged hard identity gate");
 assert.match(workflow, /catalogue-intake-candidates\.json/u);
-assert.match(workflow, /cron: "7,37 \* \* \* \*"/u, "catalogue sync schedule remains unchanged");
+assert.match(workflow, /cron: "7,30 \* \* \* \*"/u, "catalogue sync retains two runs per hour, with Fri source discovery at minute 30");
 assert.doesNotMatch(workflow, /cron:\s*["']\*\/[0-9]+/u, "intake validation adds no higher-frequency schedule");
 assert.doesNotMatch(workflow, /add-paths:[\s\S]*catalogue-intake-candidates\.json/u, "intake reports are not promoted into the catalogue PR");
 assert.match(workflow, /Catalogue sync blocked: unattended publication/u);
