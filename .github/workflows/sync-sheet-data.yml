@@ -37,8 +37,17 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Update Frihedsbrevet article archives
-        run: node scripts/update-frihedsbrevet-newsletters.mjs
+      - name: Update Frihedsbrevet article and podcast archives before scheduled episode imports
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            local_slot="$(TZ=Europe/Copenhagen date +'%H:%M')"
+            case "$local_slot" in
+              05:0*|05:1*|05:2[0-9]|11:0*|11:1*|11:2[0-9]|17:0*|17:1*|17:2[0-9]) ;;
+              *) echo "Outside the three Copenhagen crawl windows; skipping Frihedsbrevet."; exit 0 ;;
+            esac
+          fi
+          node scripts/update-frihedsbrevet-newsletters.mjs
 
       - name: Generate staged JSON from Google Sheets
         run: node scripts/sync-sheet-data.mjs --output-dir .sync-stage

@@ -3,15 +3,49 @@ import { fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, par
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
 import { parseFrihedsbrevetNewsletterSidecar } from "./frihedsbrevet-newsletters.mjs";
+import { parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
 
 const SAMPLE_SIZE = 5;
 
 export function dryRunConfigError(feedKey: string, config: FeedConfig | undefined): string | null {
   if (feedKey === "all" || feedKey === "apple_all") return "Dry run requires a single feed";
-  if (!config || (config.format !== "apple_podcasts_html" && config.format !== "podimo_graphql" && config.format !== "rss" && config.format !== "fri_mads_article_json" && config.format !== "frihedsbrevet_article_json")) {
+  if (!config || (config.format !== "apple_podcasts_html" && config.format !== "podimo_graphql" && config.format !== "rss" && config.format !== "fri_mads_article_json" && config.format !== "frihedsbrevet_article_json" && config.format !== "frihedsbrevet_podcast_json")) {
     return "Dry run is not available for this feed format";
   }
   return null;
+}
+
+export async function runFrihedsbrevetPodcastDryRun(
+  config: FeedConfig,
+  podcast: { podcastKey: string; slug: string; displayName: string; source: string; overviewUrl: string; feedUrl: string; minimumImportDate: string; showUuid: string },
+  fetchText: (url: string) => Promise<string> = fetchFeedText,
+  now = new Date().toISOString()
+) {
+  const mapped = parseFrihedsbrevetPodcastSidecar(await fetchText(config.feed_url), config, podcast, now);
+  return {
+    status: "success",
+    source: config.source,
+    podcast_key: config.podcast_key,
+    format: config.format,
+    fetched_count: mapped.fetched_count,
+    valid_count: mapped.episodes.length,
+    error_count: 0,
+    warning_count: 0,
+    database_writes: 0,
+    episode_imports: 0,
+    handoff_date: podcast.minimumImportDate,
+    episodes: mapped.episodes.map((episode) => ({
+      external_guid: episode.external_guid,
+      external_episode_id: episode.external_episode_id,
+      title: episode.title,
+      published_at: episode.published_at,
+      episode_url: episode.episode_url,
+      audio_url: episode.audio_url,
+      duration_seconds: episode.duration_seconds,
+      rateable: episode.metadata.rateable,
+      access_type: episode.metadata.access_type
+    }))
+  };
 }
 
 export async function runFrihedsbrevetNewsletterDryRun(
