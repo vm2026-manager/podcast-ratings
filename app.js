@@ -18633,9 +18633,9 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const scoreMarkup = score === null
     ? "Ikke vurderet"
     : `<span class="home-featured__score-star" aria-hidden="true">&#9733;</span><span class="home-featured__score-number">${escapeHtml(score.toFixed(1).replace(".", ","))}</span><span class="home-featured__score-out-of">/10</span>`;
-  const featuredTitle = podcast
-    ? getDesktopRankingTitleParts(podcast).displayText
-    : review.title || "";
+  const featuredTitle = review.title || (
+    podcast ? getDesktopRankingTitleParts(podcast).displayText : ""
+  );
   const longestTitleWord = featuredTitle
     .split(/\s+/)
     .reduce((longest, word) => Math.max(longest, word.length), 0);
@@ -18656,13 +18656,16 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   container.classList.toggle("home-featured__content--long-title", featuredTitle.length > 28);
   const featuredMeta = Array.from(
     new Set(
-      [review.host, review.publisher, review.genre]
+      [podcast?.title, review.host, review.publisher, review.genre]
         .map(normalizeText)
         .filter(Boolean)
     )
   );
   const featuredMetaMarkup = featuredMeta
     .map((item) => {
+      if (item === normalizeText(podcast?.title)) {
+        return `<button class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--podcast" type="button" data-home-featured-open aria-label="Åbn podcasten ${escapeHtml(item)} på Podcastlisten">${escapeHtml(item)}</button>`;
+      }
       const isPublisher = item === normalizeText(review.publisher);
       const isGenre = item === normalizeText(review.genre);
       if (isPublisher || isGenre) {
@@ -18671,7 +18674,10 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
       }
       return `<span class="home-featured__meta-host">${escapeHtml(item)}</span>`;
     })
-    .join("");
+    .join("") +
+    (review.link
+      ? `<a class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--episode" href="${escapeHtml(review.link)}" target="_blank" rel="noopener noreferrer">Åbn afsnit</a>`
+      : "");
   const featuredTagMarkup = featuredMeta
     .filter((item) => item === normalizeText(review.publisher) || item === normalizeText(review.genre))
     .map((item) => {
