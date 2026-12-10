@@ -1321,3 +1321,14 @@
   html body #podcastDetailSheet .podcast-detail-sheet__intro h2 { font-size: 1.32rem !important; }
   html body #podcastDetailSheet .podcast-detail-sheet__meta { font-size: .9rem !important; }
 }
+
+/* Give history navigation a dedicated row above podcast content on mobile. */
+@media (max-width: 768px) {
+  html body #podcastDetailSheet .podcast-detail-sheet__modal-back:not(.is-hidden) {
+    top: 50px !important;
+  }
+
+  html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__content {
+    padding-top: 24px !important;
+  }
+}
