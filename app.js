@@ -12488,12 +12488,18 @@ function getEpisodeFeedLinkForDevice(link, mobile = isMobileDevice()) {
     const url = new URL(link);
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
     const isFrihedsbrevet = host === "frihedsbrevet.dk";
+    const isPodimo = host === "podimo.com" || host.endsWith(".podimo.com") ||
+      host === "podimo.dk" || host.endsWith(".podimo.dk");
     const isLegacyArticlePath = /^\/[^/]+\/?$/.test(url.pathname) &&
       !/^\/(?:articles|podcasts)\/?$/i.test(url.pathname);
 
     // Frihedsbrevet's universal links only cover /articles/* and /podcasts/*.
     // Its feed still returns article URLs at the domain root, which bypass the app.
     if (isFrihedsbrevet && isLegacyArticlePath) url.pathname = `/articles${url.pathname}`;
+
+    // Podimo's website domains are not associated with its iOS app. Its Branch
+    // domain is; use its root app link on mobile so iOS opens Podimo itself.
+    if (isPodimo) return "https://podimo.app.link/";
 
     return url.toString();
   } catch {
