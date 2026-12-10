@@ -1322,9 +1322,9 @@
   html body #podcastDetailSheet .podcast-detail-sheet__meta { font-size: .9rem !important; }
 }
 
-/* Give history navigation a dedicated row above podcast content on mobile. */
+/* Keep podcast actions in the toolbar and place history navigation below them. */
 @media (max-width: 768px) {
-  html body #podcastDetailSheet .podcast-detail-sheet__modal-back:not(.is-hidden) {
+  html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__top-left-controls {
     top: 50px !important;
   }
 
