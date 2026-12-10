@@ -25,7 +25,13 @@ assert.equal(routeLink("https://frihedsbrevet.dk/articles", true),
 assert.equal(routeLink("https://www.frihedsbrevet.dk/story/?campaign=feed", true),
   "https://www.frihedsbrevet.dk/articles/story/?campaign=feed", "www links and query parameters are preserved");
 assert.equal(routeLink("https://podimo.com/dk/episodes/current-episode", true),
-  "https://podimo.com/dk/episodes/current-episode", "other providers retain their existing app links");
+  "https://podimo.app.link/", "mobile Podimo episode links use its iOS-associated app link");
+assert.equal(routeLink("https://www.podimo.com/dk/shows/verdensklogesteland/episode/180ca00e-1190-49ee-b136-2da9faa00967", true),
+  "https://podimo.app.link/", "mobile latest-episode links open the Podimo app");
+assert.equal(routeLink("https://open.podimo.com/podcast/d0c2f206-9e2b-4ec6-9071-c5155c48accd", true),
+  "https://podimo.app.link/", "mobile Podimo player links open the Podimo app");
+assert.equal(routeLink("https://podimo.com/dk/shows/verdensklogesteland/episode/current", false),
+  "https://podimo.com/dk/shows/verdensklogesteland/episode/current", "desktop retains the Podimo website URL");
 assert.equal(routeLink("not a url", true), "not a url", "invalid source links remain unchanged");
 assert.match(app, /mobileDevice \? "" : ' target="_blank"'/u,
   "mobile links navigate directly while desktop links open in a new tab");
