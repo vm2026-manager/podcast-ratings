@@ -18695,9 +18695,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
       return `<button class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--${filterType}" type="button" data-home-featured-filter="${filterType}" data-value="${escapeHtml(item)}">${escapeHtml(item)}</button>`;
     })
     .join("");
-  const featuredHost = featuredMeta.find(
-    (item) => item !== normalizeText(review.publisher) && item !== normalizeText(review.genre)
-  ) || "";
+  const featuredHost = normalizeText(review.host);
   const showNavigation = reviews.length > 1;
   const indicatorMarkup = showNavigation
     ? `<div class="home-featured__indicators" aria-label="Vælg ugens anbefaling">${reviews.map((reviewItem, index) => `<button class="home-featured__indicator${index === activeIndex ? " is-active" : ""}" type="button" data-home-featured-index="${index}" aria-label="Vis anbefaling ${index + 1}: ${escapeHtml(reviewItem.title || "podcast")}" aria-current="${index === activeIndex ? "true" : "false"}"></button>`).join("")}</div>`
