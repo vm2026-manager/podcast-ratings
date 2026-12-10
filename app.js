@@ -4333,6 +4333,7 @@ function mapFeaturedReview(row, index) {
   const displayOrder = parsePlacement(getField(row, ["Visningsr\u00e6kkef\u00f8lge"]));
   const autoPublisher = getField(row, ["Auto-udgiver"]);
   const autoLink = extractUrl(getField(row, ["Auto-link"]));
+  const autoLinkBehavior = normalizeText(getField(row, ["Auto-link adfærd"])).toLowerCase();
   const autoImage = extractUrl(getField(row, ["Auto-billedlink"]));
   const autoGenre = getField(row, ["Auto-genre"]);
   const autoHost = getField(row, ["Auto-v\u00e6rt", "Auto-vaert"]);
@@ -4357,6 +4358,7 @@ function mapFeaturedReview(row, index) {
     displayOrder: displayOrder ?? index + 1,
     publisher: normalizePublisher(autoPublisher || matchedPodcast?.publisher || ""),
     link: autoLink || matchedPodcast?.link || "",
+    linkBehavior: autoLinkBehavior,
     image: autoImage || matchedPodcast?.image || "",
     genre: normalizeGenre(autoGenre || matchedPodcast?.genre || ""),
     host: autoHost || matchedPodcast?.host || "",
@@ -18367,6 +18369,10 @@ function openHomeFeaturedReview(review, trigger) {
   if (!review) return;
 
   const podcast = getPodcastForFeaturedReview(review);
+  if (review.linkBehavior === "episode" && review.link) {
+    window.open(review.link, "_blank", "noopener,noreferrer");
+    return;
+  }
   if (podcast) {
     openPodcastDetailSheet(podcast, trigger, { allowDesktop: true });
     return;
@@ -18627,8 +18633,8 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
 
   const review = reviews[activeIndex];
   const podcast = getPodcastForFeaturedReview(review);
-  const imageSources = podcast ? getPodcastImageSources(podcast) : review.image;
-  const coverCacheVersion = getPodcastCoverRevision(podcast);
+  const imageSources = review.image || (podcast ? getPodcastImageSources(podcast) : []);
+  const coverCacheVersion = review.image ? "" : getPodcastCoverRevision(podcast);
   const score = getHomeFeaturedReviewScore(review);
   const scoreMarkup = score === null
     ? "Ikke vurderet"
@@ -18664,7 +18670,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const featuredMetaMarkup = featuredMeta
     .map((item) => {
       if (item === normalizeText(podcast?.title)) {
-        return `<button class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--podcast" type="button" data-home-featured-open aria-label="Åbn podcasten ${escapeHtml(item)} på Podcastlisten">${escapeHtml(item)}</button>`;
+        return `<button class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--podcast" type="button" data-home-featured-podcast aria-label="Åbn podcasten ${escapeHtml(item)} på Podcastlisten">${escapeHtml(item)}</button>`;
       }
       const isPublisher = item === normalizeText(review.publisher);
       const isGenre = item === normalizeText(review.genre);
@@ -18674,20 +18680,22 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
       }
       return `<span class="home-featured__meta-host">${escapeHtml(item)}</span>`;
     })
-    .join("") +
-    (review.link
-      ? `<a class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--episode" href="${escapeHtml(review.link)}" target="_blank" rel="noopener noreferrer">Åbn afsnit</a>`
-      : "");
+    .join("");
   const featuredTagMarkup = featuredMeta
-    .filter((item) => item === normalizeText(review.publisher) || item === normalizeText(review.genre))
+    .filter((item) =>
+      item === normalizeText(podcast?.title) ||
+      item === normalizeText(review.publisher) ||
+      item === normalizeText(review.genre)
+    )
     .map((item) => {
+      if (item === normalizeText(podcast?.title)) {
+        return `<button class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--podcast" type="button" data-home-featured-podcast aria-label="Åbn podcasten ${escapeHtml(item)} på Podcastlisten">${escapeHtml(item)}</button>`;
+      }
       const filterType = item === normalizeText(review.publisher) ? "publisher" : "genre";
       return `<button class="home-featured__meta-link home-featured__meta-badge home-featured__meta-badge--${filterType}" type="button" data-home-featured-filter="${filterType}" data-value="${escapeHtml(item)}">${escapeHtml(item)}</button>`;
     })
     .join("");
-  const featuredHost = featuredMeta.find(
-    (item) => item !== normalizeText(review.publisher) && item !== normalizeText(review.genre)
-  ) || "";
+  const featuredHost = normalizeText(review.host);
   const showNavigation = reviews.length > 1;
   const indicatorMarkup = showNavigation
     ? `<div class="home-featured__indicators" aria-label="Vælg ugens anbefaling">${reviews.map((reviewItem, index) => `<button class="home-featured__indicator${index === activeIndex ? " is-active" : ""}" type="button" data-home-featured-index="${index}" aria-label="Vis anbefaling ${index + 1}: ${escapeHtml(reviewItem.title || "podcast")}" aria-current="${index === activeIndex ? "true" : "false"}"></button>`).join("")}</div>`
@@ -18698,10 +18706,12 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const nextReview = showNavigation ? reviews[nextIndex] : null;
   const previousPodcast = previousReview ? getPodcastForFeaturedReview(previousReview) : null;
   const nextPodcast = nextReview ? getPodcastForFeaturedReview(nextReview) : null;
-  const previousImageSources = previousPodcast
-    ? getPodcastImageSources(previousPodcast)
-    : previousReview?.image;
-  const nextImageSources = nextPodcast ? getPodcastImageSources(nextPodcast) : nextReview?.image;
+  const previousImageSources = previousReview?.image || (
+    previousPodcast ? getPodcastImageSources(previousPodcast) : []
+  );
+  const nextImageSources = nextReview?.image || (
+    nextPodcast ? getPodcastImageSources(nextPodcast) : []
+  );
   const previousCoverCacheVersion = getPodcastCoverRevision(previousPodcast);
   const nextCoverCacheVersion = getPodcastCoverRevision(nextPodcast);
   const featuredPodcastKey = podcast ? getPodcastKey(podcast) : "";
@@ -18717,12 +18727,12 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
         class="home-featured__cover"
         type="button"
         data-home-featured-open
-        aria-label="Åbn podcasten ${escapeHtml(featuredTitle)}"
+        aria-label="${review.linkBehavior === "episode" ? "Åbn første afsnit af" : "Åbn podcasten"} ${escapeHtml(featuredTitle)}"
       >
         <img class="home-featured__image" alt="" loading="lazy" />
       </button>
       <div class="home-featured__top-action-details home-featured__cover-actions">
-        <button
+        ${review.linkBehavior === "episode" ? "" : `<button
           class="home-featured__open"
           type="button"
           data-home-featured-open
@@ -18731,7 +18741,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="m9 5 7 7-7 7"></path>
           </svg>
-        </button>
+        </button>`}
         <span class="home-featured__review-date"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14" rx="2"></rect><path d="M8 3.5v4M16 3.5v4M4 10h16"></path></svg>${escapeHtml(review.reviewDateLabel || "Dato ikke angivet")}</span>
       </div>
     </div>
@@ -18875,6 +18885,23 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
     });
   });
 
+  container.querySelectorAll("[data-home-featured-podcast]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (podcast) openPodcastDetailSheet(podcast, button, { allowDesktop: true });
+    });
+  });
+
+  const featuredSurface = container.querySelector(".home-featured__surface");
+  if (window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+    featuredSurface?.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+      if (target?.closest("button, a, [role='button']")) return;
+      openHomeFeaturedReview(review, target || container);
+    });
+  }
+
   container.querySelectorAll("[data-home-featured-filter]").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
@@ -18914,7 +18941,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
     });
   });
 
-  const featuredSurface = container.querySelector(".home-featured__surface");
+
   let swipeStartX = null;
   featuredSurface?.addEventListener("pointerdown", (event) => {
     if (!window.matchMedia?.("(max-width: 768px)").matches || event.pointerType === "mouse") return;

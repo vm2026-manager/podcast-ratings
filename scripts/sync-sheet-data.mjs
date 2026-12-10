@@ -152,6 +152,7 @@ const FEATURED_FIELDS = [
   { output: "Visningsrækkefølge", candidates: ["Visningsrækkefølge"] },
   { output: "Auto-udgiver", candidates: ["Auto-udgiver"] },
   { output: "Auto-link", candidates: ["Auto-link"] },
+  { output: "Auto-link adfærd", candidates: ["Auto-link adfærd"] },
   { output: "Auto-billedlink", candidates: ["Auto-billedlink"] },
   { output: "Auto-genre", candidates: ["Auto-genre"] },
   { output: "Auto-vært", candidates: ["Auto-vært", "Auto-vaert"] }
