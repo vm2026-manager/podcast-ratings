@@ -12488,14 +12488,23 @@ function getEpisodeFeedLinkForDevice(link, mobile = isMobileDevice()) {
     const url = new URL(link);
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
     const isFrihedsbrevet = host === "frihedsbrevet.dk";
+    const isR8dio = host === "r8dio.dk";
     const isPodimo = host === "podimo.com" || host.endsWith(".podimo.com") ||
       host === "podimo.dk" || host.endsWith(".podimo.dk");
+    const r8dioContentPath = /^\/(?:program|episode)\/[^/]+\/?$/i.test(url.pathname);
     const isLegacyArticlePath = /^\/[^/]+\/?$/.test(url.pathname) &&
       !/^\/(?:articles|podcasts)\/?$/i.test(url.pathname);
 
     // Frihedsbrevet's universal links only cover /articles/* and /podcasts/*.
     // Its feed still returns article URLs at the domain root, which bypass the app.
     if (isFrihedsbrevet && isLegacyArticlePath) url.pathname = `/articles${url.pathname}`;
+
+    // R8dio's app-associated share links mirror program and episode website paths.
+    if (isR8dio && r8dioContentPath) {
+      url.protocol = "https:";
+      url.hostname = "app.r8dio.dk";
+      url.pathname = `/share${url.pathname}`;
+    }
 
     // Podimo's website domains are not associated with its iOS app. Its Branch
     // domain is; use its root app link on mobile so iOS opens Podimo itself.

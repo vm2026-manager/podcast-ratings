@@ -24,6 +24,14 @@ assert.equal(routeLink("https://frihedsbrevet.dk/articles", true),
   "https://frihedsbrevet.dk/articles", "the app article index is not rewritten");
 assert.equal(routeLink("https://www.frihedsbrevet.dk/story/?campaign=feed", true),
   "https://www.frihedsbrevet.dk/articles/story/?campaign=feed", "www links and query parameters are preserved");
+assert.equal(routeLink("https://r8dio.dk/program/ponys-dagbog", true),
+  "https://app.r8dio.dk/share/program/ponys-dagbog", "mobile R8dio program links use its app-associated share route");
+assert.equal(routeLink("https://www.r8dio.dk/episode/bornholm-bornholm-bornholm-del-1?source=feed", true),
+  "https://app.r8dio.dk/share/episode/bornholm-bornholm-bornholm-del-1?source=feed", "mobile R8dio episodes deep-link into the app");
+assert.equal(routeLink("https://r8dio.dk/betingelser", true),
+  "https://r8dio.dk/betingelser", "non-content R8dio pages remain web links");
+assert.equal(routeLink("https://r8dio.dk/program/ponys-dagbog", false),
+  "https://r8dio.dk/program/ponys-dagbog", "desktop retains the R8dio website URL");
 assert.equal(routeLink("https://podimo.com/dk/episodes/current-episode", true),
   "https://podimo.app.link/", "mobile Podimo episode links use its iOS-associated app link");
 assert.equal(routeLink("https://www.podimo.com/dk/shows/verdensklogesteland/episode/180ca00e-1190-49ee-b136-2da9faa00967", true),
