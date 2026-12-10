@@ -1335,3 +1335,9 @@
     padding-top: 24px !important;
   }
 }
+
+@media (max-width: 360px) {
+  html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__content {
+    padding-top: 42px !important;
+  }
+}
