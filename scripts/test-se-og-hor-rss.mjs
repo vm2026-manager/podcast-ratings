@@ -3,8 +3,8 @@ import { FEED_CONFIGS } from "../supabase/functions/import-podcast-episodes/feed
 import { dryRunConfigError, runRssDryRun } from "../supabase/functions/import-podcast-episodes/dry-run.ts";
 
 const config = FEED_CONFIGS.se_og_hor_lige_her;
-const makeFeed = ({ channel = config.expected_rss_channel_title, items = [] } = {}) =>
-  `<rss><channel><title>${channel}</title><link>https://www.spreaker.com/podcast/se-og-hor-lige-her--7077680</link>${items.join("")}</channel></rss>`;
+const makeFeed = ({ channel = "SE OG HØR LIGE HER (2026)", selfUrl = config.expected_rss_self_url, items = [] } = {}) =>
+  `<rss xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${channel}</title><atom:link href="${selfUrl}" rel="self" type="application/rss+xml"/><link>https://www.spreaker.com/podcast/se-og-hor-lige-her-2026--7077680</link>${items.join("")}</channel></rss>`;
 const makeItem = ({ guid, title = "SE OG HØR LIGE HER: test", date = "Mon, 02 Nov 2026 14:50:19 +0000", link = "https://www.seoghoer.dk/reality", audio = "https://api.spreaker.com/download/episode/1/test.mp3" }) =>
   `<item><guid>${guid}</guid><title>${title}</title><pubDate>${date}</pubDate><link>${link}</link><enclosure url="${audio}" type="audio/mpeg"/></item>`;
 
@@ -29,9 +29,15 @@ assert.equal(positive.episodes[0].audio_url, "https://api.spreaker.com/download/
 const stable = await runRssDryRun(config, async () => makeFeed({ items: [oneItem] }), "2026-11-03T00:00:00.000Z");
 assert.deepEqual(stable.episodes, positive.episodes);
 
+const renamedChannel = await runRssDryRun(config, async () =>
+  makeFeed({ channel: "Sladderministeriet", items: [oneItem] }));
+assert.equal(renamedChannel.status, "success", "channel title changes do not break a pinned RSS source");
 await assert.rejects(
-  runRssDryRun(config, async () => makeFeed({ channel: "Sladderministeriet", items: [oneItem] })),
-  /RSS channel identity mismatch/
+  runRssDryRun(config, async () => makeFeed({
+    selfUrl: "https://www.spreaker.com/show/9999999/episodes/feed",
+    items: [oneItem]
+  })),
+  /RSS self URL identity mismatch/
 );
 await assert.rejects(
   runRssDryRun(config, async () => makeFeed({ items: [makeItem({ guid: "https://example.com/episode/12345" })] })),
