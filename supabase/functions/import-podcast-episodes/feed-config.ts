@@ -572,7 +572,7 @@ export const FEED_CONFIGS: FeedConfigMap = {
     feed_url: "https://www.spreaker.com/show/7077680/episodes/feed",
     format: "rss",
     enabled: true,
-    expected_rss_channel_title: "SE og HØR Lige Her",
+    expected_rss_self_url: "https://www.spreaker.com/show/7077680/episodes/feed",
     expected_external_guid_prefix: "https://api.spreaker.com/episode/",
     supersedes_sheet_feed: true
   },
