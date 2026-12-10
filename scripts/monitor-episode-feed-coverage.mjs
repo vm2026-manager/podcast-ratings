@@ -178,7 +178,7 @@ export function checkEpisodeFeedCoverage(payload, staticConfigs = FEED_CONFIGS) 
     };
     if (podimo) {
       const reviewedRssOverride = enabled.some(config => config.supersedes_sheet_feed === true &&
-        config.format === "rss" && config.expected_rss_channel_title && config.expected_external_guid_prefix);
+        config.format === "rss" && config.expected_rss_self_url === config.feed_url && config.expected_external_guid_prefix);
       const showId = podimo.showId;
       const podimoAdapters = enabled.filter(config => config.format === "podimo_graphql");
       const verifiedPodimoRss = enabled.some(config => config.format === "rss" &&
