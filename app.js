@@ -18941,7 +18941,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
     });
   });
 
-  const featuredSurface = container.querySelector(".home-featured__surface");
+
   let swipeStartX = null;
   featuredSurface?.addEventListener("pointerdown", (event) => {
     if (!window.matchMedia?.("(max-width: 768px)").matches || event.pointerType === "mouse") return;
