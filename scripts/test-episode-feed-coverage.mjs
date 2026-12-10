@@ -89,7 +89,8 @@ assert.equal(alternate.findings[0].cause, "podimo_adapter_review_required",
 assert.equal(FEED_CONFIGS.se_og_hor_lige_her.expected_rss_self_url, FEED_CONFIGS.se_og_hor_lige_her.feed_url,
   "the Spreaker adapter is pinned to its stable RSS self URL");
 assert.ok(FEED_CONFIGS.se_og_hor_lige_her.expected_external_guid_prefix,
-  "the Spreaker adapter retains its episode GUID namespace pin");\nconst exactRssOverride = checkEpisodeFeedCoverage({ rows: [row("se og hor lige her", "https://open.podimo.com/podcast/447e8b97-c168-4016-8e0d-70cfa0bc4e32")] });
+  "the Spreaker adapter retains its episode GUID namespace pin");
+const exactRssOverride = checkEpisodeFeedCoverage({ rows: [row("se og hor lige her", "https://open.podimo.com/podcast/447e8b97-c168-4016-8e0d-70cfa0bc4e32")] });
 assert.ok(!exactRssOverride.findings.some(x => x.podcast_key === "se og hor lige her"),
   "the exact reviewed Spreaker source supersedes this stale Podimo feed locator");
 const unpinnedRssOverride = checkEpisodeFeedCoverage({ rows: [row("unverified", "https://open.podimo.com/podcast/0db490b8-907e-4f35-bd48-60eae9f8805b")] },
