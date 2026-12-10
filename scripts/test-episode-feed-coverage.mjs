@@ -86,7 +86,7 @@ const alternate = checkEpisodeFeedCoverage({ rows: [row("smat brændbart", podim
   { alternative: { podcast_key: "smat brændbart", source: "rss_alternative", feed_url: "https://example.test/working.rss", format: "rss" } });
 assert.equal(alternate.findings[0].cause, "podimo_adapter_review_required",
   "an unrelated RSS adapter cannot satisfy a Podimo show-link row");
-const exactRssOverride = checkEpisodeFeedCoverage({ rows: [row("se og hor lige her", "https://open.podimo.com/podcast/447e8b97-c168-4016-8e0d-70cfa0bc4e32")] });
+assert.equal(FEED_CONFIGS.se_og_hor_lige_her.expected_rss_self_url, FEED_CONFIGS.se_og_hor_lige_her.feed_url,\n  "the Spreaker adapter is pinned to its stable RSS self URL");\nassert.ok(FEED_CONFIGS.se_og_hor_lige_her.expected_external_guid_prefix,\n  "the Spreaker adapter retains its episode GUID namespace pin");\nconst exactRssOverride = checkEpisodeFeedCoverage({ rows: [row("se og hor lige her", "https://open.podimo.com/podcast/447e8b97-c168-4016-8e0d-70cfa0bc4e32")] });
 assert.ok(!exactRssOverride.findings.some(x => x.podcast_key === "se og hor lige her"),
   "the exact reviewed Spreaker source supersedes this stale Podimo feed locator");
 const unpinnedRssOverride = checkEpisodeFeedCoverage({ rows: [row("unverified", "https://open.podimo.com/podcast/0db490b8-907e-4f35-bd48-60eae9f8805b")] },
