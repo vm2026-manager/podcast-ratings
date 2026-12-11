@@ -6,9 +6,8 @@ export const MEDIANO_SITE_RSS_URL = "https://www.mediano.nu/oversigt?format=rss"
 const enabled = (key, canonicalTitle, podcastKey, aliases, literalStarts = [], titleWords = [], priority = 0) => ({ key, canonicalTitle, podcastKey, aliases, literalStarts, titleWords, priority, status: "enabled" });
 const pending = (key, canonicalTitle, proposedPodcastKey, aliases) => ({ key, canonicalTitle, podcastKey: null, proposedPodcastKey, aliases, status: "pending_catalogue" });
 const skipped = (key, canonicalTitle, aliases, reason) => ({ key, canonicalTitle, podcastKey: null, aliases, status: "skip", reason });
-const enabledCategory = (key, canonicalTitle, podcastKey, aliases, categories) => ({
-  ...enabled(key, canonicalTitle, podcastKey, aliases),
-  categories
+const pendingCategory = (key, canonicalTitle, proposedPodcastKey, aliases, categories) => ({
+  key, canonicalTitle, podcastKey: null, proposedPodcastKey, aliases, categories, status: "pending_catalogue"
 });
 
 export const MEDIANO_PUBLIC_ROUTE_DEFINITIONS = [
@@ -67,9 +66,9 @@ export const MEDIANO_PUBLIC_ROUTE_DEFINITIONS = [
   pending("hillsborough_katastrofen", "Hillsborough-katastrofen", "hillsborough katastrofen", ["Hillsborough-katastrofen 1989", "Hillsborough Dokumentar"]),
   pending("superligaens_storste_ojeblikke", "Superligaens største øjeblikke", "superligaens storste ojeblikke", ["Superligaens største øjeblikke"]),
   // The official page identifies this exclusive special as a Støt Mediano
-  // episode. Keep this title alias narrowly scoped; do not route generic
-  // "Mediano Special" episodes into the subscriber feed.
-  enabledCategory(
+  // episode. Keep this title alias narrowly scoped; runtime catalogue
+  // verification must activate it before either umbrella can route it.
+  pendingCategory(
     "stot_mediano",
     "Støt Mediano",
     "stot mediano",
@@ -142,6 +141,6 @@ export function describeStotMedianoSource() {
     feed_url: MEDIANO_SITE_RSS_URL,
     routes: buildMedianoPublicFeedRoutes(),
     metadata_only: true,
-    activation: "enabled"
+    activation: "catalogue_gated"
   };
 }
