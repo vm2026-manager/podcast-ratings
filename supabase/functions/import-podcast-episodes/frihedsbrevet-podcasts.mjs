@@ -204,8 +204,11 @@ export function parseFrihedsbrevetPodcastSidecar(content, config, podcast = EKST
     });
   }
   return { fetched_count: episodes.length, episodes, errors: [], warnings: [], eligibility: {
-    activeRateableEpisodes: episodes.length, excludedEntries: 0, episodeFeatureEnabled: episodes.length >= 2
-  } };
+    totalParsedEntries: sidecar.items.length,
+    activeRateableEpisodes: episodes.length,
+    excludedEntries: sidecar.items.length - episodes.length,
+    episodeFeatureEnabled: episodes.length >= 2
+  }, imported_at: now };
 }
 
 export { EKSTERNE_AFFAERER };
