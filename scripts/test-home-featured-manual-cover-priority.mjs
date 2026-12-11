@@ -11,13 +11,13 @@ assert.notEqual(featuredStart, -1, "the homepage recommendation renderer must ex
 const manifestLoader = app.slice(manifestStart, featuredStart);
 assert.match(
   manifestLoader,
-  /podcast\.manualCoverOverride\s*=\s*Boolean\(manualOverride\s*\|\|\s*hasExactManualSeriesCover\)/u,
-  "manifest manual covers and exact-ID uploaded series covers must survive loading"
+  /podcast\.manualCoverOverride\s*=\s*Boolean\(manualOverride\)/u,
+  "the manifest's explicit manual-cover identity must survive loading"
 );
 assert.match(
-  manifestLoader,
-  /const hasExactManualSeriesCover\s*=\s*Boolean\(FLASHBACK_UPLOADED_COVER_BY_ID\[podcastId\]\)/u,
-  "the custom Flashback artwork must be recognized as a manual override even without a manifest entry"
+  app,
+  /"tsunamien i 2004":\s*"assets\/podcast-covers\/manual-originals\/series\/flashback_tsunamien_i_2004\.jpg"/u,
+  "the dedicated Tsunamien i 2004 original remains mapped by its exact catalogue ID"
 );
 
 const featuredRendererEnd = app.indexOf("\nfunction ", featuredStart + 1);
@@ -29,8 +29,8 @@ assert.match(
 );
 assert.match(
   featuredRenderer,
-  /const preferManualPodcastCover\s*=\s*Boolean\(podcast\?\.manualCoverOverride\s*&&\s*podcastImageSources\.length\)/u,
-  "only podcasts with an explicit manual override and available local assets take priority"
+  /const preferManualPodcastCover\s*=\s*Boolean\(\s*\(podcast\?\.manualCoverOverride\s*\|\|\s*FLASHBACK_UPLOADED_COVER_BY_ID\[getPodcastId\(podcast\)\]\)\s*&&\s*podcastImageSources\.length\s*\)/u,
+  "manifest covers and exact-ID uploaded Flashback covers with local assets take priority"
 );
 assert.match(
   featuredRenderer,
