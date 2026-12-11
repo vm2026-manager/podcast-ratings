@@ -304,14 +304,16 @@ export function mergeSheetFeedConfigs(
       ...(approved.expected_external_guid_prefix ? { expected_external_guid_prefix: approved.expected_external_guid_prefix } : {})
     };
   }
-  // Støt Mediano is a category-only destination. Activate only this route,
-  // and only from one exact canonical identity in the fetched catalogue.
+  // Støt Mediano routes stay disabled until the fetched catalogue contains
+  // one exact canonical identity. The public Spreaker route uses the one
+  // explicitly verified title; the site feed uses its Støt category.
   if (hasVerifiedStotMedianoIdentity(rows)) {
-    const siteFeed = configs.mediano_site;
-    if (siteFeed?.routes?.some((route) => route.key === "stot_mediano")) {
-      configs.mediano_site = {
-        ...siteFeed,
-        routes: siteFeed.routes.map((route) => route.key === "stot_mediano"
+    for (const feedKey of ["mediano_site", "mediano_public"]) {
+      const feed = configs[feedKey];
+      if (!feed?.routes?.some((route) => route.key === "stot_mediano")) continue;
+      configs[feedKey] = {
+        ...feed,
+        routes: feed.routes.map((route) => route.key === "stot_mediano"
           ? { ...route, podcast_key: "stot mediano" }
           : route)
       };
