@@ -3538,6 +3538,7 @@ function applyLocalCoverManifest(podcasts, manifestLookup) {
       entry?.manualSeriesOverride === true ||
       sourceKind === "manual" ||
       sourceKind === "manual-series";
+    podcast.manualCoverOverride = Boolean(manualOverride);
     podcast.preferExternalCoverSource = Boolean(
       variants.length &&
       /^https?:\/\//i.test(podcastImageUrl) &&
@@ -18633,8 +18634,13 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
 
   const review = reviews[activeIndex];
   const podcast = getPodcastForFeaturedReview(review);
-  const imageSources = review.image || (podcast ? getPodcastImageSources(podcast) : []);
-  const coverCacheVersion = review.image ? "" : getPodcastCoverRevision(podcast);
+  const podcastImageSources = podcast ? getPodcastImageSources(podcast) : [];
+  const preferManualPodcastCover = Boolean(podcast?.manualCoverOverride && podcastImageSources.length);
+  const imageSources = preferManualPodcastCover
+    ? podcastImageSources
+    : review.image || podcastImageSources;
+  const coverCacheVersion =
+    preferManualPodcastCover || !review.image ? getPodcastCoverRevision(podcast) : "";
   const score = getHomeFeaturedReviewScore(review);
   const scoreMarkup = score === null
     ? "Ikke vurderet"
