@@ -31,7 +31,7 @@ assert.equal(pendingRoute.categories.includes("Støt Mediano"), true);
 const catalogueBase = { rows: [{ Titel: "Støt Mediano", "Podcast-ID": "stot mediano" }] };
 const mergedActive = mergeSheetFeedConfigs(catalogueBase).configs;
 assert.equal(mergedActive.mediano_site.routes.find((route) => route.key === "stot_mediano").podcast_key, "stot mediano");
-assert.equal(mergedActive.mediano_public.routes.find((route) => route.key === "stot_mediano").podcast_key, null);
+assert.equal(mergedActive.mediano_public.routes.find((route) => route.key === "stot_mediano").podcast_key, "stot mediano");
 for (const rows of [
   [],
   [{ Titel: "Støt Mediano", "Podcast-ID": "other id" }],
