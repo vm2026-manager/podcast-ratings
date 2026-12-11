@@ -168,7 +168,14 @@ export function parseFrihedsbrevetNewsletterArchivePage(content, config, newslet
     items.push({ releaseId: `${newsletter.podcastKey}:${url.href}`, title, publishedDate: published.slice(0, 10),
       canonicalUrl: url.href, imageUrl: imageUrl.href });
   }
-  if (!items.length) return { fetched_count: 0, episodes: [], errors: [], warnings: [] };
+  if (!items.length) return {
+    fetched_count: 0,
+    episodes: [],
+    errors: [],
+    warnings: [],
+    eligibility: { totalParsedEntries: 0, excludedEntries: 0, activeRateableEpisodes: 0, episodeFeatureEnabled: false },
+    imported_at: now
+  };
   const sidecar = { schemaVersion: 1, podcastId: newsletter.podcastKey, newsletterSlug: newsletter.slug,
     sourceOverview: newsletter.overviewUrl, accessType: "paid", contentKind: "article", metadataOnly: true,
     playable: false, crawlState: { nextPage: null }, items };
@@ -259,10 +266,12 @@ export function parseFrihedsbrevetNewsletterSidecar(content, config, newsletter,
     errors: [],
     warnings: [],
     eligibility: {
+      totalParsedEntries: episodes.length,
       activeRateableEpisodes: episodes.length,
       excludedEntries: 0,
       episodeFeatureEnabled: episodes.length >= 2
-    }
+    },
+    imported_at: now
   };
 }
 
