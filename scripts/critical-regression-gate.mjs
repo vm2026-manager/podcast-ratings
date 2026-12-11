@@ -16,6 +16,7 @@ const checks = [
   ["RSS source verification and safe automatic activation", ["scripts/test-rss-feed-verification.mjs"]],
   ["homepage community momentum", ["scripts/test-homepage-community-momentum.mjs"]],
   ["homepage startup cache fallback, hero selection, and visible-cover priority", ["scripts/test-homepage-startup-performance.mjs"]],
+  ["homepage recommendation manual-cover priority and cache revision", ["scripts/test-home-featured-manual-cover-priority.mjs"]],
   ["Static podcast recommendation landing page", ["scripts/test-seo-podcast-anbefalinger.mjs"]],
   ["safe, isolated recommendation page generator", ["scripts/test-generate-podcast-recommendations-page.mjs"]],
   ["SEO podcast rendering and existing URLs", ["scripts/test-seo-podcast-pages.mjs"]],
