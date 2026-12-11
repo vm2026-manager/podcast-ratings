@@ -63,13 +63,13 @@ assert.equal(FEED_CONFIGS[DJAEVLEN_FEED_KEY].source, DJAEVLEN_SOURCE);
 
 const stotTitle = "Mediano Special: Farvel, Christian - fra stortalent til storspiller";
 const stotMatch = routeMedianoPublicTitle(stotTitle);
-assert.equal(stotMatch.status, "routed");
+assert.equal(stotMatch.status, "known_no_destination");
 assert.equal(stotMatch.route.key, "stot_mediano");
-assert.equal(stotMatch.route.podcastKey, "stot mediano");
+assert.equal(stotMatch.route.podcastKey, null);
 assert.equal(routeMedianoPublicTitle("Mediano Special: En anden udsendelse").status, "unmatched",
   "generic Mediano Special episodes must not be sent to the subscriber feed");
 const stotRoute = buildMedianoPublicFeedRoutes().find((route) => route.key === "stot_mediano");
-assert.equal(stotRoute.podcast_key, "stot mediano");
+assert.equal(stotRoute.podcast_key, null);
 assert.deepEqual(stotRoute.categories, ["Støt Mediano"]);
 
 
@@ -87,10 +87,18 @@ const publicEpisode = {
   is_active: true,
   metadata: {}
 };
-const publicStot = routeEpisodes([publicEpisode], FEED_CONFIGS.mediano_public);
+const verifiedMediano = mergeSheetFeedConfigs({
+  rows: [{ Titel: "Støt Mediano", "Podcast-ID": "stot mediano" }]
+}).configs;
+const publicStot = routeEpisodes([publicEpisode], verifiedMediano.mediano_public);
 assert.equal(publicStot.episodes[0].podcast_key, "stot mediano");
 assert.equal(publicStot.episodes[0].audio_url, publicEpisode.audio_url,
   "the routed Spreaker row retains its playable subscriber-feed audio");
+assert.equal(routeEpisodes([{
+  ...publicEpisode,
+  title: "Mediano Special: En anden udsendelse"
+}], verifiedMediano.mediano_public).episodes.length, 0,
+"generic Mediano Special episodes stay out of the subscriber feed");
 
 const siteEpisode = {
   ...publicEpisode,
@@ -98,7 +106,7 @@ const siteEpisode = {
   audio_url: null,
   metadata: { rss_categories: ["Podcast", "Støt Mediano"] }
 };
-const siteStot = routeEpisodes([siteEpisode], FEED_CONFIGS.mediano_site);
+const siteStot = routeEpisodes([siteEpisode], verifiedMediano.mediano_site);
 assert.equal(siteStot.episodes[0].podcast_key, "stot mediano");
 
 console.log("Djævlen and Mediano umbrella routing tests passed");
