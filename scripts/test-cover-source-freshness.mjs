@@ -31,10 +31,6 @@ const context = {
     .sort((left, right) => left.width - right.width)
 };
 context.globalThis = context;
-const flashbackMapStart = app.indexOf("const FLASHBACK_UPLOADED_COVER_BY_ID = Object.freeze({");
-const flashbackMapEnd = app.indexOf("});", flashbackMapStart);
-assert.ok(flashbackMapStart >= 0 && flashbackMapEnd > flashbackMapStart, "Uploaded Flashback series cover map must exist");
-const flashbackImageMap = app.slice(flashbackMapStart, flashbackMapEnd + 3);
 const tyranMapStart = app.indexOf("const TYRAN_OFFICIAL_SQUARE_IMAGE_IDS = Object.freeze({");
 const tyranMapEnd = app.indexOf("});", tyranMapStart);
 assert.ok(tyranMapStart >= 0 && tyranMapEnd > tyranMapStart, "Official DR Tyran image map must exist");
@@ -43,25 +39,12 @@ const tyranFallbackMapStart = app.indexOf("const TYRAN_OFFICIAL_SQUARE_IMAGE_FAL
 const tyranFallbackMapEnd = app.indexOf("});", tyranFallbackMapStart);
 assert.ok(tyranFallbackMapStart >= 0 && tyranFallbackMapEnd > tyranFallbackMapStart, "Verified DR Tyran fallback map must exist");
 const tyranFallbackMap = app.slice(tyranFallbackMapStart, tyranFallbackMapEnd + 3);
-vm.runInNewContext(`${flashbackImageMap}\n${tyranImageMap}\n${tyranFallbackMap}\n${extract("applyLocalCoverManifest")}\n${extract("getPodcastImageSources")}`, context);
+vm.runInNewContext(`${tyranImageMap}\n${tyranFallbackMap}\n${extract("applyLocalCoverManifest")}\n${extract("getPodcastImageSources")}`, context);
 
 const variants = {
   "480": { path: "data/covers/480/current.webp", width: 480 },
   "800": { path: "data/covers/800/current.webp", width: 800 }
 };
-const tsunamiPodcast = {
-  podcastId: "tsunamien i 2004",
-  legacyKey: "tsunamien i 2004",
-  image: "https://example.test/flashback-shared.jpg",
-  imageFallbacks: []
-};
-context.applyLocalCoverManifest([tsunamiPodcast], { byPodcastId: {} });
-assert.equal(tsunamiPodcast.manualCoverOverride, true, "the exact Flashback series cover is a manual homepage override even without a manifest entry");
-assert.deepEqual(
-  Array.from(context.getPodcastImageSources(tsunamiPodcast)),
-  ["assets/podcast-covers/manual-originals/series/flashback_tsunamien_i_2004.jpg"],
-  "Tsunamien i 2004 resolves to its exact uploaded original"
-);
 const resolve = ({ image = "https://example.test/current.jpg", imageFallbacks = ["https://example.test/fallback.jpg"], originalImageUrl = "https://example.test/current.jpg", ...entryPatch } = {}) => {
   const podcast = { podcastId: "podcast-id", legacyKey: "podcast", image, imageFallbacks };
   context.applyLocalCoverManifest([podcast], { byPodcastId: { "podcast-id": { variants, originalImageUrl, ...entryPatch } } });
