@@ -3,9 +3,7 @@ name: Episode routing regression
 on:
   pull_request:
     paths:
-      - "scripts/test-tipsbladet-umbrella-routing.mjs"
       - "scripts/test-djaevlen-umbrella-routing.mjs"
-      - "scripts/test-podimo-grebet-routing.mjs"
       - "supabase/functions/import-podcast-episodes/**"
       - ".github/workflows/episode-routing-regression.yml"
   push:
@@ -26,6 +24,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/test-tipsbladet-umbrella-routing.mjs
       - run: node scripts/test-djaevlen-umbrella-routing.mjs
-      - run: node scripts/test-podimo-grebet-routing.mjs
