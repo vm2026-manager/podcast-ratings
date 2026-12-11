@@ -6,19 +6,22 @@ import { BATCH_SIZE, chunk, type ImportRepository, type PodcastEpisodeRow } from
 const CROSS_SOURCE_EPISODE_URL_BATCH_SIZE = 20;
 const EXISTING_EPISODE_GUID_BATCH_SIZE = 20;
 const POSTGREST_PGRST303_RETRIES = 1;
+const POSTGREST_PGRST303_RETRY_DELAY_MS = 500;
 
-type PostgrestReadResult = {
+type PostgrestRequestResult = {
   data: any;
   error: { code?: string; status?: number } | null;
 };
 
-async function readWithPgrst303Retry(request: () => PromiseLike<PostgrestReadResult>) {
-  let result: PostgrestReadResult | null = null;
+export async function requestWithPgrst303Retry(request: () => PromiseLike<PostgrestRequestResult>) {
+  let result: PostgrestRequestResult | null = null;
   for (let attempt = 0; attempt <= POSTGREST_PGRST303_RETRIES; attempt += 1) {
     result = await request();
-    // This transient JWT claims parsing error has occurred at the PostgREST
-    // boundary. Retry only this read-only error once; writes remain fail-closed.
+    // PGRST303 rejects JWT claims before PostgREST executes the query. A short
+    // bounded retry covers the transient clock-skew validation issue while
+    // preserving fail-closed behavior for every other error.
     if (result?.error?.code !== "PGRST303" || attempt === POSTGREST_PGRST303_RETRIES) break;
+    await new Promise(resolve => setTimeout(resolve, POSTGREST_PGRST303_RETRY_DELAY_MS));
   }
   return result || { data: null, error: { code: "unknown" } };
 }
@@ -52,11 +55,11 @@ const SELECT_FIELDS = [
 export function createSupabaseImportRepository(client: any): ImportRepository {
   return {
     async createImportRun(input) {
-      const { data, error } = await client
+      const { data, error } = await requestWithPgrst303Retry(() => client
         .from("episode_import_runs")
         .insert(input)
         .select("id")
-        .single();
+        .single());
       if (error) throw postgrestFailure("Import log insert failed", error);
       return { id: data.id };
     },
@@ -67,7 +70,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
       // filter independently from write batch size to keep PostgREST request
       // targets below gateway limits for complete article pages.
       for (const guidBatch of chunk(externalGuids, EXISTING_EPISODE_GUID_BATCH_SIZE)) {
-        const { data, error } = await readWithPgrst303Retry(() => client
+        const { data, error } = await requestWithPgrst303Retry(() => client
           .from("podcast_episodes")
           .select(SELECT_FIELDS)
           .eq("source", source)
@@ -79,7 +82,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
       // configured primary sources, through exact canonical URL equality.
       if (episodeUrls.length && additionalSources.length) {
         for (const urlBatch of chunk(episodeUrls, CROSS_SOURCE_EPISODE_URL_BATCH_SIZE)) {
-          const { data, error } = await readWithPgrst303Retry(() => client
+          const { data, error } = await requestWithPgrst303Retry(() => client
             .from("podcast_episodes")
             .select(SELECT_FIELDS)
             .in("source", additionalSources)
@@ -92,7 +95,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
       // check without enumerating or guessing provider identities.
       if (episodeUrls.length && globalUrlLookup) {
         for (const urlBatch of chunk(episodeUrls, CROSS_SOURCE_EPISODE_URL_BATCH_SIZE)) {
-          const { data, error } = await readWithPgrst303Retry(() => client
+          const { data, error } = await requestWithPgrst303Retry(() => client
             .from("podcast_episodes")
             .select(SELECT_FIELDS)
             .in("episode_url", urlBatch));
@@ -104,7 +107,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
       // site feed. Load only the routed parent keys so core can apply its
       // exact title + publication-date identity check without fuzzy matching.
       if (podcastKeys.length && additionalSources.length) {
-        const { data, error } = await readWithPgrst303Retry(() => client
+        const { data, error } = await requestWithPgrst303Retry(() => client
           .from("podcast_episodes")
           .select(SELECT_FIELDS)
           .in("source", additionalSources)
@@ -119,7 +122,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
       if (podcastKeys.length) {
         const mappedEpisodeIds = new Set<string>();
         for (const keyBatch of chunk([...new Set(podcastKeys)], BATCH_SIZE)) {
-          const { data: mappings, error: mappingError } = await readWithPgrst303Retry(() => client
+          const { data: mappings, error: mappingError } = await requestWithPgrst303Retry(() => client
             .from("manual_catalogue_episode_map")
             .select("episode_id")
             .in("podcast_key", keyBatch)
@@ -131,7 +134,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
         }
 
         for (const idBatch of chunk([...mappedEpisodeIds], BATCH_SIZE)) {
-          const { data, error } = await readWithPgrst303Retry(() => client
+          const { data, error } = await requestWithPgrst303Retry(() => client
             .from("podcast_episodes")
             .select(SELECT_FIELDS)
             .in("id", idBatch)
@@ -167,7 +170,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
     async loadAutoFeedIdentityInventory(podcastKey: string) {
       const episodes: PodcastEpisodeRow[] = [];
       for (let offset = 0; ; offset += BATCH_SIZE) {
-        const { data, error } = await readWithPgrst303Retry(() => client.from("podcast_episodes").select(SELECT_FIELDS)
+        const { data, error } = await requestWithPgrst303Retry(() => client.from("podcast_episodes").select(SELECT_FIELDS)
           .eq("podcast_key", podcastKey).order("id").range(offset, offset + BATCH_SIZE - 1));
         if (error || !Array.isArray(data)) throw postgrestFailure("Automatic RSS podcast identity inventory failed", error);
         episodes.push(...data);
@@ -191,17 +194,17 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
 
     async upsertEpisodes(rows: PodcastEpisodeRow[]) {
       if (!rows.length) return;
-      const { error } = await client
+      const { error } = await requestWithPgrst303Retry(() => client
         .from("podcast_episodes")
-        .upsert(rows, { onConflict: "source,external_guid" });
+        .upsert(rows, { onConflict: "source,external_guid" }));
       if (error) throw postgrestFailure("Episode batch upsert failed", error);
     },
 
     async loadPodcastEpisodes(podcastKey: string) {
       const rows: PodcastEpisodeRow[] = [];
       for (let offset = 0; ; offset += BATCH_SIZE) {
-        const { data, error } = await client.from("podcast_episodes").select(SELECT_FIELDS)
-          .eq("podcast_key", podcastKey).order("id").range(offset, offset + BATCH_SIZE - 1);
+        const { data, error } = await requestWithPgrst303Retry(() => client.from("podcast_episodes").select(SELECT_FIELDS)
+          .eq("podcast_key", podcastKey).order("id").range(offset, offset + BATCH_SIZE - 1));
         if (error || !Array.isArray(data)) throw new Error("Podcast identity inventory failed");
         rows.push(...data);
         if (data.length < BATCH_SIZE) return rows;
@@ -216,12 +219,12 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
       let query = client.from("podcast_episodes").update(patch).eq("id", current.id)
         .eq("source", current.source).eq("external_guid", current.external_guid).eq("podcast_key", current.podcast_key);
       query = current.external_episode_id === null ? query.is("external_episode_id", null) : query.eq("external_episode_id", current.external_episode_id);
-      const { data, error } = await query.select("id");
+      const { data, error } = await requestWithPgrst303Retry(() => query.select("id"));
       if (error || data?.length !== 1 || data[0].id !== current.id) throw new Error("Episode identity changed; skipped update");
     },
 
     async updateImportRun(id: string, input) {
-      const { error } = await client.from("episode_import_runs").update(input).eq("id", id);
+      const { error } = await requestWithPgrst303Retry(() => client.from("episode_import_runs").update(input).eq("id", id));
       if (error) throw postgrestFailure("Import log update failed", error);
     }
   };
