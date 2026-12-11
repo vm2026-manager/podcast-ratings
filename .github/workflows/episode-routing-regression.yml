@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "scripts/test-djaevlen-umbrella-routing.mjs"
+      - "scripts/test-stot-mediano-category-routing.mjs"
       - "supabase/functions/import-podcast-episodes/**"
       - ".github/workflows/episode-routing-regression.yml"
   push:
@@ -25,3 +26,4 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/test-djaevlen-umbrella-routing.mjs
+      - run: node scripts/test-stot-mediano-category-routing.mjs
