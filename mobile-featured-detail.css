@@ -1325,19 +1325,13 @@
   html body #podcastDetailSheet .podcast-detail-sheet__meta { font-size: .9rem !important; }
 }
 
-/* Keep podcast actions in the toolbar and place history navigation below them. */
+/* Keep history navigation above the detail panel on every mobile entry path. */
 @media (max-width: 768px) {
+  html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__panel {
+    overflow: visible !important;
+  }
+
   html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__top-left-controls {
-    top: 50px !important;
-  }
-
-  html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__content {
-    padding-top: 24px !important;
-  }
-}
-
-@media (max-width: 360px) {
-  html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__content {
-    padding-top: 42px !important;
+    top: -60px !important;
   }
 }
