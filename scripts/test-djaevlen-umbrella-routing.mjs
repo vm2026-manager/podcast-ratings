@@ -72,4 +72,33 @@ const stotRoute = buildMedianoPublicFeedRoutes().find((route) => route.key === "
 assert.equal(stotRoute.podcast_key, "stot mediano");
 assert.deepEqual(stotRoute.categories, ["Støt Mediano"]);
 
+
+const publicEpisode = {
+  source: "mediano_public_rss",
+  external_guid: "spreaker-eriksen",
+  podcast_key: "mediano superliga",
+  title: stotTitle,
+  description: null,
+  published_at: "2026-12-10T13:45:00.000Z",
+  duration_seconds: 1140,
+  episode_url: "https://www.mediano.nu/oversigt/farvelchristian",
+  audio_url: "https://audio.example.test/member-episode.mp3",
+  image_url: null,
+  is_active: true,
+  metadata: {}
+};
+const publicStot = routeEpisodes([publicEpisode], FEED_CONFIGS.mediano_public);
+assert.equal(publicStot.episodes[0].podcast_key, "stot mediano");
+assert.equal(publicStot.episodes[0].audio_url, publicEpisode.audio_url,
+  "the routed Spreaker row retains its playable subscriber-feed audio");
+
+const siteEpisode = {
+  ...publicEpisode,
+  source: "mediano_site_rss",
+  audio_url: null,
+  metadata: { rss_categories: ["Podcast", "Støt Mediano"] }
+};
+const siteStot = routeEpisodes([siteEpisode], FEED_CONFIGS.mediano_site);
+assert.equal(siteStot.episodes[0].podcast_key, "stot mediano");
+
 console.log("Djævlen and Mediano umbrella routing tests passed");
