@@ -3538,7 +3538,8 @@ function applyLocalCoverManifest(podcasts, manifestLookup) {
       entry?.manualSeriesOverride === true ||
       sourceKind === "manual" ||
       sourceKind === "manual-series";
-    podcast.manualCoverOverride = Boolean(manualOverride);
+    const hasExactManualSeriesCover = Boolean(FLASHBACK_UPLOADED_COVER_BY_ID[podcastId]);
+    podcast.manualCoverOverride = Boolean(manualOverride || hasExactManualSeriesCover);
     podcast.preferExternalCoverSource = Boolean(
       variants.length &&
       /^https?:\/\//i.test(podcastImageUrl) &&
