@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { buildMedianoPublicFeedRoutes, routeMedianoPublicTitle } from "../supabase/functions/import-podcast-episodes/mediano-routing.mjs";
 import { buildDjaevlenRoutes, DJAEVLEN_FEED_KEY, DJAEVLEN_FEED_URL, DJAEVLEN_SOURCE } from "../supabase/functions/import-podcast-episodes/djaevlen-routing.mjs";
 import { mapEpisodes, parseFeed, routeEpisodes, runEpisodeImport } from "../supabase/functions/import-podcast-episodes/core.ts";
 import { FEED_CONFIGS } from "../supabase/functions/import-podcast-episodes/feed-config.ts";
@@ -59,4 +60,16 @@ assert.equal(result.details.routing.routing_conflict_count, 1);
 assert.equal(writes.some((episode) => episode.external_guid === "face"), false);
 assert.equal(result.details.routing.unmatched_count, 1);
 assert.equal(FEED_CONFIGS[DJAEVLEN_FEED_KEY].source, DJAEVLEN_SOURCE);
-console.log("Djævlen umbrella routing tests passed");
+
+const stotTitle = "Mediano Special: Farvel, Christian - fra stortalent til storspiller";
+const stotMatch = routeMedianoPublicTitle(stotTitle);
+assert.equal(stotMatch.status, "routed");
+assert.equal(stotMatch.route.key, "stot_mediano");
+assert.equal(stotMatch.route.podcastKey, "stot mediano");
+assert.equal(routeMedianoPublicTitle("Mediano Special: En anden udsendelse").status, "unmatched",
+  "generic Mediano Special episodes must not be sent to the subscriber feed");
+const stotRoute = buildMedianoPublicFeedRoutes().find((route) => route.key === "stot_mediano");
+assert.equal(stotRoute.podcast_key, "stot mediano");
+assert.deepEqual(stotRoute.categories, ["Støt Mediano"]);
+
+console.log("Djævlen and Mediano umbrella routing tests passed");
