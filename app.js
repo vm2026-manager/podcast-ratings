@@ -3538,8 +3538,7 @@ function applyLocalCoverManifest(podcasts, manifestLookup) {
       entry?.manualSeriesOverride === true ||
       sourceKind === "manual" ||
       sourceKind === "manual-series";
-    const hasExactManualSeriesCover = Boolean(FLASHBACK_UPLOADED_COVER_BY_ID[podcastId]);
-    podcast.manualCoverOverride = Boolean(manualOverride || hasExactManualSeriesCover);
+    podcast.manualCoverOverride = Boolean(manualOverride);
     podcast.preferExternalCoverSource = Boolean(
       variants.length &&
       /^https?:\/\//i.test(podcastImageUrl) &&
@@ -18636,7 +18635,10 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const review = reviews[activeIndex];
   const podcast = getPodcastForFeaturedReview(review);
   const podcastImageSources = podcast ? getPodcastImageSources(podcast) : [];
-  const preferManualPodcastCover = Boolean(podcast?.manualCoverOverride && podcastImageSources.length);
+  const preferManualPodcastCover = Boolean(
+    (podcast?.manualCoverOverride || FLASHBACK_UPLOADED_COVER_BY_ID[getPodcastId(podcast)]) &&
+    podcastImageSources.length
+  );
   const imageSources = preferManualPodcastCover
     ? podcastImageSources
     : review.image || podcastImageSources;
