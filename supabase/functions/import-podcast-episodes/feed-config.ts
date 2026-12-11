@@ -185,6 +185,46 @@ export const FEED_CONFIGS: FeedConfigMap = {
     podcast_id: "e340d4b5-6e16-488b-961e-3624a058c077",
     podimo_show_url: "https://open.podimo.com/podcast/e340d4b5-6e16-488b-961e-3624a058c077"
   },
+  podimo_mysteriet_om: {
+    podcast_key: "mysteriet om",
+    source: "podimo_mysteriet_om",
+    feed_url: "https://graphql.podimo.com/graphql",
+    format: "podimo_graphql",
+    podcast_id: "2719fb21-ae6c-42b4-a791-6ea8d041daa6",
+    podimo_show_url: "https://open.podimo.com/podcast/2719fb21-ae6c-42b4-a791-6ea8d041daa6",
+    sheet_podimo_identity_required: true,
+    enabled: false
+  },
+  podimo_det_var_li_godt_satens: {
+    podcast_key: "det var li godt satens",
+    source: "podimo_det_var_li_godt_satens",
+    feed_url: "https://graphql.podimo.com/graphql",
+    format: "podimo_graphql",
+    podcast_id: "5181b26c-300c-4397-bcdd-d69835a8d089",
+    podimo_show_url: "https://open.podimo.com/podcast/5181b26c-300c-4397-bcdd-d69835a8d089",
+    sheet_podimo_identity_required: true,
+    enabled: false
+  },
+  podimo_joachim_stender_mekaniker_bo: {
+    podcast_key: "joachim stender og hans mekaniker bo",
+    source: "podimo_joachim_stender_mekaniker_bo",
+    feed_url: "https://graphql.podimo.com/graphql",
+    format: "podimo_graphql",
+    podcast_id: "a86a3736-6822-4bba-a312-4fe641030026",
+    podimo_show_url: "https://open.podimo.com/podcast/a86a3736-6822-4bba-a312-4fe641030026",
+    sheet_podimo_identity_required: true,
+    enabled: false
+  },
+  podimo_historien_om_marius_hoiby: {
+    podcast_key: "historien om marius høiby",
+    source: "podimo_historien_om_marius_hoiby",
+    feed_url: "https://graphql.podimo.com/graphql",
+    format: "podimo_graphql",
+    podcast_id: "38403a62-3b5b-40da-8e9a-1676ac89694a",
+    podimo_show_url: "https://open.podimo.com/podcast/38403a62-3b5b-40da-8e9a-1676ac89694a",
+    sheet_podimo_identity_required: true,
+    enabled: false
+  },
   podimo_styr_pa_historien: {
     podcast_key: "styr på historien",
     source: "podimo_styr_pa_historien",
