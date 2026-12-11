@@ -18635,7 +18635,10 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const review = reviews[activeIndex];
   const podcast = getPodcastForFeaturedReview(review);
   const podcastImageSources = podcast ? getPodcastImageSources(podcast) : [];
-  const preferManualPodcastCover = Boolean(podcast?.manualCoverOverride && podcastImageSources.length);
+  const preferManualPodcastCover = Boolean(
+    (podcast?.manualCoverOverride || FLASHBACK_UPLOADED_COVER_BY_ID[getPodcastId(podcast)]) &&
+    podcastImageSources.length
+  );
   const imageSources = preferManualPodcastCover
     ? podcastImageSources
     : review.image || podcastImageSources;
