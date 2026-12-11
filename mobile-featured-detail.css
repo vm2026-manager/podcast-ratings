@@ -1332,6 +1332,6 @@
   }
 
   html body #podcastDetailSheet:has(.podcast-detail-sheet__modal-back:not(.is-hidden)) .podcast-detail-sheet__top-left-controls {
-    top: -60px !important;
+    top: -48px !important;
   }
 }
