@@ -132,6 +132,23 @@
     background: rgba(10, 6, 4, .44) !important;
     box-shadow: none !important;
   }
+  html body.page-forside #pageIntroPanel .home-featured__favorite--mobile:not(.is-saved) {
+    border-color: rgba(255, 255, 255, .76) !important;
+    color: #fff !important;
+  }
+  html body.page-forside #pageIntroPanel .home-featured__favorite--mobile:not(.is-saved) .favorite-button__icon path {
+    fill: none !important;
+    stroke: #fff !important;
+  }
+  html body.page-forside #pageIntroPanel .home-featured__favorite--mobile.is-saved {
+    border-color: rgba(255, 106, 43, .96) !important;
+    color: #ff6a2b !important;
+    background: rgba(10, 6, 4, .58) !important;
+  }
+  html body.page-forside #pageIntroPanel .home-featured__favorite--mobile.is-saved .favorite-button__icon path {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+  }
   html body.page-forside #pageIntroPanel .home-featured__top-action-details {
     display: contents !important;
   }
