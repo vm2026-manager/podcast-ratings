@@ -17,6 +17,7 @@ const checks = [
   ["homepage community momentum", ["scripts/test-homepage-community-momentum.mjs"]],
   ["homepage startup cache fallback, hero selection, and visible-cover priority", ["scripts/test-homepage-startup-performance.mjs"]],
   ["homepage recommendation manual-cover priority and cache revision", ["scripts/test-home-featured-manual-cover-priority.mjs"]],
+  ["homepage weekly recommendation saved-bookmark contrast and state", ["scripts/test-weekly-recommendation-bookmark-state.mjs"]],
   ["Static podcast recommendation landing page", ["scripts/test-seo-podcast-anbefalinger.mjs"]],
   ["safe, isolated recommendation page generator", ["scripts/test-generate-podcast-recommendations-page.mjs"]],
   ["SEO podcast rendering and existing URLs", ["scripts/test-seo-podcast-pages.mjs"]],
