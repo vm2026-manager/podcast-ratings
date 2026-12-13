@@ -6413,6 +6413,13 @@ body.page-ranglister #clearFilterButton[hidden] {
   gap: 20px;
 }
 
+@media (min-width: 1101px) {
+  /* Keep the browser from following the sentinel and footer as rows are appended. */
+  body.page-ranglister .ranking-main-column {
+    overflow-anchor: none;
+  }
+}
+
 body.page-ranglister #podcastGrid {
   overflow-anchor: none;
 }

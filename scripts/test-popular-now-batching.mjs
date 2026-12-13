@@ -286,6 +286,25 @@ try {
         "normal ranking restores automatic observer loading after deactivation");
     }
   }
+  // The footer used to follow each desktop batch, keeping the sentinel in view.
+  const before = await page.evaluate(() => {
+    const y = document.documentElement.scrollHeight - innerHeight - 130;
+    window.scrollTo({ top: y, behavior: "instant" });
+    return { y, count: state.visibleCount };
+  });
+  await page.waitForFunction((count) => state.visibleCount > count, before.count);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await page.evaluate(() => scrollY), before.y, "desktop stays at the first new rows");
+  assert.equal(await page.evaluate(() => state.visibleCount), before.count + 24, "one scroll loads one batch");
+
+  await page.evaluate(() => window.scrollBy({ top: innerHeight, behavior: "instant" }));
+  await page.getByRole("button", { name: "G\u00e5 til bunden af ranglisten" }).click();
+  await page.waitForFunction(() =>
+    getMobileRankingCardCount() === getRankingPresentationPodcasts().length &&
+    Math.abs(document.documentElement.scrollHeight - innerHeight - scrollY) <= 1
+  );
+  assert.equal(await page.locator(".load-more-button").isVisible(), false);
+
   console.log("Popular-now live DOM batching, scroll, no-rerender, ordering and responsive browser regressions passed.");
 } finally {
   await browser.close();
