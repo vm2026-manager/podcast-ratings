@@ -29805,7 +29805,7 @@ function loadVisitorCount() {
   const label = document.getElementById("visitorCounterLabel");
   if (!target) return;
 
-  target.textContent = "indl\\u00e6ser\\u2026";
+  target.textContent = "indlæser…";
 
   fetch("https://podcastratings.goatcounter.com/counter/TOTAL.json?start=2026-05-03")
     .then((response) => {
@@ -29820,8 +29820,8 @@ function loadVisitorCount() {
     })
     .catch(() => {
       if (counter) counter.classList.add("is-unavailable");
-      if (label) label.textContent = "Bes\\u00f8gst\\u00e6ller";
-      target.textContent = "ikke tilg\\u00e6ngelig";
+      if (label) label.textContent = "Besøgstæller";
+      target.textContent = "ikke tilgængelig";
     });
 }
 
