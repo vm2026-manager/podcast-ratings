@@ -29807,22 +29807,52 @@ function loadVisitorCount() {
 
   target.textContent = "indlæser…";
 
-  fetch("https://podcastratings.goatcounter.com/counter/TOTAL.json?start=2026-05-03")
-    .then((response) => {
-      if (!response.ok) throw new Error("GoatCounter svarede ikke OK");
-      return response.json();
-    })
-    .then((data) => {
-      if (typeof data.count !== "string") {
-        throw new Error("GoatCounter returnerede ikke et besøgstal");
-      }
-      target.textContent = data.count;
-    })
-    .catch(() => {
+  const renderCount = () => {
+    if (
+      window.goatcounter &&
+      typeof window.goatcounter.visit_count === "function"
+    ) {
+      target.textContent = "";
+
+      window.goatcounter.visit_count({
+        append: "#goatcounter-visits",
+        path: "TOTAL",
+        type: "html",
+        no_branding: true,
+        start: "2026-05-03",
+        attr: {
+          width: "200",
+          height: "60",
+          frameborder: "0",
+          scrolling: "no",
+          title: "Besøgstæller"
+        }
+      });
+
+      return true;
+    }
+
+    return false;
+  };
+
+  if (renderCount()) return;
+
+  let attempts = 0;
+  const interval = window.setInterval(() => {
+    attempts += 1;
+
+    if (renderCount()) {
+      window.clearInterval(interval);
+      return;
+    }
+
+    if (attempts >= 30) {
       if (counter) counter.classList.add("is-unavailable");
       if (label) label.textContent = "Besøgstæller";
       target.textContent = "ikke tilgængelig";
-    });
+      window.clearInterval(interval);
+    }
+  }, 250);
 }
 
 let initialSupabaseStartup = null;
