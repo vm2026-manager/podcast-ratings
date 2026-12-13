@@ -7977,8 +7977,9 @@ body.page-ranglister .popular-now-data-state--loading {
 }
 
 #goatcounter-visits iframe {
-  width: 200px;
-  height: 60px;
+  display: inline-block;
+  width: 56px;
+  height: 24px;
   border: 0;
   overflow: hidden;
   vertical-align: middle;
