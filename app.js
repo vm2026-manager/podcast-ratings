@@ -9806,12 +9806,82 @@ async function refreshSupabaseState() {
   render();
 }
 
+function getExpandedDesktopRankingTable() {
+  if (!state.rankingUsedGoToBottom || !isDesktopRankingViewport() || !isRankingRoute() ||
+      state.currentRoute !== "ranglister" || state.popularNowActive || state.desktopRankingLayout === "cards") {
+    return null;
+  }
+  return elements.podcastGrid?.querySelector(":scope > .desktop-ranking-table");
+}
+
+// Keep loaded covers and unchanged controls when refreshing a full table.
+function renderAfterPodcastRating(table = getExpandedDesktopRankingTable()) {
+  if (!table) return render();
+  const dataState = getDesktopRankingDataState();
+  if (dataState.status !== "ready") return render();
+
+  const podcasts = getRankingPresentationPodcasts();
+  const rows = new Map([...table.querySelectorAll(":scope > .desktop-ranking-row")]
+    .map(row => [row.dataset.key, row]));
+  if (rows.size !== podcasts.length || podcasts.some(podcast => !rows.has(getPodcastKey(podcast)))) {
+    return render();
+  }
+
+  // Scores may move a title across hundreds of positions. Detach changed rows
+  // first so the remaining rows shift together without being reinserted.
+  const sharedSeries = getSharedFollowSeries();
+  const ordered = podcasts.map((podcast, index) => {
+    const key = getPodcastKey(podcast);
+    const row = rows.get(key);
+    const score = getDesktopRankingScore(podcast);
+    const scoreText = score.value === null ? "—" : formatCompactRating(score.value);
+    const own = row.querySelector(".desktop-ranking-row__own");
+    if (podcast.isDisplayGroup ||
+        row.querySelector(".desktop-ranking-row__score-line strong").textContent !== scoreText ||
+        (row.querySelector(".desktop-ranking-row__score-count")?.textContent ?? "") !== getDesktopRankingUserCountText(score) ||
+        own.title !== getPodcastRatingControlDescription(podcast) ||
+        row.querySelector(".favorite-button").classList.contains("is-saved") !== isPodcastSaved(key)) {
+      state.ratingLockObserver?.unobserve(row);
+      row.remove();
+      const replacement = createDesktopRankingTableRowElement(podcast, getRankingDisplayRank(index), sharedSeries);
+      if (row.contains(state.podcastDetailReturnFocus)) {
+        const action = state.podcastDetailReturnFocus.dataset.action;
+        state.podcastDetailReturnFocus = replacement.querySelector(`[data-action="${CSS.escape(action)}"]`);
+      }
+      return replacement;
+    }
+
+    const ownScore = getDesktopRankingOwnScore(podcast);
+    if (own.querySelector("strong").textContent !== (ownScore === null ? "—" : formatCompactRating(ownScore))) {
+      applyPodcastRatingControlState(own, podcast);
+    }
+    own.classList.toggle("is-empty", ownScore === null);
+    const placement = getPodcastPlacementDisplay(podcast);
+    const rank = formatDesktopRankingPlacement(getRankingDisplayRank(index) ?? (placement.hasPlacement ? placement.value : "—"));
+    const number = row.querySelector(".desktop-ranking-row__number");
+    if (number.textContent !== rank) {
+      number.textContent = rank;
+      number.parentElement.classList.toggle("desktop-ranking-row__rank--wide-number", /\d{4}/.test(rank));
+    }
+    return row;
+  });
+  let current = table.querySelector(":scope > .desktop-ranking-table__head").nextElementSibling;
+  for (const row of ordered) {
+    if (row === current) current = current.nextElementSibling;
+    else table.insertBefore(row, current);
+  }
+  renderDesktopRankingDataWarning(dataState);
+  renderAuthPanel();
+  renderRecent();
+  renderFeaturedReview();
+}
+
 async function refreshSupabaseStatePreservingCurrentUserState() {
   if (!state.supabase) return;
 
   await Promise.all([fetchCommunityStats(), fetchUserState({ preserveCurrentState: true })]);
   rebuildUserRanks();
-  render();
+  renderAfterPodcastRating();
 }
 
 function startEpisodeFeedAutoRefresh() {
@@ -10692,16 +10762,21 @@ async function saveActiveRating() {
     updateLocalCommunityStatForRating(ratingKey, numericValue, previousRating);
     invalidateExplorePersonalSnapshot();
     rebuildUserRanks();
-    render();
+    const expandedTable = state.rankingUsedGoToBottom && getExpandedDesktopRankingTable();
+    if (expandedTable) renderAfterPodcastRating(expandedTable);
+    else render();
     refreshOpenPodcastDetailSheet();
     setAuthMessage("Din vurdering er gemt.", "success");
     closeRatingDialog();
-    refreshSupabaseState()
-      .then(refreshOpenPodcastDetailSheet)
-      .catch((refreshError) => {
-        console.error(refreshError);
-        setAuthMessage("Din vurdering er gemt, men snittet kunne ikke opdateres endnu.", "warning");
-      });
+    const onRefreshError = (refreshError) => {
+      console.error(refreshError);
+      setAuthMessage("Din vurdering er gemt, men snittet kunne ikke opdateres endnu.", "warning");
+    };
+    if (expandedTable) {
+      refreshSupabaseStatePreservingCurrentUserState().then(refreshOpenPodcastDetailSheet).catch(onRefreshError);
+    } else {
+      refreshSupabaseState().then(refreshOpenPodcastDetailSheet).catch(onRefreshError);
+    }
   } catch (error) {
     console.error(error);
     updateRatingDialogMessage(error.message || "Kunne ikke gemme vurderingen.", "error");
@@ -10914,7 +10989,9 @@ async function deleteActiveRating() {
     updateLocalCommunityStatForRating(deletedKey, null, previousRating);
     invalidateExplorePersonalSnapshot();
     rebuildUserRanks();
-    render();
+    const expandedTable = state.rankingUsedGoToBottom && getExpandedDesktopRankingTable();
+    if (expandedTable) renderAfterPodcastRating(expandedTable);
+    else render();
     refreshOpenPodcastDetailSheet();
 
     if (elements.ratingInput) {
@@ -10926,10 +11003,12 @@ async function deleteActiveRating() {
     }
     setAuthMessage("Din vurdering er fjernet.", "success");
     closeRatingDialog();
-    refreshSupabaseState().catch((refreshError) => {
+    const onRefreshError = (refreshError) => {
       console.error(refreshError);
       setAuthMessage("Din vurdering er fjernet, men snittet kunne ikke opdateres endnu.", "warning");
-    });
+    };
+    if (expandedTable) refreshSupabaseStatePreservingCurrentUserState().catch(onRefreshError);
+    else refreshSupabaseState().catch(onRefreshError);
   } catch (error) {
     console.error(error);
     updateRatingDialogMessage(error.message || "Kunne ikke fjerne vurderingen.", "error");
@@ -12437,10 +12516,13 @@ function updateEpisodeFollowButtons() {
     element.textContent = String(followedCount);
   });
 
-  document.querySelectorAll('[data-action="toggle-episode-follow"][data-podcast-id]').forEach((button) => {
+  const buttons = document.querySelectorAll('[data-action="toggle-episode-follow"][data-podcast-id]');
+  if (!buttons.length) return;
+  const sharedSeries = getSharedFollowSeries();
+  buttons.forEach((button) => {
     const podcast = state.podcastByKey[button.dataset.podcastId];
     if (!podcast) return;
-    const followed = isPodcastEpisodeFollowed(podcast);
+    const followed = isPodcastEpisodeFollowed(podcast, sharedSeries);
     const subject = normalizeText(podcast.mainSeries) && !isMedianoEpisodeFollowPodcast(podcast)
       ? podcast.mainSeries
       : podcast.title;
@@ -17114,8 +17196,8 @@ function observePodcastRatingControl(podcast, card) {
 
 function updatePodcastRatingControls(podcast) {
   const key = getPodcastKey(podcast);
-  document.querySelectorAll(".podcast-card[data-key]").forEach((card) => {
-    if (card.dataset.key !== key) return;
+  if (!key) return;
+  document.querySelectorAll(`.podcast-card[data-key="${CSS.escape(key)}"]`).forEach((card) => {
     const ownButtons = card.querySelectorAll(
       ".desktop-ranking-row__own, .desktop-ranking-own-score, .rate-button"
     );
@@ -17472,7 +17554,7 @@ async function savePodcastDetailInlineRating(dialog, podcast, input, message) {
 
     invalidateExplorePersonalSnapshot();
     rebuildUserRanks();
-    render();
+    renderAfterPodcastRating();
     refreshOpenPodcastDetailSheet();
     setAuthMessage(isClearingRating ? "Din vurdering er fjernet." : "Din vurdering er gemt.", "success");
     refreshSupabaseStatePreservingCurrentUserState()
@@ -17818,7 +17900,6 @@ function renderPodcastDetailSheetContent(
       void toggleEpisodeFollow(podcast, button);
     });
   });
-  updateEpisodeFollowButtons();
 
   const detailEpisodeConfig = getEpisodePodcastConfig(podcast);
   const hasManualEpisodeList = !detailEpisodeConfig && podcastHasManualEpisodeList(podcast);

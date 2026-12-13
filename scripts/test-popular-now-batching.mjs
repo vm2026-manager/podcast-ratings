@@ -297,6 +297,7 @@ try {
   assert.equal(await page.evaluate(() => scrollY), before.y, "desktop stays at the first new rows");
   assert.equal(await page.evaluate(() => state.visibleCount), before.count + 24, "one scroll loads one batch");
 
+  await page.evaluate(() => { state.authUser = { id: "local-ranking-test" }; });
   await page.evaluate(() => window.scrollBy({ top: innerHeight, behavior: "instant" }));
   await page.getByRole("button", { name: "G\u00e5 til bunden af ranglisten" }).click();
   await page.waitForFunction(() =>
@@ -305,6 +306,54 @@ try {
   );
   assert.equal(await page.locator(".load-more-button").isVisible(), false);
 
+  // Exercise the real detail and save controls with a local-only rating store.
+  const target = await page.evaluate(() => {
+    const podcasts = getRankingPresentationPodcasts();
+    const index = podcasts.findLastIndex(p => !p.isDisplayGroup && !podcastSupportsEpisodes(p) && getPodcastId(p));
+    const key = getPodcastKey(podcasts[index]);
+    state.profileSuggestionsLoadedFor = state.authUser.id;
+    state.desktopOwnRatingSortActive = true;
+    state.ownRatingDirection = "desc";
+    state.rankingPositionMode = "dynamic";
+    window.__writes = [];
+    state.supabase = { from(table) {
+      if (table !== "user_ratings") throw new Error("Unexpected table " + table);
+      return { async upsert(record) { window.__writes.push(record); return { error: null }; } };
+    } };
+    window.fetchCommunityStats = async () => {};
+    window.fetchUserState = async () => { window.__refreshed = true; };
+    window.__unrelatedRow = elements.podcastGrid.querySelector(".desktop-ranking-row:has(button.desktop-ranking-row__own)");
+    const lookup = window.getMainSeriesPodcasts;
+    window.__seriesScans = 0;
+    window.getMainSeriesPodcasts = (...args) => { window.__seriesScans++; return lookup(...args); };
+    return { key, index };
+  });
+  assert.ok(target.index > 1000);
+  await page.locator(".desktop-ranking-row").nth(target.index).locator(".desktop-ranking-row__cover").click();
+  const sheet = page.locator("#podcastDetailSheet");
+  await sheet.waitFor({ state: "visible" });
+  assert.ok(await page.evaluate(() => window.__seriesScans < 10), "opening one detail avoids per-row series scans");
+  const input = sheet.locator("[data-podcast-detail-inline-rating-input]");
+  await input.fill("11,5");
+  await input.press("Enter");
+  assert.equal(await page.evaluate(() => window.__writes.length), 0);
+  await input.fill("8,5");
+  await sheet.locator("[data-podcast-detail-inline-rating-save]").click();
+  await page.waitForFunction(() => window.__refreshed && !state.episodeParentRatingEditPendingKeys.size);
+  const saved = await page.evaluate(() => {
+    const rows = [...elements.podcastGrid.querySelectorAll(".desktop-ranking-row")];
+    const expected = getRankingPresentationPodcasts();
+    return {
+      writes: window.__writes, reused: window.__unrelatedRow.isConnected,
+      first: rows[0].dataset.key, own: rows[0].querySelector(".desktop-ranking-row__own strong").textContent,
+      sequential: rows.every((row, i) => row.querySelector(".desktop-ranking-row__number").textContent === "#" + (i + 1)),
+      ordered: rows.every((row, i) => row.dataset.key === getPodcastKey(expected[i]))
+    };
+  });
+  assert.deepEqual(saved.writes, [{ user_id: "local-ranking-test", podcast_key: target.key, rating: 8.5 }]);
+  assert.equal(saved.first, target.key);
+  assert.equal(saved.own, "8,5");
+  assert.ok(saved.reused && saved.sequential && saved.ordered, JSON.stringify(saved));
   console.log("Popular-now live DOM batching, scroll, no-rerender, ordering and responsive browser regressions passed.");
 } finally {
   await browser.close();
