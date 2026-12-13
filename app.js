@@ -29842,12 +29842,18 @@ function loadVisitorCount() {
         type: "html",
         no_branding: true,
         start: "2026-05-03",
+        style: `
+          html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
+          div { width: 56px !important; height: 24px !important; box-sizing: border-box !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; text-align: left !important; line-height: 24px !important; overflow: visible !important; color: #b94a16 !important; font: 800 13px/24px Manrope, system-ui, sans-serif !important; white-space: nowrap !important; }
+          #gcvc-for, br { display: none !important; }
+          #gcvc-views { font-size: 13px !important; }
+        `,
         attr: {
-          width: "200",
-          height: "60",
+          width: "56",
+          height: "24",
           frameborder: "0",
           scrolling: "no",
-          title: "Besøgstæller"
+          title: "Besøg siden i alt"
         }
       });
 
