@@ -7784,7 +7784,7 @@ function openPasswordRecoveryDialog(status) {
   elements.passwordRecoveryForm?.classList.toggle("is-hidden", !isValid);
   elements.passwordRecoveryCloseButton?.classList.toggle("is-hidden", isValid);
   if (isValid) {
-    setPasswordRecoveryMessage("Vælg en ny adgangskode på mindst 15 tegn.", "info");
+    setPasswordRecoveryMessage("Indtast og gentag din nye adgangskode.", "info");
     window.setTimeout(() => elements.passwordRecoveryPassword?.focus(), 40);
   } else if (!isSuccess) {
     setPasswordRecoveryMessage("Linket er ugyldigt eller udløbet. Bed om et nyt link.", "error");
@@ -7830,10 +7830,6 @@ function handlePasswordRecoveryEvent(session) {
   openPasswordRecoveryDialog("valid");
 }
 
-function isNewPasswordTooShort(password) {
-  return Array.from(password).length < 15;
-}
-
 async function submitPasswordRecovery() {
   if (state.authBusy || state.passwordRecovery.status !== "valid" || !state.supabase) return;
 
@@ -7841,10 +7837,6 @@ async function submitPasswordRecovery() {
   const passwordRepeat = normalizeText(elements.passwordRecoveryPasswordRepeat?.value);
   if (!password || !passwordRepeat) {
     setPasswordRecoveryMessage("Indtast og gentag din nye adgangskode.", "warning");
-    return;
-  }
-  if (isNewPasswordTooShort(password)) {
-    setPasswordRecoveryMessage("Adgangskoden skal være mindst 15 tegn.", "warning");
     return;
   }
   if (password !== passwordRepeat) {
@@ -10059,11 +10051,6 @@ async function handleAuthAction(mode) {
 
   if (!email || !password) {
     setAuthMessage("Indtast både email og adgangskode.", "warning", "dialog");
-    return;
-  }
-
-  if (mode === "signup" && isNewPasswordTooShort(password)) {
-    setAuthMessage("Adgangskoden skal være mindst 15 tegn.", "warning", "dialog");
     return;
   }
 
@@ -22352,7 +22339,7 @@ function renderProfileSettingsPage(container) {
           <div class="profile-settings-card__heading">
             <p class="profile-eyebrow">Sikkerhed</p>
             <h3>Skift adgangskode</h3>
-            <p>Vælg en ny adgangskode på mindst 15 tegn.</p>
+            <p>Indtast og gentag din nye adgangskode.</p>
           </div>
           <div class="profile-settings-fields profile-settings-fields--two">
             <label class="profile-settings-field">
@@ -22577,8 +22564,8 @@ async function updateProfilePassword(form) {
   const password = normalizeText(form?.querySelector("[name='password']")?.value);
   const passwordRepeat = normalizeText(form?.querySelector("[name='password_repeat']")?.value);
 
-  if (isNewPasswordTooShort(password)) {
-    setProfileSettingsMessage("Adgangskoden skal være mindst 15 tegn.", "warning");
+  if (!password || !passwordRepeat) {
+    setProfileSettingsMessage("Indtast og gentag din nye adgangskode.", "warning");
     return;
   }
   if (password !== passwordRepeat) {

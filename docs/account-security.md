@@ -10,7 +10,7 @@ Automatisk sletning forudsætter en separat beslutning om behandling af brugerda
 
 ## Nye adgangskoder
 
-Browseren kræver mindst 15 Unicode-kodepunkter ved oprettelse, ændring og nulstilling. Eksisterende brugere beholder deres login. Kravet følger [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html) for login med adgangskode som eneste faktor. Browserkontrollen giver hurtig feedback. Indstil og test også minimumslængden i Supabase Auth som en separat driftsændring. Bekræft først abonnementsvilkår for kontrol mod lækkede koder.
+Siden har ingen egen længdegrænse for adgangskoder. Felterne skal være udfyldt, og ved ændring og nulstilling skal gentagelsen matche. Supabase Auth afgør, om adgangskoden accepteres.
 
 ## Lokal test
 
