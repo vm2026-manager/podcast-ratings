@@ -6916,10 +6916,11 @@ function appendRankingBatchItems(podcasts, startIndex) {
 
     const table = elements.podcastGrid.querySelector(".desktop-ranking-table");
     if (!table) return false;
+    const sharedSeries = getSharedFollowSeries();
 
     podcasts.forEach((podcast, index) => {
       const displayRank = getRankingDisplayRank(startIndex + index, podcast);
-      fragment.appendChild(createDesktopRankingTableRowElement(podcast, displayRank));
+      fragment.appendChild(createDesktopRankingTableRowElement(podcast, displayRank, sharedSeries));
     });
     table.appendChild(fragment);
     return true;
@@ -8899,7 +8900,7 @@ function createDesktopRankingTopCardElement(podcast, displayRank = null) {
   return article;
 }
 
-function createDesktopRankingTableRowElement(podcast, displayRank = null) {
+function createDesktopRankingTableRowElement(podcast, displayRank = null, sharedSeries) {
   const key = getPodcastKey(podcast);
   const score = getDesktopRankingScore(podcast);
   const ownScore = getDesktopRankingOwnScore(podcast);
@@ -8989,7 +8990,7 @@ function createDesktopRankingTableRowElement(podcast, displayRank = null) {
       <button class="favorite-button" type="button" aria-label="Gem som favorit" data-tooltip="Gem til senere">
         <span aria-hidden="true"></span>
       </button>
-      ${getEpisodeFollowButtonMarkup(podcast, "desktop-ranking-row__follow")}
+      ${getEpisodeFollowButtonMarkup(podcast, "desktop-ranking-row__follow", sharedSeries)}
     </span>
   `;
 
@@ -9208,6 +9209,7 @@ function renderDesktopRanking(podcasts) {
 
   if (!podcasts.length) return;
 
+  const sharedSeries = getSharedFollowSeries();
   let table = state.popularNowActive
     ? elements.podcastGrid.querySelector(":scope > .desktop-ranking-table")
     : null;
@@ -9238,12 +9240,12 @@ function renderDesktopRanking(podcasts) {
 
   if (state.popularNowActive) {
     reconcilePopularNowDesktopItems(table, podcasts, (podcast, index) =>
-      createDesktopRankingTableRowElement(podcast, getRankingDisplayRank(index, podcast)), 1
+      createDesktopRankingTableRowElement(podcast, getRankingDisplayRank(index, podcast), sharedSeries), 1
     );
   } else {
     podcasts.forEach((podcast, index) => {
       const displayRank = getRankingDisplayRank(index, podcast);
-      table.appendChild(createDesktopRankingTableRowElement(podcast, displayRank));
+      table.appendChild(createDesktopRankingTableRowElement(podcast, displayRank, sharedSeries));
     });
   }
 
@@ -12323,24 +12325,44 @@ function isMedianoEpisodeFollowPodcast(podcast) {
   return normalizeComparable(podcast?.publisher) === "mediano";
 }
 
-function isPodcastEpisodeFollowEligible(podcast) {
-  if (!podcast) return false;
-  if (podcastSupportsEpisodes(podcast) || isMedianoEpisodeFollowPodcast(podcast)) return true;
-  return Boolean(normalizeText(podcast.mainSeries) && getMainSeriesPodcasts(podcast.mainSeries).length > 1);
+// Public display items are already distinct by podcast key. Build this once per
+// table batch so rendering a row never needs to scan the entire catalogue.
+function getSharedFollowSeries() {
+  const seen = new Set();
+  const shared = new Set();
+  for (const podcast of getPublicDisplayPodcasts()) {
+    const key = normalizeComparable(podcast.mainSeries);
+    if (!key) continue;
+    if (seen.has(key)) shared.add(key);
+    seen.add(key);
+  }
+  return shared;
 }
 
-function getPodcastEpisodeFollowKey(podcast) {
+function hasSharedFollowSeries(mainSeries, sharedSeries) {
+  return sharedSeries
+    ? sharedSeries.has(normalizeComparable(mainSeries))
+    : getMainSeriesPodcasts(mainSeries).length > 1;
+}
+
+function isPodcastEpisodeFollowEligible(podcast, sharedSeries) {
+  if (!podcast) return false;
+  if (podcastSupportsEpisodes(podcast) || isMedianoEpisodeFollowPodcast(podcast)) return true;
+  return Boolean(normalizeText(podcast.mainSeries) && hasSharedFollowSeries(podcast.mainSeries, sharedSeries));
+}
+
+function getPodcastEpisodeFollowKey(podcast, sharedSeries) {
   const podcastKey = getPodcastKey(podcast);
   if (!podcastKey) return "";
   const mainSeries = normalizeText(podcast?.mainSeries);
   if (!mainSeries || isMedianoEpisodeFollowPodcast(podcast)) return `podcast:${podcastKey}`;
-  return getMainSeriesPodcasts(mainSeries).length > 1
+  return hasSharedFollowSeries(mainSeries, sharedSeries)
     ? `series:${normalizeComparable(mainSeries)}`
     : `podcast:${podcastKey}`;
 }
 
-function isPodcastEpisodeFollowed(podcast) {
-  const key = getPodcastEpisodeFollowKey(podcast);
+function isPodcastEpisodeFollowed(podcast, sharedSeries) {
+  const key = getPodcastEpisodeFollowKey(podcast, sharedSeries);
   return Boolean(key && userEpisodeFollowKeys.has(key));
 }
 
@@ -12399,10 +12421,10 @@ async function fetchUserEpisodeFollows({ force = false } = {}) {
   }
 }
 
-function getEpisodeFollowButtonMarkup(podcast, extraClass = "") {
-  if (!isPodcastEpisodeFollowEligible(podcast)) return "";
+function getEpisodeFollowButtonMarkup(podcast, extraClass = "", sharedSeries) {
+  if (!isPodcastEpisodeFollowEligible(podcast, sharedSeries)) return "";
   const key = getPodcastKey(podcast);
-  const followed = isPodcastEpisodeFollowed(podcast);
+  const followed = isPodcastEpisodeFollowed(podcast, sharedSeries);
   const subject = normalizeText(podcast.mainSeries) && !isMedianoEpisodeFollowPodcast(podcast)
     ? podcast.mainSeries
     : podcast.title;
