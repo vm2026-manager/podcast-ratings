@@ -7,6 +7,7 @@ const checks = [
   // Run the browser-search performance budget before other UI suites start
   // Chromium instances; keep every assertion and its 300ms budget intact.
   ["genre phase 2, ranking topic/synonym/typo search and responsive layouts", ["scripts/test-genre-phase2.mjs"]],
+  ["Account deletion request and password controls", ["scripts/test-account-security.mjs"]],
   ["Issue #58 qualified historical editorial episode rating and cover guard", ["scripts/test-issue58-editorial-review-visibility.mjs"]],
   ["Issue #89 DR/Podimo identity separation, original review ratings, disabled imports, and responsive navigation", ["--experimental-strip-types", "scripts/test-issue89-dr-podimo-separation.mjs"]],
   ["Issue #89 DR exact-ID episode-derived own-rating lock and direct-rating preservation", ["scripts/test-issue89-dr-rating-lock.mjs"]],

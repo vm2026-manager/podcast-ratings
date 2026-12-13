@@ -7693,7 +7693,7 @@ function normalizeAuthErrorMessage(error) {
   }
 
   if (lower.includes("password should be at least")) {
-    return "Adgangskoden skal være mindst 6 tegn.";
+    return "Vælg en længere adgangskode.";
   }
 
   return raw || "Login mislykkedes.";
@@ -7784,7 +7784,7 @@ function openPasswordRecoveryDialog(status) {
   elements.passwordRecoveryForm?.classList.toggle("is-hidden", !isValid);
   elements.passwordRecoveryCloseButton?.classList.toggle("is-hidden", isValid);
   if (isValid) {
-    setPasswordRecoveryMessage("Vælg en ny adgangskode på mindst 6 tegn.", "info");
+    setPasswordRecoveryMessage("Vælg en ny adgangskode på mindst 15 tegn.", "info");
     window.setTimeout(() => elements.passwordRecoveryPassword?.focus(), 40);
   } else if (!isSuccess) {
     setPasswordRecoveryMessage("Linket er ugyldigt eller udløbet. Bed om et nyt link.", "error");
@@ -7830,6 +7830,10 @@ function handlePasswordRecoveryEvent(session) {
   openPasswordRecoveryDialog("valid");
 }
 
+function isNewPasswordTooShort(password) {
+  return Array.from(password).length < 15;
+}
+
 async function submitPasswordRecovery() {
   if (state.authBusy || state.passwordRecovery.status !== "valid" || !state.supabase) return;
 
@@ -7839,8 +7843,8 @@ async function submitPasswordRecovery() {
     setPasswordRecoveryMessage("Indtast og gentag din nye adgangskode.", "warning");
     return;
   }
-  if (password.length < 6) {
-    setPasswordRecoveryMessage("Adgangskoden skal være mindst 6 tegn.", "warning");
+  if (isNewPasswordTooShort(password)) {
+    setPasswordRecoveryMessage("Adgangskoden skal være mindst 15 tegn.", "warning");
     return;
   }
   if (password !== passwordRepeat) {
@@ -10058,8 +10062,8 @@ async function handleAuthAction(mode) {
     return;
   }
 
-  if (password.length < 6) {
-    setAuthMessage("Adgangskoden skal være mindst 6 tegn.", "warning", "dialog");
+  if (mode === "signup" && isNewPasswordTooShort(password)) {
+    setAuthMessage("Adgangskoden skal være mindst 15 tegn.", "warning", "dialog");
     return;
   }
 
@@ -21574,7 +21578,7 @@ function renderAdminPodcastSuggestionsSectionContent(container = document) {
       const decisionMarkup = status === "new"
         ? `
           <label class="profile-suggestion-admin-note">
-            <span>Intern note (valgfri)</span>
+            <span>Svar til brugeren (valgfrit)</span>
             <textarea rows="2" data-admin-suggestion-note placeholder="Kun synlig for moderatorer" ${pending ? "disabled" : ""}>${escapeHtml(savedNote)}</textarea>
           </label>
           <div class="profile-suggestion-card__actions" aria-label="Moderation">
@@ -21585,7 +21589,7 @@ function renderAdminPodcastSuggestionsSectionContent(container = document) {
           <div class="profile-suggestion-admin-decision">
             <p><strong>Besluttet:</strong> ${reviewedDate ? escapeHtml(reviewedDate) : "Tidspunkt ikke tilg&aelig;ngeligt"}</p>
             <p><strong>Behandlet af:</strong> ${suggestion.reviewed_by_user_id ? "Moderator" : "Ikke oplyst"}</p>
-            ${suggestion.admin_note ? `<p><strong>Intern note:</strong> ${escapeHtml(suggestion.admin_note)}</p>` : ""}
+            ${suggestion.admin_note ? `<p><strong>Svar til brugeren:</strong> ${escapeHtml(suggestion.admin_note)}</p>` : ""}
           </div>`;
 
       card.className = "profile-suggestion-card profile-suggestion-card--admin";
@@ -22348,7 +22352,7 @@ function renderProfileSettingsPage(container) {
           <div class="profile-settings-card__heading">
             <p class="profile-eyebrow">Sikkerhed</p>
             <h3>Skift adgangskode</h3>
-            <p>Vælg en ny adgangskode på mindst seks tegn.</p>
+            <p>Vælg en ny adgangskode på mindst 15 tegn.</p>
           </div>
           <div class="profile-settings-fields profile-settings-fields--two">
             <label class="profile-settings-field">
@@ -22423,18 +22427,11 @@ function renderProfileSettingsPage(container) {
           <div class="profile-settings-card__heading">
             <p class="profile-eyebrow">Farezone</p>
             <h3>Slet konto</h3>
-            <p>Handlingen kan ikke fortrydes. Skriv <strong>SLET</strong> i feltet for at bekræfte.</p>
+            <p>Send en anmodning fra den mailadresse, du bruger til din konto. Send aldrig din adgangskode.</p>
           </div>
-          <div class="profile-settings-danger-actions">
-            <div class="profile-settings-fields profile-settings-fields--danger">
-              <label class="profile-settings-field">
-                <span>Bekræftelse</span>
-                <input name="delete_confirm" type="text" data-profile-delete-confirm autocomplete="off" />
-              </label>
-            </div>
-            <div class="profile-settings-card__actions">
-              <button class="profile-button profile-button--logout" type="button" data-profile-delete-account>Slet konto</button>
-            </div>
+          <div class="profile-settings-card__heading">
+            <p><a data-profile-delete-account href="mailto:podcastlisten.dk@gmail.com?subject=Anmodning%20om%20kontosletning">podcastlisten.dk@gmail.com</a></p>
+            <p>Linket åbner dit mailprogram. Du skal selv sende mailen. Din konto er aktiv, indtil anmodningen er behandlet.</p>
           </div>
         </section>
       </div>
@@ -22459,7 +22456,7 @@ function renderProfileFaqPage(container) {
     { question: "Hvordan gemmer jeg en podcast?", answer: "Tryk på bogmærkeikonet ved en podcast. Gemte podcasts kan findes under Profil.", categories: ["Gemte podcasts"] },
     { question: "Hvordan foreslår jeg en podcast?", answer: "Gå til Profil → Mine podcastforslag, tryk Foreslå podcast og indsend titel, link og eventuel kommentar. Når forslaget er behandlet, kan du se status samme sted.", categories: ["Podcastforslag"] },
     { question: "Hvorfor mangler en podcast?", answer: "Kataloget er kurateret og opdateres løbende. Brug Foreslå podcast, hvis der mangler noget.", categories: ["Podcastforslag"] },
-    { question: "Hvordan ændrer eller sletter jeg mine data?", answer: "Gå til Profil → Indstillinger. Her kan du ændre dine oplysninger og administrere din konto.", categories: ["Konto"] },
+    { question: "Hvordan ændrer eller sletter jeg mine data?", answer: "Gå til Profil → Indstillinger. Her kan du ændre dine oplysninger og finde kontaktadressen under Slet konto. Send din anmodning fra kontoens mailadresse.", categories: ["Konto"] },
     { question: "Hvor kan jeg kontakte Podcastlisten?", answer: `Har du spørgsmål, feedback eller har du opdaget en fejl, kan du skrive til ${contactEmail}.`, categories: ["Kontakt"] },
     { question: "Om Podcastlisten.dk", answer: "Podcastlisten.dk er lavet for at gøre det nemmere at finde, vurdere og gemme danske podcasts.", categories: ["Kontakt"] }
   ];
@@ -22580,8 +22577,8 @@ async function updateProfilePassword(form) {
   const password = normalizeText(form?.querySelector("[name='password']")?.value);
   const passwordRepeat = normalizeText(form?.querySelector("[name='password_repeat']")?.value);
 
-  if (password.length < 6) {
-    setProfileSettingsMessage("Adgangskoden skal v&aelig;re mindst 6 tegn.", "warning");
+  if (isNewPasswordTooShort(password)) {
+    setProfileSettingsMessage("Adgangskoden skal være mindst 15 tegn.", "warning");
     return;
   }
   if (password !== passwordRepeat) {
@@ -22599,36 +22596,6 @@ async function updateProfilePassword(form) {
   } catch (error) {
     console.error(error);
     setProfileSettingsMessage(normalizeAuthErrorMessage(error), "error");
-  }
-}
-
-async function deleteProfileAccount(container) {
-  const confirmation = normalizeText(container.querySelector("[data-profile-delete-confirm]")?.value);
-  if (confirmation !== "SLET") {
-    setProfileSettingsMessage("Skriv SLET for at bekræfte kontosletning.", "warning");
-    return;
-  }
-  if (!state.supabase || !state.authUser) return;
-
-  setProfileSettingsMessage("Forsøger at slette konto...", "info");
-  try {
-    const { error } = await state.supabase.rpc("delete_current_user");
-    if (error) throw error;
-
-    clearTrackedAuthStorage();
-    state.session = null;
-    state.authUser = null;
-    syncRankingPositionModeForAuthUser();
-    clearUserScopedState({ clearUi: true });
-    window.location.hash = "#profil";
-    render();
-    setAuthMessage("Din konto er slettet.", "success", "hero");
-  } catch (error) {
-    console.error(error);
-    setProfileSettingsMessage(
-      "Kontoen kunne ikke slettes fuldt ud endnu. Den sikre Supabase-funktion delete_current_user skal være deployet, før auth-brugeren kan slettes.",
-      "error"
-    );
   }
 }
 
@@ -22668,9 +22635,6 @@ function bindProfileSettings(container) {
     });
   });
 
-  container
-    .querySelector("[data-profile-delete-account]")
-    ?.addEventListener("click", () => deleteProfileAccount(container));
   container
     .querySelectorAll("[data-profile-logout]")
     .forEach((button) => button.addEventListener("click", handleLogout));
@@ -28411,7 +28375,7 @@ function renderDesktopHomeFooter(container = elements.pageIntroPanel) {
       title: "Privatliv",
       html: `
         <p>Podcastlisten kan gemme din konto og dit visningsnavn samt dine vurderinger, gemte podcasts og indsendte forslag.</p>
-        <p>N&oslash;dvendige tekniske oplysninger bruges til login og drift. Under Profil kan du &aelig;ndre dine oplysninger, eksportere dine data eller anmode om at f&aring; kontoen slettet.</p>
+        <p>N&oslash;dvendige tekniske oplysninger bruges til login og drift. Under Profil kan du &aelig;ndre dine oplysninger eller finde vejledning til at anmode om kontosletning.</p>
         <p>Sp&oslash;rgsm&aring;l om privatliv kan sendes til <a href="mailto:podcastlisten.dk@gmail.com">podcastlisten.dk@gmail.com</a>.</p>
       `
     },
