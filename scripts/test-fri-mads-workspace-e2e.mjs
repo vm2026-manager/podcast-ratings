@@ -66,6 +66,14 @@ async function installReadOnlyNetwork(context) {
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (url.origin === origin) return route.continue();
+    if (url.hostname === "podcastratings.goatcounter.com" && url.pathname === "/counter/TOTAL.json") {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: { "access-control-allow-origin": origin },
+        body: JSON.stringify({ count_unique: "495", count: "495" })
+      });
+    }
     if (route.request().method() !== "GET" && route.request().method() !== "HEAD") {
       blockedWrites.push(`${route.request().method()} ${url.host}${url.pathname}`);
       return route.abort();

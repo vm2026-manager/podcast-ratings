@@ -7976,13 +7976,10 @@ body.page-ranglister .popular-now-data-state--loading {
   font-weight: 700;
 }
 
-#goatcounter-visits iframe {
-  display: inline-block;
-  width: 56px;
-  height: 24px;
-  border: 0;
-  overflow: hidden;
-  vertical-align: middle;
+#goatcounter-visits {
+  color: #b94a16;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 @media (max-width: 1320px) {
