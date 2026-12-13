@@ -29805,59 +29805,24 @@ function loadVisitorCount() {
   const label = document.getElementById("visitorCounterLabel");
   if (!target) return;
 
-  target.textContent = "indl\u00e6ser\u2026";
+  target.textContent = "indl\\u00e6ser\\u2026";
 
-  const renderCount = () => {
-    if (
-      window.goatcounter &&
-      typeof window.goatcounter.visit_count === "function"
-    ) {
-      target.textContent = "";
-
-      window.goatcounter.visit_count({
-        append: "#goatcounter-visits",
-        path: "/podcast-ratings/",
-        type: "html",
-        start: "2026-05-03",
-        attr: {
-          width: "90",
-          height: "24",
-          frameborder: "0",
-          scrolling: "no",
-          title: "Bes\u00f8gst\u00e6ller"
-        }
-      });
-
-      return true;
-    }
-
-    return false;
-  };
-
-  if (renderCount()) return;
-
-  let attempts = 0;
-  const interval = window.setInterval(() => {
-    attempts += 1;
-
-    if (renderCount()) {
-      window.clearInterval(interval);
-      return;
-    }
-
-      if (attempts >= 30) {
-        if (counter) {
-          counter.classList.add("is-unavailable");
-        }
-
-        if (label) {
-          label.textContent = "Bes\u00f8gst\u00e6ller";
-        }
-
-        target.textContent = "ikke tilgængelig";
-        window.clearInterval(interval);
+  fetch("https://podcastratings.goatcounter.com/counter/TOTAL.json?start=2026-05-03")
+    .then((response) => {
+      if (!response.ok) throw new Error("GoatCounter svarede ikke OK");
+      return response.json();
+    })
+    .then((data) => {
+      if (typeof data.count !== "string") {
+        throw new Error("GoatCounter returnerede ikke et besøgstal");
       }
-    }, 250);
+      target.textContent = data.count;
+    })
+    .catch(() => {
+      if (counter) counter.classList.add("is-unavailable");
+      if (label) label.textContent = "Bes\\u00f8gst\\u00e6ller";
+      target.textContent = "ikke tilg\\u00e6ngelig";
+    });
 }
 
 let initialSupabaseStartup = null;
