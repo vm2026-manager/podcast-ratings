@@ -29908,7 +29908,7 @@ function loadVisitorCount() {
   const label = document.getElementById("visitorCounterLabel");
   if (!target) return;
 
-  target.textContent = "indl\u00e6ser\u2026";
+  target.textContent = "indlæser…";
 
   const renderCount = () => {
     if (
@@ -29919,15 +29919,16 @@ function loadVisitorCount() {
 
       window.goatcounter.visit_count({
         append: "#goatcounter-visits",
-        path: "/podcast-ratings/",
+        path: "TOTAL",
         type: "html",
+        no_branding: true,
         start: "2026-05-03",
         attr: {
-          width: "90",
-          height: "24",
+          width: "200",
+          height: "60",
           frameborder: "0",
           scrolling: "no",
-          title: "Bes\u00f8gst\u00e6ller"
+          title: "Besøgstæller"
         }
       });
 
@@ -29948,19 +29949,13 @@ function loadVisitorCount() {
       return;
     }
 
-      if (attempts >= 30) {
-        if (counter) {
-          counter.classList.add("is-unavailable");
-        }
-
-        if (label) {
-          label.textContent = "Bes\u00f8gst\u00e6ller";
-        }
-
-        target.textContent = "ikke tilgængelig";
-        window.clearInterval(interval);
-      }
-    }, 250);
+    if (attempts >= 30) {
+      if (counter) counter.classList.add("is-unavailable");
+      if (label) label.textContent = "Besøgstæller";
+      target.textContent = "ikke tilgængelig";
+      window.clearInterval(interval);
+    }
+  }, 250);
 }
 
 let initialSupabaseStartup = null;
