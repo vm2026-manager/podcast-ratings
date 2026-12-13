@@ -29829,58 +29829,24 @@ function loadVisitorCount() {
 
   target.textContent = "indlæser…";
 
-  const renderCount = () => {
-    if (
-      window.goatcounter &&
-      typeof window.goatcounter.visit_count === "function"
-    ) {
-      target.textContent = "";
-
-      window.goatcounter.visit_count({
-        append: "#goatcounter-visits",
-        path: "TOTAL",
-        type: "html",
-        no_branding: true,
-        start: "2026-05-03",
-        style: `
-          html, body { margin: 0 !important; padding: 0 !important; background: transparent !important; overflow: hidden !important; }
-          div { width: 56px !important; height: 24px !important; box-sizing: border-box !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; text-align: left !important; line-height: 24px !important; overflow: visible !important; color: #b94a16 !important; font: 800 13px/24px Manrope, system-ui, sans-serif !important; white-space: nowrap !important; }
-          #gcvc-for, br { display: none !important; }
-          #gcvc-views { font-size: 13px !important; }
-        `,
-        attr: {
-          width: "56",
-          height: "24",
-          frameborder: "0",
-          scrolling: "no",
-          title: "Besøg siden i alt"
-        }
-      });
-
-      return true;
-    }
-
-    return false;
-  };
-
-  if (renderCount()) return;
-
-  let attempts = 0;
-  const interval = window.setInterval(() => {
-    attempts += 1;
-
-    if (renderCount()) {
-      window.clearInterval(interval);
-      return;
-    }
-
-    if (attempts >= 30) {
+  fetch("https://podcastratings.goatcounter.com/counter/TOTAL.json?start=2026-05-03", {
+    headers: { Accept: "application/json" },
+    credentials: "omit"
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error("GoatCounter returned " + response.status);
+      return response.json();
+    })
+    .then((result) => {
+      const count = Number(result.count_unique ?? result.count);
+      if (!Number.isFinite(count) || count < 0) throw new Error("Invalid GoatCounter count");
+      target.textContent = count.toLocaleString("da-DK") + " besøg";
+    })
+    .catch(() => {
       if (counter) counter.classList.add("is-unavailable");
       if (label) label.textContent = "Besøgstæller";
-      target.textContent = "ikke tilgængelig";
-      window.clearInterval(interval);
-    }
-  }, 250);
+      target.textContent = "midlertidigt utilgængelig";
+    });
 }
 
 let initialSupabaseStartup = null;
