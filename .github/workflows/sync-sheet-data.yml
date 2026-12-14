@@ -38,32 +38,33 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Find latest due Copenhagen crawl and verified Fri Mads cursor
+        id: fri
+        run: node scripts/frihedsbrevet-crawl.mjs >> "$GITHUB_OUTPUT"
+
+      # Only a successful job saves the marker. Delays and failed runs can retry
+      # until the next slot, whose incremental crawl also catches missed releases.
+      - name: Check for a completed Frihedsbrevet crawl
+        id: fri-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/frihedsbrevet-completed
+          key: frihedsbrevet-v1-${{ steps.fri.outputs.slot }}
+
       - name: Update Frihedsbrevet article and podcast archives before scheduled episode imports
-        shell: bash
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            local_slot="$(TZ=Europe/Copenhagen date +'%H:%M')"
-            case "$local_slot" in
-              05:3*|05:4*|05:5*|11:3*|11:4*|11:5*|17:3*|17:4*|17:5*) ;;
-              *) echo "Outside the three Copenhagen crawl windows; skipping Frihedsbrevet."; exit 0 ;;
-            esac
-          fi
-          node scripts/update-frihedsbrevet-newsletters.mjs
+        if: github.event_name != 'schedule' || steps.fri-cache.outputs.cache-hit != 'true'
+        run: node scripts/update-frihedsbrevet-newsletters.mjs
 
       - name: Discover Fri Mads in the shared Frihedsbrevet crawl windows
+        if: github.event_name != 'schedule' || steps.fri-cache.outputs.cache-hit != 'true'
         env:
           FRI_MADS_DISCOVERY_REPORT_FILE: ${{ runner.temp }}/fri-mads-discovery.json
+          FRI_MADS_CURSOR: ${{ steps.fri.outputs.cursor }}
         shell: bash
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            local_slot="$(TZ=Europe/Copenhagen date +'%H:%M')"
-            case "$local_slot" in
-              05:3*|05:4*|05:5*|11:3*|11:4*|11:5*|17:3*|17:4*|17:5*) ;;
-              *) echo "Outside the three Copenhagen crawl windows; skipping Fri Mads."; exit 0 ;;
-            esac
-          fi
-          node scripts/discover-fri-mads-releases.mjs --dry-run --report-file "$FRI_MADS_DISCOVERY_REPORT_FILE"
+          node scripts/discover-fri-mads-releases.mjs --dry-run --report-file "$FRI_MADS_DISCOVERY_REPORT_FILE" --after-number "$FRI_MADS_CURSOR"
           node scripts/update-fri-mads-article-sidecar.mjs --report-file "$FRI_MADS_DISCOVERY_REPORT_FILE"
+          touch "$RUNNER_TEMP/frihedsbrevet-completed"
 
       - name: Generate staged JSON from Google Sheets
         run: node scripts/sync-sheet-data.mjs --output-dir .sync-stage

@@ -268,6 +268,16 @@ for (const legacyNumber of [6, 3]) {
     `only the exact observed legacy permalink for #${legacyNumber} is accepted for rating`);
 }
 
+const pending = { ...rateableRelease, releaseNumber: latest + 1,
+  title: `Fri Mads #${latest + 1}: Testpost`, canonicalUrl: `https://frihedsbrevet.dk/fri-mads-${latest + 1}-testpost/` };
+pending.releaseId = `fri-mads:${pending.releaseNumber}:${pending.canonicalUrl}`;
+setFriMadsItems([pending, ...previewItems]);
+const pendingRows = runtime.getEpisodeWorkspaceEpisodes(podcast);
+assert.equal(pendingRows[0].releaseId, pending.releaseId, "a new publication leads before the database import");
+assert.equal(pendingRows[1].id, importedArticle.id, "existing UUID and rating controls remain attached");
+assert.equal(pendingRows.length, 6);
+setFriMadsItems(previewItems);
+
 const invalidImportedArticle = {
   ...importedArticle,
   metadata: { ...importedArticle.metadata, catalogue_id: "wrong-catalogue" }

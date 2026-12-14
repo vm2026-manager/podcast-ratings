@@ -15378,7 +15378,10 @@ function getEpisodeWorkspaceEpisodes(podcast) {
         !isFriMadsReleaseAlreadyEpisode(release, episodeState.items))
     : [];
   const workspaceItems = friMadsWorkspace
-    ? [...episodeState.items, ...friMadsArticles]
+    ? [...episodeState.items, ...friMadsArticles].sort((a, b) => {
+        const number = (item) => Number(item.releaseNumber ?? item.metadata?.release_number) || 0;
+        return number(b) - number(a);
+      })
     : episodeState.items;
 
   const season = Number(config?.seasonNumber || 0);

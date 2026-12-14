@@ -76,6 +76,13 @@ assert.deepEqual(syntheticUpdate.items.map((item) => item.releaseNumber), [173, 
 assert.equal(syntheticUpdate.items[0].title, "Fri Mads #173: Testpost 173", "#173 is test-only parser data, never part of the checked-in live sidecar");
 assert.equal(sidecar.items.some((item) => item.releaseNumber === 173), false);
 
+const catchUp = simulatedRead(makeFriMadsOverview([175, 174, 173]), 173);
+assert.deepEqual(catchUp.releases.map((item) => item.releaseNumber), [175, 174]);
+const grown = createFriMadsArticleSidecar(catchUp, incrementalAfterArchive);
+assert.deepEqual(grown.items.slice(2), incrementalAfterArchive.items);
+assert.deepEqual(createFriMadsArticleSidecar(catchUp, grown), grown);
+assert.throws(() => createFriMadsArticleSidecar(simulatedRead(makeFriMadsOverview([175, 173]), 173), incrementalAfterArchive));
+
 const updateItem = (number, overrides = {}) => {
   const canonicalUrl = overrides.canonicalUrl || `https://frihedsbrevet.dk/fri-mads-${number}-testpost-${number}/`;
   return {
