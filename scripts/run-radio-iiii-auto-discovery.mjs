@@ -1,18 +1,18 @@
 import { readFile, writeFile } from "node:fs/promises";
 import {
   discoverRadioIIIIChildren, parseRadioIIIIEpisodePage, parseRadioIIIISeasonLinks,
-  parseRadioIIIISeasonPage, RADIO_IIII_PROGRAM_URL
+  parseRadioIIIISeasonPage, RADIO_IIII_PROGRAM_URL, RADIO_IIII_FEED_URL, radioIIIISeasonHints
 } from "./radio-iiii-auto-discovery.mjs";
 
 const REGISTRY_PATH = "data/auto-discovered-radio-iiii.json";
 const KNOWN_FIRST_RUN_GUESTS = ["Mattias Tesfaye", "Birgithe Kosovic", "Ditlev Tamm", "Sara Blædel"];
 const TIMEOUT_MS = 15000;
 
-async function fetchText(url) {
+async function fetchText(url, accept = "text/html,application/xhtml+xml") {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(url, { signal: controller.signal, headers: { accept: "text/html,application/xhtml+xml" } });
+    const response = await fetch(url, { signal: controller.signal, headers: { accept } });
     if (!response.ok) throw new Error(`RADIO IIII source returned HTTP ${response.status}: ${url}`);
     return await response.text();
   } finally { clearTimeout(timer); }
@@ -31,7 +31,13 @@ async function mapLimit(items, limit, mapper) {
 }
 
 const programHtml = await fetchText(RADIO_IIII_PROGRAM_URL);
-const seasonNumbers = parseRadioIIIISeasonLinks(programHtml);
+const hints = await fetchText(RADIO_IIII_FEED_URL, "application/rss+xml, application/xml, */*")
+  .then(radioIIIISeasonHints)
+  .catch(() => {
+    console.warn("RADIO IIII RSS unavailable, using official program pages only");
+    return new Map();
+  });
+const seasonNumbers = [...new Set([...parseRadioIIIISeasonLinks(programHtml), ...hints.keys()])];
 const catalogue = JSON.parse(await readFile("data/podcasts.json", "utf8"));
 const registry = JSON.parse(await readFile(REGISTRY_PATH, "utf8"));
 const seasonCards = await mapLimit(seasonNumbers, 6, async (season) => ({
@@ -62,6 +68,10 @@ const seasons = await mapLimit(newSeasonCandidates, 4, async ({ season, cards })
     if (detail.title !== card.title) throw new Error(`RADIO IIII season-card/detail title conflict for ${card.source_url}`);
     return detail;
   });
+  const rssGuids = hints.get(season);
+  if (rssGuids && [...rssGuids].some((guid) => !episodePages.some((episode) => episode.guid === guid))) {
+    throw new Error("RADIO IIII RSS and official episode GUIDs disagree for season " + season);
+  }
   return { season, episodePages };
 });
 
@@ -84,6 +94,7 @@ if (!dryRun && JSON.stringify(registry) !== JSON.stringify(result.registry)) {
 }
 console.log(JSON.stringify({
   dry_run: dryRun,
+  rss_seasons: hints.size,
   scanned_seasons: seasonNumbers.length,
   new_season_candidates: newSeasonCandidates.length,
   created: result.report.created.map(({ podcast_id, title, season, episodes }) => ({ podcast_id, title, season, episodes: episodes.length })),

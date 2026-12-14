@@ -13,7 +13,12 @@ const [radio, bakspejl, djaevlen, tyran] = await Promise.all([
   load("../data/auto-discovered-djaevlen.json"), load("../data/auto-discovered-tyran.json")
 ]);
 const known = (records, id) => records.find((record) => record.podcast_id === id);
-const radioRows = [RADIO_IIII_STAGING_HEADERS, ...radio.records.map((record) => buildRadioIIIIStagingRow(record, "2026-11-07"))];
+const allRadioRows = [RADIO_IIII_STAGING_HEADERS, ...radio.records.map((record) => buildRadioIIIIStagingRow(record, "2026-11-07"))];
+// Keep the original mixed approval batch stable, as for the DR fixtures below.
+const radioRows = [RADIO_IIII_STAGING_HEADERS, ...[
+  "radio-iiii-auto-v1-7f0dfeb9", "radio-iiii-auto-v1-915a06b7",
+  "radio-iiii-auto-v1-ad97bb06", "radio-iiii-auto-v1-f143ebcd"
+].map((id) => buildRadioIIIIStagingRow(known(radio.records, id), "2026-11-07"))];
 const drRecords = [
   known(bakspejl.records, "bakspejl-auto-v1-4962cdc5"),
   known(djaevlen.records, "djaevlen-auto-v1-1139735b"),
@@ -174,6 +179,13 @@ const expectedNewIds = [
   "radio-iiii-auto-v1-915a06b7", "radio-iiii-auto-v1-ad97bb06", "radio-iiii-auto-v1-f143ebcd",
   "bakspejl-auto-v1-4962cdc5", "djaevlen-auto-v1-1139735b"
 ];
+const expanded = makeHarness({ radioStageRows: allRadioRows });
+const allProposals = expanded.context.getStagingBatchReview();
+assert.deepEqual([...allProposals.items].map((item) => item.id).sort(), [
+  ...radio.records.map((record) => record.podcast_id).filter((id) => id !== "radio-iiii-auto-v1-7f0dfeb9"),
+  "bakspejl-auto-v1-4962cdc5", "djaevlen-auto-v1-1139735b"
+].sort(), "all additional verified Radio IIII candidates reach owner review");
+assert.equal(expanded.writes, 0);
 const approved = makeHarness();
 const originalArk1Rows = structuredClone(approved.originalData.slice(1));
 const originalMacIasNotes = approved.drData.slice(-2).map((row) => row[STAGING_HEADERS.indexOf("DR source GUID")]);

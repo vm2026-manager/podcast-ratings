@@ -155,7 +155,7 @@ button{background:#1a73e8;color:white;border:0;border-radius:5px;padding:10px 14
 <script>
 let review;
 const el=(tag,attrs={},text='')=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))if(k==='class')n.className=v;else n.setAttribute(k,v);n.textContent=text;return n};
-const officialUrl=value=>{const u=String(value||'');return ['https://dr.dk/','https://www.dr.dk/','https://api.dr.dk/','https://asset.dr.dk/','https://radio4.dk/','https://radio4data.imgix.net/'].some(prefix=>u.startsWith(prefix))?u:''};
+const officialUrl=value=>{const u=String(value||'');return ['https://dr.dk/','https://www.dr.dk/','https://api.dr.dk/','https://asset.dr.dk/','https://radio4.dk/','https://radio4data.imgix.net/','https://cdn-data.radio4.dk/'].some(prefix=>u.startsWith(prefix))?u:''};
 function show(data){review=data;const status=document.getElementById('status');status.textContent='Forhåndskontrol bestået. '+data.newCount+' nye rækker er klar; eksisterende identiteter kontrolleret.';
 const root=document.getElementById('items');root.replaceChildren();data.items.forEach(item=>{const card=el('section',{class:'item'});if(officialUrl(item.coverUrl)){const img=el('img',{class:'cover',src:officialUrl(item.coverUrl)});img.alt='Individuelt cover: '+item.title;card.appendChild(img)}
 const top=el('div',{class:'top'});const check=el('input',{type:'checkbox'});check.checked=!item.existing;check.disabled=item.existing;check.dataset.id=item.id;top.appendChild(check);const title=el('strong',{},item.title+' — '+item.series);top.appendChild(title);card.appendChild(top);
@@ -823,7 +823,7 @@ function validateRadioIIIIStagingCandidate_(row, formulas) {
   if (knownIdentityMismatch || !/^radio-iiii-auto-v1-[a-f0-9]{8}$/u.test(id) ||
       !/^https:\/\/radio4\.dk\/podcasts\/et-kapitel-for-sig\//u.test(sourceUrl) ||
       !/^https:\/\/radio4\.dk\/podcasts\/et-kapitel-for-sig\?season=\d+$/u.test(seasonUrl) ||
-      !/^https:\/\/radio4data\.imgix\.net\//u.test(coverUrl) ||
+      !/^https:\/\/(?:radio4data\.imgix\.net|cdn-data\.radio4\.dk)\//u.test(coverUrl) ||
       sourceGuids.length !== 5 || new Set(sourceGuids).size !== 5 ||
       (expected && !sameArray_(sourceGuids, expected.guids)) ||
       sourceGuids.some(function (guid) { return !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu.test(guid); }) ||

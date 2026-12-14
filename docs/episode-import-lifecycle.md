@@ -112,3 +112,15 @@ For a numbered Bakspejl title such as “Serie 1:3”, stage the count and all t
 Episoder. Preserve individual titles. The exact generated list becomes seriesEpisodeTitles
 in the catalogue, never synthetic manual episodes. Only imported DR episodes are rateable.
 Deploy the matching owner Apps Script before approving numbered proposals via its menu.
+
+### Et kapitel for sig guest discovery
+
+The discovery job reads the RADIO IIII program and one public Omny RSS feed per run.
+RSS season hints require the program-specific enclosure and matching GUID. The official
+episode pages still provide titles, credits, artwork and GUIDs. An unavailable feed
+falls back to the program list. Conflicting GUIDs stop the registry update.
+Chapter headings may use a colon or period. Numbering and guest checks still apply.
+New records go through registry review and the separate Radio IIII staging tab.
+The Apps Script owner review accepts artwork from radio4data.imgix.net and cdn-data.radio4.dk.
+Updating that script in Sheets is separate from merging code. Discovery does not
+activate the Supabase importer or grant permission to append to Ark1.
