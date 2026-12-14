@@ -1,3 +1,4 @@
+import { numberedBakspejlTitles } from "./bakspejl-auto-discovery.mjs";
 // This client can write only to a separate editorial staging spreadsheet.
 // Production Ark1 is intentionally inaccessible from GitHub Actions.
 import { VERIFIED_DR_SERIES_METADATA } from "./verified-dr-series-metadata.mjs";
@@ -114,9 +115,12 @@ export function buildStagingRow(record, checkedDate = new Date().toISOString().s
   }
   const values = Array(STAGING_HEADERS.length).fill("");
   const set = (header, value) => { values[STAGING_HEADERS.indexOf(header)] = String(value ?? ""); };
+  const numberedTitles = numberedBakspejlTitles(record);
   const generatedShort = boundedSourceExcerpt(description, 240);
   const generatedLong = description.slice(0, 1800);
   for (const [header, value] of Object.entries({
+    "Antal afsnit": numberedTitles.length || "",
+    Episoder: numberedTitles.join("; "),
     Titel: title,
     "Vært": host,
     Genre: curated?.genre || "",
