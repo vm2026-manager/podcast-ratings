@@ -2,8 +2,8 @@
   "version": 1,
   "source": {
     "path": "data/podcasts.json",
-    "generatedAt": "2026-12-14T06:48:00.108Z",
-    "count": 1567,
+    "generatedAt": "2026-12-14T07:11:22.494Z",
+    "count": 1569,
     "topicAliases": "config/recommendation-topic-aliases.json",
     "topicAliasVersion": 1,
     "genreMapping": "config/recommendation-genre-mapping.json",
@@ -11,11 +11,11 @@
     "stableIdMethod": "frontend-normalized-title",
     "recommendationIdMethod": "metadata-fingerprint-sha256-128-v1"
   },
-  "count": 1567,
+  "count": 1569,
   "summary": {
-    "podcasts": 1567,
+    "podcasts": 1569,
     "validPrimaryGenres": 1548,
-    "invalidPrimaryGenres": 19,
+    "invalidPrimaryGenres": 21,
     "genreEligibleBeforeMapping": 1317,
     "genreEligibleAfterMapping": 1548,
     "recommendationMetadataEligibleBeforeMapping": 1313,
@@ -25,23 +25,23 @@
     "primaryGenreMappingSpelling": 0,
     "primaryGenreMappingDirect": 130,
     "primaryGenreMappingConditionalDefault": 0,
-    "primaryGenreMappingUnmapped": 19,
+    "primaryGenreMappingUnmapped": 21,
     "uniqueUnmappedPrimaryGenres": 13,
     "conditionalGenreReviews": 0,
     "withSecondaryGenre": 1327,
     "withTertiaryGenre": 0,
-    "withRawTopics": 1563,
-    "withCanonicalTopics": 1563,
-    "topicEligible": 1563,
+    "withRawTopics": 1565,
+    "withCanonicalTopics": 1565,
+    "topicEligible": 1565,
     "genreEligible": 1548,
     "recommendationMetadataEligible": 1544,
     "approvedAliases": 17,
     "podcastsWithAliasApplied": 103,
-    "rawTopicOccurrences": 6129,
-    "rawUniqueTopicForms": 3592,
-    "canonicalTopicOccurrences": 6129,
-    "canonicalUniqueTopics": 3305,
-    "normalizedTopicIdentities": 3305,
+    "rawTopicOccurrences": 6137,
+    "rawUniqueTopicForms": 3600,
+    "canonicalTopicOccurrences": 6137,
+    "canonicalUniqueTopics": 3313,
+    "normalizedTopicIdentities": 3313,
     "topicVariantGroups": 286,
     "topicCollisionGroups": 269,
     "approvedAliasTopicGroups": 17,
@@ -49,16 +49,16 @@
     "unsafeTopicCollisionGroups": 0,
     "podcastsAffectedByTopicNormalization": 440,
     "withinPodcastTopicDuplicatesRemoved": 0,
-    "canonicalTopicsUsedOnce": 2398,
+    "canonicalTopicsUsedOnce": 2406,
     "canonicalTopicsAtLeastThree": 473,
     "canonicalTopicsAtLeastFive": 215,
     "canonicalTopicsAtLeastTen": 63,
     "possibleStandaloneRows": 445,
     "topicKeyCollisions": 0,
-    "uniqueExistingIds": 1559,
+    "uniqueExistingIds": 1561,
     "duplicateStableIdValues": 8,
     "podcastsSharingStableId": 16,
-    "uniqueRecommendationIds": 1567,
+    "uniqueRecommendationIds": 1569,
     "recommendationIdCollisions": 0,
     "exactDuplicateGroups": 1,
     "likelyDuplicateGroups": 2,
@@ -61045,6 +61045,88 @@
       "recommendationMetadataEligible": false,
       "metadataIssues": [
         "missing_topics"
+      ]
+    },
+    {
+      "id": "christina krzyrosiak hansen",
+      "recommendationId": "rec-christina-krzyrosiak-hansen-c76713dc6446c3e5410c811213ba00bb",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Christina Krzyrosiak Hansen",
+      "mainSeries": "Et kapitel for sig",
+      "primaryGenreRaw": "Portræt",
+      "primaryGenre": "",
+      "primaryGenreValid": false,
+      "primaryGenreMappingType": "unmapped",
+      "primaryGenreMappingSource": "Portræt",
+      "primaryGenreNeedsReview": true,
+      "primaryGenreReviewReason": "unmapped_primary_genre",
+      "secondaryGenre": "",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Spået til posten",
+        "”Du ligner en, der trænger til en ven”",
+        "Politik som narkotika",
+        "Kommende formand og statsminister?"
+      ],
+      "topicsCanonical": [
+        "Spået til posten",
+        "”Du ligner en, der trænger til en ven”",
+        "Politik som narkotika",
+        "Kommende formand og statsminister?"
+      ],
+      "topicKeys": [
+        "spaaet-til-posten",
+        "du-ligner-en-der-traenger-til-en-ven",
+        "politik-som-narkotika",
+        "kommende-formand-og-statsminister"
+      ],
+      "topicEligible": true,
+      "genreEligible": false,
+      "recommendationMetadataEligible": false,
+      "metadataIssues": [
+        "invalid_primary_genre"
+      ]
+    },
+    {
+      "id": "marie brixtofte",
+      "recommendationId": "rec-marie-brixtofte-eacdc7653fa4e181e43207110a8c81fb",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Marie Brixtofte",
+      "mainSeries": "Et kapitel for sig",
+      "primaryGenreRaw": "Portræt",
+      "primaryGenre": "",
+      "primaryGenreValid": false,
+      "primaryGenreMappingType": "unmapped",
+      "primaryGenreMappingSource": "Portræt",
+      "primaryGenreNeedsReview": true,
+      "primaryGenreReviewReason": "unmapped_primary_genre",
+      "secondaryGenre": "",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Opvokset i misbrug",
+        "Flygter til London",
+        "I sin fars vilde fodspor",
+        "Arbejdsnarkoman"
+      ],
+      "topicsCanonical": [
+        "Opvokset i misbrug",
+        "Flygter til London",
+        "I sin fars vilde fodspor",
+        "Arbejdsnarkoman"
+      ],
+      "topicKeys": [
+        "opvokset-i-misbrug",
+        "flygter-til-london",
+        "i-sin-fars-vilde-fodspor",
+        "arbejdsnarkoman"
+      ],
+      "topicEligible": true,
+      "genreEligible": false,
+      "recommendationMetadataEligible": false,
+      "metadataIssues": [
+        "invalid_primary_genre"
       ]
     }
   ]
