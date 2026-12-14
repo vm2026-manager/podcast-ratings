@@ -2,7 +2,7 @@ export const RADIO_IIII_MAIN_SERIES = "Et kapitel for sig";
 export const RADIO_IIII_PUBLISHER = "RADIO IIII";
 export const RADIO_IIII_HOST = "Anne Sofie Kragh";
 export const RADIO_IIII_PROGRAM_URL = "https://radio4.dk/podcasts/et-kapitel-for-sig";
-export const RADIO_IIII_FEED_URL = "https://www.omnycontent.com/d/playlist/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/2eff567a-f3db-43fe-82be-ad4000bb2c/podcast.rss";
+export const RADIO_IIII_FEED_URL = "https://www.omnycontent.com/d/playlist/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/2eff567a-f3db-43fe-82be-ad4800b0bb2c/podcast.rss";
 
 const normalize = (value) => String(value ?? "").trim().normalize("NFKD")
   .replace(/[\u0300-\u036f]/gu, "").toLocaleLowerCase("da-DK")
@@ -43,6 +43,23 @@ function cleanHtml(value) {
     .replace(/&nbsp;/giu, " ").replace(/&amp;/giu, "&").replace(/&quot;/giu, '"')
     .replace(/&#39;|&apos;/giu, "'").replace(/&lt;/giu, "<").replace(/&gt;/giu, ">")
     .replace(/\s+/gu, " ").trim();
+}
+
+// RSS can announce seasons before the program navigation is updated.
+// Only official episode pages can supply catalogue data.
+export function radioIIIISeasonHints(xml) {
+  const hints = new Map();
+  const audioRoot = "https://traffic.omny.fm/d/clips/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/";
+  for (const [item] of String(xml).matchAll(/<item\b[^>]*>[\s\S]*?<\/item>/giu)) {
+    const season = Number(item.match(/<itunes:season>(\d+)<\/itunes:season>/iu)?.[1]);
+    const guid = item.match(/<guid\b[^>]*>([a-f0-9-]{36})<\/guid>/iu)?.[1]?.toLowerCase();
+    const audio = item.match(/<enclosure\b[^>]*\burl=["']([^"'?]+)/iu)?.[1];
+    if (!Number.isSafeInteger(season) || season < 1 || season > 200 ||
+        !guid || audio !== audioRoot + guid + "/audio.mp3") continue;
+    if (!hints.has(season)) hints.set(season, new Set());
+    hints.get(season).add(guid);
+  }
+  return hints;
 }
 
 export function parseRadioIIIISeasonLinks(html) {
@@ -110,7 +127,7 @@ function parseProlog(title) {
 }
 
 function parseChapter(title) {
-  const match = String(title ?? "").trim().match(/^Kapitel\s+([1-9]\d*)\s*:\s*(.+)$/iu);
+  const match = String(title ?? "").trim().match(/^Kapitel\s+([1-9]\d*)\s*[:.]\s*(.+)$/iu);
   if (!match) return null;
   const ordinal = Number(match[1]);
   let details = match[2].trim();

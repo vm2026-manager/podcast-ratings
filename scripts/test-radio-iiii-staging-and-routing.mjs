@@ -13,7 +13,8 @@ import { slimPodcastRows } from "./sync-sheet-data.mjs";
 
 const registry = JSON.parse(await readFile("data/auto-discovered-radio-iiii.json", "utf8"));
 const candidates = registry.records;
-assert.equal(candidates.length, 4);
+assert.ok(candidates.length >= 4);
+const expectedRoutes = candidates.length * 5;
 assert.equal(RADIO_IIII_FEED_KEY, "radio_iiii_et_kapitel_for_sig");
 assert.match(RADIO_IIII_FEED_URL, /api\/programs\/51e8702e-5649-4ff8-9681-ad4800b0bb22\/episodes/u);
 const rows = candidates.map((candidate) => ({
@@ -22,16 +23,16 @@ const rows = candidates.map((candidate) => ({
 }));
 const mergedCandidates = mergeAutoDiscoveredRadioIIIIRows([], registry);
 const slimCandidates = await slimPodcastRows(mergedCandidates);
-assert.equal(slimCandidates.length, 4);
+assert.equal(slimCandidates.length, candidates.length);
 assert.equal(slimCandidates.every((row) => row.radioIIIIEpisodes.length === 5 && row.radioIIIISeasonUrl && row.manualEpisodes.length === 5), true,
   "the staged catalogue preserves Radio IIII episode routing metadata through catalogue serialization");
 const routes = buildRadioIIIIRoutes(rows);
-assert.equal(routes.length, 20);
-assert.equal(new Set(routes.flatMap((route) => route.external_guids)).size, 20);
+assert.equal(routes.length, expectedRoutes);
+assert.equal(new Set(routes.flatMap((route) => route.external_guids)).size, expectedRoutes);
 assert.equal(routes.every((route) => route.title.patterns[0].test(candidates.flatMap((candidate) => candidate.episodes).find((episode) => episode.guid === route.external_guids[0]).title)), true,
   "each source route also requires its exact official episode title");
 assert.equal(routes.every((route) => !route.title.patterns[0].test(`${candidates.flatMap((candidate) => candidate.episodes).find((episode) => episode.guid === route.external_guids[0]).title} - replay`)), true);
-assert.equal(routes.filter((route) => route.key.endsWith(":prolog")).length, 4);
+assert.equal(routes.filter((route) => route.key.endsWith(":prolog")).length, candidates.length);
 assert.deepEqual(routes.filter((route) => route.key.endsWith(":chapter-1")).map((route) => route.podcast_key).sort(), candidates.map((candidate) => candidate.podcast_id).sort());
 assert.equal(buildRadioIIIIRoutes([{ ...rows[0], Hovedserie: "En anden serie" }]).length, 0);
 assert.equal(buildRadioIIIIRoutes([{ ...rows[0], radioIIIIEpisodes: rows[0].radioIIIIEpisodes.slice(0, 4) }]).length, 0);
@@ -39,7 +40,7 @@ assert.equal(buildRadioIIIIRoutes([rows[0], { ...rows[1], radioIIIIEpisodes: row
 const runtime = mergeSheetFeedConfigs({ rows: slimCandidates }, undefined);
 assert.equal(RADIO_IIII_IMPORT_ACTIVATION_APPROVED, false, "Radio IIII production rollout remains explicitly code-gated");
 assert.equal(runtime.configs[RADIO_IIII_FEED_KEY].enabled, false);
-assert.equal(runtime.configs[RADIO_IIII_FEED_KEY].routes.length, 20);
+assert.equal(runtime.configs[RADIO_IIII_FEED_KEY].routes.length, expectedRoutes);
 assert.equal(runtime.configs[RADIO_IIII_FEED_KEY].format, "radio4_json");
 assert.equal(selectNormalFeedKeys(runtime.configs).includes(RADIO_IIII_FEED_KEY), false, "Radio IIII is excluded from the existing scheduled import plan");
 assert.equal(selectNormalFeedKeys(runtime.configs).includes("sig_noget_klogt_omny"), true, "the approved Sig noget klogt adapter remains scheduled");
@@ -56,7 +57,9 @@ assert.equal(radioCalls, 0, "disabled Radio IIII gate runs before production wri
 const latestCatalogue = JSON.parse(await readFile(new URL("../data/podcasts.json", import.meta.url), "utf8"));
 const latestRuntime = mergeSheetFeedConfigs(latestCatalogue);
 const scheduledKeys = selectNormalFeedKeys(latestRuntime.configs);
-assert.equal(latestRuntime.configs[RADIO_IIII_FEED_KEY].routes.length, 20, "the latest catalogue identities remain intact");
+const published = latestCatalogue.rows.filter((row) => row.Hovedserie === "Et kapitel for sig" && row.radioIIIIEpisodes);
+assert.ok(published.length >= 4);
+assert.equal(latestRuntime.configs[RADIO_IIII_FEED_KEY].routes.length, published.length * 5);
 assert.equal(scheduledKeys.includes(RADIO_IIII_FEED_KEY), false, "the actual latest catalogue cannot schedule Radio IIII");
 assert.equal(scheduledKeys.includes("se_og_hor_lige_her"), true, "the actual latest catalogue preserves the already deployed SE og HØR importer");
 assert.equal(scheduledKeys.includes("sig_noget_klogt_omny"), true, "the exact approved Sig noget klogt importer is scheduled");
@@ -68,7 +71,7 @@ assert.equal(staged.every((row) => row[CATALOGUE_HEADERS.indexOf("Vuring (1-10)"
 assert.equal(staged.every((row) => row[CATALOGUE_HEADERS.indexOf("Afgivet vurdering")] === ""), true);
 assert.equal(staged.every((row) => row[CATALOGUE_HEADERS.indexOf("Podcast-ID")]), true);
 const plan = buildRadioIIIIStagingPlan({ headers: RADIO_IIII_STAGING_HEADERS, existingRows: [], candidates });
-assert.equal(plan.append.length, 4);
+assert.equal(plan.append.length, candidates.length);
 assert.equal(buildRadioIIIIStagingPlan({ headers: RADIO_IIII_STAGING_HEADERS, existingRows: staged, candidates }).append.length, 0);
 assert.throws(() => buildRadioIIIIStagingPlan({ headers: RADIO_IIII_STAGING_HEADERS.slice(0, -1), existingRows: [], candidates }), /header schema drift/u);
 assert.throws(() => buildRadioIIIIStagingPlan({ headers: RADIO_IIII_STAGING_HEADERS, existingRows: [], candidates: [candidates[0], candidates[0]] }), /Duplicate RADIO IIII/u);
@@ -87,8 +90,8 @@ class MockStaging {
 const mock = new MockStaging();
 assert.deepEqual(await appendRadioIIIIToStaging({ client: mock, candidates, dryRun: true }), { dryRun: true, appended: 0, alreadyPresent: 0 });
 assert.equal(mock.writeCalls.length, 0);
-assert.deepEqual(await appendRadioIIIIToStaging({ client: mock, candidates, dryRun: false }), { dryRun: false, appended: 4, alreadyPresent: 0 });
-assert.deepEqual(await appendRadioIIIIToStaging({ client: mock, candidates, dryRun: false }), { dryRun: false, appended: 0, alreadyPresent: 4 });
+assert.deepEqual(await appendRadioIIIIToStaging({ client: mock, candidates, dryRun: false }), { dryRun: false, appended: candidates.length, alreadyPresent: 0 });
+assert.deepEqual(await appendRadioIIIIToStaging({ client: mock, candidates, dryRun: false }), { dryRun: false, appended: 0, alreadyPresent: candidates.length });
 assert.deepEqual(mock.writeCalls, [2], "explicit-coordinate writes stage once and repeat runs do not duplicate candidates");
 
-console.log("RADIO IIII staging and exact-feed routing passed: separate source identities, 20 exact GUID routes, review-safe catalog columns, and idempotent staging.");
+console.log("RADIO IIII staging and exact-feed routing passed: separate source identities, exact GUID routes, review-safe catalog columns, and idempotent staging.");

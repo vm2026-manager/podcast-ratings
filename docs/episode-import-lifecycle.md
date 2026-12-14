@@ -101,3 +101,15 @@ Other observed production issues need separate source or operational follow-up:
   importer now preserves safe PostgREST error codes on reads, but the specific
   production cause cannot be determined until the code is deployed and a new
   run records the code. No database changes or writes are part of this fix.
+
+### Et kapitel for sig guest discovery
+
+The discovery job reads the RADIO IIII program and one public Omny RSS feed per run.
+RSS season hints require the program-specific enclosure and matching GUID. The official
+episode pages still provide titles, credits, artwork and GUIDs. An unavailable feed
+falls back to the program list. Conflicting GUIDs stop the registry update.
+Chapter headings may use a colon or period. Numbering and guest checks still apply.
+New records go through registry review and the separate Radio IIII staging tab.
+The Apps Script owner review accepts artwork from radio4data.imgix.net and cdn-data.radio4.dk.
+Updating that script in Sheets is separate from merging code. Discovery does not
+activate the Supabase importer or grant permission to append to Ark1.

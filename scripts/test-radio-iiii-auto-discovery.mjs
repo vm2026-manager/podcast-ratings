@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  buildRadioIIIIExactGuidRoutes, discoverRadioIIIIChildren,
+  radioIIIISeasonHints, buildRadioIIIIExactGuidRoutes, discoverRadioIIIIChildren,
   mergeAutoDiscoveredRadioIIIIRows, parseRadioIIIIEpisodePage,
   parseRadioIIIISeasonLinks, parseRadioIIIISeasonPage, validateRadioIIIISeason,
   RADIO_IIII_FEED_URL, RADIO_IIII_HOST, RADIO_IIII_MAIN_SERIES, RADIO_IIII_PROGRAM_URL,
@@ -26,7 +26,7 @@ function makeSeason(season, guest, baseGuid) {
   return { season, episodePages };
 }
 
-assert.equal(RADIO_IIII_FEED_URL.includes("2eff567a-f3db-43fe-82be-ad4000bb2c"), true);
+assert.equal(RADIO_IIII_FEED_URL.includes("2eff567a-f3db-43fe-82be-ad4800b0bb2c"), true);
 assert.deepEqual(parseRadioIIIISeasonLinks(`<a href="/podcasts/et-kapitel-for-sig?season=67">Sæson</a><a href="/podcasts/et-kapitel-for-sig?season=66">Sæson</a>`), [67, 66]);
 assert.throws(() => parseRadioIIIISeasonLinks("<h1>Et kapitel for sig</h1>"), /season list/u);
 const parsedSeason = parseRadioIIIISeasonPage(htmlCard("Prolog - Sara Blædel", "prolog-sara-bl-del"), 63);
@@ -42,6 +42,17 @@ assert.equal(parsedPage.host, RADIO_IIII_HOST);
 assert.throws(() => parseRadioIIIIEpisodePage("<h1>Guest</h1>", "https://example.com/episode"), /Untrusted/u);
 
 const seasons = candidateNames.map((guest, index) => makeSeason([67, 66, 65, 63][index], guest, 100 + index * 10));
+const sample = seasons[0].episodePages[0];
+const rssItem = '<item><itunes:season>73</itunes:season><guid>' + sample.guid +
+  '</guid><enclosure url="' + sample.audio_url + '?test=1"/></item>';
+assert.deepEqual(radioIIIISeasonHints(rssItem + rssItem), new Map([[73, new Set([sample.guid])]]));
+assert.equal(radioIIIISeasonHints(rssItem.replace("traffic.omny.fm", "example.org")).size, 0);
+assert.equal(radioIIIISeasonHints(rssItem.replace(sample.guid, "0".repeat(36))).size, 0);
+const dotted = structuredClone(seasons[0]);
+dotted.episodePages[2].title = dotted.episodePages[2].title.replace("Kapitel 2:", "Kapitel 2.");
+assert.equal(validateRadioIIIISeason(dotted).safe, true);
+dotted.episodePages[2].title = dotted.episodePages[2].title.replace("(2:4)", "(3:4)");
+assert.equal(validateRadioIIIISeason(dotted).safe, false);
 const valid = validateRadioIIIISeason(seasons[3]);
 assert.equal(valid.safe, true, "Sara Blædel chapters may omit the guest surname when the official season prolog identifies her");
 assert.deepEqual(valid.chapters.map((episode) => episode.title.match(/^Kapitel (\d+)/u)[1]), ["1", "2", "3", "4"]);

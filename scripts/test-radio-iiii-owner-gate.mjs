@@ -8,11 +8,13 @@ import {
 const registry = JSON.parse(await readFile(new URL("../data/auto-discovered-radio-iiii.json", import.meta.url), "utf8"));
 const catalogue = JSON.parse(await readFile(new URL("../data/podcasts.json", import.meta.url), "utf8"));
 const candidates = registry.records;
-assert.equal(candidates.length, 4);
-assert.deepEqual(candidates.map((candidate) => candidate.podcast_id).sort(), [
+const originalIds = [
   "radio-iiii-auto-v1-7f0dfeb9", "radio-iiii-auto-v1-915a06b7",
   "radio-iiii-auto-v1-ad97bb06", "radio-iiii-auto-v1-f143ebcd"
-].sort());
+];
+const ids = candidates.map((candidate) => candidate.podcast_id);
+assert.equal(new Set(ids).size, candidates.length);
+for (const id of originalIds) assert.ok(ids.includes(id), id);
 const stagedRows = [RADIO_IIII_STAGING_HEADERS, ...candidates.map((candidate) => buildRadioIIIIStagingRow(candidate, "2026-11-03"))];
 const script = await readFile(new URL("../apps-script/append-dr-staging-to-ark1/Code.gs", import.meta.url), "utf8");
 
@@ -252,4 +254,4 @@ concurrent.run();
 assert.equal(concurrent.harness.originalData.length, 2);
 assert.equal(secondCall.harness.originalData.length, 1, "a concurrent owner invocation is refused by the document lock");
 
-console.log(`RADIO IIII owner-gate tests passed: four exact IDs, staging bounds, source collisions, genre approval, fresh backup, owner/lock checks, interruption recovery, idempotency and ${oldRows.length} preserved guests.`);
+console.log(`RADIO IIII owner-gate tests passed: ${candidates.length} exact IDs, staging bounds, source collisions, genre approval, fresh backup, owner/lock checks, interruption recovery, idempotency and ${oldRows.length} preserved guests.`);
