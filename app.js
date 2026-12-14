@@ -12381,7 +12381,7 @@ let episodeFeedExpanded = false;
 let episodeFeedLoadedFor = "";
 let episodeFeedFetchedAt = 0;
 let episodeFeedRefreshTimer = null;
-let userEpisodeFollowKeys = new Set();
+let userEpisodeFollowKeys = new Map();
 let episodeFeedRatedIds = new Set();
 let userEpisodeFollowsLoadedFor = "";
 let userEpisodeFollowsLoading = false;
@@ -12436,9 +12436,25 @@ function isPodcastEpisodeFollowed(podcast, sharedSeries) {
   return Boolean(key && userEpisodeFollowKeys.has(key));
 }
 
+// Group subscriptions for display without rewriting the user's stored keys.
+// A podcast followed before its first sibling appeared now follows the series.
+function indexEpisodeFollows(storedKeys) {
+  const groups = new Map();
+  const shared = getSharedFollowSeries();
+  for (const stored of storedKeys) {
+    const podcast = stored.startsWith("podcast:") && state.podcastById[stored.slice("podcast:".length)];
+    const key = stored === "series:djaevlen i detaljen"
+      ? "series:djævlen i detaljen"
+      : (podcast && getPodcastEpisodeFollowKey(podcast, shared)) || stored;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(stored);
+  }
+  return groups;
+}
+
 function getFollowedEpisodePodcasts() {
   const podcasts = new Map();
-  userEpisodeFollowKeys.forEach((subscriptionKey) => {
+  userEpisodeFollowKeys.forEach((_, subscriptionKey) => {
     if (subscriptionKey.startsWith("series:")) {
       getMainSeriesPodcasts(subscriptionKey.slice("series:".length)).forEach((podcast) => {
         podcasts.set(getPodcastKey(podcast), podcast);
@@ -12457,7 +12473,7 @@ function getFollowedEpisodePodcasts() {
 async function fetchUserEpisodeFollows({ force = false } = {}) {
   const userId = state.authUser?.id || "";
   if (!userId || !state.supabase) {
-    userEpisodeFollowKeys = new Set();
+    userEpisodeFollowKeys = new Map();
     userEpisodeFollowsLoadedFor = "";
     renderEpisodeFeed();
     updateEpisodeFollowButtons();
@@ -12475,7 +12491,7 @@ async function fetchUserEpisodeFollows({ force = false } = {}) {
       .eq("user_id", userId);
     if (error) throw error;
     if (!isCurrentUserScopedRequest(request)) return;
-    userEpisodeFollowKeys = new Set((data || []).map((row) => normalizeText(row.subscription_key)).filter(Boolean));
+    userEpisodeFollowKeys = indexEpisodeFollows((data || []).map((row) => normalizeText(row.subscription_key)).filter(Boolean));
     userEpisodeFollowsLoadedFor = userId;
     episodeFeedLoadedFor = "";
     renderEpisodeFeed();
@@ -12534,7 +12550,8 @@ async function toggleEpisodeFollow(podcast, button = null) {
   if (!state.supabase || !podcast || !isPodcastEpisodeFollowEligible(podcast)) return;
   const subscriptionKey = getPodcastEpisodeFollowKey(podcast);
   if (!subscriptionKey) return;
-  const wasFollowing = userEpisodeFollowKeys.has(subscriptionKey);
+  const storedKeys = userEpisodeFollowKeys.get(subscriptionKey);
+  const wasFollowing = Boolean(storedKeys);
   const userId = state.authUser.id;
   const request = getUserScopedRequestContext();
   button?.classList.remove("is-confirming");
@@ -12545,7 +12562,7 @@ async function toggleEpisodeFollow(podcast, button = null) {
   }
 
   if (wasFollowing) userEpisodeFollowKeys.delete(subscriptionKey);
-  else userEpisodeFollowKeys.add(subscriptionKey);
+  else userEpisodeFollowKeys.set(subscriptionKey, [subscriptionKey]);
   episodeFeedLoadedFor = "";
   episodeFeedRows = [];
   episodeFeedError = "";
@@ -12555,7 +12572,7 @@ async function toggleEpisodeFollow(podcast, button = null) {
   try {
     const query = state.supabase.from(EPISODE_FOLLOW_TABLE);
     const result = wasFollowing
-      ? await query.delete().eq("user_id", userId).eq("subscription_key", subscriptionKey)
+      ? await query.delete().eq("user_id", userId).in("subscription_key", storedKeys)
       : await query.upsert({ user_id: userId, subscription_key: subscriptionKey }, { onConflict: "user_id,subscription_key", ignoreDuplicates: true });
     if (result.error) throw result.error;
     if (!isCurrentUserScopedRequest(request)) return;
@@ -12564,7 +12581,7 @@ async function toggleEpisodeFollow(podcast, button = null) {
   } catch (error) {
     if (!isCurrentUserScopedRequest(request)) return;
     console.error("Kunne ikke opdatere podcastfølgningen.", error);
-    if (wasFollowing) userEpisodeFollowKeys.add(subscriptionKey);
+    if (wasFollowing) userEpisodeFollowKeys.set(subscriptionKey, storedKeys);
     else userEpisodeFollowKeys.delete(subscriptionKey);
     renderEpisodeFeed();
     updateEpisodeFollowButtons();
@@ -12705,7 +12722,7 @@ async function loadEpisodeFeed({ force = false } = {}) {
   if (episodeFeedLoading) return;
   const userId = state.authUser.id;
   const request = getUserScopedRequestContext();
-  const signature = `${userId}|${Array.from(userEpisodeFollowKeys).sort().join("|")}`;
+  const signature = `${userId}|${Array.from(userEpisodeFollowKeys.keys()).sort().join("|")}`;
   if (!force && signature === episodeFeedLoadedFor && Date.now() - episodeFeedFetchedAt < EPISODE_FEED_REFRESH_INTERVAL_MS) {
     renderEpisodeFeed();
     return;
@@ -12737,9 +12754,9 @@ async function loadEpisodeFeed({ force = false } = {}) {
       batches.push(data || []);
     }
     const sourceGroups = [
-      { key: "bakspejl", mainSeries: "Bakspejl", sources: ["sheet_la_riots_rss", "dr_lyd_bakspejl_full"] },
-      { key: "djaevlen i detaljen", mainSeries: "Djævlen i detaljen", sources: ["sheet_danmarks_vaerste_massemorder_rss", "dr_lyd_djaevlen_full"] }
-    ].filter((group) => userEpisodeFollowKeys.has(`series:${group.key}`));
+      { mainSeries: "Bakspejl", sources: ["sheet_la_riots_rss", "dr_lyd_bakspejl_full"] },
+      { mainSeries: "Djævlen i detaljen", sources: ["sheet_danmarks_vaerste_massemorder_rss", "dr_lyd_djaevlen_full"] }
+    ].filter((group) => userEpisodeFollowKeys.has(`series:${normalizeComparable(group.mainSeries)}`));
     const sources = Array.from(new Set(sourceGroups.flatMap((group) => group.sources)));
     if (sources.length) {
       const { data, error } = await state.supabase.from("podcast_episodes")
@@ -12749,7 +12766,8 @@ async function loadEpisodeFeed({ force = false } = {}) {
       if (error) throw error;
       batches.push((data || []).map((episode) => {
         const group = sourceGroups.find((candidate) => candidate.sources.includes(episode.source));
-        const representative = group ? getMainSeriesPodcasts(group.mainSeries)[0] : null;
+        const exact = state.podcastById[episode.podcast_key];
+        const representative = exact || (group ? getMainSeriesPodcasts(group.mainSeries)[0] : null);
         return { ...episode, followDisplayPodcastKey: representative ? getPodcastKey(representative) : episode.podcast_key };
       }));
     }
@@ -20976,7 +20994,7 @@ function clearUserScopedState({ clearUi = false } = {}) {
   state.savedPodcastKeys = new Set();
   state.savedPodcastMetaByKey = {};
   state.personalizationUserStateStatus = "idle";
-  userEpisodeFollowKeys = new Set();
+  userEpisodeFollowKeys = new Map();
   userEpisodeFollowsLoadedFor = "";
   userEpisodeFollowsLoading = false;
   episodeFeedRows = [];
@@ -29653,6 +29671,10 @@ function applyPodcastDataRefresh(podcastRows, featuredRows, coverManifestLookup 
     state.podcastById[getPodcastKey(podcast)] = podcast;
     state.podcastByKey[getPodcastKey(podcast)] = podcast;
   });
+  if (userEpisodeFollowKeys.size) {
+    userEpisodeFollowKeys = indexEpisodeFollows(Array.from(userEpisodeFollowKeys.values()).flat());
+    episodeFeedLoadedFor = "";
+  }
   rebuildPodcastDetailRecommendationLookups();
   // Supabase and the catalogue start in parallel. Once this valid definition
   // commits, synchronize group aggregates even if an earlier refresh happened
