@@ -11,6 +11,13 @@
   "audioUrl": null,
   "items": [
     {
+      "releaseId": "fri-mads:173:https://frihedsbrevet.dk/fri-mads-173-s-krer-partybussen/",
+      "releaseNumber": 173,
+      "title": "Fri Mads #173: Så kører partybussen",
+      "publishedDate": "2026-12-14",
+      "canonicalUrl": "https://frihedsbrevet.dk/fri-mads-173-s-krer-partybussen/"
+    },
+    {
       "releaseId": "fri-mads:172:https://frihedsbrevet.dk/fri-mads-172-alle-elsker-mette/",
       "releaseNumber": 172,
       "title": "Fri Mads #172: Alle elsker Mette",
