@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "47 */6 * * *"
 
+    # Monday after DR publishes at 05:00 Copenhagen time.
+    - cron: "13 4 * * 1"
+
 permissions:
   actions: write
   contents: write
@@ -116,6 +119,7 @@ jobs:
         run: gh pr merge --auto --merge "$PR_URL"
 
   discover-tyran:
+    if: github.event.schedule != '13 4 * * 1'
     name: Discover verified Tyran subseries
     runs-on: ubuntu-latest
     steps:
@@ -218,6 +222,7 @@ jobs:
         run: gh pr merge --auto --merge "$PR_URL"
 
   discover-radio-iiii:
+    if: github.event.schedule != '13 4 * * 1'
     name: Discover RADIO IIII guest seasons
     runs-on: ubuntu-latest
     steps:
