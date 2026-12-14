@@ -645,3 +645,12 @@ for (const title of ["Kvinden i Isdalen", "Den spanske borgerkrig", "Dræberurte
   assert.ok(metadata.topicsCanonical.length > 0);
 }
 console.log("DR staging and owner append-gate tests passed (mock-only; no production Sheets writes)");
+
+const numberedRow = buildStagingRow({ ...recordFor("bakspejl-auto-v1-4962cdc5"), source_episode_title: "Den spanske borgerkrig 1:3" });
+const validateNumbered = row => tyranDryRunClosed.context.validateStagingCandidate_(row, []);
+assert.equal(validateNumbered(numberedRow).title, "Den spanske borgerkrig");
+for (const [field, value] of [["Episoder", "Falsk titel"], ["Antal afsnit", "4"], ["Vuring (1-10)", "9"]]) {
+  const invalid = numberedRow.slice();
+  invalid[STAGING_HEADERS.indexOf(field)] = value;
+  assert.throws(() => validateNumbered(invalid));
+}

@@ -102,6 +102,17 @@ Other observed production issues need separate source or operational follow-up:
   production cause cannot be determined until the code is deployed and a new
   run records the code. No database changes or writes are part of this fix.
 
+### Bakspejl catalogue discovery
+
+An additional Monday run at 04:13 UTC checks Bakspejl alone. GitHub may delay scheduled runs.
+The numbered-series registry retains the DR description and episode link only when the official
+Bakspejl URL ends in the exact RSS GUID. A registry change on main triggers catalogue sync
+and staging for owner review. This does not grant Ark1 approval or run the Supabase importer.
+For a numbered Bakspejl title such as “Serie 1:3”, stage the count and all three labels in
+Episoder. Preserve individual titles. The exact generated list becomes seriesEpisodeTitles
+in the catalogue, never synthetic manual episodes. Only imported DR episodes are rateable.
+Deploy the matching owner Apps Script before approving numbered proposals via its menu.
+
 ### Et kapitel for sig guest discovery
 
 The discovery job reads the RADIO IIII program and one public Omny RSS feed per run.

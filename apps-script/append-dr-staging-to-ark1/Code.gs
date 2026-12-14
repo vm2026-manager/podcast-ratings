@@ -1082,7 +1082,16 @@ function validateStagingCandidate_(row, formulas) {
   if (host && (sourceHost && sourceHost !== host || (!sourceHost && (hasHostLabel || !exactHostProof)))) {
     throw new Error("Vært mangler eksplicit, matchende DR-værtskreditering.");
   }
-  if (["Vuring (1-10)", "Antal afsnit", "Årstal afspillet", "Afgivet vurdering", "Episoder", "Feed", "Undervurderet perle"]
+  if (get("Antal afsnit") || get("Episoder")) {
+    var count = get("Antal afsnit");
+    if (series !== "Bakspejl" || !generatedId || !/^[1-9]\d?$/u.test(count) || title.includes(";")) {
+      throw new Error("Kun nummererede Bakspejl-serier må have en planlagt titelliste.");
+    }
+    var labels = [];
+    for (var n = 1; n <= Number(count); n++) labels.push(title + " " + n + ":" + count);
+    if (get("Episoder") !== labels.join("; ")) throw new Error("Bakspejl-titler afviger fra seriens nummerering.");
+  }
+  if (["Vuring (1-10)", "Årstal afspillet", "Afgivet vurdering", "Feed", "Undervurderet perle"]
     .some(function (header) { return get(header) !== ""; })) throw new Error("Staging må ikke autoudfylde episoder, vurdering eller historik.");
   row.slice(0, HEADERS_.length).concat([sourceDescription]).forEach(function (value) {
     if (/^[\s]*[=+\-@]/u.test(String(value || ""))) throw new Error("Formel-lignende staging-indhold er ikke tilladt.");
