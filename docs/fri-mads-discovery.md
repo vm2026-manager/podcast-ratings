@@ -29,3 +29,9 @@ On the exact Fri Mads profile, the page requests this JSON through same-origin `
 The existing `sync-sheet-data` workflow runs incremental discovery for Fri Mads in the same three Copenhagen-local windows as the other Frihedsbrevet formats. It stages changed source metadata through the existing trusted catalogue pull request, waits for the real `Critical Regression Gate` on the exact PR head, and requests auto-merge pinned to that SHA. A missing/invalid token or failed/stale gate stops publication. The workflow never writes directly to `main`; changed sidecars go through the pull request. Normal episode-import shards consume the sidecars on their existing schedule after publication. The separate `episode-feed-coverage` workflow remains read-only and does not publish sidecars.
 
 Archive tests verify the complete sequence from the latest release down to #2 and retain #172 as a historical identity check. The synthetic #173 fixture is excluded by its test permalink so the genuine #173 can be published. Browser tests exercise the same-origin loader, invalid/missing data fallback, touch, keyboard focus, scrolling, overflow and responsive widths.
+
+## Catch-up after missed runs
+
+The shared catalogue workflow computes the latest Copenhagen slot (05:30, 11:30 or 17:30), including the previous evening before 05:30. A successful job caches a marker for that slot. A late start or a missing marker runs all seven newsletters, Eksterne Affærer and Fri Mads together. Manual and workflow-update runs always refresh. Cache eviction may cause a harmless repeated crawl. If the scheduler never starts, a workflow dispatch is still needed.
+
+Fri Mads uses the newest verified release in the published archive as its cursor. Discovery checks continuity in ascending order and emits the batch newest first for the archive validator. The site orders pending metadata and UUID-backed episodes together by release number. Only the imported row can receive ratings.

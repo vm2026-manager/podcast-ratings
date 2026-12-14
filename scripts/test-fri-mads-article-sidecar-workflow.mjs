@@ -1,3 +1,4 @@
+import { latestCrawlSlot, archiveCursor } from "./frihedsbrevet-crawl.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
@@ -20,8 +21,27 @@ assert.doesNotMatch(coverageWorkflow, /Discover current Fri Mads overview|Create
 
 assert.match(syncWorkflow, /cron:\s*"7,30 \* \* \* \*"/u,
   "the existing catalogue workflow keeps its cadence while moving the second run to the shared half-hour mark");
-assert.match(syncWorkflow, /Update Frihedsbrevet article and podcast archives[\s\S]*?05:3\*\|05:4\*\|05:5\*\|11:3\*\|11:4\*\|11:5\*\|17:3\*\|17:4\*\|17:5\*[\s\S]*?node scripts\/update-frihedsbrevet-newsletters\.mjs/u,
-  "the seven newsletter formats and Eksterne Affærer are refreshed in the shared local windows");
+const archive = JSON.parse(await readFile(new URL("../data/fri-mads-articles.json", import.meta.url), "utf8"));
+assert.equal(archiveCursor(archive), archive.items[0].releaseNumber);
+assert.throws(() => archiveCursor({ ...archive, items: archive.items.slice(0, 1).concat(archive.items.slice(2)) }));
+for (const [timestamp, expected] of [
+  ["2026-12-14T04:29Z", "2026-12-13-1730"],
+  ["2026-12-14T04:30Z", "2026-12-14-0530"],
+  ["2026-12-14T09:57Z", "2026-12-14-0530"],
+  ["2026-12-14T10:30Z", "2026-12-14-1130"],
+  ["2026-12-14T16:30Z", "2026-12-14-1730"],
+  ["2026-12-14T19:07Z", "2026-12-14-1730"],
+  ["2026-07-14T03:30Z", "2026-07-14-0530"],
+  ["2026-03-29T01:15Z", "2026-03-28-1730"],
+  ["2026-10-25T01:15Z", "2026-10-24-1730"]
+]) assert.equal(latestCrawlSlot(new Date(timestamp)), expected, timestamp);
+assert.ok(syncWorkflow.includes("key: frihedsbrevet-v1-${{ steps.fri.outputs.slot }}"));
+assert.ok(syncWorkflow.includes('node scripts/frihedsbrevet-crawl.mjs >> "$GITHUB_OUTPUT"'));
+assert.ok(syncWorkflow.includes('FRI_MADS_CURSOR: ${{ steps.fri.outputs.cursor }}'));
+assert.ok(syncWorkflow.includes('--after-number "$FRI_MADS_CURSOR"'));
+assert.equal(syncWorkflow.split("if: github.event_name != 'schedule' || steps.fri-cache.outputs.cache-hit != 'true'").length, 3,
+  "both crawlers retry a missing slot and manual runs bypass the cache");
+assert.ok(syncWorkflow.indexOf('touch "$RUNNER_TEMP/frihedsbrevet-completed"') > syncWorkflow.indexOf("node scripts/update-fri-mads-article-sidecar.mjs"));
 assert.match(syncWorkflow, /Discover Fri Mads in the shared Frihedsbrevet crawl windows[\s\S]*?node scripts\/discover-fri-mads-releases\.mjs --dry-run --report-file[\s\S]*?node scripts\/update-fri-mads-article-sidecar\.mjs --report-file/u,
   "Fri Mads discovery and newsletter/podcast sidecars share the same workflow run");
 assert.match(syncWorkflow, /git diff --quiet --[^\n]*data\/fri-mads-articles\.json/u,

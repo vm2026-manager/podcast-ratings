@@ -35,8 +35,43 @@ assert.equal(report.supabaseCalls, 0);
 assert.equal(report.expectedRows, 36);
 assert.equal(report.matchedRows, 36);
 assert.equal(report.editorialSnapshotRows, 36);
-assert.equal(report.catalogFieldMismatchCount, 0, "latest main matches the audited editorial master fields");
-assert.deepEqual(report.unexpectedRows, []);
+// Keep the November editorial snapshot immutable. These later feed assignments
+// were checked against the exact Apple identities on 14 December.
+const verifiedFeeds = {
+  "ulven fra aalborg": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/19bee2a2-4df9-4377-9b3c-aecb0090dc4a/4927268d-b5aa-4ea9-bcce-aecb0095db35/podcast.rss",
+  "en jihadist bliver til": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/64003c57-1bd6-4016-ae5f-af490085ce30/5f2c35b0-fd9a-4274-959e-af49009125df/podcast.rss",
+  "kvinden som ikke ville kaldes bedrager": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/80f83e19-18df-46ef-a294-b03f00c99d40/2c43d359-55a4-469d-bcc8-b03f00cb9770/podcast.rss",
+  "broder salsa": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/b49d5c56-cd72-4bad-82b5-b1a3009a6223/4625e732-8eae-4183-a5a0-b1a3009b0f3e/podcast.rss",
+  "i krig med ha": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/879d776e-d2da-4b5d-ab5a-b3a300d9e56a/fab01a8e-6779-4615-a80c-b3a60056230b/podcast.rss",
+  "sofies valg": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/6c682639-6fd7-49eb-a97c-b125017e4846/49393326-4d8b-4475-a534-b12d00dcc7df/podcast.rss",
+  "du ma hellere ringe til bagge": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/95f15207-2e32-49c8-875d-b47300c5edaa/b6d5f2c6-4a92-44fc-96ff-b477016de887/podcast.rss",
+  "prins henriks krig": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/2d09c0cf-f72e-43d8-95dd-b24b00ab1536/397b8a37-8a07-4516-8f7d-b24b00abf0f9/podcast.rss",
+  "taskforce nord stream": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/62a5ec67-65dc-4451-9bc9-b34a0075c996/21bc2885-97ab-40ff-8761-b34a00775ae3/podcast.rss",
+  "velfærdsbanderne": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/4972989d-b2c5-4363-b9ec-b42001305522/f2d7b279-3b93-4403-9b78-b42500a18da6/podcast.rss",
+  "jeppe bentzen oplevelsen": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/b58490aa-e851-45ee-8b58-b25200d957cb/b9be30cb-adf5-4057-a2fa-b25200d95a7a/podcast.rss",
+  "fri ukraine": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/179d6a5f-8f39-48ee-8cf3-ae4700be88c2/812645f5-29a3-4285-a42a-b07600e26902/podcast.rss",
+  "amira smajic bandene": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/0df7c975-3368-4b49-afe4-b2f8016cd81b/03afc53f-4882-4324-be9d-b2f8016cde41/podcast.rss",
+  "novoland": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/07e1eb43-8033-412f-a9a7-b14000f77d22/212982f3-2b88-49f1-b830-b14701580ba8/podcast.rss",
+  "korea papirerne": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/e22e93de-0347-4a76-93a9-b0cc0121625a/d369a54f-6388-4e20-945e-b0cc0128c8a8/podcast.rss",
+  "fields 3 juli": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/96af4e24-e3c7-411a-a599-af3400d46615/584c7cec-7015-411c-aaa4-af3400d6e9d4/podcast.rss",
+  "mærsks mørke hemmelighed": "https://www.omnycontent.com/d/playlist/88c335ba-6520-4de0-97b0-ad3a00d192cf/e166d1d1-2554-4267-84cf-ae4000c31ded/b14946d6-fe6d-4488-b676-aec100a39a20/podcast.rss"
+};
+const feedChanges = report.records.filter((row) => row.catalogFieldMismatches.length);
+assert.equal(report.catalogFieldMismatchCount, Object.keys(verifiedFeeds).length);
+for (const row of feedChanges) {
+  assert.deepEqual(row.catalogFieldMismatches, ["Feed"]);
+  assert.equal(catalogue.rows.find((item) => item["Podcast-ID"] === row.podcastId).Feed, verifiedFeeds[row.podcastId]);
+}
+const laterIdentities = [["fri bandit","catalogue-v1-b8fcd4c6"],
+  ["fri finans","catalogue-v1-0cfa0a70"],
+  ["fri forsvar","catalogue-v1-9bdf1792"],
+  ["fri kultur","catalogue-v1-58ced320"],
+  ["fri politik","catalogue-v1-a34e215e"],
+  ["fri stat","catalogue-v1-35c249fe"],
+  ["fri tænkning","catalogue-v1-74fdc1ea"],
+  ["krigens pris","catalogue-v1-109b383c"]];
+assert.deepEqual(report.unexpectedRows.map(({ podcastId }) =>
+  [podcastId, catalogue.rows.find((row) => row["Podcast-ID"] === podcastId).catalogue_id]).sort(), laterIdentities);
 assert.deepEqual(catalogue, before, "audit must not mutate the catalogue JSON");
 assert.deepEqual(auditFrihedsbrevetCatalogue(catalogue), report, "second run is deterministic and idempotent");
 

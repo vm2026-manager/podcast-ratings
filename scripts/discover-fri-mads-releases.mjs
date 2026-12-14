@@ -332,7 +332,8 @@ function buildDiscovery(firstPageHtml, { afterNumber = FRI_MADS_BASELINE_NUMBER,
     }
   }
 
-  const releases = newRecords.map(toArticleMetadata);
+  // The archive validator expects newest first, including after missed runs.
+  const releases = newRecords.reverse().map(toArticleMetadata);
 
   return {
     ...report,
