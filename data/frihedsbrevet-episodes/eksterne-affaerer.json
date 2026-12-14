@@ -9,6 +9,17 @@
   "playable": false,
   "items": [
     {
+      "episodeId": "1316",
+      "episodeUuid": "4f8039b0-aefb-4a2d-9e3c-b51e0038824b",
+      "episodeNumber": 11,
+      "title": "Kajakmanden",
+      "publishedDate": "2026-12-12",
+      "description": "Nu skrues der op for sp&aelig;ndingen. Mads Br&uuml;gger har et mysterium med til Mikael Bertelsen, der vil f&aring; det til at l&oslash;be koldt ned ad ryggen p&aring; selv den mest h&aelig;rdede lytter af Eksterne Aff&aelig;rer. Det involverer en d&oslash;d mand i en kajak, og hvad journalist Christian Kirk Muff &ndash; der g&aelig;ster programmet &ndash; betegner som &ldquo;de hemmelige tjenesters hjerteland&rdquo;. Til geng&aelig;ld har Mikael Bertelsen en gave med til sin v&aring;benbroder og holder i den forbindelse en tale, der kommer med kuldegysningsgaranti. S&aring; eksternt, at det halve kunne v&aelig;re nok.",
+      "durationSeconds": 2820,
+      "canonicalUrl": "https://frihedsbrevet.dk/podcasts/eksterne-affaerer/kajakmanden",
+      "imageUrl": "https://www.omnycontent.com/d/clips/88c335ba-6520-4de0-97b0-ad3a00d192cf/61d289c4-baf9-41e9-8b33-b4d6008d8793/4f8039b0-aefb-4a2d-9e3c-b51e0038824b/image.jpg?size=Medium"
+    },
+    {
       "episodeId": "1310",
       "episodeUuid": "26bd3636-8883-481c-bb72-b51600fcbddb",
       "episodeNumber": 10,
