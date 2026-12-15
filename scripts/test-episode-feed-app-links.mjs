@@ -26,6 +26,7 @@ assert.equal(routeLink("https://www.frihedsbrevet.dk/story/?campaign=feed", true
   "https://www.frihedsbrevet.dk/articles/story/?campaign=feed", "www links and query parameters are preserved");
 // A generic Podimo app link drops the episode ID and can redirect to the App Store.
 for (const [link, id] of [
+  ["https://open.podimo.com/podcast/e340d4b5-6e16-488b-961e-3624a058c077/episode/e36540a8-957e-4f34-ba5f-e25082b389ae", "e36540a8-957e-4f34-ba5f-e25082b389ae"],
   ["https://podimo.com/dk/shows/verdensklogesteland/episode/180ca00e-1190-49ee-b136-2da9faa00967", "180ca00e-1190-49ee-b136-2da9faa00967"],
   ["https://www.podimo.com/dk/shows/verdensklogesteland/episode/5a7d3240-7763-4d3f-bf85-bff504ca8aa5/?utm_shared=true", "5a7d3240-7763-4d3f-bf85-bff504ca8aa5"]
 ]) {
