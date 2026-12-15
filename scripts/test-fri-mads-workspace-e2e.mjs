@@ -11,6 +11,11 @@ const artifactDir = resolve(process.env.FRI_MADS_ARTIFACT_DIR || `${tmpdir()}/fr
 await mkdir(artifactDir, { recursive: true });
 const checkedInSidecar = JSON.parse(await readFile(resolve(root, "data/fri-mads-articles.json"), "utf8"));
 const previewSidecar = checkedInSidecar;
+const latestRelease = checkedInSidecar.items[0];
+const archiveSize = checkedInSidecar.items.length;
+const latestDate = new Intl.DateTimeFormat("da-DK", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+}).format(new Date(latestRelease.publishedDate));
 
 const mimeTypes = {
   ".css": "text/css; charset=utf-8", ".html": "text/html; charset=utf-8",
@@ -126,8 +131,8 @@ try {
   assert.deepEqual(initialScroll, { windowY: 0, contentTop: 0, tableTop: 0 }, "workspace opens at the top before sidecar hydration");
   await page.locator("tr[data-fri-mads-release-id]").first().waitFor({ state: "visible", timeout: 15000 });
   assert.equal(await page.locator("tr[data-fri-mads-release-id]").count(), 16,
-    "the shared workspace initially renders its normal page size from the full 171-release sidecar");
-  assert.match(await page.locator("[data-episode-workspace-summary]").innerText(), /171 episoder/u,
+    "the shared workspace initially renders its normal page size from the full sidecar");
+  assert.equal(await page.locator("[data-episode-workspace-summary]").innerText(), `Viser 16 af ${archiveSize} episoder`,
     "the complete verified archive count is exposed by the normal episode workspace");
   assert.deepEqual(await page.locator("tr[data-fri-mads-release-id] .podcast-detail-sheet__episode-source").evaluateAll((nodes) => nodes.map((node) => node.href)),
     checkedInSidecar.items.slice(0, 16).map((release) => release.canonicalUrl),
@@ -176,17 +181,17 @@ try {
         titleCovered: Boolean(titleHit?.closest("thead"))
       };
     });
-    assert.equal(geometry.expectedTitle, "Fri Mads #172: Alle elsker Mette");
+    assert.equal(geometry.expectedTitle, latestRelease.title);
     const visibleDateText = width <= 768 ? JSON.parse(geometry.visibleDateText) : geometry.visibleDateText;
-    assert.equal(visibleDateText, "8. november 2026");
+    assert.equal(visibleDateText, latestDate);
     assert.equal(geometry.scrollTop, 0, `${width}px opens at the top of its actual scroll container`);
     assert.equal(geometry.contentTop, 0, `${width}px has no stale detail-pane scroll offset`);
     assert.equal(geometry.tableWrapTop, 0, `${width}px has no stale table scroll offset`);
     assert.equal(geometry.windowScrollY, 0, `${width}px does not start with an unintended page scroll`);
     assert.ok(geometry.titleTop >= geometry.clipTop - 1 && geometry.titleBottom <= geometry.clipBottom + 1,
-      `${width}px full #172 title fits in the visible scrollport: ${JSON.stringify(geometry)}`);
+      `${width}px full first release title fits in the visible scrollport: ${JSON.stringify(geometry)}`);
     assert.ok(geometry.dateTop >= geometry.clipTop - 1 && geometry.dateBottom <= geometry.clipBottom + 1,
-      `${width}px #172 date fits in the visible scrollport: ${JSON.stringify(geometry)}`);
+      `${width}px first release date fits in the visible scrollport: ${JSON.stringify(geometry)}`);
     assert.ok(geometry.rowTop >= geometry.headerBottom - 1,
       `${width}px first row starts below the sticky table header: ${JSON.stringify(geometry)}`);
     assert.ok(geometry.rowTop >= geometry.toolbarBottom - 1,
@@ -227,12 +232,12 @@ try {
   await assertFirstReleaseGeometry(page, 390);
   const mobileContent = page.locator("[data-podcast-detail-content]");
   let loadedRows = await page.locator("tr[data-fri-mads-release-id]").count();
-  for (let pageNumber = 0; pageNumber < 10 && loadedRows < checkedInSidecar.items.length; pageNumber += 1) {
+  for (let pageNumber = 0; pageNumber < Math.ceil(archiveSize / 16) && loadedRows < archiveSize; pageNumber += 1) {
     await mobileContent.evaluate((node) => node.scrollTo({ top: node.scrollHeight, behavior: "auto" }));
     await page.waitForFunction((previous) => document.querySelectorAll("tr[data-fri-mads-release-id]").length > previous, loadedRows);
     loadedRows = await page.locator("tr[data-fri-mads-release-id]").count();
   }
-  assert.equal(loadedRows, 171, "scroll pagination exposes every verified historical release through the ordinary episode list");
+  assert.equal(loadedRows, archiveSize, "scroll pagination exposes every verified historical release through the ordinary episode list");
   assert.equal(await page.locator("tr[data-fri-mads-release-id]").last().getAttribute("data-fri-mads-release-id"), checkedInSidecar.items.at(-1).releaseId);
   assert.ok(await mobileContent.evaluate((node) => node.scrollTop > 0), "mobile episode workspace can be scrolled by touch gesture");
   await mobileContent.evaluate((node) => node.scrollTo({ top: 0, behavior: "auto" }));

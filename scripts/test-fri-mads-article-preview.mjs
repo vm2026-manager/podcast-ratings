@@ -131,12 +131,15 @@ assert.equal(sidecar.metadataOnly, true);
 assert.equal(sidecar.playable, false);
 assert.equal(sidecar.rateable, false);
 assert.equal(sidecar.audioUrl, null);
-assert.ok(sidecar.items.length >= 5, "the verified listing may include the full public archive");
-assert.deepEqual(sidecar.items.slice(0, 5).map((item) => item.releaseNumber), [172, 171, 170, 169, 168]);
-assert.equal(sidecar.items[0].title, "Fri Mads #172: Alle elsker Mette");
-assert.equal(sidecar.items[0].publishedDate, "2026-11-08");
-assert.equal(sidecar.items[0].canonicalUrl, "https://frihedsbrevet.dk/fri-mads-172-alle-elsker-mette/");
-assert.equal(sidecar.items.some((item) => item.releaseNumber === 173), false, "synthetic #173 never appears");
+const latest = sidecar.items[0].releaseNumber;
+assert.ok(latest >= 172);
+assert.deepEqual(sidecar.items.map((item) => item.releaseNumber),
+  Array.from({ length: latest - 1 }, (_, index) => latest - index));
+const historical = sidecar.items.find((item) => item.releaseNumber === 172);
+assert.equal(historical.title, "Fri Mads #172: Alle elsker Mette");
+assert.equal(historical.publishedDate, "2026-11-08");
+assert.equal(historical.canonicalUrl, "https://frihedsbrevet.dk/fri-mads-172-alle-elsker-mette/");
+assert.equal(sidecar.items.some((item) => item.canonicalUrl.endsWith("/fri-mads-173-testpost-173/")), false, "synthetic #173 never appears");
 assert.ok(sidecar.items.every((item) => item.fixtureOnly !== true && !("articleText" in item)));
 const previewItems = sidecar.items.slice(0, 5);
 
@@ -157,9 +160,9 @@ assert.deepEqual(catalog.rows.filter((row) => row["Podcast-ID"] === "fri mads").
 const originalRows = catalog.rows.map((row) => ({ id: row["Podcast-ID"], catalogueId: row.catalogue_id }));
 setFriMadsItems(previewItems);
 setFriMadsItems(sidecar.items);
-assert.equal(runtime.getEpisodeWorkspaceEpisodes(podcast).length, 171,
-  "the common workspace preserves every one of the 171 verified releases");
-assert.match(runtime.getEpisodeWorkspaceSummary(podcast), /171 episoder/u,
+assert.equal(runtime.getEpisodeWorkspaceEpisodes(podcast).length, sidecar.items.length,
+  "the common workspace preserves all verified releases");
+assert.match(runtime.getEpisodeWorkspaceSummary(podcast), new RegExp(`Viser 20 af ${sidecar.items.length} episoder`, "u"),
   "the total uses the merged archive instead of a stale/empty database count");
 setFriMadsItems(previewItems);
 const friMarkup = runtime.renderPodcastEpisodeOverview(podcast);
@@ -175,7 +178,7 @@ assert.match(friMarkup, /Udgivelsesdato/u);
 assert.match(friMarkup, /Brugernes vurdering/u);
 assert.match(friMarkup, /Din vurdering/u);
 assert.match(friMarkup, /Søg i Fri Mads-udgivelser/u);
-assert.doesNotMatch(friMarkup, /episode-table--fri-mads-metadata|Fri Mads-artikler|fri-mads-article-preview|#173|fri-mads-173-|<audio\b|<video\b|duration|varighed/iu);
+assert.doesNotMatch(friMarkup, /episode-table--fri-mads-metadata|Fri Mads-artikler|fri-mads-article-preview|fri-mads-173-testpost-173|<audio\b|<video\b|duration|varighed/iu);
 assert.equal((friMarkup.match(/data-fri-mads-release-id=/gu) || []).length, 5);
 for (const release of previewItems) {
   assert.ok(friMarkup.includes(release.title), `common episode list includes ${release.releaseId}`);
@@ -190,8 +193,8 @@ assert.doesNotMatch(friMarkup, /data-episode-overview-rating-id|class="podcast-d
 assert.match(borgenuMarkup, /data-episode-overview-rating-id="borgen-episode-uuid-1"/u,
   "real episode rating controls remain present for ordinary podcasts");
 
-episodeState.searchTerm = "172";
-assert.deepEqual(runtime.getEpisodeWorkspaceEpisodes(podcast).map((item) => item.releaseNumber), [172]);
+episodeState.searchTerm = String(latest);
+assert.deepEqual(runtime.getEpisodeWorkspaceEpisodes(podcast).map((item) => item.releaseNumber), [latest]);
 episodeState.searchTerm = "ingen sådan udgivelse";
 assert.deepEqual(runtime.getEpisodeWorkspaceEpisodes(podcast), []);
 assert.match(runtime.renderPodcastEpisodeOverviewRows(podcast), /Ingen udgivelser matcher din s&oslash;gning/u);
@@ -247,7 +250,7 @@ const importedRowsMarkup = runtime.renderPodcastEpisodeOverviewRows(podcast);
 assert.match(importedRowsMarkup, /data-episode-overview-rating-id="550e8400-e29b-41d4-a716-446655440000"/u,
   "verified imported articles use the normal episode rating control");
 assert.match(importedRowsMarkup, /Lyt hos Frihedsbrevet/u);
-assert.match(importedRowsMarkup, /Fri Mads #172: Alle elsker Mette/u);
+assert.ok(importedRowsMarkup.includes(rateableRelease.title));
 assert.equal((importedRowsMarkup.match(/data-episode-overview-rating-id=/gu) || []).length, 1,
   "sidecar-only releases remain unrated until an imported UUID exists");
 for (const legacyNumber of [6, 3]) {
@@ -264,6 +267,16 @@ for (const legacyNumber of [6, 3]) {
   assert.equal(runtime.isFriMadsRateableArticleEpisode(podcast, legacyEpisode), true,
     `only the exact observed legacy permalink for #${legacyNumber} is accepted for rating`);
 }
+
+const pending = { ...rateableRelease, releaseNumber: latest + 1,
+  title: `Fri Mads #${latest + 1}: Testpost`, canonicalUrl: `https://frihedsbrevet.dk/fri-mads-${latest + 1}-testpost/` };
+pending.releaseId = `fri-mads:${pending.releaseNumber}:${pending.canonicalUrl}`;
+setFriMadsItems([pending, ...previewItems]);
+const pendingRows = runtime.getEpisodeWorkspaceEpisodes(podcast);
+assert.equal(pendingRows[0].releaseId, pending.releaseId, "a new publication leads before the database import");
+assert.equal(pendingRows[1].id, importedArticle.id, "existing UUID and rating controls remain attached");
+assert.equal(pendingRows.length, 6);
+setFriMadsItems(previewItems);
 
 const invalidImportedArticle = {
   ...importedArticle,
@@ -435,7 +448,7 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement?.matches("[data-episode-workspace-search]")), true);
 
   await page.evaluate(() => window.__loadImportedArticle());
-  const rateableRow = page.locator('tr[data-fri-mads-release-id="fri-mads:172:https://frihedsbrevet.dk/fri-mads-172-alle-elsker-mette/"]');
+  const rateableRow = page.locator(`tr[data-fri-mads-release-id="${rateableRelease.releaseId}"]`);
   assert.equal(await rateableRow.locator("[data-episode-overview-rating-id]").count(), 1,
     "an exact imported episode UUID enables the standard rating action");
   assert.equal(await rateableRow.locator("[role=status]").count(), 0);
