@@ -124,3 +124,13 @@ New records go through registry review and the separate Radio IIII staging tab.
 The Apps Script owner review accepts artwork from radio4data.imgix.net and cdn-data.radio4.dk.
 Updating that script in Sheets is separate from merging code. Discovery does not
 activate the Supabase importer or grant permission to append to Ark1.
+
+### Following a main series
+
+The homepage groups existing podcast follows by exact Podcast-ID and the current
+catalogue Hovedserie when several public podcasts share it. Mediano remains
+per podcast. The app keeps the original subscription keys for explicit unfollow
+and performs no subscription writes on import or catalogue refresh. Both DR
+source lookups use the same series normalization as the bell. The existing
+five-day window, rating exclusions and episode-ID deduplication still apply.
+Run `node scripts/test-series-follow.mjs` to exercise this with catalogue IDs.
