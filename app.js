@@ -1127,6 +1127,7 @@ const state = {
   podcastDetailPublicItemByPodcastKey: {},
   podcastDetailCanonicalGroupKeyByPodcastKey: {},
   podcastDetailRecommendationCache: new Map(),
+  homePreview: null,
   coverManifestByKey: {},
   coverMetaByPrimarySrc: {},
   coverManifestWarningShown: false,
@@ -1362,7 +1363,7 @@ const state = {
   homeHeroRotationTimer: null
 };
 
-const elements = {
+const elements = typeof document === "undefined" ? {} : {
   genreChips: document.getElementById("genreChips"),
   viewportMeta: document.getElementById("viewportMeta"),
   viewModeToggle: document.getElementById("viewModeToggle"),
@@ -2466,17 +2467,24 @@ function buildSearchText(parts) {
     .toLowerCase();
 }
 
+// Preserve column precedence when a sheet contains more than one alias.
+const rowHeaders = new WeakMap();
 function getField(row, candidates) {
-  const keys = Object.keys(row);
-  const normalizedCandidates = candidates.map(normalizeKey);
-
-  for (const key of keys) {
-    if (normalizedCandidates.includes(normalizeKey(key))) {
-      return normalizeText(row[key]);
-    }
+  let headers = rowHeaders.get(row);
+  if (!headers) {
+    headers = new Map();
+    Object.keys(row).forEach((key, index) => {
+      const normalized = normalizeKey(key);
+      if (!headers.has(normalized)) headers.set(normalized, { key, index });
+    });
+    rowHeaders.set(row, headers);
   }
-
-  return "";
+  let first;
+  for (const candidate of candidates) {
+    const field = headers.get(normalizeKey(candidate));
+    if (field && (!first || field.index < first.index)) first = field;
+  }
+  return first ? normalizeText(row[first.key]) : "";
 }
 
 function parseNumber(value) {
@@ -3587,7 +3595,8 @@ function getResponsiveImageSizes(img) {
     return "(max-width: 768px) 28vw, 120px";
   }
 
-  if (container.closest(".home-hero, .home-featured, .explore-featured-card, .explore-card--large")) {
+  if (container.closest(".home-hero__cover")) return "240px";
+  if (container.closest(".home-featured, .explore-featured-card, .explore-card--large")) {
     return "(max-width: 768px) 92vw, (max-width: 1200px) 64vw, 720px";
   }
 
@@ -3628,8 +3637,8 @@ function applyResponsiveImageAttributes(img, meta, cacheVersion = "") {
     return;
   }
 
-  img.srcset = srcset;
   img.sizes = getResponsiveImageSizes(img);
+  img.srcset = srcset;
 }
 
 function getPlaceholderInitials(value) {
@@ -18470,6 +18479,7 @@ function renderHomeLatestEditorial(container) {
 }
 
 function getHomeFeaturedReviewQueue() {
+  if (state.homePreview) return state.homePreview.reviews;
   return state.allReviews
     .filter((review) => !isHistoricalBorgenPodcast(review) && isActiveFeatured(review))
     .filter((review) => {
@@ -18485,10 +18495,21 @@ function getHomeFeaturedReviewQueue() {
 }
 
 function getPodcastForFeaturedReview(review) {
+  if (state.homePreview) return review?.previewPodcast || null;
   const reviewKey = normalizeText(review?.podcastId) || normalizeMatchKey(review?.matchTitle || review?.title);
   return reviewKey
     ? resolvePublicPodcastDisplayItem(state.podcastByKey[reviewKey] || null)
     : null;
+}
+
+function withCataloguePodcast(podcast, action) {
+  if (!state.homePreview) return action(podcast);
+  const key = getPodcastKey(podcast);
+  initialPodcastStartup.then(ready => {
+    if (!ready || !document.body.classList.contains("page-forside")) return;
+    const complete = state.podcastByKey[key];
+    if (complete) action(complete);
+  });
 }
 
 function openHomeFeaturedReview(review, trigger) {
@@ -18500,7 +18521,7 @@ function openHomeFeaturedReview(review, trigger) {
     return;
   }
   if (podcast) {
-    openPodcastDetailSheet(podcast, trigger, { allowDesktop: true });
+    withCataloguePodcast(podcast, full => openPodcastDetailSheet(full, trigger, { allowDesktop: true }));
     return;
   }
 
@@ -18950,6 +18971,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
 
   const navigationContainer = container.closest("[data-home-featured-track-root]") || container;
   const image = container.querySelector(".home-featured__image");
+  if (image && activeIndex === state.homeFeaturedIndex) image.fetchPriority = "high";
   const coverButton = container.querySelector(".home-featured__cover");
   const initialBackgroundSource = Array.isArray(imageSources) ? imageSources[0] : imageSources;
 
@@ -18979,7 +19001,11 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   container.querySelectorAll(".home-featured__favorite").forEach((favoriteButton) => {
     if (!podcast) return;
     renderFavoriteButton(favoriteButton, featuredPodcastKey);
-    favoriteButton.addEventListener("click", (event) => handleFavoriteToggle(event, podcast));
+    favoriteButton.addEventListener("click", (event) => {
+      if (!state.homePreview) return handleFavoriteToggle(event, podcast);
+      event.stopPropagation();
+      withCataloguePodcast(podcast, full => handleFavoriteToggle(event, full));
+    });
   });
 
   const featuredReview = container.querySelector(".home-featured__review");
@@ -19023,7 +19049,7 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      if (podcast) openPodcastDetailSheet(podcast, button, { allowDesktop: true });
+      if (podcast) withCataloguePodcast(podcast, full => openPodcastDetailSheet(full, button, { allowDesktop: true }));
     });
   });
 
@@ -25917,6 +25943,7 @@ function getHomeHeroPodcasts(
   limit = HOME_HERO_COVER_COUNT
 ) {
   const cacheMatches =
+    cachedHomeHeroPodcasts?.preview === state.homePreview &&
     cachedHomeHeroPodcasts?.podcasts === state.podcasts &&
     cachedHomeHeroPodcasts?.displayGroups === state.podcastDisplayGroups &&
     cachedHomeHeroPodcasts?.publicItems === state.podcastDetailPublicItemByPodcastKey &&
@@ -25926,8 +25953,8 @@ function getHomeHeroPodcasts(
   if (cacheMatches) return cachedHomeHeroPodcasts.items;
 
   const targetCount = Math.max(0, Math.floor(Number(limit) || 0));
-  const topPodcasts = getPodcastlistenTopPodcasts(HOME_HERO_POOL_LIMIT);
-  const familiarAnchors = ["genstart", "mørkeland"]
+  const topPodcasts = state.homePreview?.top ?? getPodcastlistenTopPodcasts(HOME_HERO_POOL_LIMIT);
+  const familiarAnchors = state.homePreview?.anchors ?? ["genstart", "mørkeland"]
     .map((titleKey) =>
       state.podcasts.find(
         (podcast) =>
@@ -25972,6 +25999,7 @@ function getHomeHeroPodcasts(
   }
 
   cachedHomeHeroPodcasts = {
+    preview: state.homePreview,
     podcasts: state.podcasts,
     displayGroups: state.podcastDisplayGroups,
     publicItems: state.podcastDetailPublicItemByPodcastKey,
@@ -27544,6 +27572,24 @@ function renderExplorePage() {
   renderExploreResults();
 }
 
+function loadRouteAssets(route) {
+  document.querySelectorAll("link[data-route][data-href]").forEach(link => {
+    if (link.dataset.route !== route) return;
+    link.href = link.dataset.href;
+    delete link.dataset.href;
+  });
+  if (route === "ranglister" && !window.PodcastRankingMovement && !document.getElementById("rankingMovementScript")) {
+    const script = document.createElement("script");
+    script.id = "rankingMovementScript";
+    script.src = "ranking-movement.js?v=20261021-ranking-movement-v1";
+    script.onload = () => {
+      if (getRouteInfoFromHash().route === "ranglister") void loadRankingMovementSnapshot();
+    };
+    script.onerror = () => script.remove();
+    document.head.appendChild(script);
+  }
+}
+
 function renderRoute() {
   const { rawRoute, route } = getRouteInfoFromHash();
   if (
@@ -27570,6 +27616,7 @@ function renderRoute() {
       return null;
   }
 
+  loadRouteAssets(route);
   document.body.classList.remove(
     "page-forside",
     "page-ranglister",
@@ -28013,12 +28060,14 @@ function renderRoute() {
       .forEach((cover) => {
         cover.addEventListener("click", () => {
           const podcastKey = cover.dataset.podcastKey;
-          const podcast = podcastKey ? state.podcastByKey[podcastKey] : null;
+          const podcast = state.homePreview
+            ? getHomeHeroPodcasts().find(item => getPodcastKey(item) === podcastKey)
+            : state.podcastByKey[podcastKey];
           if (!podcast) return;
-          openPodcastDetailSheet(podcast, cover, {
+          withCataloguePodcast(podcast, full => openPodcastDetailSheet(full, cover, {
             allowDesktop: true,
             navigationKeys: state.homeHeroNavigationKeys
-          });
+          }));
         });
       });
 
@@ -29503,6 +29552,17 @@ async function loadPodcastDisplayGroups() {
 
 async function loadCoverManifestFromJson() {
   try {
+    if (typeof window !== "undefined" && window.homepageAssets) {
+      try {
+        const response = await fetch("data/podcast-covers.json", { cache: "no-cache" });
+        if (!response.ok) throw Error("HTTP " + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data?.podcasts) || !data.podcasts.length) throw Error("Empty cover index");
+        return normalizeCoverManifestEntries(data);
+      } catch (error) {
+        console.warn("Bruger komplet covermanifest", error);
+      }
+    }
     const response = await fetch(`${COVER_MANIFEST_URL}?v=${DATA_VERSION}`, {
       cache: "no-cache"
     });
@@ -29739,7 +29799,8 @@ function applyPodcastDataRefresh(podcastRows, featuredRows, coverManifestLookup 
   state.featuredReviewByKey = buildFeaturedReviewLookup(state.allReviews);
   state.featuredIndex = 0;
   state.featuredPaused = false;
-  state.homeFeaturedIndex = 0;
+  if (!state.homePreview) state.homeFeaturedIndex = 0;
+  state.homePreview = null;
   rebuildUserRanks();
 }
 
@@ -29836,6 +29897,7 @@ async function refreshPodcastData({ initial = false, force = false } = {}) {
   } catch (error) {
     console.error(error);
     if (initial || !state.podcasts.length) {
+      state.homePreview = null;
       state.podcastDataStatus = "error";
       showLoadError(
         "Kunne ikke indl\u00e6se podcasts. Tjek data/podcasts.json og data/featured-reviews.json."
@@ -29867,7 +29929,31 @@ function maybeCatchUpPodcastDataRefresh() {
   });
 }
 
+async function showHomepagePreview(request) {
+  try {
+    const data = await request;
+    if (state.podcasts.length || state.podcastDataStatus === "error" ||
+        !document.body.classList.contains("page-forside") || data?.version !== 1 ||
+        !Array.isArray(data.top) || !data.top.length || !Array.isArray(data.anchors) ||
+        !Array.isArray(data.reviews)) return;
+    state.homePreview = data;
+    for (const item of [...data.top, ...data.anchors, ...data.reviews.map(r => r.previewPodcast)]) {
+      const variants = item?.localCoverVariants;
+      if (variants?.length) state.coverMetaByPrimarySrc[variants[0].path] = { variants };
+    }
+    updateHomeHeroCovers({ force: true });
+    renderHomeFeatured(elements.pageIntroPanel.querySelector(".home-featured__content"));
+  } catch (error) {
+    state.homePreview = null;
+    console.warn("Kunne ikke vise forsiden tidligt", error);
+  }
+}
+
 async function loadPodcasts() {
+  if (window.homepageRequest) {
+    void showHomepagePreview(window.homepageRequest);
+    window.homepageRequest = null;
+  }
   const retryDelays = [0, 1500, 4000, 10000];
   let refreshed = false;
 
@@ -29883,7 +29969,7 @@ async function loadPodcasts() {
   if (refreshed) {
     startPodcastDataRefreshTimer();
     scheduleHomeHeroRotation();
-    scheduleBackgroundRouteWarmup();
+    if (!document.body.classList.contains("page-forside")) scheduleBackgroundRouteWarmup();
   }
 
   return refreshed;
@@ -29985,32 +30071,34 @@ function runSecondaryStartup() {
   loadVisitorCount();
 }
 
-ensureLoadMoreControls();
-applyViewModePreference();
-setupMobileViewportOffsets();
-setupEvents();
-updateAuthPasswordToggle();
-restoreNormalViewportMeta();
-initialSupabaseStartup = initSupabase();
-renderRoute();
-stabilizeFreshForsideScroll();
-window.addEventListener("pageshow", (event) => {
-  if (!event.persisted) stabilizeFreshForsideScroll();
-});
-window.setTimeout(() => {
-  clearSearchInput({ rerender: true, updateUrl: false });
-  if (restoreRankingSearchFromUrl()) {
-    renderRoute();
-    render();
-  }
-}, 120);
-initialPodcastStartup = loadPodcasts();
-initialRatingHydrationStartup = startInitialRatingHydration();
+if (typeof document !== "undefined") {
+  ensureLoadMoreControls();
+  applyViewModePreference();
+  setupMobileViewportOffsets();
+  setupEvents();
+  updateAuthPasswordToggle();
+  restoreNormalViewportMeta();
+  initialSupabaseStartup = initSupabase();
+  renderRoute();
+  stabilizeFreshForsideScroll();
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) stabilizeFreshForsideScroll();
+  });
+  window.setTimeout(() => {
+    clearSearchInput({ rerender: true, updateUrl: false });
+    if (restoreRankingSearchFromUrl()) {
+      renderRoute();
+      render();
+    }
+  }, 120);
+  initialPodcastStartup = loadPodcasts();
+  initialRatingHydrationStartup = startInitialRatingHydration();
 
-if ("requestIdleCallback" in window) {
-  window.requestIdleCallback(runSecondaryStartup, { timeout: 1500 });
-} else {
-  window.setTimeout(runSecondaryStartup, 400);
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(runSecondaryStartup, { timeout: 1500 });
+  } else {
+    window.setTimeout(runSecondaryStartup, 400);
+  }
 }
 
 // RSS_EPISODE_PUBLICATION_DATE_DOM_PATCH_V1
