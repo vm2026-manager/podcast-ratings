@@ -24,14 +24,26 @@ assert.equal(routeLink("https://frihedsbrevet.dk/articles", true),
   "https://frihedsbrevet.dk/articles", "the app article index is not rewritten");
 assert.equal(routeLink("https://www.frihedsbrevet.dk/story/?campaign=feed", true),
   "https://www.frihedsbrevet.dk/articles/story/?campaign=feed", "www links and query parameters are preserved");
-assert.equal(routeLink("https://podimo.com/dk/episodes/current-episode", true),
-  "https://podimo.app.link/", "mobile Podimo episode links use its iOS-associated app link");
-assert.equal(routeLink("https://www.podimo.com/dk/shows/verdensklogesteland/episode/180ca00e-1190-49ee-b136-2da9faa00967", true),
-  "https://podimo.app.link/", "mobile latest-episode links open the Podimo app");
-assert.equal(routeLink("https://open.podimo.com/podcast/d0c2f206-9e2b-4ec6-9071-c5155c48accd", true),
-  "https://podimo.app.link/", "mobile Podimo player links open the Podimo app");
-assert.equal(routeLink("https://podimo.com/dk/shows/verdensklogesteland/episode/current", false),
-  "https://podimo.com/dk/shows/verdensklogesteland/episode/current", "desktop retains the Podimo website URL");
+// A generic Podimo app link drops the episode ID and can redirect to the App Store.
+for (const [link, id] of [
+  ["https://podimo.com/dk/shows/verdensklogesteland/episode/180ca00e-1190-49ee-b136-2da9faa00967", "180ca00e-1190-49ee-b136-2da9faa00967"],
+  ["https://www.podimo.com/dk/shows/verdensklogesteland/episode/5a7d3240-7763-4d3f-bf85-bff504ca8aa5/?utm_shared=true", "5a7d3240-7763-4d3f-bf85-bff504ca8aa5"]
+]) {
+  const share = `https://share.podimo.com/dk/episode/${id}`;
+  assert.equal(routeLink(link, true), share, "mobile uses the exact episode without referral data");
+  assert.equal(routeLink(share, true), share, "existing app links stay unchanged");
+  assert.equal(routeLink(link, false), link, "desktop retains the original episode URL");
+}
+for (const link of [
+  "https://podimo.com/dk/episodes/current-episode",
+  "https://podimo.com/dk/shows/verdensklogesteland",
+  "https://podimo.com/dk/shows/verdensklogesteland/episode/not-a-uuid",
+  "https://example.org/dk/shows/verdensklogesteland/episode/180ca00e-1190-49ee-b136-2da9faa00967",
+  "https://open.podimo.com/podcast/d0c2f206-9e2b-4ec6-9071-c5155c48accd"
+]) {
+  assert.equal(routeLink(link, true), link, "mobile preserves the specific Podimo destination");
+  assert.equal(routeLink(link, false), link, "desktop preserves the specific Podimo destination");
+}
 assert.equal(routeLink("not a url", true), "not a url", "invalid source links remain unchanged");
 assert.match(app, /mobileDevice \? "" : ' target="_blank"'/u,
   "mobile links navigate directly while desktop links open in a new tab");
