@@ -264,7 +264,7 @@ export async function preflightAutoFeedIdentity(
   episodes: PodcastEpisodeRow[],
   repository: ImportRepository
 ) {
-  if (config.auto_verified_rss !== true) return {
+  if (!config.auto_verified_rss && !config.reviewed_rss_archive) return {
     status: "not_required", reason: null, guid_owner_conflict_count: 0, existing_other_source_count: 0,
     existing_source_guid_count: 0, rating_locked_episode_count: 0, historical_rated_episode_count: 0,
     preserved_historical_episode_count: 0, manual_mapping_count: 0
@@ -544,6 +544,9 @@ export function validateExpectedRssIdentity(feed: ReturnType<typeof parseFeed>, 
     const seen = new Set<string>();
     for (const item of feed.items) {
       const guid = normalizeText(item.guid);
+      if (config.reviewed_rss_archive && !config.reviewed_rss_archive.guid_pattern.test(guid)) {
+        throw new Error("Invalid archive RSS GUID");
+      }
       if (guid && seen.has(guid)) throw new Error("RSS duplicate GUID identity mismatch");
       if (guid) seen.add(guid);
     }
@@ -672,6 +675,7 @@ export function mapEpisodes(feed: ReturnType<typeof parseFeed>, config: FeedConf
     : feed.items;
   sourceItems.forEach((item, index) => {
     const guid = normalizeText(item.guid);
+    if (config.reviewed_rss_archive?.manual_guids.includes(guid)) return;
     const title = normalizeText(item.title);
     const duration = parseDuration(item.duration);
     const published = parsePublishedAt(item.pubDate);
@@ -1367,7 +1371,7 @@ export async function runEpisodeImport(options: {
       return summary;
     }
     const routing = routeEpisodes(mapped.episodes, config);
-    if (config.auto_verified_rss) {
+    if (config.auto_verified_rss || config.reviewed_rss_archive) {
       const preflight = await preflightAutoFeedIdentity(config, routing.episodes, options.repository);
       if (preflight.status === "blocked") {
         throw new Error(`Automatic RSS identity preflight blocked: ${preflight.reason}; no episodes imported`);

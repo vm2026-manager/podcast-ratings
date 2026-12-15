@@ -76,6 +76,8 @@ export type FeedConfig = {
   expected_rss_self_url?: string;
   expected_rss_publisher?: string;
   auto_verified_rss?: boolean;
+  // Reviewed archive feeds retain GUID ownership checks without the auto-discovery 50-item window.
+  reviewed_rss_archive?: { guid_pattern: RegExp; manual_guids: readonly string[] };
   // A shared RSS feed may contain a previous show's archive. These
   // code-owned bounds require a verified premiere date, GUID anchors, and an
   // exact GUID shape before any post-premiere entries can be imported.
@@ -133,7 +135,48 @@ export const TYRAN_MACIAS_LYD_FULL_FEED_KEY = "tyran_macias_lyd_full";
 export const TYRAN_MARCOS_LYD_FULL_FEED_KEY = "tyran_marcos_lyd_full";
 export { RADIO_IIII_FEED_KEY };
 
+const KRIMILAND_RSS = "https://www.omnycontent.com/d/playlist/414edbb4-4b91-4960-8650-ad4000dbc027/14a56dcd-916d-49f6-9f69-ad4800e69178/132a6534-d359-4aa6-977b-ad4800e69182/podcast.rss";
+
 export const FEED_CONFIGS: FeedConfigMap = {
+  radio4_krimiland: {
+    podcast_key: "krimiland",
+    source: "radio4_krimiland_rss",
+    feed_url: KRIMILAND_RSS,
+    format: "rss",
+    expected_rss_channel_title: "Krimiland",
+    expected_rss_channel_link: "https://www.radio4.dk/program/krimiland/",
+    expected_rss_self_url: KRIMILAND_RSS,
+    expected_rss_publisher: "RADIO IIII",
+    expected_rss_unique_guids: true,
+    reviewed_rss_archive: {
+      guid_pattern: /^(?:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}|\d{12}_krimiland)$/,
+      manual_guids: [
+        // Dagmar Overbye
+        "9e323efe-4d27-47a2-9f88-b28100422344",
+        "7549471a-5847-4f97-ab4f-b2810040b159",
+        "198a6ec5-4eaa-46c0-81e3-b281003f54d6",
+        // Attentater på amerikanske præsidenter
+        "976bc10a-20f7-4f4c-9dc5-b2340042157d",
+        "371c7e1b-3fb1-4d8d-99f2-b22d0042209d",
+        // Charles Manson
+        "24849d03-9abd-4a7f-9cda-b18f004a6e74",
+        "6fea312a-6e07-4999-af2a-b18800423652",
+        "1b4d0952-192e-4e66-8e3c-b181004226d6",
+        "dfa707c0-6f03-47fd-bfbd-b17a0042272e",
+        "288609de-7586-4685-99dd-b0e80066983a",
+        "783083a7-2b51-4af8-bc97-b0e100669a0a",
+        "5cf4e652-15c2-4f1d-aa35-b0da00668fe9",
+        "4368a4eb-9157-4243-84cb-b0a90054c2ec",
+        "57884591-0811-4d16-846e-b0a20054c098",
+        "d8e598c4-397a-427e-ac69-b09b0054bee2",
+        "5f28774d-0a43-4289-92de-b09400611892",
+        "46417cc1-903d-4060-b2ce-b08d0054c3fc",
+        "3fd0b4f2-21aa-4faf-befa-b08600821cf0",
+        "e1d62c50-ba2f-41eb-bb9f-b07f0054bc32",
+        "0fd9db08-bd75-4071-99e0-b0780054c20e",
+      ]
+    }
+  },
   fri_mads_official_articles: {
     podcast_key: "fri mads",
     source: "fri_mads_official_article",

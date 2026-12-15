@@ -134,3 +134,21 @@ and performs no subscription writes on import or catalogue refresh. Both DR
 source lookups use the same series normalization as the bell. The existing
 five-day window, rating exclusions and episode-ID deduplication still apply.
 Run `node scripts/test-series-follow.mjs` to exercise this with catalogue IDs.
+
+### Krimiland (catalogue-v1-20bff67a)
+
+The normal scheduled RSS importer uses the public Radio4 Omny playlist
+132a6534-d359-4aa6-977b-ad4800e69182 for Podcast-ID `krimiland`. Pin its
+self URL, legacy channel link, title and publisher. The reviewed archive
+uses both timestamp-based Radio4 GUIDs and Omny UUIDs. The 15 December 2026
+snapshot was 1.36 MB with 464 items, exceeding the automatic discovery
+512 KiB budget. Keep discovery limits unchanged. Check GUID ownership and
+manual mappings before archive writes, including on subsequent runs.
+
+Preserve the 20 manual episodes under Charles Manson (8 + 3 + 4), Dagmar
+Overbye (3) and Attentater på amerikanske præsidenter (2). Their RSS GUIDs
+are excluded explicitly. Never infer ownership from a title. Other stories
+without existing episode rows remain in the main archive. Run
+`node scripts/test-krimiland.mjs` for offline regression or pass the path
+to a downloaded public RSS snapshot for a read-only mapping rehearsal.
+The rehearsal simulates an empty destination. Verify live owners separately.

@@ -125,9 +125,10 @@ export async function runRssDryRun(
   const mapped = mapEpisodes(feed, config, now);
   const configOwners = Object.values(options.feedConfigs || {}).filter(owner => owner.enabled !== false && owner !== config &&
     (owner.source === config.source || owner.feed_url.toLowerCase() === config.feed_url.toLowerCase()));
+  const requiresPreflight = config.auto_verified_rss || config.reviewed_rss_archive;
   let identityPreflight = {
-    status: config.auto_verified_rss ? "blocked" : "not_required",
-    reason: config.auto_verified_rss ? "automatic_rss_preflight_repository_unavailable" : null,
+    status: requiresPreflight ? "blocked" : "not_required",
+    reason: requiresPreflight ? "automatic_rss_preflight_repository_unavailable" : null,
     guid_owner_conflict_count: 0, existing_other_source_count: 0, existing_source_guid_count: 0,
     rating_locked_episode_count: 0, historical_rated_episode_count: 0, preserved_historical_episode_count: 0,
     manual_mapping_count: 0, source_config_collision_count: configOwners.length
@@ -135,7 +136,7 @@ export async function runRssDryRun(
   const errors = [...mapped.errors];
   if (configOwners.length) {
     identityPreflight = { ...identityPreflight, status: "blocked", reason: "source_or_feed_url_has_multiple_active_owners" };
-  } else if (config.auto_verified_rss && options.repository) {
+  } else if (requiresPreflight && options.repository) {
     try {
       identityPreflight = { ...await preflightAutoFeedIdentity(config, mapped.episodes, options.repository), source_config_collision_count: 0 };
     } catch (error) {

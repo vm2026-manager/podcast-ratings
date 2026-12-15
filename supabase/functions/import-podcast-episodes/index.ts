@@ -69,7 +69,7 @@ Deno.serve(async (request) => {
         : config.format === "frihedsbrevet_podcast_json" ? await runFrihedsbrevetPodcastDryRun(config,
           FRIHEDSBREVET_PODCASTS.find((entry) => entry.slug === config.frihedsbrevet_podcast_slug)!)
         : config.format === "rss" ? await runRssDryRun(config, undefined, undefined, {
-          ...(config.auto_verified_rss ? {
+          ...(config.auto_verified_rss || config.reviewed_rss_archive ? {
             repository: createSupabaseImportRepository(createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
               auth: { persistSession: false }
             }))
