@@ -478,5 +478,53 @@
       ],
       "review_status": "SOURCE_VERIFIED_REQUIRES_OWNER_APPROVAL"
     }
+  ],
+  "ongoing": [
+    {
+      "discovery_key": "louise mieritz",
+      "podcast_id": "radio-iiii-auto-v1-f6edbe5c",
+      "title": "Louise Mieritz",
+      "hovedserie": "Et kapitel for sig",
+      "publisher": "RADIO IIII",
+      "host": "Anne Sofie Kragh",
+      "genre": "Portræt",
+      "topics": [
+        "Opvokset i et religiøst regime"
+      ],
+      "short_description": "Som barn har Louise Mieritz både en artig og en vild side i sig. Når hun er vild, kan hendes religiøse mor se det på hendes hår. I dag arbejder hun på at fjerne alle de labels, der er blevet sat på hende gennem hele livet.",
+      "long_description": "Som barn har Louise Mieritz både en artig og en vild side i sig. Når hun er vild, kan hendes religiøse mor se det på hendes hår. I dag arbejder hun på at fjerne alle de labels, der er blevet sat på hende gennem hele livet. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg\n\nLouise Mieritz er opdraget i den kristne bevægelse Christian Science, efter at hendes mor som voksen blev en del af den kirke. Her må man hverken ryge eller drikke – eller indtage medicin. Ej heller gå til lægen. Bevægelsen anerkender ikke sygdom, så når Louise Mieritz har det, vi andre kalder influenza, er det, fordi hun har opført sig syndigt, og det skal i øvrigt fjernes ved bøn. Louise Mieritz kan ikke rigtigt finde ud af at bede ordentligt og føler sig ofte som et dårligt medlem af kirken. Syndig og skamfuld. Det er først som voksen, at hun kan se, hvilket regime hun har været udsat for. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+      "source_url": "https://radio4.dk/podcasts/et-kapitel-for-sig/kapitel-1-opvokset-i-et-religi-st-regime-louise-mieritz-1-4",
+      "season_url": "https://radio4.dk/podcasts/et-kapitel-for-sig?season=74",
+      "source_episode_guid": "8437ee47-f5e0-43ed-8e57-b521003c7431",
+      "source_description": "Som barn har Louise Mieritz både en artig og en vild side i sig. Når hun er vild, kan hendes religiøse mor se det på hendes hår. I dag arbejder hun på at fjerne alle de labels, der er blevet sat på hende gennem hele livet. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg\n\nLouise Mieritz er opdraget i den kristne bevægelse Christian Science, efter at hendes mor som voksen blev en del af den kirke. Her må man hverken ryge eller drikke – eller indtage medicin. Ej heller gå til lægen. Bevægelsen anerkender ikke sygdom, så når Louise Mieritz har det, vi andre kalder influenza, er det, fordi hun har opført sig syndigt, og det skal i øvrigt fjernes ved bøn. Louise Mieritz kan ikke rigtigt finde ud af at bede ordentligt og føler sig ofte som et dårligt medlem af kirken. Syndig og skamfuld. Det er først som voksen, at hun kan se, hvilket regime hun har været udsat for. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+      "image_url": "https://cdn-data.radio4.dk/2026/11/Louise-Mieritz_master_episode_thumbnail.png?width=1000&height=1000&fit=crop",
+      "season": 74,
+      "track_episodes": true,
+      "manual_episodes": [
+        "Prolog: Louise Mieritz",
+        "Kapitel 1: Opvokset i et religiøst regime - Louise Mieritz (1:4)"
+      ],
+      "episodes": [
+        {
+          "guid": "37685a5a-b599-4a01-87d0-b521003b13b1",
+          "title": "Prolog: Louise Mieritz",
+          "source_url": "https://radio4.dk/podcasts/et-kapitel-for-sig/prolog-louise-mieritz",
+          "audio_url": "https://traffic.omny.fm/d/clips/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/37685a5a-b599-4a01-87d0-b521003b13b1/audio.mp3",
+          "description": "Som barn har Louise Mieritz både en artig og en vild side i sig. Når hun er vild, kan hendes religiøse mor se det på hendes hår. I dag arbejder hun på at fjerne alle de labels, der er blevet sat på hende gennem hele livet. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+          "role": "prolog",
+          "chapter": null
+        },
+        {
+          "guid": "8437ee47-f5e0-43ed-8e57-b521003c7431",
+          "title": "Kapitel 1: Opvokset i et religiøst regime - Louise Mieritz (1:4)",
+          "source_url": "https://radio4.dk/podcasts/et-kapitel-for-sig/kapitel-1-opvokset-i-et-religi-st-regime-louise-mieritz-1-4",
+          "audio_url": "https://traffic.omny.fm/d/clips/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/8437ee47-f5e0-43ed-8e57-b521003c7431/audio.mp3",
+          "description": "Louise Mieritz er opdraget i den kristne bevægelse Christian Science, efter at hendes mor som voksen blev en del af den kirke. Her må man hverken ryge eller drikke – eller indtage medicin. Ej heller gå til lægen. Bevægelsen anerkender ikke sygdom, så når Louise Mieritz har det, vi andre kalder influenza, er det, fordi hun har opført sig syndigt, og det skal i øvrigt fjernes ved bøn. Louise Mieritz kan ikke rigtigt finde ud af at bede ordentligt og føler sig ofte som et dårligt medlem af kirken. Syndig og skamfuld. Det er først som voksen, at hun kan se, hvilket regime hun har været udsat for. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+          "role": "chapter",
+          "chapter": 1
+        }
+      ],
+      "review_status": "IN_PROGRESS"
+    }
   ]
 }

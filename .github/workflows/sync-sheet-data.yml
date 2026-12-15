@@ -12,6 +12,7 @@ on:
     paths:
       - ".github/workflows/sync-sheet-data.yml"
       - "data/auto-discovered-bakspejl.json"
+      - "data/auto-discovered-radio-iiii.json"
   schedule:
     - cron: "7,30 * * * *"
 
