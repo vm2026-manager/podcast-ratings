@@ -244,3 +244,13 @@ The owner supplied Bitcoin presset mod ryggen.png for the exact canonical Podcas
 The previous manifest cover hashes were verified against all five referenced files before replacement. The historical stable key bitcoin-bedraget-9b99520baf and its title/publisher identity are preserved with an exact legacyReview; the updated entry now also carries the canonical Podcast-ID. The normal manual-cover intake embeds sRGB and creates a full-image 1400×1400 PNG without cropping or adding detail. Generated output SHA-256: 9197378c4b208cca6c3deaea31c9c41f668c4ed45a3a957a8f883d12a105091a. The app resolves this entry by canonical Podcast-ID before its legacy-key fallback, so the shared manifest source updates the podcast cover across site views. No catalogue row, rating, episode or source URL was changed.
 
 The previous hyphen-named master, original and 480/800/1400 variants remain on disk but are no longer referenced by this manifest entry; they were retained without deletion. The live catalogue now resolves the shared cover by the exact canonical Podcast-ID to the new 1400 PNG.
+
+## Dødsdømt (2026-12-15)
+
+The owner approved a square AI adaptation of the supplied widescreen artwork for all five DR entries in Dødsdømt. The editorial PNG (SHA-256 e3fc7bd5ba4d54f34f3501d760fac47e919ff0ec24c6c50e3a7c45f580da32c5) is registered separately for each exact catalogue ID to retain independent identity checks. The intake preserves the stable keys and emits 1400 × 1400 sRGB covers.
+
+- `gestapos danske mand`
+- `danmarks største fangeoprør`
+- `den unge falskmønter`
+- `giftmorderen fra sønder økse`
+- `kvinden bag et mordkomplot`

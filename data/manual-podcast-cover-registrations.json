@@ -3116,6 +3116,101 @@
         "publisher": "DR",
         "originalImageUrl": "assets/podcast-covers/manual-originals/bitcoin-bedraget-9b99520baf.png"
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/doedsdoemt_96fe8e9ad5.png",
+      "sourceSha256": "e3fc7bd5ba4d54f34f3501d760fac47e919ff0ec24c6c50e3a7c45f580da32c5",
+      "podcastId": "gestapos danske mand",
+      "stableKey": "gestapos-danske-mand-96fe8e9ad5",
+      "expectedTitle": "Gestapos danske mand",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner approved the square adaptation of the supplied Dødsdømt artwork for all five DR titles in this main series. Exact catalogue ID, title, publisher and existing manifest key reviewed.",
+      "legacyReview": {
+        "stableKey": "gestapos-danske-mand-96fe8e9ad5",
+        "appPodcastKey": "Gestapos danske mand",
+        "title": "Gestapos danske mand",
+        "publisher": "DR",
+        "originalImageUrl": "assets/podcast-covers/manual-originals/gestapos-danske-mand-96fe8e9ad5.png"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/doedsdoemt_f96d5eded5.png",
+      "sourceSha256": "e3fc7bd5ba4d54f34f3501d760fac47e919ff0ec24c6c50e3a7c45f580da32c5",
+      "podcastId": "danmarks største fangeoprør",
+      "stableKey": "danmarks-stoerste-fangeoproer-f96d5eded5",
+      "expectedTitle": "Danmarks største fangeoprør",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner approved the square adaptation of the supplied Dødsdømt artwork for all five DR titles in this main series. Exact catalogue ID, title, publisher and existing manifest key reviewed.",
+      "legacyReview": {
+        "stableKey": "danmarks-stoerste-fangeoproer-f96d5eded5",
+        "appPodcastKey": "Danmarks største fangeoprør",
+        "title": "Danmarks største fangeoprør",
+        "publisher": "DR",
+        "originalImageUrl": "assets/podcast-covers/manual-originals/danmarks-stoerste-fangeoproer-f96d5eded5.png"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/doedsdoemt_250ece3838.png",
+      "sourceSha256": "e3fc7bd5ba4d54f34f3501d760fac47e919ff0ec24c6c50e3a7c45f580da32c5",
+      "podcastId": "den unge falskmønter",
+      "stableKey": "den-unge-falskmoenter-250ece3838",
+      "expectedTitle": "Den unge falskmønter",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner approved the square adaptation of the supplied Dødsdømt artwork for all five DR titles in this main series. Exact catalogue ID, title, publisher and existing manifest key reviewed.",
+      "legacyReview": {
+        "stableKey": "den-unge-falskmoenter-250ece3838",
+        "appPodcastKey": "Den unge falskmønter",
+        "title": "Den unge falskmønter",
+        "publisher": "DR",
+        "originalImageUrl": "assets/podcast-covers/manual-originals/den-unge-falskmoenter-250ece3838.png"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/doedsdoemt_61232f7039.png",
+      "sourceSha256": "e3fc7bd5ba4d54f34f3501d760fac47e919ff0ec24c6c50e3a7c45f580da32c5",
+      "podcastId": "giftmorderen fra sønder økse",
+      "stableKey": "giftmorderen-fra-soender-oekse-61232f7039",
+      "expectedTitle": "Giftmorderen fra sønder økse",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner approved the square adaptation of the supplied Dødsdømt artwork for all five DR titles in this main series. Exact catalogue ID, title, publisher and existing manifest key reviewed.",
+      "legacyReview": {
+        "stableKey": "giftmorderen-fra-soender-oekse-61232f7039",
+        "appPodcastKey": "Giftmorderen fra sønder økse",
+        "title": "Giftmorderen fra sønder økse",
+        "publisher": "DR",
+        "originalImageUrl": "assets/podcast-covers/manual-originals/giftmorderen-fra-soender-oekse-61232f7039.png"
+      }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/doedsdoemt_7790434826.png",
+      "sourceSha256": "e3fc7bd5ba4d54f34f3501d760fac47e919ff0ec24c6c50e3a7c45f580da32c5",
+      "podcastId": "kvinden bag et mordkomplot",
+      "stableKey": "kvinden-bag-et-mordkomplot-7790434826",
+      "expectedTitle": "Kvinden bag et mordkomplot",
+      "expectedPublisher": "DR",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner approved the square adaptation of the supplied Dødsdømt artwork for all five DR titles in this main series. Exact catalogue ID, title, publisher and existing manifest key reviewed.",
+      "legacyReview": {
+        "stableKey": "kvinden-bag-et-mordkomplot-7790434826",
+        "appPodcastKey": "Kvinden bag et mordkomplot",
+        "title": "Kvinden bag et mordkomplot",
+        "publisher": "DR",
+        "originalImageUrl": "assets/podcast-covers/manual-originals/kvinden-bag-et-mordkomplot-7790434826.png"
+      }
     }
   ]
 }
