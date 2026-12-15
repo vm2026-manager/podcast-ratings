@@ -18757,7 +18757,9 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const activeIndex = Math.min(Math.max(featuredIndex, 0), maxIndex);
   if (!forceSingle) state.homeFeaturedIndex = activeIndex;
 
-  const useDesktopTrack = !forceSingle && shouldAnimateHomeFeatured(container, true);
+  // Hidden slides set CSS backgrounds immediately. Keep just the active card
+  // until the catalogue arrives, then enable the full animated track.
+  const useDesktopTrack = !forceSingle && !state.homePreview && shouldAnimateHomeFeatured(container, true);
   if (useDesktopTrack) {
     const slideIndexes = [maxIndex, ...reviews.map((_, reviewIndex) => reviewIndex), 0];
     container.dataset.homeFeaturedTrackRoot = "true";

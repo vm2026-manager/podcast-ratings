@@ -47,6 +47,7 @@ try {
         await page.waitForFunction(() => state.homePreview);
         const first = await snapshot();
         assert.equal(first.overflow, false);
+        assert.equal(await page.locator(".home-featured__track").count(), 0, "hidden slides wait for the catalogue");
         assert.equal(requested.has("ranking-movement.js"), false);
         assert.equal(requested.has("ranking-sidebar-refinement.css"), false);
         const cover = page.locator('[data-home-hero-slot="0"]');
@@ -56,6 +57,7 @@ try {
         await page.waitForFunction(() => state.podcastDataStatus === "ready" && state.activePodcastDetailKey);
         assert.equal(await page.evaluate(() => state.activePodcastDetailKey), first.keys[0]);
         assert.deepEqual(await snapshot(), first);
+        if (width >= 1101) assert.equal(await page.locator(".home-featured__track").count(), 1);
         await page.keyboard.press("Escape");
         await page.evaluate(() => { location.hash = "ranglister"; });
         await page.waitForFunction(() => window.PodcastRankingMovement);
