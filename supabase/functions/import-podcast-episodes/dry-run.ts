@@ -1,5 +1,5 @@
 import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
-import { fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
+import { fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, readRssArchive, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, type ImportRepository } from "./core.ts";
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
 import { frihedsbrevetArticleArchivePageUrl, parseFrihedsbrevetNewsletterArchivePage } from "./frihedsbrevet-newsletters.mjs";
@@ -120,8 +120,7 @@ export async function runRssDryRun(
   now = new Date().toISOString(),
   options: { repository?: ImportRepository; feedConfigs?: FeedConfigMap } = {}
 ) {
-  const feed = parseFeed(await fetchText(config.feed_url));
-  validateExpectedRssIdentity(feed, config);
+  const feed = await readRssArchive(await fetchText(config.feed_url), config, fetchText);
   const mapped = mapEpisodes(feed, config, now);
   const configOwners = Object.values(options.feedConfigs || {}).filter(owner => owner.enabled !== false && owner !== config &&
     (owner.source === config.source || owner.feed_url.toLowerCase() === config.feed_url.toLowerCase()));
