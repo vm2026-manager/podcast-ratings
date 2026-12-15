@@ -43,6 +43,12 @@ jobs:
             --exclude='/pnpm-lock.yaml' \
             ./ "$RUNNER_TEMP/site/"
 
+      - name: Build and verify homepage data in the Pages artifact
+        run: |
+          node scripts/build-homepage.mjs "$RUNNER_TEMP/site/data"
+          sed -i 's/window.homepageAssets = false;/window.homepageAssets = true;/' "$RUNNER_TEMP/site/index.html"
+          grep -q 'window.homepageAssets = true;' "$RUNNER_TEMP/site/index.html"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
