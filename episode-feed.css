@@ -20,6 +20,7 @@
 .episode-feed__heading h2 { margin: 0; color: #211b17; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.14; }
 .episode-feed__heading > div > p:last-child { margin: 5px 0 0; color: #796e64; font-size: .91rem; }
 .episode-feed__all { flex: 0 0 auto; min-width: 94px; min-height: 44px; padding: 9px 18px; border: 1px solid #ffc5a6; border-radius: 999px; background: #fffaf6; color: #a53d0c; font: inherit; font-weight: 800; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+.episode-feed__less { display: none; }
 .episode-feed__all:hover { border-color: #ff5c16; background: #fff0e6; }
 .episode-feed__list { display: grid; min-width: 0; overflow-y: auto; overflow-anchor: none; scrollbar-gutter: stable; }
 .episode-feed__list.is-expanded { max-height: 640px; overflow-y: auto; overscroll-behavior: contain; }
@@ -73,6 +74,7 @@
     font-size: 1.35rem;
   }
   .episode-feed__heading > div > p:last-child { font-size: .78rem; }
+  .episode-feed__less:not([hidden]) { display: block; justify-self: center; }
   .episode-feed__all { min-width: 0; min-height: 40px; padding: 7px 13px; font-size: .82rem; }
   .episode-feed-row { grid-template-columns: 54px minmax(0, 1fr); gap: 8px 11px; padding: 13px 0; }
   .episode-feed-row.is-newest { padding-left: 8px; }
