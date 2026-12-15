@@ -13,6 +13,7 @@ const checks = [
   ["Issue #89 DR exact-ID episode-derived own-rating lock and direct-rating preservation", ["scripts/test-issue89-dr-rating-lock.mjs"]],
   ["mobile profile average stat alignment and unchanged genre card", ["tests/profile-average-stat-alignment.test.mjs"]],
   ["Har du hørt source identity and episode visibility", ["--experimental-strip-types", "scripts/test-har-du-hoert-source-boundary.mjs"]],
+  ["Krimiland RSS archive and manual episode ownership", ["--experimental-strip-types", "scripts/test-krimiland.mjs"]],
   ["Sheet feed override safety and audit", ["--experimental-strip-types", "scripts/test-sheet-feed-overrides.mjs"]],
   ["RSS source verification and safe automatic activation", ["scripts/test-rss-feed-verification.mjs"]],
   ["homepage community momentum", ["scripts/test-homepage-community-momentum.mjs"]],
