@@ -12603,9 +12603,14 @@ function getEpisodeFeedLinkForDevice(link, mobile = isMobileDevice()) {
     const url = new URL(link);
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
     // Podimo's share domain supports app links and falls back to the same web episode.
-    if (host === "podimo.com" && url.protocol === "https:") {
-      const episode = url.pathname.match(/^\/dk\/shows\/[^/]+\/episode\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\/?$/i);
-      if (episode) return `https://share.podimo.com/dk/episode/${episode[1]}`;
+    if (url.protocol === "https:" && (host === "podimo.com" || host === "open.podimo.com")) {
+      const path = host === "open.podimo.com"
+        ? url.pathname.match(/^\/podcast\/[^/]+\/episode\/([^/]+)\/?$/i)
+        : url.pathname.match(/^\/dk\/shows\/[^/]+\/episode\/([^/]+)\/?$/i);
+      const episodeId = path?.[1];
+      if (episodeId && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(episodeId)) {
+        return `https://share.podimo.com/dk/episode/${episodeId}`;
+      }
     }
 
     const isFrihedsbrevet = host === "frihedsbrevet.dk";
