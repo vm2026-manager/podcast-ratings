@@ -12651,9 +12651,7 @@ function renderEpisodeFeed() {
     status.textContent = "Ingen nye episoder fra de seneste fem dage.";
     status.hidden = false;
   } else status.hidden = true;
-  const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const expandedCount = isMobile ? 6 : 10;
-  const rowsToShow = episodeFeedExpanded || episodeFeedCollapsePending ? expandedCount : 3;
+  const rowsToShow = episodeFeedExpanded || episodeFeedCollapsePending ? 10 : 3;
   const template = document.createElement("template");
   template.innerHTML = renderEpisodeFeedRows(visible.slice(0, rowsToShow));
   const desiredRows = Array.from(template.content.children);
@@ -12683,6 +12681,13 @@ function renderEpisodeFeed() {
     };
   });
   allButton.onclick = toggleEpisodeFeedExpanded;
+  const lessButton = section.querySelector("[data-episode-feed-less]");
+  lessButton.hidden = allButton.hidden || !episodeFeedExpanded;
+  lessButton.onclick = () => {
+    toggleEpisodeFeedExpanded();
+    allButton.focus({ preventScroll: true });
+    allButton.scrollIntoView({ block: "center", behavior: "instant" });
+  };
 }
 
 function formatEpisodeFeedDate(value) {
@@ -27940,6 +27945,7 @@ function renderRoute() {
           <button class="episode-feed__all" type="button" data-episode-feed-all aria-expanded="false" aria-controls="episodeFeedList">Se alle</button>
         </div>
         <div class="episode-feed__list" id="episodeFeedList" data-episode-feed-list></div>
+        <button class="episode-feed__all episode-feed__less" type="button" data-episode-feed-less aria-controls="episodeFeedList" hidden>Vis færre</button>
         <p class="episode-feed__status" data-episode-feed-status role="status" aria-live="polite" hidden></p>
       </section>
       ${
