@@ -4212,6 +4212,8 @@ function mapPodcast(row, index) {
     mainSeries,
     episodes,
     manualEpisodes,
+    radioIIIIInProgress: row.radioIIIIReviewStatus === "IN_PROGRESS" && row.radioIIIIEpisodes?.[0]?.role === "prolog" &&
+      row.radioIIIIEpisodes[0].title === manualEpisodes[0] && mainSeries === "Et kapitel for sig",
     manualEpisodeEntries,
     manualEpisodeEditorialRatings,
     manualEpisodeCanonicalIds,
@@ -13490,6 +13492,7 @@ function getOfficialMedianoEpisodeSourceUrl(value) {
 }
 
 function podcastHasManualEpisodeList(podcast) {
+  if (podcast?.radioIIIIInProgress && /^radio-iiii-auto-v1-[a-f0-9]{8}$/u.test(getPodcastId(podcast))) return true;
   return getPodcastManualEpisodeTitles(podcast).length >= MINIMUM_RATEABLE_EPISODE_COUNT;
 }
 

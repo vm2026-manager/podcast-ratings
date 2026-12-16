@@ -21,11 +21,19 @@ const rows = candidates.map((candidate) => ({
   Titel: candidate.title, "Podcast-ID": candidate.podcast_id, Hovedserie: candidate.hovedserie,
   radioIIIIEpisodes: candidate.episodes
 }));
-const mergedCandidates = mergeAutoDiscoveredRadioIIIIRows([], registry);
+const mergedCandidates = mergeAutoDiscoveredRadioIIIIRows([], { records: candidates });
 const slimCandidates = await slimPodcastRows(mergedCandidates);
 assert.equal(slimCandidates.length, candidates.length);
 assert.equal(slimCandidates.every((row) => row.radioIIIIEpisodes.length === 5 && row.radioIIIISeasonUrl && row.manualEpisodes.length === 5), true,
   "the staged catalogue preserves Radio IIII episode routing metadata through catalogue serialization");
+const partialRows = await slimPodcastRows(mergeAutoDiscoveredRadioIIIIRows([], { ongoing: registry.ongoing }));
+assert.equal(partialRows.length, registry.ongoing?.length ?? 0);
+for (const row of partialRows) {
+  assert.equal(row.radioIIIIReviewStatus, "IN_PROGRESS");
+  assert.ok(row.manualEpisodes.length > 0 && row.manualEpisodes.length < 5);
+  assert.deepEqual(row.manualEpisodes, row.radioIIIIEpisodes.map((e) => e.title));
+}
+assert.deepEqual(buildRadioIIIIRoutes(partialRows), [], "partial lists stay catalogue-only");
 const routes = buildRadioIIIIRoutes(rows);
 assert.equal(routes.length, expectedRoutes);
 assert.equal(new Set(routes.flatMap((route) => route.external_guids)).size, expectedRoutes);
@@ -58,8 +66,9 @@ const latestCatalogue = JSON.parse(await readFile(new URL("../data/podcasts.json
 const latestRuntime = mergeSheetFeedConfigs(latestCatalogue);
 const scheduledKeys = selectNormalFeedKeys(latestRuntime.configs);
 const published = latestCatalogue.rows.filter((row) => row.Hovedserie === "Et kapitel for sig" && row.radioIIIIEpisodes);
-assert.ok(published.length >= 4);
-assert.equal(latestRuntime.configs[RADIO_IIII_FEED_KEY].routes.length, published.length * 5);
+const completed = published.filter((row) => row.radioIIIIReviewStatus !== "IN_PROGRESS");
+assert.ok(completed.length >= 4);
+assert.equal(latestRuntime.configs[RADIO_IIII_FEED_KEY].routes.length, completed.length * 5);
 assert.equal(scheduledKeys.includes(RADIO_IIII_FEED_KEY), false, "the actual latest catalogue cannot schedule Radio IIII");
 assert.equal(scheduledKeys.includes("se_og_hor_lige_her"), true, "the actual latest catalogue preserves the already deployed SE og HØR importer");
 assert.equal(scheduledKeys.includes("sig_noget_klogt_omny"), true, "the exact approved Sig noget klogt importer is scheduled");

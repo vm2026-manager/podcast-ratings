@@ -40,7 +40,10 @@ const hints = await fetchText(RADIO_IIII_FEED_URL, "application/rss+xml, applica
 const seasonNumbers = [...new Set([...parseRadioIIIISeasonLinks(programHtml), ...hints.keys()])];
 const catalogue = JSON.parse(await readFile("data/podcasts.json", "utf8"));
 const registry = JSON.parse(await readFile(REGISTRY_PATH, "utf8"));
-const seasonCards = await mapLimit(seasonNumbers, 6, async (season) => ({
+const threshold = Number(registry.last_scanned_season || 0);
+const openSeasons = new Set((registry.ongoing || []).map((r) => r.season));
+const toCheck = seasonNumbers.filter((n) => n > threshold || openSeasons.has(n));
+const seasonCards = await mapLimit(toCheck, 6, async (season) => ({
   season,
   cards: parseRadioIIIISeasonPage(await fetchText(`${RADIO_IIII_PROGRAM_URL}?season=${season}`), season)
 }));
@@ -49,14 +52,13 @@ const priorNames = new Set([
   ...(catalogue.rows || []).map((row) => String(row.Titel || "").trim().toLocaleLowerCase("da-DK")),
   ...(registry.records || []).map((record) => String(record.title || "").trim().toLocaleLowerCase("da-DK"))
 ]);
-const threshold = Number(registry.last_scanned_season || 0);
 const newSeasonCandidates = seasonCards.flatMap(({ season, cards }) => {
   const prologs = cards.filter(({ title }) => /^Prolog\s*[-:–]\s*.+$/iu.test(title));
   if (prologs.length !== 1) return [];
   const guest = prologs[0].title.replace(/^Prolog\s*[-:–]\s*/iu, "").trim();
   const isNamedInitialCandidate = KNOWN_FIRST_RUN_GUESTS.some((name) => name.toLocaleLowerCase("da-DK") === guest.toLocaleLowerCase("da-DK"));
   if (!threshold && !isNamedInitialCandidate) return [];
-  if (threshold && (season <= threshold || priorNames.has(guest.toLocaleLowerCase("da-DK")))) return [];
+  if (threshold && !openSeasons.has(season) && (season <= threshold || priorNames.has(guest.toLocaleLowerCase("da-DK")))) return [];
   return [{ season, guest, cards }];
 });
 
@@ -69,7 +71,7 @@ const seasons = await mapLimit(newSeasonCandidates, 4, async ({ season, cards })
     return detail;
   });
   const rssGuids = hints.get(season);
-  if (rssGuids && [...rssGuids].some((guid) => !episodePages.some((episode) => episode.guid === guid))) {
+  if (rssGuids && (rssGuids.size !== episodePages.length || episodePages.some((episode) => !rssGuids.has(episode.guid)))) {
     throw new Error("RADIO IIII RSS and official episode GUIDs disagree for season " + season);
   }
   return { season, episodePages };
@@ -95,7 +97,8 @@ if (!dryRun && JSON.stringify(registry) !== JSON.stringify(result.registry)) {
 console.log(JSON.stringify({
   dry_run: dryRun,
   rss_seasons: hints.size,
-  scanned_seasons: seasonNumbers.length,
+  scanned_seasons: toCheck.length,
+  updated: result.report.updated.map(({ title, episodes }) => [title, episodes.length]),
   new_season_candidates: newSeasonCandidates.length,
   created: result.report.created.map(({ podcast_id, title, season, episodes }) => ({ podcast_id, title, season, episodes: episodes.length })),
   existing: result.report.existing,

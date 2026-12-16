@@ -145,7 +145,7 @@ function parseChapter(title) {
   };
 }
 
-export function validateRadioIIIISeason({ season, episodePages }) {
+export function validateRadioIIIISeason({ season, episodePages }, { allowProgress = false } = {}) {
   if (!Number.isSafeInteger(season) || season < 1 || !Array.isArray(episodePages) || !episodePages.length) {
     return { safe: false, reason: "missing official season identity or episode pages" };
   }
@@ -155,8 +155,8 @@ export function validateRadioIIIISeason({ season, episodePages }) {
   const chapters = episodePages.filter((item) => item !== prologs[0]).map((item) => ({ item, parsed: parseChapter(item.title) }));
   if (chapters.some(({ parsed }) => !parsed)) return { safe: false, reason: "season contains a teaser, reprise, bonus, or unnumbered item" };
   const parsed = chapters.map(({ parsed }) => parsed);
-  const total = parsed[0]?.total;
-  if (!total || total > 12 || parsed.length !== total ||
+  const total = parsed[0]?.total ?? (allowProgress ? 4 : 0);
+  if (!total || total > 12 || (allowProgress ? total !== 4 || parsed.length > total : parsed.length !== total) ||
       parsed.some((chapter) => chapter.total !== total || chapter.numerator !== chapter.ordinal) ||
       parsed.map((chapter) => chapter.ordinal).sort((a, b) => a - b).some((value, index) => value !== index + 1)) {
     return { safe: false, reason: "chapter sequence is incomplete, overlapping, or inconsistent" };
@@ -186,10 +186,11 @@ export function discoverRadioIIIIChildren({ seasons, catalogueRows = [], registr
   const next = structuredClone(registry);
   next.version = 1;
   next.records ||= [];
-  const report = { created: [], existing: [], unsafe: [], collisions: [] };
+  const report = { created: [], updated: [], existing: [], unsafe: [], collisions: [] };
   const byTitle = new Map();
   const ids = new Set();
-  for (const row of [...catalogueRows, ...next.records.map((item) => ({ Titel: item.title, "Podcast-ID": item.podcast_id, Hovedserie: item.hovedserie }))]) {
+  const ongoing = next.ongoing ?? [];
+  for (const row of catalogueRows) {
     const titleKey = normalize(row?.Titel ?? row?.title);
     if (titleKey) byTitle.set(titleKey, [...(byTitle.get(titleKey) || []), row]);
     const id = String(row?.["Podcast-ID"] ?? row?.podcast_id ?? "").trim();
@@ -197,7 +198,7 @@ export function discoverRadioIIIIChildren({ seasons, catalogueRows = [], registr
   }
   const names = new Map();
   for (const season of seasons) {
-    const validated = validateRadioIIIISeason(season);
+    const validated = validateRadioIIIISeason(season, { allowProgress: true });
     if (!validated.safe) { report.unsafe.push({ season: season.season, reason: validated.reason }); continue; }
     const key = normalize(validated.guest);
     names.set(key, [...(names.get(key) || []), season]);
@@ -209,9 +210,23 @@ export function discoverRadioIIIIChildren({ seasons, catalogueRows = [], registr
       continue;
     }
     const season = seasonMatches[0];
-    const validated = validateRadioIIIISeason(season);
+    const validated = validateRadioIIIISeason(season, { allowProgress: true });
     const existing = byTitle.get(key) || [];
-    if (existing.length) {
+    const previous = ongoing.find((r) => r.season === season.season || r.discovery_key === key);
+    const orderedEpisodes = [validated.prolog, ...validated.chapters];
+    if (previous && (previous.season !== season.season || previous.title !== validated.guest ||
+        previous.discovery_key !== key || existing.length > 1 ||
+        existing.some((row) => row["Podcast-ID"] !== previous.podcast_id || row.Hovedserie !== RADIO_IIII_MAIN_SERIES) ||
+        previous.episodes.some((old, i) => old.guid !== orderedEpisodes[i]?.guid ||
+          old.title !== orderedEpisodes[i]?.title || old.source_url !== orderedEpisodes[i]?.source_url))) {
+      report.collisions.push({ season: season.season, reason: "published guest or episode identity changed" });
+      continue;
+    }
+    if (previous && previous.episodes.length === orderedEpisodes.length) {
+      report.existing.push({ title: validated.guest, season: season.season });
+      continue;
+    }
+    if (existing.length && !previous) {
       if (existing.length !== 1 || normalize(existing[0].Hovedserie ?? existing[0].hovedserie) !== normalize(RADIO_IIII_MAIN_SERIES)) {
         report.collisions.push({ title: validated.guest, season: season.season, reason: "same-title catalogue identity is not a unique guest child" });
       } else report.existing.push({ title: validated.guest, season: season.season });
@@ -222,13 +237,14 @@ export function discoverRadioIIIIChildren({ seasons, catalogueRows = [], registr
       continue;
     }
     if (knownGuests.length && !knownGuests.some((name) => normalize(name) === key)) continue;
-    const podcastId = `radio-iiii-auto-v1-${hash(key)}`;
-    if (ids.has(podcastId)) {
+    const podcastId = previous?.podcast_id ?? `radio-iiii-auto-v1-${hash(key)}`;
+    if (!previous && (ids.has(podcastId) || [...next.records, ...ongoing].some((r) =>
+      r.podcast_id === podcastId || r.season === season.season))) {
       report.collisions.push({ title: validated.guest, season: season.season, podcast_id: podcastId, reason: "permanent Podcast-ID collision" });
       continue;
     }
     const metadata = VERIFIED_RADIO_IIII_METADATA[key] || {};
-    const orderedEpisodes = [validated.prolog, ...validated.chapters];
+    const primary = previous ?? validated.chapters[0] ?? validated.prolog;
     const topics = metadata.topics || validated.chapters
       .map((episode) => parseChapter(episode.title)?.subtitle.replace(/[\s:;,]+$/gu, "").trim())
       .filter(Boolean).slice(0, 6);
@@ -237,14 +253,15 @@ export function discoverRadioIIIIChildren({ seasons, catalogueRows = [], registr
       discovery_key: key, podcast_id: podcastId, title: validated.guest,
       hovedserie: RADIO_IIII_MAIN_SERIES, publisher: RADIO_IIII_PUBLISHER,
       host: RADIO_IIII_HOST, genre: metadata.genre || "Portræt", topics,
-      short_description: metadata.shortDescription || validated.prolog.description.slice(0, 240),
+      short_description: metadata.shortDescription || validated.prolog.description.split(/\s+Vært:/iu)[0].slice(0, 240).trim(),
       long_description: sourceDescription.slice(0, 1800),
-      source_url: validated.chapters[0].source_url,
+      source_url: primary.source_url,
       season_url: `${RADIO_IIII_PROGRAM_URL}?season=${season.season}`,
-      source_episode_guid: validated.chapters[0].guid,
+      source_episode_guid: previous?.source_episode_guid ?? primary.guid,
       source_description: sourceDescription,
-      image_url: validated.prolog.image_url || validated.chapters[0].image_url || "",
+      image_url: previous?.image_url || validated.prolog.image_url || validated.chapters[0]?.image_url || "",
       season: season.season,
+      track_episodes: true,
       manual_episodes: orderedEpisodes.map((episode) => episode.title),
       episodes: orderedEpisodes.map((episode, index) => ({
         guid: episode.guid, title: episode.title, source_url: episode.source_url,
@@ -253,13 +270,24 @@ export function discoverRadioIIIIChildren({ seasons, catalogueRows = [], registr
       })),
       review_status: "SOURCE_VERIFIED_REQUIRES_OWNER_APPROVAL"
     };
-    next.records.push(record);
-    registered.set(key, record);
+    if (previous) {
+      // Preserve every published episode object, even if source descriptions change.
+      record.episodes.splice(0, previous.episodes.length, ...previous.episodes);
+      ongoing.splice(ongoing.indexOf(previous), 1);
+    }
+    if (validated.chapters.length < validated.total) {
+      record.review_status = "IN_PROGRESS";
+      ongoing.push(record);
+      next.ongoing = ongoing;
+    } else {
+      next.records.push(record);
+      registered.set(key, record);
+    }
     ids.add(podcastId);
-    report.created.push(record);
+    (previous ? report.updated : report.created).push(record);
   }
   const allGuids = new Map();
-  for (const record of next.records) for (const episode of record.episodes || []) {
+  for (const record of [...next.records, ...ongoing]) for (const episode of record.episodes || []) {
     allGuids.set(episode.guid, [...(allGuids.get(episode.guid) || []), record.podcast_id]);
   }
   const conflicts = [...allGuids].filter(([, owners]) => owners.length > 1);
@@ -271,9 +299,12 @@ export function mergeAutoDiscoveredRadioIIIIRows(sheetRows, registry) {
   const rows = Array.isArray(sheetRows) ? sheetRows : [];
   const output = [];
   const enrichments = new Map();
-  for (const record of registry?.records || []) {
+  for (const record of [...(registry?.records || []), ...(registry?.ongoing || [])]) {
     const sameId = rows.filter((row) => String(row?.["Podcast-ID"] ?? "").trim() === record.podcast_id);
     const sameTitle = rows.filter((row) => normalize(row?.Titel) === record.discovery_key);
+    if (record.review_status === "IN_PROGRESS" && (sameId.length || sameTitle.length)) {
+      throw new Error("Unfinished RADIO IIII guest conflicts with a Sheet identity: " + record.podcast_id);
+    }
     if (sameId.length || sameTitle.length) {
       if (sameTitle.length === 1 && normalize(sameTitle[0].Hovedserie) === normalize(RADIO_IIII_MAIN_SERIES) &&
           (!sameId.length || sameId[0] === sameTitle[0])) {
@@ -290,7 +321,7 @@ export function mergeAutoDiscoveredRadioIIIIRows(sheetRows, registry) {
     }
     output.push({
       Titel: record.title, "Podcast-ID": record.podcast_id, "Vært": record.host,
-      Genre: record.genre, Udgiver: record.publisher, Hovedserie: record.hovedserie,
+      Genre: record.track_episodes ? "Samfund" : record.genre, Udgiver: record.publisher, Hovedserie: record.hovedserie,
       "Antal afsnit": String(record.episodes.length),
       Link: record.source_url, Kilde: record.source_url, Billedlink: record.image_url,
       "Kort beskrivelse": record.short_description, "Lang beskrivelse": record.long_description,

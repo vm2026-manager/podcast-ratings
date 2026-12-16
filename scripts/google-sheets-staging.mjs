@@ -3,7 +3,7 @@ import { numberedBakspejlTitles } from "./bakspejl-auto-discovery.mjs";
 // Production Ark1 is intentionally inaccessible from GitHub Actions.
 import { VERIFIED_DR_SERIES_METADATA } from "./verified-dr-series-metadata.mjs";
 import { extractExplicitDrHostCredit } from "./dr-host-credit.mjs";
-import { RADIO_IIII_MAIN_SERIES, RADIO_IIII_HOST } from "./radio-iiii-auto-discovery.mjs";
+import { RADIO_IIII_MAIN_SERIES, RADIO_IIII_HOST, validateRadioIIIISeason } from "./radio-iiii-auto-discovery.mjs";
 import { createHash } from "node:crypto";
 import { TYRAN_PROTECTED_IDS, normalizeTyranIdentity } from "./tyran-auto-discovery.mjs";
 
@@ -603,4 +603,55 @@ function assertStagingAppendRowsMatch(expectedRows, actualRows) {
       throw new Error("DR staging append read-back mismatch; stop and inspect before retry");
     }
   }
+}
+
+// This append-only ledger is separate from the complete guest rows used by owner review.
+export const RADIO_EPISODE_TAB = "Radio IIII episoder";
+export const RADIO_EPISODE_HEADERS = Object.freeze([
+  "Sæson", "Gæst", "Afsnit", "Titel", "Podcast-ID", "Omny-GUID", "Kilde"
+]);
+
+export async function appendRadioEpisodes({ client, registry, dryRun = true }) {
+  if (client.tab !== RADIO_EPISODE_TAB || !client.spreadsheetId || client.spreadsheetId === ORIGINAL_SHEET_ID) {
+    throw new Error("Separate RADIO IIII episode staging required");
+  }
+  const expected = new Map();
+  const slots = new Set();
+  for (const guest of [...registry.records, ...(registry.ongoing || [])]) {
+    if (!guest.track_episodes) continue;
+    const verified = validateRadioIIIISeason({
+      season: guest.season, episodePages: guest.episodes.map((e) => ({ ...e, host: guest.host }))
+    }, { allowProgress: true });
+    if (!verified.safe || verified.guest !== guest.title || guest.hovedserie !== RADIO_IIII_MAIN_SERIES ||
+        !/^radio-iiii-auto-v1-[a-f0-9]{8}$/u.test(guest.podcast_id)) throw new Error("Invalid RADIO IIII guest");
+    [verified.prolog, ...verified.chapters].forEach((ep, i) => {
+      const row = [String(guest.season), guest.title, i ? "Kapitel " + i : "Prolog", ep.title,
+        guest.podcast_id, ep.guid, ep.source_url];
+      const slot = guest.podcast_id + ":" + i;
+      if (slots.has(slot) || expected.has(ep.guid) || guest.episodes[i].guid !== ep.guid ||
+          !ep.source_url.startsWith("https://radio4.dk/podcasts/et-kapitel-for-sig/") ||
+          !ep.audio_url.endsWith("/" + ep.guid + "/audio.mp3") || row.some((s) => /^\s*[=+@-]/u.test(s))) {
+        throw new Error("Invalid or duplicate RADIO IIII episode");
+      }
+      slots.add(slot);
+      expected.set(ep.guid, row);
+    });
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const before = await client.readSheet();
+  if (!same(before.headers, RADIO_EPISODE_HEADERS)) throw new Error("RADIO IIII episode header conflict");
+  for (const row of before.rows) {
+    if (!same(expected.get(row[5]), row)) throw new Error("RADIO IIII episode source conflict");
+    expected.delete(row[5]);
+  }
+  const missing = [...expected.values()];
+  if (!dryRun && missing.length) {
+    // RAW append never replaces prior cells. On timeout, recheck on the next run.
+    await client.appendRows(missing);
+    const after = await client.readSheet();
+    if (!same(after.headers, before.headers) || !same(after.rows, [...before.rows, ...missing])) {
+      throw new Error("RADIO IIII episode read-back mismatch");
+    }
+  }
+  return { appended: dryRun ? 0 : missing.length, existing: before.rows.length };
 }
