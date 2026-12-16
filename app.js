@@ -3584,6 +3584,9 @@ function getResponsiveImageSizes(img) {
   const container = img?.parentElement;
   if (!container) return "(max-width: 768px) 50vw, (max-width: 1200px) 32vw, 420px";
 
+  if (container.closest(".home-hero__fixed-cover")) return "72px";
+  if (img.matches?.(".home-quick-card__cover")) return "44vw";
+  if (container.closest(".home-popular-card__cover")) return "(max-width: 768px) 40vw, 220px";
   if (container.closest(".podcast-card__media")) return "88px";
   if (container.closest(".desktop-ranking-row__cover")) {
     return "(max-width: 768px) 18vw, 72px";
@@ -3593,7 +3596,7 @@ function getResponsiveImageSizes(img) {
     return "(max-width: 768px) 42vw, 220px";
   }
 
-  if (container.closest(".home-recent-card__cover, .home-quick-card__desktop-cover, .home-quick-card__cover")) {
+  if (container.closest(".home-recent-card__cover, .home-quick-card__desktop-cover")) {
     return "(max-width: 768px) 28vw, 120px";
   }
 
@@ -27688,7 +27691,7 @@ function renderRoute() {
     const mobileHeroPodcastCovers = mobileHeroPodcastIds.map((id, index) => {
       const podcast = state.podcastById[id] || state.podcasts.find((item) => getPodcastId(item) === id);
       const source = podcast ? getPodcastImageSources(podcast)[0] : "";
-      return source ? `<div class="home-hero__fixed-cover home-hero__fixed-cover--${["left", "center", "right"][index]}"><img src="${escapeHtml(source)}" alt="" /></div>` : "";
+      return source ? `<div class="home-hero__fixed-cover home-hero__fixed-cover--${["left", "center", "right"][index]}"><img data-home-cover="${escapeHtml(source)}" alt="" loading="lazy" /></div>` : "";
     }).join("");
     const homeHourBucket = getExploreHourBucket();
     const heroPodcasts = getHomeHeroPodcasts(homeHourBucket);
@@ -27732,7 +27735,7 @@ function renderRoute() {
         .map(
           ({ image }) => `
             <span class="home-quick-card__desktop-cover">
-              <img src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async" />
+              <img data-home-cover="${escapeHtml(image)}" alt="" loading="lazy" decoding="async" />
             </span>
           `
         )
@@ -27763,12 +27766,6 @@ function renderRoute() {
       savedDesktopPool.length ? "Gemte podcasts" : "Inspiration til gemte podcasts"
     );
     const getHomeQuickImageSource = (podcast) => getPodcastImageSources(podcast)[0] || "";
-    const createHomeCtaStyle = (podcast) => {
-      const image = getHomeQuickImageSource(podcast);
-      return image
-        ? ` style="--home-quick-image: url('${escapeHtml(image)}');"`
-        : "";
-    };
     const topCtaLabel = topPodcastCta?.title
       ? `Top podcasts: ${topPodcastCta.title}`
       : "Top podcasts";
@@ -27927,11 +27924,11 @@ function renderRoute() {
         <div id="homePodcastSearchResults" class="home-podcast-search__results is-hidden" data-home-podcast-search-results role="listbox" aria-label="Søgeresultater"></div>
       </form>
       <div class="home-quick-cards" aria-label="Genveje p&aring; forsiden">
-        <a class="home-quick-card home-quick-card--top" href="#ranglister"${createHomeCtaStyle(topPodcastCta)} aria-label="${escapeHtml(topCtaLabel)}">
+        <a class="home-quick-card home-quick-card--top" href="#ranglister" aria-label="${escapeHtml(topCtaLabel)}">
           <span class="home-quick-card__cover-bg" aria-hidden="true"></span>
           ${
             getHomeQuickImageSource(topPodcastCta)
-              ? `<img class="home-quick-card__cover" src="${escapeHtml(getHomeQuickImageSource(topPodcastCta))}" alt="" loading="lazy" decoding="async" />`
+              ? `<img class="home-quick-card__cover" data-home-cover="${escapeHtml(getHomeQuickImageSource(topPodcastCta))}" alt="" loading="lazy" decoding="async" />`
               : ""
           }
           <span class="home-quick-card__content">
@@ -27945,11 +27942,11 @@ function renderRoute() {
           </span>
           <span class="home-quick-card__arrow" aria-hidden="true">&rsaquo;</span>
         </a>
-        <button class="home-quick-card home-quick-card--saved" type="button" data-home-cta="saved"${createHomeCtaStyle(savedPodcastCta)} aria-label="${escapeHtml(savedCtaLabel)}">
+        <button class="home-quick-card home-quick-card--saved" type="button" data-home-cta="saved" aria-label="${escapeHtml(savedCtaLabel)}">
           <span class="home-quick-card__cover-bg" aria-hidden="true"></span>
           ${
             getHomeQuickImageSource(savedPodcastCta)
-              ? `<img class="home-quick-card__cover" src="${escapeHtml(getHomeQuickImageSource(savedPodcastCta))}" alt="" loading="lazy" decoding="async" />`
+              ? `<img class="home-quick-card__cover" data-home-cover="${escapeHtml(getHomeQuickImageSource(savedPodcastCta))}" alt="" loading="lazy" decoding="async" />`
               : ""
           }
           <span class="home-quick-card__content">
@@ -28069,6 +28066,17 @@ function renderRoute() {
           : ""
       }
     `;
+
+    // Select the display size before requesting any image, including the blurred background.
+    elements.pageIntroPanel.querySelectorAll("img[data-home-cover]").forEach((img) => {
+      loadImageWithFallback(img, img.dataset.homeCover, "", {
+        onLoad() {
+          if (img.classList.contains("home-quick-card__cover")) {
+            img.parentElement?.style.setProperty("--home-quick-image", "url(" + JSON.stringify(img.currentSrc || img.src) + ")");
+          }
+        }
+      });
+    });
 
     updateHomeHeroCovers({ force: true });
 

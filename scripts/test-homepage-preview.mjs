@@ -58,6 +58,9 @@ try {
         assert.equal(await page.evaluate(() => state.activePodcastDetailKey), first.keys[0]);
         assert.deepEqual(await snapshot(), first);
         if (width >= 1101) assert.equal(await page.locator(".home-featured__track").count(), 1);
+        const fixed = page.locator(".home-hero__fixed-cover--center img");
+        assert.equal(await fixed.getAttribute("sizes"), "72px", "fixed Genstart cover uses the small display size");
+        assert.match(await fixed.getAttribute("srcset"), /genstart-.*480w/, "fixed cover retains the registered source");
         await page.keyboard.press("Escape");
         await page.evaluate(() => { location.hash = "ranglister"; });
         await page.waitForFunction(() => window.PodcastRankingMovement);
