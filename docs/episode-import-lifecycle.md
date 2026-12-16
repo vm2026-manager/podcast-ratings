@@ -53,6 +53,18 @@ The Fri Mads adapter adds no cron, polling loop, broad backfill, production epis
 
 ## Failure handling and operations
 
+The global duplicate check looks up batches of up to 20 exact canonical URLs
+across all providers, including inactive rows. The non-unique partial B-tree
+`podcast_episodes_episode_url_idx` covers every non-null `episode_url`. Keep
+the lookup independent of source and active status so all collisions remain
+visible. If the lookup fails, stop the import rather than bypassing it.
+
+To verify a deployment, compare the matching UUIDs for the same public URLs
+before and after the migration. Check `EXPLAIN (ANALYZE, BUFFERS)` on the
+existing read-only URL lookup for an index scan or bitmap index scan. A
+successful query does not prove a scheduled import ran. Check the subsequent
+`episode_import_runs` row for the exact podcast key and source separately.
+
 The shared feed fetcher makes at most one additional request after a network
 failure, timeout, HTTP 408, HTTP 429, or HTTP 5xx, with a short fixed delay.
 Permanent HTTP 4xx responses such as 403 and 404 are not retried. Read-only
