@@ -3861,6 +3861,13 @@ function getPodcastCoverRevision(podcast) {
 function loadImageWithFallback(img, image, alt, { onLoad, onFail, cacheVersion = "" } = {}) {
   if (!img) return;
 
+  // Keep the loading state through retries. Only animate the arrival of slower covers.
+  const homeImage = img.matches?.(
+    "[data-home-cover], .home-hero__cover img, .home-popular-card__image, " +
+    ".home-featured__image, .home-editorial-feature__cover img, .home-recent-card__cover img"
+  );
+  const started = homeImage ? performance.now() : 0;
+  if (homeImage) img.dataset.coverLoad = "pending";
   const candidates = getImageCandidates(image, alt);
   const responsiveMeta = candidates.responsiveMeta;
   const resolvedCacheVersion =
@@ -3888,6 +3895,7 @@ function loadImageWithFallback(img, image, alt, { onLoad, onFail, cacheVersion =
       img.hidden = true;
       img.removeAttribute("src");
       img.alt = "";
+      if (homeImage) delete img.dataset.coverLoad;
       if (onFail) onFail();
       return;
     }
@@ -3910,6 +3918,10 @@ function loadImageWithFallback(img, image, alt, { onLoad, onFail, cacheVersion =
   };
 
   img.onload = () => {
+    if (homeImage) {
+      if (performance.now() - started > 180) img.dataset.coverLoad = "loaded";
+      else delete img.dataset.coverLoad;
+    }
     if (onLoad) onLoad();
   };
   img.onerror = tryNextCandidate;
@@ -18762,12 +18774,25 @@ function setHomeFeaturedIndex(container, index, { direction = "next", animate = 
   }, HOME_FEATURED_TRACK_TRANSITION_DURATION);
 }
 
+function isHomeCataloguePending() {
+  return !state.podcasts.length && ["idle", "loading"].includes(state.podcastDataStatus);
+}
+
+function homeLoadingCard() {
+  return `<div class="home-loading-card" aria-hidden="true">
+    <span class="home-loading-block"></span>
+    <div><span class="home-loading-block"></span><span class="home-loading-block"></span><span class="home-loading-block"></span></div>
+  </div>`;
+}
+
 function renderHomeFeatured(container, { forceSingle = false, featuredIndex = state.homeFeaturedIndex } = {}) {
   if (!container) return;
 
   const reviews = getHomeFeaturedReviewQueue();
   if (!reviews.length) {
-    container.innerHTML = '<div class="empty-state">Ugens anbefaling er på vej.</div>';
+    container.innerHTML = isHomeCataloguePending()
+      ? homeLoadingCard()
+      : '<div class="empty-state">Ugens anbefaling er på vej.</div>';
     return;
   }
 
@@ -19203,8 +19228,11 @@ function renderHomePopular(container) {
   );
 
   if (!popular.length) {
-    container.innerHTML =
-      '<div class="empty-state">Brugernes favoritter er på vej.</div>';
+    const pending = isHomeCataloguePending() ||
+      (state.podcastDataStatus === "ready" && state.communityStatsStatus === "loading" && !state.communityStatsHasSuccessfulLoad);
+    container.innerHTML = pending
+      ? homeLoadingCard().repeat(isMobileHome ? 3 : 5)
+      : '<div class="empty-state">Brugernes favoritter er på vej.</div>';
     return;
   }
 
@@ -26134,6 +26162,7 @@ function updateHomeHeroCovers({ force = false } = {}) {
   }
 
   const rail = elements.pageIntroPanel.querySelector("[data-home-hero-rail]");
+  rail?.classList.toggle("home-rail-loading", !podcasts.length && isHomeCataloguePending());
   if (rail && force) rail.scrollTo({ left: 0, behavior: "auto" });
   window.requestAnimationFrame(() => {
     updateHomeHeroScrollerControls(elements.pageIntroPanel);
@@ -27687,10 +27716,14 @@ function renderRoute() {
     const homeDisplayName = getHomeDisplayName();
     const mobileHeroTitle = "Find din næste podcastfavorit";
     const mobileHeroIntro = "Find og vurder podcasts, gem dine favoritter, og se, hvor du kan lytte.";
+    const waitingForHome = isHomeCataloguePending();
     const mobileHeroPodcastIds = ["millionærklubben", "genstart", "det vi taler om"];
     const mobileHeroPodcastCovers = mobileHeroPodcastIds.map((id, index) => {
       const podcast = state.podcastById[id] || state.podcasts.find((item) => getPodcastId(item) === id);
       const source = podcast ? getPodcastImageSources(podcast)[0] : "";
+      if (!source && waitingForHome) {
+        return `<div class="home-hero__fixed-cover home-hero__fixed-cover--${["left", "center", "right"][index]} home-loading-block"></div>`;
+      }
       return source ? `<div class="home-hero__fixed-cover home-hero__fixed-cover--${["left", "center", "right"][index]}"><img data-home-cover="${escapeHtml(source)}" alt="" loading="lazy" /></div>` : "";
     }).join("");
     const homeHourBucket = getExploreHourBucket();
@@ -27766,6 +27799,7 @@ function renderRoute() {
       savedDesktopPool.length ? "Gemte podcasts" : "Inspiration til gemte podcasts"
     );
     const getHomeQuickImageSource = (podcast) => getPodcastImageSources(podcast)[0] || "";
+    const quickBackgroundClass = (podcast) => waitingForHome && !getHomeQuickImageSource(podcast) ? " home-loading-block" : "";
     const topCtaLabel = topPodcastCta?.title
       ? `Top podcasts: ${topPodcastCta.title}`
       : "Top podcasts";
@@ -27925,7 +27959,7 @@ function renderRoute() {
       </form>
       <div class="home-quick-cards" aria-label="Genveje p&aring; forsiden">
         <a class="home-quick-card home-quick-card--top" href="#ranglister" aria-label="${escapeHtml(topCtaLabel)}">
-          <span class="home-quick-card__cover-bg" aria-hidden="true"></span>
+          <span class="home-quick-card__cover-bg${quickBackgroundClass(topPodcastCta)}" aria-hidden="true"></span>
           ${
             getHomeQuickImageSource(topPodcastCta)
               ? `<img class="home-quick-card__cover" data-home-cover="${escapeHtml(getHomeQuickImageSource(topPodcastCta))}" alt="" loading="lazy" decoding="async" />`
@@ -27943,7 +27977,7 @@ function renderRoute() {
           <span class="home-quick-card__arrow" aria-hidden="true">&rsaquo;</span>
         </a>
         <button class="home-quick-card home-quick-card--saved" type="button" data-home-cta="saved" aria-label="${escapeHtml(savedCtaLabel)}">
-          <span class="home-quick-card__cover-bg" aria-hidden="true"></span>
+          <span class="home-quick-card__cover-bg${quickBackgroundClass(savedPodcastCta)}" aria-hidden="true"></span>
           ${
             getHomeQuickImageSource(savedPodcastCta)
               ? `<img class="home-quick-card__cover" data-home-cover="${escapeHtml(getHomeQuickImageSource(savedPodcastCta))}" alt="" loading="lazy" decoding="async" />`
@@ -29924,6 +29958,7 @@ async function refreshPodcastData({ initial = false, force = false } = {}) {
     if (initial || !state.podcasts.length) {
       state.homePreview = null;
       state.podcastDataStatus = "error";
+      if (document.body.classList.contains("page-forside")) renderRoute();
       showLoadError(
         "Kunne ikke indl\u00e6se podcasts. Tjek data/podcasts.json og data/featured-reviews.json."
       );
