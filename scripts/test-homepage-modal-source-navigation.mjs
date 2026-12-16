@@ -33,7 +33,7 @@ assert.match(favoriteState, /button\.dataset\.tooltip = detailHeaderActionLabel/
 assert.match(favoriteState, /button\.setAttribute\(\s*"aria-label"/u);
 assert.match(app, /podcast-detail-sheet__header-link[^`]*aria-label="Link til podcasten" title="Link til podcasten" data-tooltip="Link til podcasten"/u);
 assert.match(app, /podcast-detail-sheet__header-favorite[^`]*aria-label="Gem til senere" title="Gem til senere" data-tooltip="Gem til senere"/u);
-assert.match(desktopHomeCss, /header-link::after,\s*\n\s*html body #podcastDetailSheet \.podcast-detail-sheet__header-favorite::after/u);
+assert.match(desktopHomeCss, /header-link::after,\s*\n\s*html body #podcastDetailSheet \.podcast-detail-sheet__header-follow::after,\s*\n\s*html body #podcastDetailSheet \.podcast-detail-sheet__header-favorite::after/u);
 assert.match(desktopHomeCss, /header-favorite:hover::after/u);
 
 assert.match(heroUpdate, /state\.homeHeroNavigationKeys = podcasts\.map\(getPodcastKey\)\.filter\(Boolean\)/u);
