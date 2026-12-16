@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import {
+  appendRadioEpisodes, RADIO_EPISODE_TAB, RADIO_EPISODE_HEADERS,
   appendRadioIIIIToStaging, assertStagingWriteGate, RADIO_IIII_STAGING_HEADERS,
   RADIO_IIII_STAGING_TAB, StagingSheetsApiClient
 } from "./google-sheets-staging.mjs";
@@ -18,7 +19,16 @@ if (!write && (!process.env.GOOGLE_ACCESS_TOKEN || !process.env.GOOGLE_DR_STAGIN
     headers: RADIO_IIII_STAGING_HEADERS
   });
   const result = await appendRadioIIIIToStaging({ client, candidates, dryRun: !write });
+  const episodes = await appendRadioEpisodes({
+    client: new StagingSheetsApiClient({
+      accessToken: process.env.GOOGLE_ACCESS_TOKEN,
+      spreadsheetId: process.env.GOOGLE_DR_STAGING_SHEET_ID,
+      tab: RADIO_EPISODE_TAB, headers: RADIO_EPISODE_HEADERS
+    }),
+    registry, dryRun: !write
+  });
   console.log(JSON.stringify({
+    episodes,
     mode: write ? "staging-append" : "dry-run",
     productionWrites: false,
     stagingTab: RADIO_IIII_STAGING_TAB,

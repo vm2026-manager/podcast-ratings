@@ -152,3 +152,15 @@ without existing episode rows remain in the main archive. Run
 `node scripts/test-krimiland.mjs` for offline regression or pass the path
 to a downloaded public RSS snapshot for a read-only mapping rehearsal.
 The rehearsal simulates an empty destination. Verify live owners separately.
+
+### Progressive RADIO IIII publication
+
+A named official prolog starts an entry in the registry's ongoing list. Discovery
+revisits these seasons regardless of the previous scan position or catalogue title.
+Only an uninterrupted prefix of chapters 1–4 can extend it. Existing guest ID,
+episode GUIDs, titles, order and links remain fixed. The public catalogue shows
+only released titles, including a single prolog. No Supabase import is enabled.
+The separate staging spreadsheet logs each new release once in Radio IIII episoder
+using the Omny GUID. Older completed guests are not backfilled. After chapter 4,
+the same guest moves into records and becomes eligible for Radio IIII staging
+and the existing owner review. No automatic Ark1 changes are made.
