@@ -61,5 +61,6 @@ jobs:
           node scripts/test-instagram-smoke-draft.mjs
           node scripts/test-instagram-editorial-plan.mjs
           python -B scripts/test-instagram-opskaler-cover.py
+      - run: python -B scripts/test_cover_previews.py
       - run: python scripts/test_manual_cover_intake.py
       - run: python scripts/intake_manual_podcast_covers.py

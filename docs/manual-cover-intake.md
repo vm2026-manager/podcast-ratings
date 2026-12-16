@@ -92,3 +92,15 @@ All existing manifest identity fields remain unchanged; 1,085 unrelated manifest
 - `scripts/publish-manual-podcast-covers.ps1`
 - `scripts/test-manual-cover-intake.mjs`
 - `scripts/test_manual_cover_intake.py`
+
+## Responsive display copies on GitHub Pages
+
+After building the compact cover index and homepage preview, Pages runs
+`python -B scripts/build_cover_previews.py "$RUNNER_TEMP/site/data"`.
+The script checks the smallest registered variant against its SHA-256 and
+makes 192 and 480 pixel WebP files only when narrower and smaller in bytes.
+The filename hashes the encoded output, so identical files share a browser
+cache entry. The full manifest, original sources and podcast identities stay
+unchanged. The detail cover keeps the registered variants. A missing preview
+falls back to the original source. Run `python -B scripts/test_cover_previews.py`
+to check deduplication, transparency, dimensions and source validation.
