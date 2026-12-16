@@ -1,3 +1,4 @@
+import { appendRadioEpisodes, RADIO_EPISODE_TAB, RADIO_EPISODE_HEADERS } from "./google-sheets-staging.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
@@ -99,6 +100,54 @@ assert.equal(future.registry.records[0].genre, "Portræt");
 assert.equal(future.registry.records[0].topics.length, 4, "future guest topics come from the exact official chapter titles");
 assert.equal(buildRadioIIIIExactGuidRoutes(discovered.registry).length, 20);
 assert.equal(new Set(buildRadioIIIIExactGuidRoutes(discovered.registry).map((route) => route.external_guids[0])).size, 20);
+
+
+// A named prolog is enough. An open season remains eligible after appearing on the site.
+const growing = makeSeason(74, "Ny gæst", 900);
+const ledger = {
+  tab: RADIO_EPISODE_TAB, spreadsheetId: "staging-only", rows: [],
+  async readSheet() { return { headers: RADIO_EPISODE_HEADERS, rows: structuredClone(this.rows) }; },
+  async appendRows(rows) { this.rows.push(...structuredClone(rows)); }
+};
+let rolling = { version: 1, records: [] };
+let visible = [];
+const advance = (pages) => discoverRadioIIIIChildren({
+  registry: rolling, catalogueRows: visible, seasons: [{ ...growing, episodePages: pages }]
+});
+for (let size = 1; size <= 5; size++) {
+  const pages = growing.episodePages.slice(0, size);
+  const step = advance(pages);
+  assert.equal(step.report[size === 1 ? "created" : "updated"].length, 1);
+  rolling = step.registry;
+  assert.equal(rolling.records.length, size === 5 ? 1 : 0);
+  assert.equal(rolling.ongoing.length, size === 5 ? 0 : 1);
+  const [row] = mergeAutoDiscoveredRadioIIIIRows([], rolling);
+  assert.equal(row["Podcast-ID"], future.registry.records[0].podcast_id);
+  assert.equal(row["Antal afsnit"], String(size));
+  assert.deepEqual(row.manualEpisodes, pages.map((p) => p.title));
+  if (visible.length) {
+    assert.equal(row.Link, visible[0].Link);
+    assert.deepEqual(row.radioIIIIEpisodes.slice(0, -1), visible[0].radioIIIIEpisodes);
+  }
+  visible = [row];
+  assert.deepEqual(advance(pages).registry, rolling);
+  const args = { client: ledger, registry: rolling, dryRun: false };
+  assert.equal((await appendRadioEpisodes(args)).appended, 1);
+  assert.equal((await appendRadioEpisodes(args)).appended, 0);
+  assert.equal(ledger.rows.length, size);
+  if (size === 2) {
+    for (const bad of [pages.slice(0, 1), [pages[0], growing.episodePages[2]],
+      [pages[0], { ...pages[1], guid: growing.episodePages[3].guid }],
+      [pages[0], { ...pages[1], title: pages[1].title.replace("Emne", "Ændret") }]]) {
+      const rejected = advance(bad);
+      assert.deepEqual(rejected.registry, rolling);
+      assert.ok(rejected.report.unsafe.length || rejected.report.collisions.length);
+    }
+  }
+}
+ledger.rows[0][3] = "ændret";
+await assert.rejects(appendRadioEpisodes({ client: ledger, registry: rolling, dryRun: false }), /conflict/u);
+assert.equal(ledger.rows.length, 5);
 
 const rated = { Titel: "Mattias Tesfaye", "Podcast-ID": "mattias tesfaye", Hovedserie: RADIO_IIII_MAIN_SERIES, "Vurdering (1-10)": "9,2", UUID: "rating-identity" };
 const ratedMerge = mergeAutoDiscoveredRadioIIIIRows([rated], discovered.registry);
