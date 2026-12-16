@@ -152,3 +152,34 @@ without existing episode rows remain in the main archive. Run
 `node scripts/test-krimiland.mjs` for offline regression or pass the path
 to a downloaded public RSS snapshot for a read-only mapping rehearsal.
 The rehearsal simulates an empty destination. Verify live owners separately.
+
+### Nine reviewed RSS archives (#696)
+
+These exact catalogue identities use the standard scheduled RSS importer.
+The 15 December 2026 rehearsal found 972 distinct GUIDs, zero existing
+owners and one inactive teaser. Counts describe the snapshot, not limits.
+
+| catalogue_id | Podcast-ID | Source | Items |
+| --- | --- | --- | ---: |
+| catalogue-v1-4df0ebee | cramerhuset | Libsyn 603710 | 33 |
+| catalogue-v1-29531f93 | ta'r jeg fejl | RADIO IIII Omny | 272 |
+| catalogue-v1-84c458c4 | må jeg leve mens du forsvinder | DR | 6 |
+| catalogue-v1-fed807c1 | bag om nyhederne | CEPOS Anchor | 371 |
+| catalogue-v1-6688fff8 | divaernes dilemmaer | Pluto TV Acast | 12 |
+| catalogue-v1-fbacd2f6 | pøj pøj | Acast, Jakob Thrane and Peter Werner | 8 |
+| catalogue-v1-6dd85c9c | anders grau anmelder alt | Anders Grau Anchor | 17 |
+| catalogue-v1-07006e1e | p1 debat | DR | 220 |
+| catalogue-v1-f36820bc | til volden os skiller | LULU Acast | 33 |
+
+Capture Acast's numeric/hex self URL separately from the public slug.
+Use the RSS owner for identity checks even when the catalogue credits a
+label. Keep the original DR production numbers and full episodes. Exclude
+the Anders Grau teaser from ratings. All feeds require the same GUID ownership
+and manual mapping checks as Krimiland. No additional scheduled job is needed.
+
+Ta'r jeg fejl? publishes 100 items per full page. Its Atom next links must
+match consecutive page numbers on the pinned playlist. Fetch only the
+constructed URL, pin each page and reject duplicates across pages before
+writing. The initial 100 + 100 + 72 items take three requests. Review the
+six-page cap before the archive outgrows it. The other eight sources take
+one request each. Run node scripts/test-reviewed-rss-archives.mjs offline.

@@ -527,6 +527,29 @@ export function parseFeed(xml: string) {
   };
 }
 
+// Follow only the numbered pages of the pinned playlist. Never fetch a URL supplied by XML.
+export async function readRssArchive(content: string, config: FeedConfig, fetchText: (url: string) => Promise<string>) {
+  const feed = parseFeed(content);
+  validateExpectedRssIdentity(feed, config);
+  const maxPages = config.reviewed_rss_archive?.max_pages;
+  if (!maxPages) return feed;
+  for (let page = 2; ; page++) {
+    const header = content.split(/<item\b/i, 1)[0];
+    const next = [...header.matchAll(/<atom:link\b[^>]*>/gi)].filter(([tag]) => xmlAttr(tag, "rel") === "next");
+    if (!next.length) break;
+    const url = config.feed_url + "?page=" + page;
+    if (page > maxPages || next.length !== 1 || xmlAttr(next[0][0], "href") !== url) {
+      throw new Error("Unexpected RSS archive pagination");
+    }
+    content = await fetchText(url);
+    const part = parseFeed(content);
+    validateExpectedRssIdentity(part, config);
+    feed.items.push(...part.items);
+  }
+  validateExpectedRssIdentity(feed, config); // Includes cross-page GUID collisions.
+  return feed;
+}
+
 export function validateExpectedRssIdentity(feed: ReturnType<typeof parseFeed>, config: FeedConfig): void {
   if (config.expected_rss_channel_title && feed.channel.title !== config.expected_rss_channel_title) {
     throw new Error(`RSS channel identity mismatch: expected ${config.expected_rss_channel_title}`);
@@ -675,7 +698,7 @@ export function mapEpisodes(feed: ReturnType<typeof parseFeed>, config: FeedConf
     : feed.items;
   sourceItems.forEach((item, index) => {
     const guid = normalizeText(item.guid);
-    if (config.reviewed_rss_archive?.manual_guids.includes(guid)) return;
+    if (config.reviewed_rss_archive?.manual_guids?.includes(guid)) return;
     const title = normalizeText(item.title);
     const duration = parseDuration(item.duration);
     const published = parsePublishedAt(item.pubDate);
@@ -1352,8 +1375,7 @@ export async function runEpisodeImport(options: {
       } else if (config.format === "dr_lyd_next_data") {
         mapped = mapDrLydEpisodes(parseDrLydEpisodes(content), config, now());
       } else {
-        const feed = parseFeed(content);
-        validateExpectedRssIdentity(feed, config);
+        const feed = await readRssArchive(content, config, fetcher);
         mapped = mapEpisodes(feed, config, now());
       }
     }

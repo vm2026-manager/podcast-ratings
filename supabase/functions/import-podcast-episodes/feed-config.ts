@@ -77,7 +77,7 @@ export type FeedConfig = {
   expected_rss_publisher?: string;
   auto_verified_rss?: boolean;
   // Reviewed archive feeds retain GUID ownership checks without the auto-discovery 50-item window.
-  reviewed_rss_archive?: { guid_pattern: RegExp; manual_guids: readonly string[] };
+  reviewed_rss_archive?: { guid_pattern: RegExp; manual_guids?: readonly string[]; max_pages?: number };
   // A shared RSS feed may contain a previous show's archive. These
   // code-owned bounds require a verified premiere date, GUID anchors, and an
   // exact GUID shape before any post-premiere entries can be imported.
@@ -137,7 +137,109 @@ export { RADIO_IIII_FEED_KEY };
 
 const KRIMILAND_RSS = "https://www.omnycontent.com/d/playlist/414edbb4-4b91-4960-8650-ad4000dbc027/14a56dcd-916d-49f6-9f69-ad4800e69178/132a6534-d359-4aa6-977b-ad4800e69182/podcast.rss";
 
+const RSS_UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+const ACAST_GUID = /^[0-9a-f]{24}$/;
+
+function reviewedArchive(config: Required<Pick<FeedConfig,
+  "podcast_key" | "source" | "feed_url" | "expected_rss_channel_title" | "expected_rss_channel_link" |
+  "expected_rss_publisher" | "reviewed_rss_archive">> & Pick<FeedConfig, "expected_rss_self_url">): FeedConfig {
+  return { format: "rss", expected_rss_unique_guids: true, expected_rss_self_url: config.feed_url, ...config };
+}
+
 export const FEED_CONFIGS: FeedConfigMap = {
+  // catalogue-v1-4df0ebee
+  cramerhuset: reviewedArchive({
+    podcast_key: "cramerhuset",
+    source: "cramerhuset_rss",
+    feed_url: "https://rss.libsyn.com/shows/603710/destinations/5255600.xml",
+    expected_rss_channel_title: "Cramerhuset",
+    expected_rss_channel_link: "https://sites.libsyn.com/603710",
+    expected_rss_publisher: "Jonas Oliver Cramer",
+    reviewed_rss_archive: { guid_pattern: RSS_UUID }
+  }),
+  // catalogue-v1-29531f93
+  radio4_tar_jeg_fejl: reviewedArchive({
+    podcast_key: "ta'r jeg fejl",
+    source: "radio4_tar_jeg_fejl_rss",
+    feed_url: "https://www.omnycontent.com/d/playlist/414edbb4-4b91-4960-8650-ad4000dbc027/71e381a2-b9a2-4bbf-8c94-b1c7007b6c64/859b8ea2-c8ca-4aa7-8160-b1c7007cc4d8/podcast.rss",
+    expected_rss_channel_title: "Ta'r jeg fejl?",
+    expected_rss_channel_link: "https://radio4.dk/podcasts/tager-jeg-fejl",
+    expected_rss_publisher: "RADIO IIII",
+    reviewed_rss_archive: { guid_pattern: RSS_UUID, max_pages: 6 }
+  }),
+  // catalogue-v1-84c458c4
+  dr_maa_jeg_leve_mens_du_forsvinder: reviewedArchive({
+    podcast_key: "må jeg leve mens du forsvinder",
+    source: "dr_maa_jeg_leve_mens_du_forsvinder_rss",
+    feed_url: "https://api.dr.dk/podcasts/v1/feeds/maa-jeg-leve-mens-du-forsvinder",
+    expected_rss_channel_title: "Må jeg leve mens du forsvinder?",
+    expected_rss_channel_link: "https://www.dr.dk/lyd/p1/maa-jeg-leve-mens-du-forsvinder-6641319150200",
+    expected_rss_publisher: "DR",
+    reviewed_rss_archive: { guid_pattern: /^1612\d{7}$/ }
+  }),
+  // catalogue-v1-fed807c1
+  cepos_bag_om_nyhederne: reviewedArchive({
+    podcast_key: "bag om nyhederne",
+    source: "cepos_bag_om_nyhederne_rss",
+    feed_url: "https://anchor.fm/s/fb93118c/podcast/rss",
+    expected_rss_channel_title: "Bag Om Nyhederne",
+    expected_rss_channel_link: "Cepos.dk",
+    expected_rss_publisher: "CEPOS",
+    reviewed_rss_archive: { guid_pattern: RSS_UUID }
+  }),
+  // catalogue-v1-6688fff8
+  divaernes_dilemmaer: reviewedArchive({
+    podcast_key: "divaernes dilemmaer",
+    source: "divaernes_dilemmaer_rss",
+    feed_url: "https://feeds.acast.com/public/shows/divaernes-dilemmaerny",
+    expected_rss_channel_title: "Divaernes Dilemmaer",
+    expected_rss_channel_link: "https://shows.acast.com/divaernes-dilemmaerny",
+    expected_rss_publisher: "Pluto TV",
+    expected_rss_self_url: "https://feeds.acast.com/public/shows/6aba64c98ec4e79ce6d5df4c",
+    reviewed_rss_archive: { guid_pattern: ACAST_GUID }
+  }),
+  // catalogue-v1-fbacd2f6
+  poej_poej: reviewedArchive({
+    podcast_key: "pøj pøj",
+    source: "poej_poej_rss",
+    feed_url: "https://feeds.acast.com/public/shows/pj-pj",
+    expected_rss_channel_title: "PØJ PØJ",
+    expected_rss_channel_link: "https://shows.acast.com/pj-pj",
+    expected_rss_publisher: "Jakob Thrane & Peter Werner",
+    expected_rss_self_url: "https://feeds.acast.com/public/shows/64c35fb0c501f60011c7f7e5",
+    reviewed_rss_archive: { guid_pattern: ACAST_GUID }
+  }),
+  // catalogue-v1-6dd85c9c
+  anders_grau_anmelder_alt: reviewedArchive({
+    podcast_key: "anders grau anmelder alt",
+    source: "anders_grau_anmelder_alt_rss",
+    feed_url: "https://anchor.fm/s/1167fa7e4/podcast/rss",
+    expected_rss_channel_title: "Anders Grau Anmelder Alt",
+    expected_rss_channel_link: "https://podcasters.spotify.com/pod/show/anders-grau2",
+    expected_rss_publisher: "Anders Grau",
+    reviewed_rss_archive: { guid_pattern: RSS_UUID }
+  }),
+  // catalogue-v1-07006e1e
+  dr_p1_debat: reviewedArchive({
+    podcast_key: "p1 debat",
+    source: "dr_p1_debat_rss",
+    feed_url: "https://api.dr.dk/podcasts/v1/feeds/p1-debat",
+    expected_rss_channel_title: "P1 Debat",
+    expected_rss_channel_link: "https://www.dr.dk/lyd/p1/p1-debat-759567340000",
+    expected_rss_publisher: "DR",
+    reviewed_rss_archive: { guid_pattern: /^1116\d{7}$/ }
+  }),
+  // catalogue-v1-f36820bc
+  til_volden_os_skiller: reviewedArchive({
+    podcast_key: "til volden os skiller",
+    source: "til_volden_os_skiller_rss",
+    feed_url: "https://feeds.acast.com/public/shows/til-volden-os-skiller",
+    expected_rss_channel_title: "Til volden os skiller",
+    expected_rss_channel_link: "https://feeds.acast.com/public/shows/til-volden-os-skiller",
+    expected_rss_publisher: "Birgitte Toft-Petersen",
+    expected_rss_self_url: "https://feeds.acast.com/public/shows/63f8b8ead3264300112a70d1",
+    reviewed_rss_archive: { guid_pattern: ACAST_GUID }
+  }),
   radio4_krimiland: {
     podcast_key: "krimiland",
     source: "radio4_krimiland_rss",
