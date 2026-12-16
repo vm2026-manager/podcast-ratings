@@ -3506,7 +3506,8 @@ function getManifestVariantEntries(entry) {
       path: normalizeText(variant?.path || variant?.webPath || variant?.src),
       width: Number(variant?.actualWidth || variant?.width || 0),
       height: Number(variant?.actualHeight || variant?.height || 0),
-      checksum: normalizeText(variant?.checksum)
+      checksum: normalizeText(variant?.checksum),
+      ...(Array.isArray(variant?.previews) ? { previews: variant.previews } : {})
     }))
     .filter((variant) => {
       if (!variant.path || variant.width <= 0 || seenWidths.has(variant.width)) return false;
@@ -3583,6 +3584,7 @@ function getResponsiveImageSizes(img) {
   const container = img?.parentElement;
   if (!container) return "(max-width: 768px) 50vw, (max-width: 1200px) 32vw, 420px";
 
+  if (container.closest(".podcast-card__media")) return "88px";
   if (container.closest(".desktop-ranking-row__cover")) {
     return "(max-width: 768px) 18vw, 72px";
   }
@@ -3628,9 +3630,12 @@ function applyResponsiveImageAttributes(img, meta, cacheVersion = "") {
     return;
   }
 
-  const srcset = meta.variants
-    .map((variant) => `${withLocalCoverRevision(variant.path, variant.checksum || cacheVersion)} ${variant.width}w`)
-    .join(", ");
+  // Keep the original URL as src and as the identity key for per-show fallbacks.
+  const previews = img.closest?.(".podcast-detail-sheet__cover") ? [] : meta.variants[0].previews || [];
+  const srcset = [
+    ...previews.map(({ path, width }) => `${path} ${width}w`),
+    ...meta.variants.map((variant) => `${withLocalCoverRevision(variant.path, variant.checksum || cacheVersion)} ${variant.width}w`)
+  ].join(", ");
 
   if (!srcset) {
     clearResponsiveImageAttributes(img);
@@ -3861,6 +3866,12 @@ function loadImageWithFallback(img, image, alt, { onLoad, onFail, cacheVersion =
   let activeSrc = "";
 
   const tryNextCandidate = () => {
+    // A missing derivative must not skip the approved original.
+    if (index === 1 && img.srcset && img.currentSrc?.includes("/data/covers/previews/")) {
+      clearResponsiveImageAttributes(img);
+      img.src = activeSrc;
+      return;
+    }
     const failedSrc = normalizeText(img.currentSrc || activeSrc);
     if (failedSrc && !failedSrc.startsWith("data:image/svg+xml")) {
       state.failedImageSources.add(failedSrc);
@@ -3919,7 +3930,8 @@ function preloadPodcastCoverInBackground(podcast) {
   image.loading = "eager";
   image.fetchPriority = "low";
   image.referrerPolicy = "no-referrer";
-  image.src = withLocalCoverRevision(candidates[0], getPodcastCoverRevision(podcast));
+  const previews = candidates.responsiveMeta?.variants?.[0]?.previews;
+  image.src = previews?.[0]?.path || withLocalCoverRevision(candidates[0], getPodcastCoverRevision(podcast));
 
   if (typeof image.decode === "function") {
     image.decode().catch(() => {
