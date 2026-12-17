@@ -6420,6 +6420,8 @@ body.page-ranglister #clearFilterButton[hidden] {
   }
 }
 
+/* Avoid following the bottom of the mobile page while new cards are appended. */
+html:has(body.page-ranglister),
 body.page-ranglister #podcastGrid {
   overflow-anchor: none;
 }
