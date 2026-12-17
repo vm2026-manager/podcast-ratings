@@ -15,6 +15,9 @@ try {
     const errors = [];
     const requested = new Set();
     page.on("pageerror", error => errors.push(error.message));
+    if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
+    let releasePreview;
+    const pendingPreview = new Promise(resolve => { releasePreview = resolve; });
     let resume;
     const delayed = new Promise(resolve => { resume = resolve; });
     await page.route("**/*", async route => {
@@ -25,6 +28,7 @@ try {
       if (!name) return route.fulfill({ contentType: "text/html", body: html });
       if (homeFiles.has(name)) {
         if (!width) return route.abort();
+        if (name === "data/homepage.json") await pendingPreview;
         return route.fulfill({ contentType: "application/json", body: homeFiles.get(name) });
       }
       if (name === "data/podcasts.json" && width) await delayed;
@@ -44,7 +48,17 @@ try {
         overflow: document.documentElement.scrollWidth > innerWidth
       }));
       if (width) {
+        const pending = page.locator(".home-featured__content .home-loading-card");
+        await pending.waitFor({ state: "attached" });
+        assert.equal(await pending.getAttribute("aria-hidden"), "true");
+        assert.equal((await snapshot()).overflow, false);
+        assert.ok(await page.locator(".home-popular__grid .home-loading-card").count());
+        const animation = await pending.evaluate(el => getComputedStyle(el.firstElementChild, "::after").animationName);
+        assert.equal(animation, width === 320 ? "none" : "home-data-sweep");
+        releasePreview();
         await page.waitForFunction(() => state.homePreview);
+        assert.equal(await pending.count(), 0);
+        assert.equal(await page.locator(".home-rail-loading").count(), 0);
         const first = await snapshot();
         assert.equal(first.overflow, false);
         assert.equal(await page.locator(".home-featured__track").count(), 0, "hidden slides wait for the catalogue");
@@ -58,6 +72,7 @@ try {
         assert.equal(await page.evaluate(() => state.activePodcastDetailKey), first.keys[0]);
         assert.deepEqual(await snapshot(), first);
         if (width >= 1101) assert.equal(await page.locator(".home-featured__track").count(), 1);
+        assert.equal(await page.locator(".home-loading-block").count(), 0);
         const fixed = page.locator(".home-hero__fixed-cover--center img");
         assert.equal(await fixed.getAttribute("sizes"), "72px", "fixed Genstart cover uses the small display size");
         assert.match(await fixed.getAttribute("srcset"), /genstart-.*480w/, "fixed cover retains the registered source");
@@ -73,6 +88,7 @@ try {
       assert.deepEqual(errors, []);
       console.log("Homepage OK", width ?? "without generated files");
     } finally {
+      releasePreview();
       resume();
       await page.close();
     }

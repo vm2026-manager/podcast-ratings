@@ -29342,6 +29342,94 @@ html body.page-profil #adminPodcastSuggestions .profile-suggestion-admin-decisio
   }
 }
 
+.page-forside #pageIntroPanel img[data-cover-load="pending"] {
+  color: transparent;
+  background-color: #e9e1d9;
+}
+
+/* Reserve the space used by the homepage while its catalogue is in flight. */
+.page-forside #pageIntroPanel .home-loading-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  flex: 0 0 147px;
+  pointer-events: none;
+}
+@media (min-width: 1101px) {
+  .page-forside #pageIntroPanel .home-popular__grid .home-loading-card {
+    flex-basis: calc((100% - 4 * clamp(12px, 1vw, 16px)) / 5);
+  }
+}
+.page-forside #pageIntroPanel .home-loading-card > span {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 16px;
+}
+.page-forside #pageIntroPanel .home-loading-card > div {
+  display: grid;
+  gap: 9px;
+  align-content: center;
+}
+.page-forside #pageIntroPanel .home-loading-card > div span {
+  width: 76%;
+  height: 10px;
+  border-radius: 6px;
+}
+.page-forside #pageIntroPanel .home-loading-card > div span:first-child { width: 94%; height: 15px; }
+.page-forside #pageIntroPanel .home-loading-card > div span:last-child { width: 48%; }
+.page-forside #pageIntroPanel .home-featured__content > .home-loading-card {
+  grid-column: 1 / -1;
+  grid-template-columns: min(36%, 290px) 1fr;
+  align-content: center;
+  align-items: center;
+  gap: clamp(16px, 3vw, 46px);
+  width: 100%;
+  padding: clamp(14px, 3vw, 44px);
+  box-sizing: border-box;
+}
+.page-forside #pageIntroPanel .home-rail-loading .home-hero__card-overlay { visibility: hidden; }
+.page-forside #pageIntroPanel .home-rail-loading .home-hero__cover,
+.page-forside #pageIntroPanel .home-loading-block {
+  background: #e9e1d9 !important;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+.page-forside #pageIntroPanel .home-loading-card .home-loading-block { position: relative; }
+html body.page-forside.page-forside #pageIntroPanel .home-quick-card__cover-bg.home-loading-block {
+  background: #695b52 !important;
+  filter: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-forside #pageIntroPanel .home-rail-loading .home-hero__cover::before,
+  .page-forside #pageIntroPanel .home-loading-block::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(106deg, transparent 26%, #fff9 50%, transparent 74%);
+    transform: translateX(-100%);
+    animation: home-data-sweep 1.4s ease-in-out 180ms 3;
+  }
+  .page-forside #pageIntroPanel img[data-cover-load="pending"] {
+    animation: home-cover-wait 1.4s ease-in-out 180ms 3;
+  }
+  .page-forside #pageIntroPanel img[data-cover-load="loaded"] {
+    animation: home-data-reveal 220ms ease-out;
+  }
+  @keyframes home-cover-wait {
+    from, to {
+      background-image: linear-gradient(106deg, transparent 38%, #fff9 50%, transparent 62%);
+      background-size: 300% 100%;
+    }
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+  }
+  @keyframes home-data-reveal { from { opacity: 0; } }
+  @keyframes home-data-sweep { to { transform: translateX(100%); } }
+}
+
 /* Keep the existing weekly recommendation component usable on mobile. */
 @media (max-width: 768px) {
   html body.page-forside #pageIntroPanel .home-featured__content {
