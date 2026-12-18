@@ -2,7 +2,7 @@
   "version": 1,
   "source": {
     "path": "data/podcasts.json",
-    "generatedAt": "2026-12-17T21:08:10.326Z",
+    "generatedAt": "2026-12-18T06:18:14.744Z",
     "count": 1574,
     "topicAliases": "config/recommendation-topic-aliases.json",
     "topicAliasVersion": 1,
@@ -37,11 +37,11 @@
     "recommendationMetadataEligible": 1549,
     "approvedAliases": 17,
     "podcastsWithAliasApplied": 104,
-    "rawTopicOccurrences": 6172,
-    "rawUniqueTopicForms": 3619,
-    "canonicalTopicOccurrences": 6172,
-    "canonicalUniqueTopics": 3332,
-    "normalizedTopicIdentities": 3332,
+    "rawTopicOccurrences": 6173,
+    "rawUniqueTopicForms": 3620,
+    "canonicalTopicOccurrences": 6173,
+    "canonicalUniqueTopics": 3333,
+    "normalizedTopicIdentities": 3333,
     "topicVariantGroups": 286,
     "topicCollisionGroups": 269,
     "approvedAliasTopicGroups": 17,
@@ -49,7 +49,7 @@
     "unsafeTopicCollisionGroups": 0,
     "podcastsAffectedByTopicNormalization": 441,
     "withinPodcastTopicDuplicatesRemoved": 0,
-    "canonicalTopicsUsedOnce": 2420,
+    "canonicalTopicsUsedOnce": 2421,
     "canonicalTopicsAtLeastThree": 476,
     "canonicalTopicsAtLeastFive": 216,
     "canonicalTopicsAtLeastTen": 63,
@@ -61354,17 +61354,20 @@
       "topicsRaw": [
         "Opvokset i et religiøst regime",
         "At cutte navlestrengen",
-        "Nøgen i ’Idioterne’"
+        "Nøgen i ’Idioterne’",
+        "”Jeg skal komme for godt i gang”- Louise Mieritz"
       ],
       "topicsCanonical": [
         "Opvokset i et religiøst regime",
         "At cutte navlestrengen",
-        "Nøgen i ’Idioterne’"
+        "Nøgen i ’Idioterne’",
+        "”Jeg skal komme for godt i gang”- Louise Mieritz"
       ],
       "topicKeys": [
         "opvokset-i-et-religioest-regime",
         "at-cutte-navlestrengen",
-        "noegen-i-idioterne"
+        "noegen-i-idioterne",
+        "jeg-skal-komme-for-godt-i-gang-louise-mieritz"
       ],
       "topicEligible": true,
       "genreEligible": true,
