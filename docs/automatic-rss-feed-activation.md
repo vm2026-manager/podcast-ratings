@@ -88,3 +88,36 @@ writes. Verification outcomes for new feeds are versioned with the public
 catalogue row, so a moved URL or changed catalogue identity cannot reuse stale
 evidence. Existing approved RSS sources, episode UUIDs, ratings, aliases,
 manual mappings and history are untouched.
+
+## First Feed on a catalogue row and Open Podimo
+
+A first URL on a row whose published Feed was empty goes through the same
+source verification as a new row. Replacing a populated Feed still requires
+review. For Open Podimo, the sync command also checks existing unconfigured
+links after the public RSS path. Each run allows up to 20 additional metadata
+lookups on the fixed Podimo GraphQL endpoint (7 seconds each, no redirects).
+New candidates precede previously failed lookups. A missing Apple listing or a
+blocked public HTML page no longer prevents a direct Open Podimo check.
+
+The published open_podimo_graphql record binds the exact Podcast-ID,
+catalogue_id, Feed, Link, publisher and title to the returned show UUID, title
+and author. The author must match the publisher or the host credit. The only
+credit separator equivalence is Danish "og" and "&". A title alone never
+routes episodes. The baseline in open-podimo.mjs reserves shows with existing
+production episodes, including archived shows without a scheduled source.
+Future shows do not need a registry entry. Manual episodes, duplicate owners,
+changed feeds and existing routes stay out of automatic activation.
+
+The normal importer selects podimo_auto_<compact show UUID> in one existing
+shard. The first page rechecks the exact Podimo identity. Each automatic
+source is limited to 1,000 episodes and 11 pages of 100 including the final
+empty page when needed. The importer keeps audio URLs null and excludes
+trailers from rating. The same read-only inventory guard applies during dry run
+and import. A foreign GUID, source, catalogue ID, show ID or manual identity
+blocks episode writes. Repeated imports use the same source and episode UUIDs.
+No new scheduler, database schema, audio download or rating write is involved.
+
+Run node scripts/test-open-podimo.mjs for the offline fixtures. For the
+published catalogue, run scripts/verify-rss-feed-catalogue.mjs with a staging
+file and the previous catalogue. Confirm schedule membership separately from
+deployment, import history and active episode counts.

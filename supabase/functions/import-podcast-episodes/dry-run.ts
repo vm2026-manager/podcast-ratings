@@ -17,7 +17,7 @@ export function dryRunConfigError(feedKey: string, config: FeedConfig | undefine
 
 export async function runFrihedsbrevetPodcastDryRun(
   config: FeedConfig,
-  podcast: { podcastKey: string; slug: string; displayName: string; source: string; overviewUrl: string; feedUrl: string; minimumImportDate: string; showUuid: string },
+  podcast: (typeof import("./frihedsbrevet-podcasts.mjs").FRIHEDSBREVET_PODCASTS)[number],
   fetchText: (url: string) => Promise<string> = fetchFeedText,
   now = new Date().toISOString()
 ) {
@@ -192,11 +192,17 @@ function dateRange(episodes: Awaited<ReturnType<typeof mapPodimoEpisodes>>["epis
 export async function runPodimoDryRun(options: {
   config: FeedConfig;
   now?: string;
+  repository?: ImportRepository;
   fetchPodimo?: (config: FeedConfig) => Promise<unknown>;
 }) {
   const payload = await (options.fetchPodimo || fetchPodimoEpisodes)(options.config);
   const mapped = mapPodimoEpisodes(parsePodimoEpisodes(payload), options.config, options.now || new Date().toISOString());
   const routing = routeEpisodes(mapped.episodes, options.config);
+  if (options.config.auto_podimo) {
+    if (!options.repository) throw new Error("Podimo identity inventory required");
+    const result = await preflightAutoFeedIdentity(options.config, routing.episodes, options.repository);
+    if (result.status !== "safe") throw new Error("Podimo preflight blocked: " + result.reason);
+  }
   const pageCount = payload && typeof payload === "object"
     ? Number((payload as { data?: { page_count?: unknown } }).data?.page_count) || null
     : null;

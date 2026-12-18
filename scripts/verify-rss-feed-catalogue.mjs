@@ -33,7 +33,7 @@ export async function verifyCatalogueFeeds(candidate, previous = candidate, { fe
   const ambiguousFeeds = new Set([...feeds].filter(([, values]) => new Set(values).size > 1).map(([key]) => key));
   const ambiguousCatalogueIds = new Set([...catalogueIds].filter(([, values]) => values.length !== 1).map(([key]) => key));
   const eligible = rows.filter(row => getFeed(row) &&
-    (!previousById.has(getId(row)) || getPrior(previousRows, row)?.episodeFeedVerification?.status === "review_required") &&
+    (!getFeed(previousById.get(getId(row))) || getPrior(previousRows, row)?.episodeFeedVerification?.status === "review_required") &&
     !ambiguousIds.has(normalize(getId(row))) && !ambiguousFeeds.has(getFeed(row).toLowerCase()));
   let checked = 0;
   for (const row of rows) {
@@ -43,7 +43,7 @@ export async function verifyCatalogueFeeds(candidate, previous = candidate, { fe
     const podimoMatch = raw.match(/^https:\/\/open\.podimo\.com\/podcast\/([0-9a-f-]{36})$/iu);
     const isPodimoPublicCandidate = Boolean(podimoMatch);
     const previousIdentity = previousById.get(id);
-    if (previousIdentity) {
+    if (previousIdentity && getFeed(previousIdentity)) {
       const prior = getPrior(previousRows, row)?.episodeFeedVerification;
       if (prior?.status === "verified" || prior?.reason === "feed_change_requires_code_approval") {
         row.episodeFeedVerification = prior;
@@ -172,6 +172,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [candidateText, previousText] = await Promise.all([readFile(candidatePath, "utf8"), readFile(previousPath, "utf8")]);
   const candidate = JSON.parse(candidateText); const previous = JSON.parse(previousText);
   const result = await verifyCatalogueFeeds(candidate, previous);
+  const { verifyOpenPodimo } = await import("./verify-open-podimo.mjs");
+  const podimoChecked = await verifyOpenPodimo(candidate.rows ?? candidate, previous.rows ?? previous);
+  console.log({ podimoChecked });
   await writeFile(candidatePath, JSON.stringify(result.candidate), "utf8");
   const verified = (Array.isArray(candidate) ? candidate : candidate.rows).filter(row => row.episodeFeedVerification?.status === "verified").length;
   console.log(JSON.stringify({ checked: result.checked, verified, candidates: result.candidate_count }));

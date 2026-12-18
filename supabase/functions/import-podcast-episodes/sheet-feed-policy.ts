@@ -78,7 +78,7 @@ export function applySheetFeedPolicy(
       if (matches.length === 1 && matches[0][1].format === "podimo_graphql" &&
           matches[0][1].podcast_id?.toLowerCase() === podimo.showId &&
           normalizeId(matches[0][1].podcast_key) === normalizeId(id)) {
-        report("verified_podimo_show_identity", "static");
+        report("verified_podimo_show_identity", matches[0][1].auto_podimo ? "auto_verified" : "static");
       } else {
         report(matches.length ? "podimo_show_id_mismatch" : "podimo_adapter_review_required");
       }

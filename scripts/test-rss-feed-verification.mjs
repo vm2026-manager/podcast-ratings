@@ -53,6 +53,9 @@ for (const [feed, page, reason] of [
 ]) assert.equal(verifyRssEvidence(row, feed, page).reason, reason);
 
 const fakeFetch = async url => url === row.Feed ? xml() : html();
+const firstFeed = { rows: [{ ...row }] };
+await verifyCatalogueFeeds(firstFeed, { rows: [{ ...row, Feed: "" }] }, { fetchText: fakeFetch });
+assert.equal(firstFeed.rows[0].episodeFeedVerification.status, "verified", "first feed on an existing row");
 const candidate = { rows: [{ ...row }] };
 await verifyCatalogueFeeds(candidate, { rows: [] }, { fetchText: fakeFetch });
 assert.equal(candidate.rows[0].episodeFeedVerification.status, "verified");
