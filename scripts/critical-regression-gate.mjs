@@ -15,6 +15,7 @@ const checks = [
   ["Har du hørt source identity and episode visibility", ["--experimental-strip-types", "scripts/test-har-du-hoert-source-boundary.mjs"]],
   ["Krimiland RSS archive and manual episode ownership", ["--experimental-strip-types", "scripts/test-krimiland.mjs"]],
   ["Sheet feed override safety and audit", ["--experimental-strip-types", "scripts/test-sheet-feed-overrides.mjs"]],
+  ["Open Podimo automatic activation and historical identity guards", ["scripts/test-open-podimo.mjs"]],
   ["RSS source verification and safe automatic activation", ["scripts/test-rss-feed-verification.mjs"]],
   ["homepage community momentum", ["scripts/test-homepage-community-momentum.mjs"]],
   ["homepage startup cache fallback, hero selection, and visible-cover priority", ["scripts/test-homepage-startup-performance.mjs"]],

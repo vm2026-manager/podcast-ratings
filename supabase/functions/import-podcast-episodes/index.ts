@@ -62,7 +62,10 @@ Deno.serve(async (request) => {
       const dryRunError = dryRunConfigError(validation.feed, config);
       if (dryRunError || !config) return jsonResponse({ status: "failed", error: dryRunError || "Unknown feed config" }, 400);
       const result = config.format === "podimo_graphql"
-        ? await runPodimoDryRun({ config })
+        ? await runPodimoDryRun({ config, repository: config.auto_podimo
+          ? createSupabaseImportRepository(createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
+            auth: { persistSession: false }
+          })) : undefined })
         : config.format === "fri_mads_article_json" ? await runFriMadsArticleDryRun(config)
         : config.format === "frihedsbrevet_article_json" ? await runFrihedsbrevetNewsletterDryRun(config,
           FRIHEDSBREVET_NEWSLETTERS.find((entry) => entry.slug === config.frihedsbrevet_newsletter_slug)!)

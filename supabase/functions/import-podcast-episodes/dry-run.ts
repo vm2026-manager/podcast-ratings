@@ -192,11 +192,17 @@ function dateRange(episodes: Awaited<ReturnType<typeof mapPodimoEpisodes>>["epis
 export async function runPodimoDryRun(options: {
   config: FeedConfig;
   now?: string;
+  repository?: ImportRepository;
   fetchPodimo?: (config: FeedConfig) => Promise<unknown>;
 }) {
   const payload = await (options.fetchPodimo || fetchPodimoEpisodes)(options.config);
   const mapped = mapPodimoEpisodes(parsePodimoEpisodes(payload), options.config, options.now || new Date().toISOString());
   const routing = routeEpisodes(mapped.episodes, options.config);
+  if (options.config.auto_podimo) {
+    if (!options.repository) throw new Error("Podimo identity inventory required");
+    const result = await preflightAutoFeedIdentity(options.config, routing.episodes, options.repository);
+    if (result.status !== "safe") throw new Error("Podimo preflight blocked: " + result.reason);
+  }
   const pageCount = payload && typeof payload === "object"
     ? Number((payload as { data?: { page_count?: unknown } }).data?.page_count) || null
     : null;

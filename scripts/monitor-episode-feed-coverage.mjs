@@ -195,7 +195,8 @@ export function checkEpisodeFeedCoverage(payload, staticConfigs = FEED_CONFIGS) 
           ? `source_verification_${String(verificationReason).replace(/[^a-zA-Z0-9_-]/gu, "_").slice(0, 100)}`
           : blocking || resolution?.reason || "podimo_adapter_review_required";
         findings.push({ podcast_key: podcastKey, title,
-          cause: verificationReason ? `podimo_public_rss_${verificationReason}` : "podimo_adapter_review_required",
+          cause: verificationReason && verification?.verification_kind === "open_podimo_graphql"
+            ? verificationReason : verificationReason ? `podimo_public_rss_${verificationReason}` : "podimo_adapter_review_required",
           ...approvalFields, blocking: blockingReason,
           required_approval: verificationReason ? approvalFields.required_approval : "exact_podimo_show_uuid_and_adapter_review",
           podimo_show_id: showId });

@@ -31,6 +31,7 @@ import { applySheetFeedPolicy, isOrdinaryRssUrl, type FeedResolution } from "./s
 import { buildDjaevlenRoutes, DJAEVLEN_FEED_KEY } from "./djaevlen-routing.mjs";
 import { buildBakspejlRoutes, BAKSPEJL_FEED_KEY } from "./bakspejl-routing.mjs";
 import { buildRadioIIIIRoutes, RADIO_IIII_FEED_KEY } from "./radio-iiii-routing.mjs";
+import { existingPodimoOwners, matchesPodimoShow } from "./open-podimo.mjs";
 import { PODIMO_ONGOING_HISTORICAL_SOURCES } from "./podimo-source-registry.ts";
 
 const PODCASTS_JSON_TIMEOUT_MS = 15000;
@@ -374,6 +375,38 @@ export function mergeSheetFeedConfigs(
       expected_rss_unique_guids: true
     };
   }
+  const reservedShows = new Set(existingPodimoOwners.values());
+  const reservedKeys = getStaticPodcastKeys(configs, normalizeKey);
+  const showIds = rows.map(row => parsePodimoShowFeed(row.Feed)?.showId);
+  let automaticPodimoCount = 0;
+  for (const [index, row] of rows.entries()) {
+    const proof = row.episodeFeedVerification as Record<string, unknown> | undefined;
+    if (proof?.verification_kind !== "open_podimo_graphql" || proof.version !== 1 || proof.status !== "verified") continue;
+    const show = parsePodimoShowFeed(row.Feed);
+    const id = getPodcastId(row);
+    const catalogueId = String(row.catalogue_id ?? "").trim();
+    if (!show || !id || !catalogueId || !row.Udgiver ||
+        proof.podcast_id !== id || proof.catalogue_id !== catalogueId || proof.feed_url !== row.Feed ||
+        proof.official_url !== String(row.Link ?? "").trim() || proof.publisher !== row.Udgiver ||
+        proof.channel_title !== row.Titel || !matchesPodimoShow(row, show.showId, {
+          id: proof.podimo_show_id, title: proof.podimo_title, authorName: proof.author
+        }) || (Array.isArray(row.manualEpisodes) && row.manualEpisodes.length) ||
+        rowIndexes.normalizedPodcastIds.get(normalizeKey(id)) !== 1 || rowIndexes.catalogueIds.get(catalogueId) !== 1 ||
+        showIds.indexOf(show.showId) !== index || showIds.lastIndexOf(show.showId) !== index ||
+        reservedKeys.has(normalizeKey(id)) || existingPodimoOwners.has(id) || reservedShows.has(show.showId) ||
+        approvedFeedsByPodcast.has(id) || Object.values(configs).some(c =>
+          c.podcast_id === show.showId || c.podimo_show_id === show.showId ||
+          c.routes?.some(route => normalizeKey(route.podcast_key) === normalizeKey(id)))) continue;
+    const source = "podimo_auto_" + show.showId.replaceAll("-", "");
+    if (configs[source] || Object.values(configs).some(c => c.source === source)) continue;
+    configs[source] = {
+      podcast_key: id, source, format: "podimo_graphql", enabled: true,
+      feed_url: "https://graphql.podimo.com/graphql", podcast_id: show.showId,
+      podimo_show_url: show.url, podimo_catalogue_id: catalogueId,
+      auto_podimo: { title: String(proof.podimo_title), author: String(proof.author) }
+    };
+    automaticPodimoCount++;
+  }
   const policy = applySheetFeedPolicy(rows, configs, getPodcastId, normalizeKey);
   const staticKeys = new Set(Object.keys(manualStaticConfigs));
   const staticPodcastKeys = getStaticPodcastKeys(manualStaticConfigs, normalizeKey);
@@ -389,7 +422,7 @@ export function mergeSheetFeedConfigs(
     ...approvedFeeds.map(entry => entry.podcast_key)
   ]);
   const duplicateFeedUrlsSkipped: Array<{ feed_url: string; skipped_feed_key: string }> = [];
-  let dynamicSheetFeedCount = approvedFeeds.length;
+  let dynamicSheetFeedCount = approvedFeeds.length + automaticPodimoCount;
   let duplicatesSkipped = 0;
   let invalidFeedUrlsSkipped = 0;
   let missingPodcastIdsSkipped = 0;

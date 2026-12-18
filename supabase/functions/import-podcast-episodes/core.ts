@@ -264,7 +264,7 @@ export async function preflightAutoFeedIdentity(
   episodes: PodcastEpisodeRow[],
   repository: ImportRepository
 ) {
-  if (!config.auto_verified_rss && !config.reviewed_rss_archive) return {
+  if (!config.auto_podimo && !config.auto_verified_rss && !config.reviewed_rss_archive) return {
     status: "not_required", reason: null, guid_owner_conflict_count: 0, existing_other_source_count: 0,
     existing_source_guid_count: 0, rating_locked_episode_count: 0, historical_rated_episode_count: 0,
     preserved_historical_episode_count: 0, manual_mapping_count: 0
@@ -278,7 +278,9 @@ export async function preflightAutoFeedIdentity(
     repository.loadAutoFeedIdentityInventory(config.podcast_key)
   ]);
   const ownerConflicts = owners.filter(episode => episode.source !== config.source || episode.podcast_key !== config.podcast_key);
-  const otherSources = inventory.episodes.filter(episode => episode.source !== config.source);
+  const otherSources = inventory.episodes.filter(episode => episode.source !== config.source ||
+    (config.auto_podimo && (episode.metadata?.podimo_podcast_id !== config.podcast_id ||
+      episode.metadata?.catalogue_id !== config.podimo_catalogue_id)));
   const candidateGuids = new Set(uniqueGuids);
   const sourceIdentityEpisodes = inventory.episodes.filter(episode => episode.source === config.source &&
     episode.podcast_key === config.podcast_key && candidateGuids.has(episode.external_guid));
@@ -644,7 +646,7 @@ export function mapPodimoEpisodes(items: unknown[], config: FeedConfig, now: str
       duration_seconds: Number.isFinite(duration) && duration >= 0 ? Math.round(duration) : null,
       episode_url: `${showUrl}/episode/${guid}`, audio_url: null,
       image_url: normalizeText(entry.coverImage) || null, is_active: exclusionReason === null,
-      metadata: { format: "podimo_graphql", podimo_podcast_id: config.podcast_id || null, play_available: entry.playAvailable ?? null, rateable: exclusionReason === null, exclusion_reason: exclusionReason } });
+      metadata: { format: "podimo_graphql", ...(config.auto_podimo ? { catalogue_id: config.podimo_catalogue_id } : {}), podimo_podcast_id: config.podcast_id || null, play_available: entry.playAvailable ?? null, rateable: exclusionReason === null, exclusion_reason: exclusionReason } });
   }
   return { fetched_count: items.length, episodes, errors, warnings, eligibility: getEpisodeFeatureEligibility(episodes, items.length), imported_at: now };
 }
@@ -1238,16 +1240,24 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
     const episodes: unknown[] = [];
     const seenEpisodeIds = new Set<string>();
     const seenPageSignatures = new Set<string>();
-    for (let page = 0; page < MAX_PODIMO_PAGES; page += 1) {
+    const maxPages = config.auto_podimo ? 11 : MAX_PODIMO_PAGES;
+    for (let page = 0; page < maxPages; page += 1) {
+      const identity = config.auto_podimo && page === 0
+        ? 'show: openPodcastById(id: $podcastId, region: "dk") { id title authorName } ' : "";
       const offset = page * PODIMO_PAGE_SIZE;
       const response = await fetch(config.feed_url, { method: "POST", headers: { accept: "application/json", "content-type": "application/json" }, signal: controller.signal,
-        body: JSON.stringify({ query: "query PodcastEpisodesByPodcastId($podcastId: UUID!, $offset: Int, $limit: Int) { episodes: openPodcastEpisodesByPodcastId(podcastId: $podcastId, offset: $offset, limit: $limit) { id title description coverImage duration publishedOn playAvailable } }", variables: { podcastId: config.podcast_id, offset, limit: PODIMO_PAGE_SIZE } }) });
+        body: JSON.stringify({ query: "query PodcastEpisodesByPodcastId($podcastId: UUID!, $offset: Int, $limit: Int) { " + identity + "episodes: openPodcastEpisodesByPodcastId(podcastId: $podcastId, offset: $offset, limit: $limit) { id title description coverImage duration publishedOn playAvailable } }", variables: { podcastId: config.podcast_id, offset, limit: PODIMO_PAGE_SIZE } }) });
       if (!response.ok) throw new Error(`Podimo fetch failed: ${response.status}`);
       const payload = await response.json();
       if (payload && typeof payload === "object" && Array.isArray((payload as { errors?: unknown }).errors) && (payload as { errors: unknown[] }).errors.length) {
         throw new Error("Podimo GraphQL returned errors");
       }
+      if (config.auto_podimo && page === 0 && (payload.data?.show?.id !== config.podcast_id ||
+          payload.data.show.title !== config.auto_podimo.title || payload.data.show.authorName !== config.auto_podimo.author)) {
+        throw new Error("Podimo show identity changed");
+      }
       const pageEpisodes = parsePodimoEpisodes(payload);
+      if (config.auto_podimo && episodes.length + pageEpisodes.length > 1000) throw new Error("Automatic Podimo limit exceeded");
       const pageIds = pageEpisodes.map((episode) => {
         // Preserve invalid entries for the per-item mapper to report and skip.
         if (!episode || typeof episode !== "object" || Array.isArray(episode)) return "";
@@ -1264,7 +1274,7 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
       episodes.push(...pageEpisodes);
       if (pageEpisodes.length < PODIMO_PAGE_SIZE) return { data: { episodes, page_count: page + 1 } };
     }
-    throw new Error(`Podimo pagination exceeded ${MAX_PODIMO_PAGES} pages`);
+    throw new Error(`Podimo pagination exceeded ${maxPages} pages`);
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw new Error("Podimo fetch timed out");
     throw error;
@@ -1371,10 +1381,10 @@ export async function runEpisodeImport(options: {
       return summary;
     }
     const routing = routeEpisodes(mapped.episodes, config);
-    if (config.auto_verified_rss || config.reviewed_rss_archive) {
+    if (config.auto_podimo || config.auto_verified_rss || config.reviewed_rss_archive) {
       const preflight = await preflightAutoFeedIdentity(config, routing.episodes, options.repository);
       if (preflight.status === "blocked") {
-        throw new Error(`Automatic RSS identity preflight blocked: ${preflight.reason}; no episodes imported`);
+        throw new Error(`Automatic ${config.auto_podimo ? 'Podimo' : 'RSS'} identity preflight blocked: ${preflight.reason}; no episodes imported`);
       }
     }
     const existing = await options.repository.loadExistingEpisodes(

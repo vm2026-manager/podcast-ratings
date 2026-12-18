@@ -76,6 +76,7 @@ export type FeedConfig = {
   expected_rss_self_url?: string;
   expected_rss_publisher?: string;
   auto_verified_rss?: boolean;
+  auto_podimo?: { title: string; author: string };
   // Reviewed archive feeds retain GUID ownership checks without the auto-discovery 50-item window.
   reviewed_rss_archive?: { guid_pattern: RegExp; manual_guids: readonly string[] };
   // A shared RSS feed may contain a previous show's archive. These

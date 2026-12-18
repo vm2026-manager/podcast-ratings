@@ -157,7 +157,7 @@ export function createSupabaseImportRepository(client: any): ImportRepository {
 
     async loadAutoFeedGuidOwners(externalGuids: string[]) {
       const rows: PodcastEpisodeRow[] = [];
-      for (const guidBatch of chunk([...new Set(externalGuids)], BATCH_SIZE)) {
+      for (const guidBatch of chunk([...new Set(externalGuids)], EXISTING_EPISODE_GUID_BATCH_SIZE)) {
         if (!guidBatch.length) continue;
         const { data, error } = await client.from("podcast_episodes").select(SELECT_FIELDS)
           .in("external_guid", guidBatch);
