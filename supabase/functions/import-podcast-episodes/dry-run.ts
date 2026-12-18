@@ -17,7 +17,7 @@ export function dryRunConfigError(feedKey: string, config: FeedConfig | undefine
 
 export async function runFrihedsbrevetPodcastDryRun(
   config: FeedConfig,
-  podcast: { podcastKey: string; slug: string; displayName: string; source: string; overviewUrl: string; feedUrl: string; minimumImportDate: string; showUuid: string },
+  podcast: (typeof import("./frihedsbrevet-podcasts.mjs").FRIHEDSBREVET_PODCASTS)[number],
   fetchText: (url: string) => Promise<string> = fetchFeedText,
   now = new Date().toISOString()
 ) {

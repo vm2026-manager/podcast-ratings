@@ -1245,15 +1245,15 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
       const identity = config.auto_podimo && page === 0
         ? 'show: openPodcastById(id: $podcastId, region: "dk") { id title authorName } ' : "";
       const offset = page * PODIMO_PAGE_SIZE;
-      const response = await fetch(config.feed_url, { method: "POST", headers: { accept: "application/json", "content-type": "application/json" }, signal: controller.signal,
+      const response: Response = await fetch(config.feed_url, { method: "POST", headers: { accept: "application/json", "content-type": "application/json" }, signal: controller.signal,
         body: JSON.stringify({ query: "query PodcastEpisodesByPodcastId($podcastId: UUID!, $offset: Int, $limit: Int) { " + identity + "episodes: openPodcastEpisodesByPodcastId(podcastId: $podcastId, offset: $offset, limit: $limit) { id title description coverImage duration publishedOn playAvailable } }", variables: { podcastId: config.podcast_id, offset, limit: PODIMO_PAGE_SIZE } }) });
       if (!response.ok) throw new Error(`Podimo fetch failed: ${response.status}`);
-      const payload = await response.json();
-      if (payload && typeof payload === "object" && Array.isArray((payload as { errors?: unknown }).errors) && (payload as { errors: unknown[] }).errors.length) {
+      const payload: { errors?: unknown[]; data?: { show?: { id: string; title: string; authorName: string } } } = await response.json();
+      if (Array.isArray(payload?.errors) && payload.errors.length) {
         throw new Error("Podimo GraphQL returned errors");
       }
       if (config.auto_podimo && page === 0 && (payload.data?.show?.id !== config.podcast_id ||
-          payload.data.show.title !== config.auto_podimo.title || payload.data.show.authorName !== config.auto_podimo.author)) {
+          payload.data?.show?.title !== config.auto_podimo.title || payload.data?.show?.authorName !== config.auto_podimo.author)) {
         throw new Error("Podimo show identity changed");
       }
       const pageEpisodes = parsePodimoEpisodes(payload);
