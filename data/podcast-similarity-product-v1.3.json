@@ -1849,7 +1849,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 60.4813,
@@ -2171,7 +2171,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 60.4813,
@@ -2395,7 +2395,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 60.4813,
@@ -7635,7 +7635,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 53.9363,
@@ -7935,7 +7935,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 53.9363,
@@ -8162,7 +8162,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 53.9363,
@@ -11358,32 +11358,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 38.7402,
-          "topicSimilarityScore": 38.7402,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -11401,9 +11375,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 38.7402,
+          "topicSimilarityScore": 38.7402,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 38.7402,
           "topicSimilarityScore": 38.7402,
           "genreSimilarityScore": 0,
@@ -11673,32 +11673,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 38.7402,
-          "topicSimilarityScore": 38.7402,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -11716,9 +11690,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 38.7402,
+          "topicSimilarityScore": 38.7402,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 38.7402,
           "topicSimilarityScore": 38.7402,
           "genreSimilarityScore": 0,
@@ -11893,32 +11893,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 38.7402,
-          "topicSimilarityScore": 38.7402,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -11936,9 +11910,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 38.7402,
+          "topicSimilarityScore": 38.7402,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 38.7402,
           "topicSimilarityScore": 38.7402,
           "genreSimilarityScore": 0,
@@ -19702,22 +19702,26 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-besat-af-bachelorette-74a06c1445ec4763a6b2c22a79b5544f",
-          "existingId": "besat af bachelorette",
-          "title": "Besat af Bachelorette",
-          "publisher": "TV 2 Echo",
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
           "authoritativeMainSeries": "",
           "primaryGenre": "Underholdning",
-          "secondaryGenre": "Sladder",
+          "secondaryGenre": "Snakke",
           "topicsCanonical": [
-            "Bachelorette",
+            "kærlighed",
             "dating",
-            "realitykonflikter",
-            "deltagerrelationer"
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
           ],
-          "editorialScore": null,
-          "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9hc3NldHMucGlwcGEuaW8vc2hvd3MvNjYzM2U5YTYxOWY3ODMwMDEyNzhiYjQyLzE3NzYyNDQwMjgyMzUtMjlmNzgxMGItMGQwYy00ZTdiLWJjNTAtZGIxMTFjN2JlMWQzLmpwZWc?w=400&h=400&s=Jw-J3OgryZ1vkQ0O2fh9HUOZY6s=",
-          "link": "https://open.spotify.com/show/0f0cMB981WueOKqDlsg6IS",
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 51.3848,
           "topicSimilarityScore": 36.3848,
           "genreSimilarityScore": 15,
@@ -20015,22 +20019,26 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-besat-af-bachelorette-74a06c1445ec4763a6b2c22a79b5544f",
-          "existingId": "besat af bachelorette",
-          "title": "Besat af Bachelorette",
-          "publisher": "TV 2 Echo",
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
           "authoritativeMainSeries": "",
           "primaryGenre": "Underholdning",
-          "secondaryGenre": "Sladder",
+          "secondaryGenre": "Snakke",
           "topicsCanonical": [
-            "Bachelorette",
+            "kærlighed",
             "dating",
-            "realitykonflikter",
-            "deltagerrelationer"
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
           ],
-          "editorialScore": null,
-          "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9hc3NldHMucGlwcGEuaW8vc2hvd3MvNjYzM2U5YTYxOWY3ODMwMDEyNzhiYjQyLzE3NzYyNDQwMjgyMzUtMjlmNzgxMGItMGQwYy00ZTdiLWJjNTAtZGIxMTFjN2JlMWQzLmpwZWc?w=400&h=400&s=Jw-J3OgryZ1vkQ0O2fh9HUOZY6s=",
-          "link": "https://open.spotify.com/show/0f0cMB981WueOKqDlsg6IS",
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 51.3848,
           "topicSimilarityScore": 36.3848,
           "genreSimilarityScore": 15,
@@ -20232,22 +20240,26 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-besat-af-bachelorette-74a06c1445ec4763a6b2c22a79b5544f",
-          "existingId": "besat af bachelorette",
-          "title": "Besat af Bachelorette",
-          "publisher": "TV 2 Echo",
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
           "authoritativeMainSeries": "",
           "primaryGenre": "Underholdning",
-          "secondaryGenre": "Sladder",
+          "secondaryGenre": "Snakke",
           "topicsCanonical": [
-            "Bachelorette",
+            "kærlighed",
             "dating",
-            "realitykonflikter",
-            "deltagerrelationer"
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
           ],
-          "editorialScore": null,
-          "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9hc3NldHMucGlwcGEuaW8vc2hvd3MvNjYzM2U5YTYxOWY3ODMwMDEyNzhiYjQyLzE3NzYyNDQwMjgyMzUtMjlmNzgxMGItMGQwYy00ZTdiLWJjNTAtZGIxMTFjN2JlMWQzLmpwZWc?w=400&h=400&s=Jw-J3OgryZ1vkQ0O2fh9HUOZY6s=",
-          "link": "https://open.spotify.com/show/0f0cMB981WueOKqDlsg6IS",
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 51.3848,
           "topicSimilarityScore": 36.3848,
           "genreSimilarityScore": 15,
@@ -27268,7 +27280,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 43.5301,
@@ -27567,7 +27579,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 43.5301,
@@ -27793,7 +27805,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 43.5301,
@@ -57891,7 +57903,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 55.2948,
@@ -58180,7 +58192,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 55.2948,
@@ -58396,7 +58408,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 55.2948,
@@ -103933,7 +103945,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 58.3129,
@@ -104222,7 +104234,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 58.3129,
@@ -104439,7 +104451,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 58.3129,
@@ -130954,6 +130966,36 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "Snakke",
+          "topicsCanonical": [
+            "kærlighed",
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
+          ],
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 55.6794,
+          "topicSimilarityScore": 40.6794,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "dating"
+          ],
+          "similarityReason": "Fælles emne: dating",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-akavet-emma-d9234d49b1fa56705157007e56812405",
           "existingId": "akavet emma",
           "title": "Akavet, Emma",
@@ -130996,33 +131038,6 @@
           "editorialScore": null,
           "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9hc3NldHMucGlwcGEuaW8vc2hvd3MvNjYzM2U5YTYxOWY3ODMwMDEyNzhiYjQyLzE3NzYyNDQwMjgyMzUtMjlmNzgxMGItMGQwYy00ZTdiLWJjNTAtZGIxMTFjN2JlMWQzLmpwZWc?w=400&h=400&s=Jw-J3OgryZ1vkQ0O2fh9HUOZY6s=",
           "link": "https://open.spotify.com/show/0f0cMB981WueOKqDlsg6IS",
-          "contentSimilarityScore": 55.6794,
-          "topicSimilarityScore": 40.6794,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "dating"
-          ],
-          "similarityReason": "Fælles emne: dating",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-det-dumt-ik-at-goere-df8e06f5089f0a2dbac71e71854e02e8",
-          "existingId": "det dumt ik at gore",
-          "title": "Det' dumt ik' at gøre",
-          "publisher": "Det' dumt ik' at gøre",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "venskab",
-            "dating",
-            "hverdagsliv",
-            "personlige historier",
-            "popkultur"
-          ],
-          "editorialScore": null,
-          "image": "https://i.scdn.co/image/ab6765630000ba8aa06f6727bd13d32400e0dbea",
-          "link": "https://www.youtube.com/watch?v=0ExzfGj-Z78",
           "contentSimilarityScore": 55.6794,
           "topicSimilarityScore": 40.6794,
           "genreSimilarityScore": 15,
@@ -131273,6 +131288,36 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "Snakke",
+          "topicsCanonical": [
+            "kærlighed",
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
+          ],
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 55.6794,
+          "topicSimilarityScore": 40.6794,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "dating"
+          ],
+          "similarityReason": "Fælles emne: dating",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-akavet-emma-d9234d49b1fa56705157007e56812405",
           "existingId": "akavet emma",
           "title": "Akavet, Emma",
@@ -131315,33 +131360,6 @@
           "editorialScore": null,
           "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9hc3NldHMucGlwcGEuaW8vc2hvd3MvNjYzM2U5YTYxOWY3ODMwMDEyNzhiYjQyLzE3NzYyNDQwMjgyMzUtMjlmNzgxMGItMGQwYy00ZTdiLWJjNTAtZGIxMTFjN2JlMWQzLmpwZWc?w=400&h=400&s=Jw-J3OgryZ1vkQ0O2fh9HUOZY6s=",
           "link": "https://open.spotify.com/show/0f0cMB981WueOKqDlsg6IS",
-          "contentSimilarityScore": 55.6794,
-          "topicSimilarityScore": 40.6794,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "dating"
-          ],
-          "similarityReason": "Fælles emne: dating",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-det-dumt-ik-at-goere-df8e06f5089f0a2dbac71e71854e02e8",
-          "existingId": "det dumt ik at gore",
-          "title": "Det' dumt ik' at gøre",
-          "publisher": "Det' dumt ik' at gøre",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "venskab",
-            "dating",
-            "hverdagsliv",
-            "personlige historier",
-            "popkultur"
-          ],
-          "editorialScore": null,
-          "image": "https://i.scdn.co/image/ab6765630000ba8aa06f6727bd13d32400e0dbea",
-          "link": "https://www.youtube.com/watch?v=0ExzfGj-Z78",
           "contentSimilarityScore": 55.6794,
           "topicSimilarityScore": 40.6794,
           "genreSimilarityScore": 15,
@@ -131493,6 +131511,36 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "Snakke",
+          "topicsCanonical": [
+            "kærlighed",
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
+          ],
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 55.6794,
+          "topicSimilarityScore": 40.6794,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "dating"
+          ],
+          "similarityReason": "Fælles emne: dating",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-akavet-emma-d9234d49b1fa56705157007e56812405",
           "existingId": "akavet emma",
           "title": "Akavet, Emma",
@@ -131535,33 +131583,6 @@
           "editorialScore": null,
           "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9hc3NldHMucGlwcGEuaW8vc2hvd3MvNjYzM2U5YTYxOWY3ODMwMDEyNzhiYjQyLzE3NzYyNDQwMjgyMzUtMjlmNzgxMGItMGQwYy00ZTdiLWJjNTAtZGIxMTFjN2JlMWQzLmpwZWc?w=400&h=400&s=Jw-J3OgryZ1vkQ0O2fh9HUOZY6s=",
           "link": "https://open.spotify.com/show/0f0cMB981WueOKqDlsg6IS",
-          "contentSimilarityScore": 55.6794,
-          "topicSimilarityScore": 40.6794,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "dating"
-          ],
-          "similarityReason": "Fælles emne: dating",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-det-dumt-ik-at-goere-df8e06f5089f0a2dbac71e71854e02e8",
-          "existingId": "det dumt ik at gore",
-          "title": "Det' dumt ik' at gøre",
-          "publisher": "Det' dumt ik' at gøre",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "venskab",
-            "dating",
-            "hverdagsliv",
-            "personlige historier",
-            "popkultur"
-          ],
-          "editorialScore": null,
-          "image": "https://i.scdn.co/image/ab6765630000ba8aa06f6727bd13d32400e0dbea",
-          "link": "https://www.youtube.com/watch?v=0ExzfGj-Z78",
           "contentSimilarityScore": 55.6794,
           "topicSimilarityScore": 40.6794,
           "genreSimilarityScore": 15,
@@ -142425,22 +142446,26 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
           "authoritativeMainSeries": "",
           "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
+          "secondaryGenre": "Snakke",
           "topicsCanonical": [
             "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
           ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -142681,22 +142706,26 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
           "authoritativeMainSeries": "",
           "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
+          "secondaryGenre": "Snakke",
           "topicsCanonical": [
             "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
           ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -142889,22 +142918,26 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
           "authoritativeMainSeries": "",
           "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
+          "secondaryGenre": "Snakke",
           "topicsCanonical": [
             "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
           ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -191859,7 +191892,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 49.92,
@@ -192178,7 +192211,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 49.92,
@@ -192399,7 +192432,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 49.92,
@@ -219210,32 +219243,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -219253,9 +219260,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -219449,32 +219482,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -219492,9 +219499,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -219663,32 +219696,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -219706,9 +219713,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -243592,7 +243625,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 66.5182,
@@ -243922,7 +243955,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 66.5182,
@@ -244154,7 +244187,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 66.5182,
@@ -244462,32 +244495,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -244505,9 +244512,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -244729,32 +244762,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -244772,9 +244779,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -244946,32 +244979,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -244989,9 +244996,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -285972,32 +286005,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -286015,9 +286022,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -286156,32 +286189,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -286199,9 +286206,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -286314,32 +286347,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 34.92,
-          "topicSimilarityScore": 34.92,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -286357,9 +286364,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 34.92,
+          "topicSimilarityScore": 34.92,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 34.92,
           "topicSimilarityScore": 34.92,
           "genreSimilarityScore": 0,
@@ -301222,7 +301255,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 59.9363,
@@ -301513,7 +301546,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 59.9363,
@@ -301732,7 +301765,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 59.9363,
@@ -316292,7 +316325,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 51.3055,
@@ -316613,7 +316646,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 51.3055,
@@ -316837,7 +316870,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 51.3055,
@@ -347252,7 +347285,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -347481,7 +347514,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -347710,7 +347743,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -368330,6 +368363,36 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "Snakke",
+          "topicsCanonical": [
+            "kærlighed",
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
+          ],
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 47.9966,
+          "topicSimilarityScore": 32.9966,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "parforhold"
+          ],
+          "similarityReason": "Fælles emne: parforhold",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-call-her-daddy-1868a62a9df0f3e38a885f11443d24e2",
           "existingId": "call her daddy",
           "title": "Call Her Daddy",
@@ -368346,33 +368409,6 @@
           "editorialScore": null,
           "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9pbWFnZS5zaW1wbGVjYXN0Y2RuLmNvbS9pbWFnZXMvZmZiMWU2MDAtNDBkYi00YzIyLWI3ZTYtZTZlMGQ4NjQ4NmQ5LzhjMDgzOTA1LTZhMTgtNGU5MS1iM2Q2LWRhY2Q0NzU5YjQ4My8zMDAweDMwMDAvY2FsbGhlcmRhZGR5X2NvdmVyYXJ0LmpwZz9haWQ9cnNzX2ZlZWQ?w=400&h=400&id=9984a739-ec04-422c-b542-4ac3b6421db3&type=podcast&s=4nZiXRrDIUocyJQ5mnlRkz7O9es",
           "link": "https://open.spotify.com/show/7bnjJ7Va1nM07Um4Od55dW",
-          "contentSimilarityScore": 47.9966,
-          "topicSimilarityScore": 32.9966,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "parforhold"
-          ],
-          "similarityReason": "Fælles emne: parforhold",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-gift-ved-foerste-blik-podcasten-20f357e58dc98100217b6b734ec510dd",
-          "existingId": "gift ved forste blik podcasten",
-          "title": "Gift ved første blik podcasten",
-          "publisher": "DR",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "Kærlighed",
-          "topicsCanonical": [
-            "Gift ved første blik",
-            "reality-tv",
-            "parforhold",
-            "dating",
-            "deltagerinterviews"
-          ],
-          "editorialScore": null,
-          "image": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6899f93b2c5f73e6b5bd7026?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29",
-          "link": "https://www.dr.dk/lyd/special-radio/gift-ved-foerste-blik-podcasten-4744733872000",
           "contentSimilarityScore": 47.9966,
           "topicSimilarityScore": 32.9966,
           "genreSimilarityScore": 15,
@@ -368616,6 +368652,36 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "Snakke",
+          "topicsCanonical": [
+            "kærlighed",
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
+          ],
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 47.9966,
+          "topicSimilarityScore": 32.9966,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "parforhold"
+          ],
+          "similarityReason": "Fælles emne: parforhold",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-call-her-daddy-1868a62a9df0f3e38a885f11443d24e2",
           "existingId": "call her daddy",
           "title": "Call Her Daddy",
@@ -368632,33 +368698,6 @@
           "editorialScore": null,
           "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9pbWFnZS5zaW1wbGVjYXN0Y2RuLmNvbS9pbWFnZXMvZmZiMWU2MDAtNDBkYi00YzIyLWI3ZTYtZTZlMGQ4NjQ4NmQ5LzhjMDgzOTA1LTZhMTgtNGU5MS1iM2Q2LWRhY2Q0NzU5YjQ4My8zMDAweDMwMDAvY2FsbGhlcmRhZGR5X2NvdmVyYXJ0LmpwZz9haWQ9cnNzX2ZlZWQ?w=400&h=400&id=9984a739-ec04-422c-b542-4ac3b6421db3&type=podcast&s=4nZiXRrDIUocyJQ5mnlRkz7O9es",
           "link": "https://open.spotify.com/show/7bnjJ7Va1nM07Um4Od55dW",
-          "contentSimilarityScore": 47.9966,
-          "topicSimilarityScore": 32.9966,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "parforhold"
-          ],
-          "similarityReason": "Fælles emne: parforhold",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-gift-ved-foerste-blik-podcasten-20f357e58dc98100217b6b734ec510dd",
-          "existingId": "gift ved forste blik podcasten",
-          "title": "Gift ved første blik podcasten",
-          "publisher": "DR",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "Kærlighed",
-          "topicsCanonical": [
-            "Gift ved første blik",
-            "reality-tv",
-            "parforhold",
-            "dating",
-            "deltagerinterviews"
-          ],
-          "editorialScore": null,
-          "image": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6899f93b2c5f73e6b5bd7026?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29",
-          "link": "https://www.dr.dk/lyd/special-radio/gift-ved-foerste-blik-podcasten-4744733872000",
           "contentSimilarityScore": 47.9966,
           "topicSimilarityScore": 32.9966,
           "genreSimilarityScore": 15,
@@ -368830,6 +368869,36 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+          "existingId": "han og hun",
+          "title": "Han & Hun",
+          "publisher": "Podimo Studios",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "Snakke",
+          "topicsCanonical": [
+            "kærlighed",
+            "dating",
+            "parforhold",
+            "kønsforskelle",
+            "jalousi",
+            "seksualitet",
+            "personlige relationer",
+            "datingdilemmaer"
+          ],
+          "editorialScore": 5.2,
+          "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
+          "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 47.9966,
+          "topicSimilarityScore": 32.9966,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "parforhold"
+          ],
+          "similarityReason": "Fælles emne: parforhold",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-call-her-daddy-1868a62a9df0f3e38a885f11443d24e2",
           "existingId": "call her daddy",
           "title": "Call Her Daddy",
@@ -368846,33 +368915,6 @@
           "editorialScore": null,
           "image": "https://img.podimo.com/artwork/aHR0cHM6Ly9pbWFnZS5zaW1wbGVjYXN0Y2RuLmNvbS9pbWFnZXMvZmZiMWU2MDAtNDBkYi00YzIyLWI3ZTYtZTZlMGQ4NjQ4NmQ5LzhjMDgzOTA1LTZhMTgtNGU5MS1iM2Q2LWRhY2Q0NzU5YjQ4My8zMDAweDMwMDAvY2FsbGhlcmRhZGR5X2NvdmVyYXJ0LmpwZz9haWQ9cnNzX2ZlZWQ?w=400&h=400&id=9984a739-ec04-422c-b542-4ac3b6421db3&type=podcast&s=4nZiXRrDIUocyJQ5mnlRkz7O9es",
           "link": "https://open.spotify.com/show/7bnjJ7Va1nM07Um4Od55dW",
-          "contentSimilarityScore": 47.9966,
-          "topicSimilarityScore": 32.9966,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "parforhold"
-          ],
-          "similarityReason": "Fælles emne: parforhold",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-gift-ved-foerste-blik-podcasten-20f357e58dc98100217b6b734ec510dd",
-          "existingId": "gift ved forste blik podcasten",
-          "title": "Gift ved første blik podcasten",
-          "publisher": "DR",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "Kærlighed",
-          "topicsCanonical": [
-            "Gift ved første blik",
-            "reality-tv",
-            "parforhold",
-            "dating",
-            "deltagerinterviews"
-          ],
-          "editorialScore": null,
-          "image": "https://asset.dr.dk/drlyd/images/urn:dr:radio:image:6899f93b2c5f73e6b5bd7026?im=AspectCrop%3D%28720%2C720%29%2CxPosition%3D.5%2CyPosition%3D.5%3BResize%3D%28720%2C720%29",
-          "link": "https://www.dr.dk/lyd/special-radio/gift-ved-foerste-blik-podcasten-4744733872000",
           "contentSimilarityScore": 47.9966,
           "topicSimilarityScore": 32.9966,
           "genreSimilarityScore": 15,
@@ -400264,7 +400306,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 72.3989,
@@ -400573,7 +400615,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 72.3989,
@@ -400808,7 +400850,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 72.3989,
@@ -418100,7 +418142,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -418295,7 +418337,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -418490,7 +418532,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -428928,7 +428970,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 50.3269,
@@ -429234,7 +429276,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 50.3269,
@@ -429461,7 +429503,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 50.3269,
@@ -429820,32 +429862,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 38.7402,
-          "topicSimilarityScore": 38.7402,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -429863,9 +429879,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 38.7402,
+          "topicSimilarityScore": 38.7402,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 38.7402,
           "topicSimilarityScore": 38.7402,
           "genreSimilarityScore": 0,
@@ -430117,32 +430159,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 38.7402,
-          "topicSimilarityScore": 38.7402,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -430160,9 +430176,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 38.7402,
+          "topicSimilarityScore": 38.7402,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 38.7402,
           "topicSimilarityScore": 38.7402,
           "genreSimilarityScore": 0,
@@ -430335,32 +430377,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 38.7402,
-          "topicSimilarityScore": 38.7402,
-          "genreSimilarityScore": 0,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -430378,9 +430394,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 38.7402,
+          "topicSimilarityScore": 38.7402,
+          "genreSimilarityScore": 0,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 38.7402,
           "topicSimilarityScore": 38.7402,
           "genreSimilarityScore": 0,
@@ -499182,7 +499224,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 36.3406,
@@ -499486,7 +499528,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 36.3406,
@@ -499714,7 +499756,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 36.3406,
@@ -499892,32 +499934,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 52.3129,
-          "topicSimilarityScore": 43.3129,
-          "genreSimilarityScore": 9,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -499935,9 +499951,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 52.3129,
+          "topicSimilarityScore": 43.3129,
+          "genreSimilarityScore": 9,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 52.3129,
           "topicSimilarityScore": 43.3129,
           "genreSimilarityScore": 9,
@@ -500184,32 +500226,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 52.3129,
-          "topicSimilarityScore": 43.3129,
-          "genreSimilarityScore": 9,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -500227,9 +500243,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 52.3129,
+          "topicSimilarityScore": 43.3129,
+          "genreSimilarityScore": 9,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 52.3129,
           "topicSimilarityScore": 43.3129,
           "genreSimilarityScore": 9,
@@ -500404,32 +500446,6 @@
           "candidateType": "content_similarity"
         },
         {
-          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
-          "existingId": "casper elsker dig",
-          "title": "Casper Elsker Dig",
-          "publisher": "Podimo",
-          "authoritativeMainSeries": "",
-          "primaryGenre": "Underholdning",
-          "secondaryGenre": "",
-          "topicsCanonical": [
-            "kærlighed",
-            "familierelationer",
-            "venskab",
-            "livsvalg"
-          ],
-          "editorialScore": 4.7,
-          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
-          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
-          "contentSimilarityScore": 52.3129,
-          "topicSimilarityScore": 43.3129,
-          "genreSimilarityScore": 9,
-          "sharedTopics": [
-            "kærlighed"
-          ],
-          "similarityReason": "Fælles emne: kærlighed",
-          "candidateType": "content_similarity"
-        },
-        {
           "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
           "existingId": "han og hun",
           "title": "Han & Hun",
@@ -500447,9 +500463,35 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
+          "contentSimilarityScore": 52.3129,
+          "topicSimilarityScore": 43.3129,
+          "genreSimilarityScore": 9,
+          "sharedTopics": [
+            "kærlighed"
+          ],
+          "similarityReason": "Fælles emne: kærlighed",
+          "candidateType": "content_similarity"
+        },
+        {
+          "recommendationId": "rec-casper-elsker-dig-8b232c7c08e30f598a7ef835171fc5c8",
+          "existingId": "casper elsker dig",
+          "title": "Casper Elsker Dig",
+          "publisher": "Podimo",
+          "authoritativeMainSeries": "",
+          "primaryGenre": "Underholdning",
+          "secondaryGenre": "",
+          "topicsCanonical": [
+            "kærlighed",
+            "familierelationer",
+            "venskab",
+            "livsvalg"
+          ],
+          "editorialScore": 4.7,
+          "image": "https://img.podimo.com/episode/364591bd-f95b-446a-8117-71f2a18f0a50?w=400&h=400&s=gWrVfvQWaO3jr_DIVm6CRo80ew4",
+          "link": "https://podimo.com/dk/shows/casper-elsker-dig",
           "contentSimilarityScore": 52.3129,
           "topicSimilarityScore": 43.3129,
           "genreSimilarityScore": 9,
@@ -584218,7 +584260,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -637792,7 +637834,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -722987,7 +723029,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 52.9875,
@@ -723302,7 +723344,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 52.9875,
@@ -723521,7 +723563,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 52.9875,
@@ -782557,7 +782599,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 62.3061,
@@ -782872,7 +782914,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 62.3061,
@@ -783092,7 +783134,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 62.3061,
@@ -839010,7 +839052,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 62.3061,
@@ -839095,7 +839137,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 0,
@@ -839343,7 +839385,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 62.3061,
@@ -839572,7 +839614,7 @@
             "personlige relationer",
             "datingdilemmaer"
           ],
-          "editorialScore": null,
+          "editorialScore": 5.2,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/58/26/4b/58264b9f-d3a1-21cd-9c20-ffc7bf9766fa/mza_628440907142054718.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/han-hun/id1889485186",
           "contentSimilarityScore": 62.3061,
