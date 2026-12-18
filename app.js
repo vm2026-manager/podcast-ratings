@@ -4960,8 +4960,11 @@ function isRankingRoute() {
   return getRouteInfoFromHash().route === "ranglister";
 }
 
-function getRankingBatchSize() {
-  return isMobileRankingRoute() ? MOBILE_RANKING_BATCH_SIZE : DESKTOP_RANKING_BATCH_SIZE;
+function getRankingBatchSize(trigger = "button") {
+  if (!isMobileRankingRoute()) return DESKTOP_RANKING_BATCH_SIZE;
+  // The sentinel is re-observed after each append, so the browser can paint
+  // between small automatic updates while the button still adds a full page.
+  return trigger === "observer" ? 2 : MOBILE_RANKING_BATCH_SIZE;
 }
 
 function cancelAutoExpandPodcastGrid() {
@@ -6926,7 +6929,7 @@ function setupMobileRankingAutoLoad(filteredCount, visibleCount) {
     },
     {
       root: null,
-      rootMargin: "0px 0px 520px 0px",
+      rootMargin: isMobileRankingRoute() ? "0px 0px 1600px 0px" : "0px 0px 520px 0px",
       threshold: 0
     }
   );
@@ -6979,7 +6982,7 @@ function loadNextMobileRankingBatch({ trigger = "manual", token = null } = {}) {
 
   const filtered = getRankingPresentationPodcasts();
   const start = Math.min(state.visibleCount, filtered.length);
-  const end = Math.min(start + getRankingBatchSize(), filtered.length);
+  const end = Math.min(start + getRankingBatchSize(trigger), filtered.length);
 
   if (end <= start) {
     updateLoadMoreUi(filtered.length, state.visibleCount);

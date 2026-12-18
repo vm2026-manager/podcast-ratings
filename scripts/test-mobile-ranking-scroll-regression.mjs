@@ -25,6 +25,13 @@ function extractFunction(name) {
   throw new Error(`Could not extract ${name}`);
 }
 
+const batchSize = new Function("isMobileRankingRoute", "MOBILE_RANKING_BATCH_SIZE", "DESKTOP_RANKING_BATCH_SIZE",
+  `return (${extractFunction("getRankingBatchSize")})`);
+assert.equal(batchSize(() => true, 20, 24)("observer"), 2);
+assert.equal(batchSize(() => true, 20, 24)(), 20);
+assert.equal(batchSize(() => false, 20, 24)("observer"), 24);
+assert.match(extractFunction("loadNextMobileRankingBatch"), /getRankingBatchSize\(trigger\)/);
+
 const movementLoader = extractFunction("loadRankingMovementSnapshot");
 const gridRenderer = extractFunction("renderPodcastGrid");
 assert.match(movementLoader, /refreshVisibleRankingMovement\(\)/,
