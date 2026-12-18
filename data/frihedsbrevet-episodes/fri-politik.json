@@ -12,6 +12,13 @@
   },
   "items": [
     {
+      "releaseId": "fri politik:https://frihedsbrevet.dk/den-store-hjorteudskiftning/",
+      "title": "Den store hjorteudskiftning",
+      "publishedDate": "2026-12-18",
+      "canonicalUrl": "https://frihedsbrevet.dk/den-store-hjorteudskiftning/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/12/sikarut-1-1536x1536.webp"
+    },
+    {
       "releaseId": "fri politik:https://frihedsbrevet.dk/ekspert-naivt-og-unuanceret-at-sammenligne-afd-med-socialdemokratiet/",
       "title": "Ekspert: “Naivt” og “unuanceret” at sammenligne AfD med Socialdemokratiet",
       "publishedDate": "2026-12-16",
