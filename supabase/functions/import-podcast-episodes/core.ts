@@ -640,6 +640,10 @@ export function mapPodimoEpisodes(items: unknown[], config: FeedConfig, now: str
     const duration = typeof entry.duration === "number" ? entry.duration : NaN;
     if (published.warning) warnings.push({ index, guid, warning: published.warning });
     if (!Number.isFinite(duration) || duration < 0) warnings.push({ index, guid, warning: "Invalid duration" });
+    // Do not reimport the Radio IIII archive or promote short announcements.
+    const recent = config.podimo_recent_releases;
+    if (recent && (!published.value || Date.parse(published.value) < Date.parse(recent.since) ||
+        !Number.isFinite(duration) || duration < recent.minimum_seconds)) continue;
     const exclusionReason = isTeaserOrTrailerTitle(title) ? "teaser_or_trailer" : null;
     episodes.push({ podcast_key: config.podcast_key, source: config.source, external_guid: guid, external_episode_id: guid, title,
       description: typeof entry.description === "string" ? entry.description : null, published_at: published.value,
@@ -1272,7 +1276,7 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
         if (id) seenEpisodeIds.add(id);
       }
       episodes.push(...pageEpisodes);
-      if (pageEpisodes.length < PODIMO_PAGE_SIZE) return { data: { episodes, page_count: page + 1 } };
+      if (config.podimo_recent_releases || pageEpisodes.length < PODIMO_PAGE_SIZE) return { data: { episodes, page_count: page + 1 } };
     }
     throw new Error(`Podimo pagination exceeded ${maxPages} pages`);
   } catch (error) {

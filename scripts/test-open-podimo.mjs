@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { verifyOpenPodimo } from "./verify-open-podimo.mjs";
 import { verifyCatalogueFeeds } from "./verify-rss-feed-catalogue.mjs";
 import { mergeSheetFeedConfigs } from "../supabase/functions/import-podcast-episodes/runtime-feed-config.ts";
-import { runEpisodeImport, selectNormalFeedShard, fetchPodimoEpisodes } from "../supabase/functions/import-podcast-episodes/core.ts";
+import { FEED_CONFIGS } from "../supabase/functions/import-podcast-episodes/feed-config.ts";
+import { mapPodimoEpisodes, runEpisodeImport, selectNormalFeedShard, fetchPodimoEpisodes } from "../supabase/functions/import-podcast-episodes/core.ts";
 import { runPodimoDryRun } from "../supabase/functions/import-podcast-episodes/dry-run.ts";
 
 const id = "7fb65d2b-2af5-4ea6-be08-93de468698d8";
@@ -62,4 +63,29 @@ saved[0].source = "different";
 await assert.rejects(runPodimoDryRun({ config, fetchPodimo, repository }), /collision/);
 assert.equal((await run()).status, "failed");
 assert.equal(saved.length, 1);
-console.log("Open Podimo verified discovery, schedule, identity locks and repeat import passed");
+
+// Keep the historical Radio IIII archive separate from the Podimo relaunch.
+{
+  const feedKey = "podimo_det_vi_taler_om";
+  const config = mergeSheetFeedConfigs({ rows: [] }).configs[feedKey];
+  assert.equal(config.podcast_id, "b5be9b1f-e7ae-4990-bcc9-625623348c01");
+  assert.equal(config.podcast_key, FEED_CONFIGS.det_vi_taler_om.podcast_key);
+  assert.equal(config.source, feedKey);
+  const items = [1, 2, 3].map(n => ({ id: String(n), title: "Time " + n, duration: 3600, publishedOn: "2026-12-04T15:00:00Z" }));
+  items.push({ ...items[0], id: "archive", publishedOn: "2026-09-18T14:00:00Z" },
+    { ...items[0], id: "promo", duration: 37 }, { ...items[0], id: "unknown", publishedOn: "" });
+  const mapped = mapPodimoEpisodes(items, config, new Date().toISOString()).episodes;
+  assert.deepEqual(mapped.map(e => e.external_guid), ["1", "2", "3"]);
+  const existing = mapped.slice(0, 1);
+  const execute = () => runEpisodeImport({ feedKey, feedConfigs: { [feedKey]: config },
+    fetchPodimo: async () => ({ data: { episodes: items } }),
+    repository: { ...repository, async loadExistingEpisodes() { return existing; },
+      async upsertEpisodes(rows) { existing.push(...rows); } } });
+  assert.equal((await execute()).status, "failed");
+  assert.equal(existing.length, 1);
+  existing.push(mapped[1]);
+  assert.equal((await execute()).inserted_count, 1);
+  assert.equal((await execute()).inserted_count, 0);
+  assert.equal(existing.length, 3);
+}
+console.log("Podimo discovery, schedule, archive boundary, identity locks and repeat import passed");
