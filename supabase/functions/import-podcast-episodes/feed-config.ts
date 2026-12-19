@@ -106,6 +106,7 @@ export type FeedConfig = {
   // Historically mapped Podimo sources are enabled from the Sheet only after
   // the ordinary same-source episode lookup proves GUID continuity.
   podimo_history_overlap_minimum?: number;
+  podimo_recent_releases?: { since: string; minimum_seconds: number };
   // Exact, code-approved Podcast-ID + Podimo UUID pair must be present in the
   // current Sheet before this otherwise-disabled adapter can be scheduled.
   sheet_podimo_identity_required?: boolean;
@@ -442,6 +443,18 @@ export const FEED_CONFIGS: FeedConfigMap = {
     feed_url: "https://graphql.podimo.com/graphql",
     podcast_id: "556dfd00-ae31-49b0-a346-0bf66eb9b0e3",
     podimo_show_url: "https://podimo.com/dk/shows/112-for-parforhold"
+  },
+
+  "podimo_det_vi_taler_om": {
+    podcast_key: "det vi taler om",
+    source: "podimo_det_vi_taler_om",
+    format: "podimo_graphql",
+    feed_url: "https://graphql.podimo.com/graphql",
+    podcast_id: "b5be9b1f-e7ae-4990-bcc9-625623348c01",
+    podimo_show_url: "https://podimo.com/dk/shows/det-vi-taler-om",
+    podimo_recent_releases: { since: "2026-12-04T00:00:00Z", minimum_seconds: 300 },
+    podimo_history_overlap_minimum: 2,
+    dedupe_by_episode_url_with_sources: ["radio4_det_vi_taler_om_rss"]
   },
 
   "det_vi_taler_om": {
