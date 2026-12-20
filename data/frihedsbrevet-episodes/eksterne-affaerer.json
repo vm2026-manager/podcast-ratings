@@ -9,6 +9,17 @@
   "playable": false,
   "items": [
     {
+      "episodeId": "1323",
+      "episodeUuid": "2728fb20-0c82-4d57-b544-b5240101f823",
+      "episodeNumber": 12,
+      "title": "Administrativ vej 9999, ukendt",
+      "publishedDate": "2026-12-19",
+      "description": "Der er kommet rigtig godt gang i Eksterne Aff&aelig;rers gruppe p&aring; Theta, men r&oslash;gter Mads Br&uuml;gger sit hverv som administrator ordentligt? Mikael Bertelsen har forslag med til &Aring;rets Ord 2026, og Mads Br&uuml;gger stifter Eksterne Aff&aelig;rers H&aring;ndbibliotek. Desuden taler de med den politikommiss&aelig;r, som i dag har sagen om Kajakmanden, og s&aring; har Mads Br&uuml;gger en julegave med til sin makker. Det er en bl&oslash;d pakke, som helst ikke skal ligge under juletr&aelig;et. S&aring; eksternt, at man tror, det er lyv!",
+      "durationSeconds": 3180,
+      "canonicalUrl": "https://frihedsbrevet.dk/podcasts/eksterne-affaerer/administrativ-vej-9999-ukendt",
+      "imageUrl": "https://www.omnycontent.com/d/clips/88c335ba-6520-4de0-97b0-ad3a00d192cf/61d289c4-baf9-41e9-8b33-b4d6008d8793/2728fb20-0c82-4d57-b544-b5240101f823/image.jpg?size=Medium"
+    },
+    {
       "episodeId": "1316",
       "episodeUuid": "4f8039b0-aefb-4a2d-9e3c-b51e0038824b",
       "episodeNumber": 11,
