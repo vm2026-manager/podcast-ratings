@@ -1,5 +1,5 @@
 import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
-import { fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
+import { seOgHorCandidates, fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
 import { frihedsbrevetArticleArchivePageUrl, parseFrihedsbrevetNewsletterArchivePage } from "./frihedsbrevet-newsletters.mjs";
@@ -197,6 +197,9 @@ export async function runPodimoDryRun(options: {
 }) {
   const payload = await (options.fetchPodimo || fetchPodimoEpisodes)(options.config);
   const mapped = mapPodimoEpisodes(parsePodimoEpisodes(payload), options.config, options.now || new Date().toISOString());
+  if (options.config.sladderministeriet) {
+    mapped.episodes = await seOgHorCandidates(options.config, mapped.episodes, options.repository, options.now || new Date().toISOString());
+  }
   const routing = routeEpisodes(mapped.episodes, options.config);
   if (options.config.auto_podimo) {
     if (!options.repository) throw new Error("Podimo identity inventory required");

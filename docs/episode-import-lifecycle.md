@@ -180,3 +180,17 @@ and the existing owner review. No automatic Ark1 changes are made.
 ### Tipsbladet Lyd – Transferguru
 
 Route the title suffix `| Transferguru, Episode 11` (and subsequent numbers) to `transferguru tipsbladet`. Keep the comma and dash variants covered by `scripts/test-tipsbladet-transferguru-routing.mjs`. When reviewing unmatched titles, check the series marker against the RSS GUID. Never fall back to the separate Podimo key `transferguru` or infer this series from descriptions.
+
+### SE OG HØR LIGE HER! and Sladderministeriet
+
+Spreaker 7077680 remains the primary for catalogue-v1-ece66d80. The scheduled
+sladderministeriet_se_og_hor adapter checks the exact Podimo show, publisher
+and explicit series prefix. It reads public metadata only (currently three
+pages, capped at 1,000 items) and rechecks the pinned RSS feed before writing.
+The reviewed historical exception is episode 5, df5f2416-3442-51d9-a7f1-f96a4118635d.
+From 2026-12-20, playable full episodes of at least five minutes can fill a
+gap after 48 hours. Existing GUIDs, matching subjects and close release times
+veto new candidates without merging IDs. The primary also checks supplemental
+rows for late arrivals. Review simultaneous releases, changed titles and
+short specials manually. Run scripts/test-se-og-hor-rss.mjs and verify the
+single-feed dry run against current inventory before activation.

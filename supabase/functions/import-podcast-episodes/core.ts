@@ -1244,9 +1244,10 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
     const episodes: unknown[] = [];
     const seenEpisodeIds = new Set<string>();
     const seenPageSignatures = new Set<string>();
-    const maxPages = config.auto_podimo ? 11 : MAX_PODIMO_PAGES;
+    const expectedShow = config.auto_podimo || config.sladderministeriet;
+    const maxPages = expectedShow ? 11 : MAX_PODIMO_PAGES;
     for (let page = 0; page < maxPages; page += 1) {
-      const identity = config.auto_podimo && page === 0
+      const identity = expectedShow && page === 0
         ? 'show: openPodcastById(id: $podcastId, region: "dk") { id title authorName } ' : "";
       const offset = page * PODIMO_PAGE_SIZE;
       const response: Response = await fetch(config.feed_url, { method: "POST", headers: { accept: "application/json", "content-type": "application/json" }, signal: controller.signal,
@@ -1256,12 +1257,12 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
       if (Array.isArray(payload?.errors) && payload.errors.length) {
         throw new Error("Podimo GraphQL returned errors");
       }
-      if (config.auto_podimo && page === 0 && (payload.data?.show?.id !== config.podcast_id ||
-          payload.data?.show?.title !== config.auto_podimo.title || payload.data?.show?.authorName !== config.auto_podimo.author)) {
+      if (expectedShow && page === 0 && (payload.data?.show?.id !== config.podcast_id ||
+          payload.data?.show?.title !== expectedShow.title || payload.data?.show?.authorName !== expectedShow.author)) {
         throw new Error("Podimo show identity changed");
       }
       const pageEpisodes = parsePodimoEpisodes(payload);
-      if (config.auto_podimo && episodes.length + pageEpisodes.length > 1000) throw new Error("Automatic Podimo limit exceeded");
+      if (expectedShow && episodes.length + pageEpisodes.length > 1000) throw new Error("Automatic Podimo limit exceeded");
       const pageIds = pageEpisodes.map((episode) => {
         // Preserve invalid entries for the per-item mapper to report and skip.
         if (!episode || typeof episode !== "object" || Array.isArray(episode)) return "";
@@ -1283,6 +1284,57 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
     if (error instanceof DOMException && error.name === "AbortError") throw new Error("Podimo fetch timed out");
     throw error;
   } finally { clearTimeout(timer); }
+}
+
+// Sladderministeriet is a mixed show. Only the reviewed historical gap and
+// future explicitly labelled full episodes can supplement Spreaker.
+const seOgHorPrefix = /^se og hør lige her(?: special)?(?: \(\d+\))?\s*[:–—-]\s*\S/iu;
+function possibleSeOgHorDuplicate(a: PodcastEpisodeRow, b: PodcastEpisodeRow) {
+  const subject = (title: string) => title.replace(/^se og hør lige her(?: special)?(?: \(\d+\))?\s*[:–—-]\s*/iu, "")
+    .normalize("NFC").toLowerCase().replace(/[^\p{L}\d]/gu, "");
+  const distance = Math.abs(Date.parse(a.published_at || "") - Date.parse(b.published_at || ""));
+  // These signals can veto insertion only. They never assign or merge IDs.
+  return a.external_guid === b.external_guid || subject(a.title) === subject(b.title) ||
+    distance < 30 * 60000 || (a.duration_seconds === b.duration_seconds && distance < 48 * 3600000);
+}
+
+export async function seOgHorCandidates(
+  config: FeedConfig, episodes: PodcastEpisodeRow[], repository: ImportRepository | undefined,
+  now: string, fetchText: (url: string) => Promise<string> = fetchFeedText
+) {
+  const rss = FEED_CONFIGS.se_og_hor_lige_her;
+  const supplement = FEED_CONFIGS.sladderministeriet_se_og_hor;
+  if (!repository?.loadPodcastEpisodes || config.podcast_key !== rss.podcast_key) {
+    throw new Error("SE og HØR identity inventory required");
+  }
+  const inventory = await repository.loadPodcastEpisodes(rss.podcast_key);
+  if (config.source === rss.source) {
+    // When Spreaker catches up, keep the already rated supplemental UUID.
+    const extra = inventory.filter(row => row.source === supplement.source);
+    return episodes.filter(row => !extra.some(other => possibleSeOgHorDuplicate(row, other)));
+  }
+  if (config.source !== supplement.source || config.podcast_id !== supplement.podcast_id ||
+      !repository.loadAutoFeedGuidOwners) throw new Error("Invalid Sladderministeriet identity");
+  const feed = parseFeed(await fetchText(rss.feed_url));
+  validateExpectedRssIdentity(feed, rss);
+  const primary = mapEpisodes(feed, rss, now);
+  if (primary.errors.length || !primary.episodes.length) throw new Error("SE og HØR primary feed incomplete");
+  const candidates = episodes.filter(row => {
+    const published = Date.parse(row.published_at || "");
+    const reviewed = row.external_guid === "df5f2416-3442-51d9-a7f1-f96a4118635d" &&
+      published === Date.parse("2026-03-05T13:19:06Z") && row.duration_seconds === 2415;
+    return row.is_active && row.metadata.play_available === true && seOgHorPrefix.test(row.title) &&
+      /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(row.external_guid) &&
+      (reviewed || (published >= Date.parse("2026-12-20T00:00:00Z") &&
+        published <= Date.parse(now) - 48 * 3600000 && (row.duration_seconds || 0) >= 300));
+  });
+  const known = inventory.concat(primary.episodes);
+  const gaps = candidates.filter(row => !known.some(other => possibleSeOgHorDuplicate(row, other)) &&
+    !candidates.some(other => other !== row && possibleSeOgHorDuplicate(row, other)));
+  if (gaps.length && (await repository.loadAutoFeedGuidOwners(gaps.map(row => row.external_guid))).length) {
+    throw new Error("Sladderministeriet GUID already owned");
+  }
+  return gaps;
 }
 
 export async function runEpisodeImport(options: {
@@ -1383,6 +1435,10 @@ export async function runEpisodeImport(options: {
         fetched_count: summary.fetched_count, inserted_count: summary.inserted_count, updated_count: summary.updated_count,
         skipped_count: summary.skipped_count, error_count, details });
       return summary;
+    }
+    const beforeSupplementFilter = mapped.episodes.length;
+    if (config.sladderministeriet || config.source === FEED_CONFIGS.se_og_hor_lige_her.source) {
+      mapped.episodes = await seOgHorCandidates(config, mapped.episodes, options.repository, now(), options.fetchText);
     }
     const routing = routeEpisodes(mapped.episodes, config);
     if (config.auto_podimo || config.auto_verified_rss || config.reviewed_rss_archive) {
@@ -1648,7 +1704,7 @@ export async function runEpisodeImport(options: {
       fetched_count: mapped.fetched_count,
       inserted_count: classified.inserted.length - Math.min(batchErrors, classified.inserted.length),
       updated_count: classified.updated.length - Math.max(0, batchErrors - classified.inserted.length) + manualMergedCount,
-      skipped_count: classified.skipped_count + transitionCrossSourceDuplicates.size + transitionUnresolvedEpisodes.size,
+      skipped_count: classified.skipped_count + (beforeSupplementFilter - mapped.episodes.length) + transitionCrossSourceDuplicates.size + transitionUnresolvedEpisodes.size,
       error_count,
       runtime_ms: Date.now() - startedAt,
       details: {
