@@ -32,4 +32,19 @@ assert.equal(report.unmatched.length, 1);
 assert.equal(report.unmatched[0].external_guid, "unknown");
 assert.equal(report.ambiguous.length, 0);
 assert.equal(samples.some((item) => item.podcast_key === "transferguru"), false);
+const numbered = routeEpisodes([
+  episode("Buzzsprout-20294240", "Justin Janssen kan blive den største danske transfer nogensinde! | Transferguru, Episode 11"),
+  episode("next", "Nyt | TRANSFERGURU,afsnit 123"),
+  episode("dash", "Nyt | Transferguru – Episode 12"),
+  episode("wrong-series", "Nyt | TransferguruX Episode 11"),
+  episode("mention", "Nyt | Transferguru, Episode 11 omtales"),
+  episode("conflict", "Transfer Talk | Transferguru, Episode 12")
+], FEED_CONFIGS.tipsbladet_lyd);
+assert.deepEqual(numbered.episodes.map(e => [e.external_guid, e.podcast_key]), [
+  ["Buzzsprout-20294240", "transferguru tipsbladet"],
+  ["next", "transferguru tipsbladet"],
+  ["dash", "transferguru tipsbladet"]
+]);
+assert.deepEqual(numbered.report.unmatched.map(e => e.external_guid), ["wrong-series", "mention"]);
+assert.deepEqual(numbered.report.ambiguous.map(e => e.external_guid), ["conflict"]);
 console.log("Tipsbladet Transferguru identity and routing: PASS");

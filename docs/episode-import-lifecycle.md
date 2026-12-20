@@ -176,3 +176,7 @@ The separate staging spreadsheet logs each new release once in Radio IIII episod
 using the Omny GUID. Older completed guests are not backfilled. After chapter 4,
 the same guest moves into records and becomes eligible for Radio IIII staging
 and the existing owner review. No automatic Ark1 changes are made.
+
+### Tipsbladet Lyd – Transferguru
+
+Route the title suffix `| Transferguru, Episode 11` (and subsequent numbers) to `transferguru tipsbladet`. Keep the comma and dash variants covered by `scripts/test-tipsbladet-transferguru-routing.mjs`. When reviewing unmatched titles, check the series marker against the RSS GUID. Never fall back to the separate Podimo key `transferguru` or infer this series from descriptions.
