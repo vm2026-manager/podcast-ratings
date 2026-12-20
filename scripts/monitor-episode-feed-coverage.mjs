@@ -180,7 +180,12 @@ export function checkEpisodeFeedCoverage(payload, staticConfigs = FEED_CONFIGS) 
       const reviewedRssOverride = enabled.some(config => config.supersedes_sheet_feed === true &&
         config.format === "rss" && config.expected_rss_self_url === config.feed_url && config.expected_external_guid_prefix);
       const showId = podimo.showId;
-      const podimoAdapters = enabled.filter(config => config.format === "podimo_graphql");
+      // The mixed show supplements the pinned RSS feed. It is not the Sheet show.
+      const podimoAdapters = enabled.filter(config => config.format === "podimo_graphql" &&
+        !(reviewedRssOverride && podcastKey === "se og hor lige her" &&
+          showId === "447e8b97-c168-4016-8e0d-70cfa0bc4e32" &&
+          config.source === "podimo_sladderministeriet_se_og_hor" &&
+          config.podcast_id === "391e0989-ed2f-469c-b2eb-45b84a135689"));
       const verifiedPodimoRss = enabled.some(config => config.format === "rss" &&
         config.podimo_public_rss_identity_required === true && config.podcast_key === podcastKey &&
         config.podimo_show_id === showId && config.podimo_show_url === String(row.Link ?? "").trim() &&

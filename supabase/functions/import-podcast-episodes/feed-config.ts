@@ -76,6 +76,7 @@ export type FeedConfig = {
   expected_rss_self_url?: string;
   expected_rss_publisher?: string;
   auto_verified_rss?: boolean;
+  sladderministeriet?: { title: string; author: string };
   auto_podimo?: { title: string; author: string };
   // Reviewed archive feeds retain GUID ownership checks without the auto-discovery 50-item window.
   reviewed_rss_archive?: { guid_pattern: RegExp; manual_guids: readonly string[] };
@@ -623,6 +624,16 @@ export const FEED_CONFIGS: FeedConfigMap = {
     feed_url: "https://www.spreaker.com/show/5669466/episodes/feed"
   },
 
+  "sladderministeriet_se_og_hor": {
+    podcast_key: "se og hor lige her",
+    source: "podimo_sladderministeriet_se_og_hor",
+    format: "podimo_graphql",
+    feed_url: "https://graphql.podimo.com/graphql",
+    podcast_id: "391e0989-ed2f-469c-b2eb-45b84a135689",
+    podimo_show_url: "https://podimo.com/dk/shows/391e0989-ed2f-469c-b2eb-45b84a135689",
+    sladderministeriet: { title: "Sladderministeriet", author: "SE og HØR" },
+    enabled: true
+  },
   "se_og_hor_lige_her": {
     podcast_key: "se og hor lige her",
     source: "spreaker_se_og_hor_lige_her_rss",

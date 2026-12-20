@@ -1,3 +1,4 @@
+import { seOgHorCandidates, selectNormalFeedKeys, fetchPodimoEpisodes } from "../supabase/functions/import-podcast-episodes/core.ts";
 import assert from "node:assert/strict";
 import { FEED_CONFIGS } from "../supabase/functions/import-podcast-episodes/feed-config.ts";
 import { dryRunConfigError, runRssDryRun } from "../supabase/functions/import-podcast-episodes/dry-run.ts";
@@ -55,3 +56,47 @@ assert.equal(config.podcast_key, "se og hor lige her");
 assert.equal(config.enabled, true, "the already deployed SE og HØR importer remains active");
 assert.equal(config.supersedes_sheet_feed, true);
 console.log("SE OG HØR RSS identity, mapping, date, link, duplicate, negative, and repeatability checks passed.");
+
+const extra = FEED_CONFIGS.sladderministeriet_se_og_hor;
+assert.ok(selectNormalFeedKeys(FEED_CONFIGS).includes("sladderministeriet_se_og_hor"));
+assert.equal(extra.podcast_id, "391e0989-ed2f-469c-b2eb-45b84a135689");
+assert.equal(extra.podcast_key, config.podcast_key);
+const originalFetch = globalThis.fetch;
+try {
+  globalThis.fetch = async () => Response.json({ data: { show: {
+    id: extra.podcast_id, title: "Wrong show", authorName: "SE og HØR"
+  }, episodes: [] } });
+  await assert.rejects(fetchPodimoEpisodes(extra), /show identity changed/);
+} finally {
+  globalThis.fetch = originalFetch;
+}
+const gap = {
+  source: extra.source, external_guid: "df5f2416-3442-51d9-a7f1-f96a4118635d",
+  title: "SE og HØR LIGE HER (5): Er Emili Sindlev og Mads Emil færdige?",
+  published_at: "2026-03-05T13:19:06Z", duration_seconds: 2415, is_active: true,
+  metadata: { play_available: true }
+};
+const future = { ...gap, external_guid: "2f9fcd18-75c5-48ed-974e-2612571d38f4",
+  title: "SE OG HØR LIGE HER: Ny historie", published_at: "2027-01-01T10:00:00Z" };
+const inventory = [];
+const repo = { loadPodcastEpisodes: async () => inventory, loadAutoFeedGuidOwners: async () => [] };
+const check = (rows, source = extra, entries = [oneItem]) => seOgHorCandidates(source, rows, repo,
+  "2027-01-05T10:00:00Z", async () => makeFeed({ items: entries }));
+assert.deepEqual(await check([gap, future]), [gap, future]);
+for (const change of [
+  { title: "Sille Nimholm (164)" }, { title: "Om SE og HØR LIGE HER: Ny historie" },
+  { published_at: "2027-01-04T10:00:00Z" }, { duration_seconds: 45 },
+  { published_at: gap.published_at }, { metadata: { play_available: false } }, { is_active: false }
+]) assert.deepEqual(await check([{ ...future, ...change }]), []);
+assert.deepEqual(await check([future], extra, [makeItem({ guid, title: "SE og HØR LIGE HER (2027): Ny historie" })]), []);
+await assert.rejects(check([gap], extra, []), /Feed contains no items/);
+await assert.rejects(check([gap], { ...extra, podcast_id: "different" }), /Invalid Sladderministeriet/);
+repo.loadAutoFeedGuidOwners = async () => [gap];
+await assert.rejects(check([gap]), /GUID already owned/);
+repo.loadAutoFeedGuidOwners = async () => [];
+inventory.push(gap);
+assert.deepEqual(await check([gap]), []);
+const late = { ...gap, source: config.source, external_guid: guid, title: gap.title.replace("(5)", "(2026)") };
+assert.deepEqual(await check([late], config), []);
+assert.deepEqual(await check([{ ...late, title: "SE og HØR LIGE HER: Retitled" }], config), []);
+console.log("Sladderministeriet supplement, ownership and late RSS checks passed.");
