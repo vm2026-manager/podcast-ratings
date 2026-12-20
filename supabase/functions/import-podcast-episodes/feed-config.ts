@@ -528,7 +528,7 @@ export const FEED_CONFIGS: FeedConfigMap = {
         // Title-only markers avoid accidental matches in other series' descriptions.
         key: "transferguru_tipsbladet",
         podcast_key: "transferguru tipsbladet",
-        title: { patterns: [/^transferguru\s*[:|–—-]\s*.+/i, /\|\s*transferguru(?:\s*[-–—]\s*(?:episode|afsnit)\s*\d+)?\s*$/i] }
+        title: { patterns: [/^transferguru\s*[:|–—-]\s*.+/i, /\|\s*transferguru(?:\s*[-,–—]\s*(?:episode|afsnit)\s*\d+)?\s*$/i] }
       },
       {
         key: "transfer_talk",
