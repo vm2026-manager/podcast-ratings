@@ -558,5 +558,52 @@
       "review_status": "SOURCE_VERIFIED_REQUIRES_OWNER_APPROVAL"
     }
   ],
-  "ongoing": []
+  "ongoing": [
+    {
+      "discovery_key": "pernille rosenkrantz theil",
+      "podcast_id": "radio-iiii-auto-v1-13856fa1",
+      "title": "Pernille Rosenkrantz-Theil",
+      "hovedserie": "Et kapitel for sig",
+      "publisher": "RADIO IIII",
+      "host": "Anne Sofie Kragh",
+      "genre": "Portræt",
+      "topics": [
+        "Høns i Folketinget"
+      ],
+      "short_description": "Pernille Rosenkrantz-Theil har tidligere sagt om sig selv, at hun er et varmesøgende missil for ballade. Og at hun har et iboende raseri, som sikkert aldrig forsvinder. Sådan har hun det stadig. Når hun ser et potentielt slagsmål, har hun v",
+      "long_description": "Pernille Rosenkrantz-Theil har tidligere sagt om sig selv, at hun er et varmesøgende missil for ballade. Og at hun har et iboende raseri, som sikkert aldrig forsvinder. Sådan har hun det stadig. Når hun ser et potentielt slagsmål, har hun virkelig svært ved at lade det ligge. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg\n\nPernille Rosenkrantz-Theil flytter hjemmefra – og fra Korsør til København – som 17-årig. Med sig har hun en ordentlig portion social indignation, for i Korsør har hun set det meste fra samfundets skyggesider. Hun kan ikke forstå, hvordan mændene i jakkesæt kan tale om Danmark som et velfærdssamfund, når hun ved, hvor mange der lever i dystopiske familier med druk, vold og stofmisbrug. Hun er ikke i tvivl om, hvad der er hendes mission: Hun vil ændre samfundet. I 2001 kommer hun i Folketinget for Enhedslisten. Men hun er ikke som alle de andre på borgen. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+      "source_url": "https://radio4.dk/podcasts/et-kapitel-for-sig/kapitel-1-h-ns-i-folketinget-pernille-rosenkrantz-theil-1-4",
+      "season_url": "https://radio4.dk/podcasts/et-kapitel-for-sig?season=75",
+      "source_episode_guid": "141b5802-50b1-4f43-9e48-b527003c73cb",
+      "source_description": "Pernille Rosenkrantz-Theil har tidligere sagt om sig selv, at hun er et varmesøgende missil for ballade. Og at hun har et iboende raseri, som sikkert aldrig forsvinder. Sådan har hun det stadig. Når hun ser et potentielt slagsmål, har hun virkelig svært ved at lade det ligge. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg\n\nPernille Rosenkrantz-Theil flytter hjemmefra – og fra Korsør til København – som 17-årig. Med sig har hun en ordentlig portion social indignation, for i Korsør har hun set det meste fra samfundets skyggesider. Hun kan ikke forstå, hvordan mændene i jakkesæt kan tale om Danmark som et velfærdssamfund, når hun ved, hvor mange der lever i dystopiske familier med druk, vold og stofmisbrug. Hun er ikke i tvivl om, hvad der er hendes mission: Hun vil ændre samfundet. I 2001 kommer hun i Folketinget for Enhedslisten. Men hun er ikke som alle de andre på borgen. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+      "image_url": "https://cdn-data.radio4.dk/2026/12/Pernille-Rosenkrantz-Theil_master_episode_thumbnail.png?width=1000&height=1000&fit=crop",
+      "season": 75,
+      "track_episodes": true,
+      "manual_episodes": [
+        "Prolog - Pernille Rosenkrantz-Theil",
+        "Kapitel 1: Høns i Folketinget – Pernille Rosenkrantz-Theil (1:4)"
+      ],
+      "episodes": [
+        {
+          "guid": "87dd7f0f-6891-486b-a142-b527003b1488",
+          "title": "Prolog - Pernille Rosenkrantz-Theil",
+          "source_url": "https://radio4.dk/podcasts/et-kapitel-for-sig/prolog-pernille-rosenkrantz-theil",
+          "audio_url": "https://traffic.omny.fm/d/clips/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/87dd7f0f-6891-486b-a142-b527003b1488/audio.mp3",
+          "description": "Pernille Rosenkrantz-Theil har tidligere sagt om sig selv, at hun er et varmesøgende missil for ballade. Og at hun har et iboende raseri, som sikkert aldrig forsvinder. Sådan har hun det stadig. Når hun ser et potentielt slagsmål, har hun virkelig svært ved at lade det ligge. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+          "role": "prolog",
+          "chapter": null
+        },
+        {
+          "guid": "141b5802-50b1-4f43-9e48-b527003c73cb",
+          "title": "Kapitel 1: Høns i Folketinget – Pernille Rosenkrantz-Theil (1:4)",
+          "source_url": "https://radio4.dk/podcasts/et-kapitel-for-sig/kapitel-1-h-ns-i-folketinget-pernille-rosenkrantz-theil-1-4",
+          "audio_url": "https://traffic.omny.fm/d/clips/414edbb4-4b91-4960-8650-ad4000dbc027/51e8702e-5649-4ff8-9681-ad4800b0bb22/141b5802-50b1-4f43-9e48-b527003c73cb/audio.mp3",
+          "description": "Pernille Rosenkrantz-Theil flytter hjemmefra – og fra Korsør til København – som 17-årig. Med sig har hun en ordentlig portion social indignation, for i Korsør har hun set det meste fra samfundets skyggesider. Hun kan ikke forstå, hvordan mændene i jakkesæt kan tale om Danmark som et velfærdssamfund, når hun ved, hvor mange der lever i dystopiske familier med druk, vold og stofmisbrug. Hun er ikke i tvivl om, hvad der er hendes mission: Hun vil ændre samfundet. I 2001 kommer hun i Folketinget for Enhedslisten. Men hun er ikke som alle de andre på borgen. Vært: Anne Sofie Kragh Klipper: Leo Peter Larsen Redaktør: Christian Stemann Research: Donya Lykkeberg",
+          "role": "chapter",
+          "chapter": 1
+        }
+      ],
+      "review_status": "IN_PROGRESS"
+    }
+  ]
 }
