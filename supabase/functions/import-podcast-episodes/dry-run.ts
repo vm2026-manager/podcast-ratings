@@ -1,3 +1,4 @@
+import { preparePodimoSync } from "./manual-podimo.ts";
 import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
 import { seOgHorCandidates, fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
@@ -200,6 +201,9 @@ export async function runPodimoDryRun(options: {
   if (options.config.sladderministeriet) {
     mapped.episodes = await seOgHorCandidates(options.config, mapped.episodes, options.repository, options.now || new Date().toISOString());
   }
+  const replacement = options.config.podimo_replacement;
+  if (replacement && mapped.errors.length) throw new Error("Podimo replacement feed contains invalid episodes");
+  const plan = replacement ? await preparePodimoSync(mapped.episodes, options.config, options.repository) : null;
   const routing = routeEpisodes(mapped.episodes, options.config);
   if (options.config.auto_podimo) {
     if (!options.repository) throw new Error("Podimo identity inventory required");
@@ -240,6 +244,12 @@ export async function runPodimoDryRun(options: {
     active_full_episode_count: activeFullEpisodeCount,
     health_warning: activeFullEpisodeCount === 0 ? "no_active_full_episodes" : null,
     duplicate_guid_count: duplicateGuidCount,
+    ...(plan ? { replacement_plan: {
+      update_episode_ids: plan.writes.flatMap(write => write.current?.id ? [write.current.id] : []),
+      insert_guids: plan.writes.filter(write => !write.current).map(write => write.row.external_guid),
+      unchanged_count: plan.unchanged,
+      database_writes: 0
+    } } : {}),
     audio_url_values_are_null: routing.episodes.every((episode) => episode.audio_url === null),
     routing: routingReport,
     episodes: sampleEpisodes(routing.episodes),

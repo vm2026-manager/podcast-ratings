@@ -1,6 +1,7 @@
 import { MEDIANO_SITE_RSS_URL, PUBLIC_MEDIANO_RSS_URL, buildMedianoPublicFeedRoutes } from "./mediano-routing.mjs";
 import { DJAEVLEN_FEED_KEY, DJAEVLEN_FEED_URL, DJAEVLEN_IMPORT_LABEL, DJAEVLEN_SOURCE } from "./djaevlen-routing.mjs";
 import { BAKSPEJL_FEED_KEY, BAKSPEJL_FEED_URL, BAKSPEJL_IMPORT_LABEL, BAKSPEJL_SOURCE } from "./bakspejl-routing.mjs";
+import { GENNEMBRUD_PODIMO_LINKS } from "./gennembrud-podimo-identity.ts";
 import { KROP_MANUAL_LINKS } from "./manual-podimo.ts";
 import { RADIO_IIII_FEED_KEY, RADIO_IIII_FEED_URL } from "./radio-iiii-routing.mjs";
 import {
@@ -98,6 +99,12 @@ export type FeedConfig = {
   // across all current sources before introducing a new episode identity.
   dedupe_by_episode_url_globally?: boolean;
   manual_identity_links?: typeof KROP_MANUAL_LINKS;
+  podimo_replacement?: {
+    show: { title: string; author: string };
+    links: readonly { id: string; legacy_guid: string; podimo_guid: string }[];
+    historical_source: string;
+    latest_historical_publication: string;
+  };
   // Version-controlled evidence for an exact same-show RSS relocation. Never
   // populate from Sheet input; changed GUIDs require a separate identity plan.
   reviewed_sheet_feeds?: Array<{ from_url: string; to_url: string; same_show_and_guids: true; evidence: string }>;
@@ -278,6 +285,21 @@ export const FEED_CONFIGS: FeedConfigMap = {
       guid_pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
     }
   },
+  "podimo_gennembrud": {
+    podcast_key: "gennembrud",
+    source: "podimo_gennembrud",
+    format: "podimo_graphql",
+    feed_url: "https://graphql.podimo.com/graphql",
+    podcast_id: "934410e4-fd16-447a-b9d1-21b82eea73cc",
+    podimo_show_url: "https://podimo.com/dk/shows/gennembrud",
+    podimo_replacement: {
+      show: { title: "Gennembrud", author: "Jonas Kuld Rathje, Nikolaj Lie Kaas" },
+      links: GENNEMBRUD_PODIMO_LINKS,
+      historical_source: "simplecast_gennembrud_rss",
+      latest_historical_publication: "2026-12-14T03:00:00.000Z"
+    }
+  },
+
   "podimo_krop_til_salg": {
     podcast_key: "krop til salg",
     source: "podimo_krop_til_salg",

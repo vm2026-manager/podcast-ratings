@@ -100,9 +100,86 @@ export function planManualPodimoSync(incoming: PodcastEpisodeRow[], existing: Po
   return { writes, issues, unchanged, unmatched_manual_ids: rows.filter((row) => manual(row) && !matchedIds.has(row.id!)).map((row) => row.id) };
 }
 
+function planPodimoReplacement(incoming: PodcastEpisodeRow[], rows: PodcastEpisodeRow[], config: FeedConfig) {
+  const replacement = config.podimo_replacement!;
+  const writes: ReturnType<typeof planManualPodimoSync>["writes"] = [];
+  let unchanged = 0;
+  const fail = (reason: string): never => { throw new Error("Podimo replacement identity review required: " + reason); };
+  const fullEpisodes = incoming.filter(row => row.is_active);
+  const knownIds = new Set(replacement.links.map(link => link.id));
+  const linksByGuid = new Map(replacement.links.map(link => [link.podimo_guid, link]));
+  const numberOf = (title: string) => Number(title.match(/^EP(\d+):\s*\S/i)?.[1]) || null;
+
+  if (rows.some(row => row.is_active && row.source !== config.source && !knownIds.has(row.id!))) {
+    fail("unexpected active historical episode");
+  }
+  for (const link of replacement.links) {
+    if (!fullEpisodes.some(row => row.external_guid === link.podimo_guid)) fail("missing reviewed Podimo episode");
+  }
+
+  for (const episode of fullEpisodes) {
+    const guid = episode.external_guid;
+    const link = linksByGuid.get(guid);
+    const number = numberOf(episode.title);
+    if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(guid) ||
+        !number || !episode.published_at || !episode.duration_seconds ||
+        fullEpisodes.some(other => other !== episode && numberOf(other.title) === number)) {
+      fail("invalid or duplicate episode identity: " + guid);
+    }
+
+    const current = rows.find(row => link ? row.id === link.id : row.source === config.source && row.external_guid === guid);
+    if (rows.some(row => row !== current && (row.external_guid === guid || row.external_episode_id === guid ||
+        row.metadata?.podimo_episode_id === guid || (row.is_active && numberOf(row.title) === number)))) {
+      fail("episode identity already in use: " + guid);
+    }
+    if (link) {
+      const expectedSource = link.legacy_guid.startsWith("manual_catalogue_v1:") ? "manual_catalogue_v1" : replacement.historical_source;
+      if (!current?.is_active || current.source !== expectedSource || current.external_guid !== link.legacy_guid ||
+          current.title !== episode.title || Date.parse(current.published_at || "") !== Date.parse(episode.published_at!) ||
+          current.duration_seconds !== episode.duration_seconds ||
+          (current.metadata?.sync_source && current.metadata.sync_source !== config.source) ||
+          (current.metadata?.podimo_episode_id && current.metadata.podimo_episode_id !== guid)) {
+        fail("reviewed historical episode has changed: " + guid);
+      }
+    } else if (Date.parse(episode.published_at!) <= Date.parse(replacement.latest_historical_publication) ||
+        number! <= replacement.links.length) {
+      fail("unreviewed historical episode: " + guid);
+    }
+
+    if (!current) {
+      writes.push({ row: episode });
+      continue;
+    }
+    const metadata = { ...current.metadata, ...episode.metadata };
+    if (link) {
+      metadata.sync_source = config.source;
+      metadata.podimo_episode_id = guid;
+      if (!Object.hasOwn(metadata, "original_episode_url")) metadata.original_episode_url = current.episode_url;
+      if (!Object.hasOwn(metadata, "original_audio_url")) metadata.original_audio_url = current.audio_url;
+    }
+    const row = { ...current, episode_url: episode.episode_url, audio_url: episode.audio_url,
+      description: episode.description ?? current.description, image_url: episode.image_url ?? current.image_url, metadata };
+    if (sameMetadata(current, row)) unchanged++;
+    else writes.push({ row, current });
+  }
+  return { writes, issues: [], unchanged, unmatched_manual_ids: [] };
+}
+
+export async function preparePodimoSync(incoming: PodcastEpisodeRow[], config: FeedConfig, repository?: ImportRepository) {
+  if (!repository?.loadPodcastEpisodes) throw new Error("Podimo reconciliation inventory is unavailable");
+  const inventory = await repository.loadPodcastEpisodes(config.podcast_key);
+  if (!config.podimo_replacement) return planManualPodimoSync(incoming, inventory, config);
+  if (!repository.loadAutoFeedGuidOwners) throw new Error("Podimo GUID ownership inventory is unavailable");
+  const owners = await repository.loadAutoFeedGuidOwners(incoming.map(row => row.external_guid));
+  if (owners.some(row => row.source !== config.source || row.podcast_key !== config.podcast_key)) {
+    throw new Error("Podimo replacement GUID already owned");
+  }
+  return planPodimoReplacement(incoming, inventory, config);
+}
+
 export async function syncManualPodimoEpisodes(incoming: PodcastEpisodeRow[], config: FeedConfig, repository: ImportRepository) {
-  if (!repository.loadPodcastEpisodes || !repository.updateEpisodeMetadata) throw new Error("Manual reconciliation repository is unavailable");
-  const plan = planManualPodimoSync(incoming, await repository.loadPodcastEpisodes(config.podcast_key), config);
+  if (!repository.updateEpisodeMetadata) throw new Error("Podimo reconciliation repository is unavailable");
+  const plan = await preparePodimoSync(incoming, config, repository);
   let inserted_count = 0, updated_count = 0, writeErrors = 0;
   const failures: string[] = [];
   for (const { row, current } of plan.writes) {
