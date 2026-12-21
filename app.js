@@ -442,6 +442,15 @@ const EPISODE_PODCAST_CONFIG = {
     },
     manualEpisodeRatingPersistence: "local"
   },
+  "gennembrud": {
+    podcastKey: "gennembrud",
+    databasePodcastKey: "gennembrud",
+    enabled: true,
+    displayName: "Gennembrud",
+    searchPlaceholder: "Søg i Gennembrud-episoder",
+    persistence: "supabase",
+    includeManualEpisodes: false
+  },
   "krop til salg": {
     podcastKey: "krop til salg",
     databasePodcastKey: "krop til salg",

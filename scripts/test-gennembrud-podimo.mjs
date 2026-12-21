@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import vm from "node:vm";
 import assert from "node:assert/strict";
 import { runEpisodeImport, selectNormalFeedKeys } from "../supabase/functions/import-podcast-episodes/core.ts";
 import { runPodimoDryRun } from "../supabase/functions/import-podcast-episodes/dry-run.ts";
@@ -125,3 +127,11 @@ try {
 }
 
 console.log("Gennembrud Podimo source, rating identity and scheduled import verified");
+
+const app = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const start = app.indexOf('  "gennembrud": {', app.indexOf("const EPISODE_PODCAST_CONFIG"));
+assert.ok(start > 0);
+const uiConfig = vm.runInNewContext(`({${app.slice(start, app.indexOf("\n  },", start) + 4)}})`).gennembrud;
+assert.equal(uiConfig.databasePodcastKey, podcastKey);
+assert.equal(uiConfig.persistence, "supabase");
+assert.equal(uiConfig.includeManualEpisodes, false);
