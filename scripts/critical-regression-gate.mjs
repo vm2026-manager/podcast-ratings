@@ -61,6 +61,7 @@ const checks = [
   ["RADIO IIII original Ark1 owner append gate", ["scripts/test-radio-iiii-owner-gate.mjs"]],
   ["shared owner-controlled batch gate for all staging series", ["scripts/test-unified-staging-owner-gate.mjs"]],
   ["RADIO IIII exact episode routing and owner-review staging", ["--experimental-strip-types", "scripts/test-radio-iiii-staging-and-routing.mjs"]],
+  ["Gennembrud Podimo replacement, rating identity and scheduled import", ["--experimental-strip-types", "scripts/test-gennembrud-podimo.mjs"]],
   ["SE og HØR deployed RSS identity remains active", ["--experimental-strip-types", "scripts/test-se-og-hor-rss.mjs"]],
   ["RADIO IIII WIF staging and workflow isolation", ["scripts/test-radio-iiii-workflow-contract.mjs"]],
   ["Google Sheet source drift watcher", ["scripts/test-sheet-source-drift.mjs"]],

@@ -1244,7 +1244,7 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
     const episodes: unknown[] = [];
     const seenEpisodeIds = new Set<string>();
     const seenPageSignatures = new Set<string>();
-    const expectedShow = config.auto_podimo || config.sladderministeriet;
+    const expectedShow = config.auto_podimo || config.sladderministeriet || config.podimo_replacement?.show;
     const maxPages = expectedShow ? 11 : MAX_PODIMO_PAGES;
     for (let page = 0; page < maxPages; page += 1) {
       const identity = expectedShow && page === 0
@@ -1423,7 +1423,8 @@ export async function runEpisodeImport(options: {
         mapped = mapEpisodes(feed, config, now());
       }
     }
-    if (config.manual_identity_links) {
+    if (config.podimo_replacement && mapped.errors.length) throw new Error("Podimo replacement feed contains invalid episodes");
+    if (config.manual_identity_links || config.podimo_replacement) {
       const reconciled = await syncManualPodimoEpisodes(mapped.episodes, config, options.repository);
       const error_count = reconciled.error_count + mapped.errors.length;
       const status = error_count || mapped.warnings.length ? "partial" as const : "success" as const;

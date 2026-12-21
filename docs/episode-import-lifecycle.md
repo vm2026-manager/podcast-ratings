@@ -194,3 +194,22 @@ veto new candidates without merging IDs. The primary also checks supplemental
 rows for late arrivals. Review simultaneous releases, changed titles and
 short specials manually. Run scripts/test-se-og-hor-rss.mjs and verify the
 single-feed dry run against current inventory before activation.
+
+### Gennembrud
+
+The existing import shards use the Open Podimo show
+`934410e4-fd16-447a-b9d1-21b82eea73cc` for `gennembrud`
+(`catalogue-v1-4a1cbb1c`). The previously imported Simplecast feed has no
+active route. Podimo supplies the metadata and listening links.
+
+EP1–12 were verified against the existing rows by exact title, publication
+timestamp and duration. The importer pins each Podimo GUID to its existing UUID
+and updates the row in place, keeping the legacy source, IDs, manual mappings
+and ratings. The old listening URLs are recorded in metadata. Inactive
+Simplecast previews stay out of the episode list. A changed show, a missing
+historical match or an episode identity collision blocks the import before
+episode writes. New numbered episodes use the usual source/GUID upsert.
+
+Run `scripts/test-gennembrud-podimo.mjs` and the single-feed dry run for
+`podimo_gennembrud` before production activation. The dry run reports the
+exact legacy UUIDs and new GUIDs planned for the import.
