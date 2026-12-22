@@ -43,6 +43,30 @@ const fetchPages = async (url, options) => {
 const collected = await collectEpisodes('https://example.test', 'sb_publishable_test', '2026-12-20T00:00:00Z', until, { fetchImpl: fetchPages });
 assert.equal(collected.episodes.length, 2);
 assert.equal(calls, 3, 'Continue after short pages and timestamp ties');
+let retries = 0;
+let delays = [];
+const retried = await collectEpisodes('https://example.test', 'sb_publishable_test', '2026-12-20T00:00:00Z', until, {
+  fetchImpl: async () => ++retries === 1 ? new Response('', { status: 500 }) : new Response('[]'),
+  sleepImpl: async ms => delays.push(ms)
+});
+assert.equal(retried.requests, 2, 'Transient failure attempts count toward the request budget');
+assert.deepEqual(delays, [1000]);
+retries = 0;
+await assert.rejects(collectEpisodes('https://example.test', 'sb_publishable_test', '2026-12-20T00:00:00Z', until, {
+  fetchImpl: async () => { retries++; throw Error('temporary connection failure'); }, sleepImpl: async () => {}
+}), /network error/);
+assert.equal(retries, 3, 'Network failures have at most two retries');
+retries = 0;
+await assert.rejects(collectEpisodes('https://example.test', 'sb_publishable_test', '2026-12-20T00:00:00Z', until, {
+  fetchImpl: async () => { retries++; return new Response('', { status: 403 }); }, sleepImpl: async () => {}
+}), /403/);
+assert.equal(retries, 1, 'Authorization errors are not retried');
+retries = 0;
+await assert.rejects(collectEpisodes('https://example.test', 'sb_publishable_test', '2026-12-20T00:00:00Z', until, {
+  fetchImpl: async () => ++retries % 2 ? new Response('', { status: 500 }) : new Response(JSON.stringify([episode('ny', retries)])),
+  sleepImpl: async () => {}
+}), /budget/);
+assert.equal(retries, 20, 'Retries cannot exceed the total database request budget');
 await assert.rejects(collectEpisodes('https://example.test', 'sb_publishable_test', '2026-12-20T00:00:00Z', until, {
   fetchImpl: async () => new Response(JSON.stringify([episode('ny')]))
 }), /no progress/);
@@ -71,6 +95,21 @@ try {
   await assert.rejects(run(options), /lock/);
   assert.equal(await readFile(statePath, 'utf8'), saved);
   await rm(`${statePath}.lock`);
+  let failures = 0;
+  await assert.rejects(run({ ...options, fetchImpl: async () => { failures++; return new Response('', { status: 503 }); }, sleepImpl: async () => {} }), /503/);
+  assert.equal(failures, 3);
+  assert.equal(await readFile(statePath, 'utf8'), saved, 'Exhausted retries preserve the checkpoint and queue');
+  let catalogueAttempts = 0;
+  const recovered = await run({ ...options, statePath: path.join(dir, 'catalogue-retry.json'), catalogueFile: undefined,
+    sleepImpl: async () => {}, fetchImpl: async url => {
+      if (String(url).includes('google.com')) {
+        catalogueAttempts++;
+        return catalogueAttempts === 1 ? new Response('', { status: 500 }) : new Response('Podcast-ID,Titel\nkendt,Kendt\n');
+      }
+      return new Response('[]');
+    } });
+  assert.equal(recovered.catalogueRequests, 2, 'The observed Ark1 500 can recover without a fresh job');
+  assert.equal(recovered.databaseRequests, 1);
   await assert.rejects(run({ ...options, fetchImpl: async () => new Response('', { status: 403 }) }), /403/);
   assert.equal(await readFile(statePath, 'utf8'), saved);
   await writeFile(catalogueFile, '[]');
