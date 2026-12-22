@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checks = [
+  ["Daily imported-series review without AI or production writes", ["scripts/test-detect-new-imported-series.mjs"]],
   // Run the browser-search performance budget before other UI suites start
   // Chromium instances; keep every assertion and its 300ms budget intact.
   ["genre phase 2, ranking topic/synonym/typo search and responsive layouts", ["scripts/test-genre-phase2.mjs"]],

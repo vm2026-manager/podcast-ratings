@@ -1,0 +1,48 @@
+# #710 - Kontrollér nye podcastserier uden AI-kørsler
+
+## Formål og afgrænsning
+
+Erstatter de gentagne AI-starter til kontrol af nye importerede podcastserier med en daglig, skrivebeskyttet GitHub-kørsel. Den gamle Codex-automatisering `d69ac093-939d-421b-8c2c-c921cc09f196` forbliver pauset, ligesom de øvrige fire opgaver, brugeren har pauset. Denne ændring genaktiverer ingen af dem og erstatter kun Sheets-kontrollens detektion, ikke de øvrige opgavers funktioner.
+
+Kontrollen kalder ingen AI og foretager ingen database-, katalog- eller Sheet-writes. Nye kandidater samles til manuel afklaring. En bruger kan derefter vælge at bruge AI til en konkret verificeret ny serie; der startes ingen agent automatisk.
+
+## Autoritativt katalog og identitet
+
+Google Sheets-filen `1V21y9uMx_fGethrT47hILWczgK_ZSNRfksSKWuR69ss`, fanen Ark1 (gid 0), er katalogmaster. Den publicerede CSV-URL fra den eksisterende katalogsync bruges. Dens 1.566 udfyldte Podcast-ID'er blev 22. december 2026 sammenholdt med den oprindelige fils kolonne V gennem den godkendte Google Sheets-forbindelse: præcis samme ID-mængde, uden dubletter. Arkets 2.957 rækker omfatter tomme rækker.
+
+Kun et eksakt Podcast-ID-match fjerner en kandidat. Der bruges ingen casefolding, accentfjernelse eller fuzzy titelidentitet. Manglende/blanke eller dublerede katalog-ID'er stopper kontrollen før databasekald. Kandidater er ikke automatisk nye podcasts: artikelkilder, historiske aliases og redaktionelt fravalg skal afklares, uden remapping af episode- eller ratingidentiteter.
+
+## Læseadgang og ressourcebudget
+
+`episode_import_runs` er ikke offentligt læsbar, og der tilføjes hverken en RPC, privilegeret nøgle eller nye RLS-rettigheder. Scriptet læser de allerede offentligt tilgængelige aktive `podcast_episodes` gennem frontendens eksisterende publishable/anon-konfiguration i `index.html`. Det accepterer ikke secret- eller service-role-nøgler. Publishable keys sendes kun som `apikey`, legacy anon JWT også som bearer.
+
+Kun `id,podcast_key,imported_at,source` hentes; ingen lyd, episodebeskrivelser, ratings eller brugerdata. Kontrollen beviser, at en aktiv episode er tilgængelig; den dokumenterer ikke, at alle importjobs er gennemført. Der kaldes ingen importfunktion og ændres ingen importfrekvens.
+
+En aggregeret read-only baseline viste 59 aktive episodeposter med 40 nøgler importeret i det seneste døgn. Den første live CLI-kørsel fra AI-pausens tidspunkt læste 51 poster med to REST-kald, og genkørsel med overlap læste 59 med to REST-kald og nul nye kandidater. En Fri Politik-artikelkilde blev bevaret som manuel kandidat. Ingen øvrige produktionsdata blev ændret.
+
+En read-only EXPLAIN viste, at produktion endnu ikke har et indeks på `imported_at`: databasen kan derfor undersøge flere rækker end de få returnerede metadata-poster. Der tilføjes ikke et produktionsindeks i denne ændring. Den daglige frekvens er bevidst lav; ved væsentlig datavækst skal planen og forbruget vurderes igen. Sidebudgettet begrænser HTTP-kald og returnerede rækker, ikke PostgreSQL's interne antal undersøgte rækker.
+
+Scriptet kører dagligt kl. 05.45 UTC. Sider på højst 500 poster læses med `(imported_at,id)`-pagination, også hvis serveren returnerer en kortere side. Budgettet er højst 20 REST-kald og 10.000 minimale metadata-rækker pr. kørsel; budgetoverskridelse fejler uden nyt kontrolpunkt. Typisk forventes én kataloglæsning og to REST-kald dagligt ud fra baselinen. Dette bruger GitHub Actions-minutter og almindelig Supabase-trafik, men ingen ChatGPT-/Codex-kapacitet.
+
+## Vedvarende kø og fejl
+
+Kontrolpunkt og hele køen ligger i samme JSON-state. Første kørsel starter et døgn før AI-pausen, `2026-12-20T15:40:00Z`, så mellemrummet mellem den sidste AI-kontrol og pausen også er dækket; den er ikke en historisk fuld audit. Senere kørsler genlæser et døgn før kontrolpunktet for at fange forsinkede transaktioner. Forsinkelser længere end et døgn kræver målrettet manuel genkontrol. Eksisterende køposter forbliver, selv når ingen nye episoder findes.
+
+GitHub-workflowet serialiserer alle kørsler. Det gendanner artifact `imported-series-review-state` fra den seneste vellykkede main-kørsel og uploader en ny version efter succes. State læses aldrig fra en PR- eller anden branch. Artifact beholdes i 90 dage; en manglende/udløbet artifact fra en tidligere vellykket kørsel stopper jobbet frem for at nulstille køen. Ved lang driftsstandsning skal seneste state gendannes manuelt. Den daglige drift fornyer retentionstiden.
+
+Lokale processer bruger desuden en eksklusiv lock. Efter et procesnedbrud kræver en efterladt `.lock` manuel kontrol af, at processen er stoppet. Læsefejl, ufuldstændig pagination og ugyldig state flytter ikke kontrolpunktet. Kø og kontrolpunkt udskiftes atomisk efter færdig læsning. Et fejlet artifact-upload efter scriptet gør workflowet mislykket; næste kørsel genbruger den forrige vellykkede state og genbehandler sikkert uden agentstarter.
+
+## Brug og verifikation
+
+```powershell
+node scripts/test-detect-new-imported-series.mjs
+node scripts/detect-new-imported-series.mjs --state C:/persistent-state/podcast-series/state.json
+```
+
+Ingen nye miljøvariabler eller secrets er nødvendige. `--catalogue FILE` accepterer et JSON-array af katalogrækker til lokal test. `--since ISO_TIMESTAMP` angiver kun startpunktet for en ny state; et eksisterende kontrolpunkt bevares. `--until ISO_TIMESTAMP` giver en reproducerbar snapshotgrænse mindst ét minut tilbage.
+
+Testene dækker præcis identitet, titelkonflikter, bevaret kø, dubletter, mikrosekund-tidsstempler, korte REST-sider, tidsstempelkollisioner, pagination uden fremskridt, sidebudget, 24-timers overlap, public-only nøgler, samtidighed, kilde- og statefejl samt workflowets daglige frekvens og read-only permissions. Testen er med i den eksisterende fulde critical-regression-gate.
+
+I GitHub Actions åbnes **Imported series review without AI**. Joboversigten viser nye og afventende kandidater; den fulde kø downloades fra run-artifactet. Ingen issue-, mail- eller chatbeskeder sendes automatisk. Ark1-rækker, metadata, genres, covers og lignende podcasts kræver fortsat verificering og den sædvanlige godkendte redaktionelle proces.
+
+Rollback: deaktivér workflowet i GitHub og bevar/download seneste state. De gamle AI-tidsplaner skal ikke genaktiveres automatisk.
