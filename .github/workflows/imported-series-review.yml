@@ -1,0 +1,53 @@
+name: Imported series review without AI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 5 * * *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: imported-series-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test detector safeguards
+        run: node scripts/test-detect-new-imported-series.mjs
+      - name: Restore queue and checkpoint from last successful main run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .series-review
+          previous_run="$(gh run list --workflow imported-series-review.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "$previous_run" ]; then
+            gh run download "$previous_run" --name imported-series-review-state --dir .series-review
+            test -s .series-review/state.json
+          else
+            echo 'First successful run: bootstrap with a day of overlap before the AI schedule was retired.'
+          fi
+      - name: Read current Ark1 and newly imported public episode metadata
+        run: node scripts/detect-new-imported-series.mjs --state .series-review/state.json
+      - name: Persist candidate queue and checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: imported-series-review-state
+          path: .series-review/state.json
+          if-no-files-found: error
+          retention-days: 90
