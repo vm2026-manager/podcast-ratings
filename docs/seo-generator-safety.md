@@ -21,6 +21,11 @@ The generator has no deletion or force/bypass option. Any proposed deletion or
 lowering of the safety records requires a separate reviewed change and explicit
 approval; do not use this generator to perform deletions.
 
+Catalogue IDs may contain an ampersand, including the authoritative Sheet ID
+`anna & æggetyvene`. Validation preserves that ID; rendering escapes `&` and
+encodes the original ID in links. Path/control characters remain invalid, and
+the existing unique-ID and generated-slug collision checks still apply.
+
 On `--write`, every output and its backup is written to an isolated OS temporary
 staging directory and validated before publication. An exclusive lock prevents
 overlapping writers. Source and output snapshots are checked again before the

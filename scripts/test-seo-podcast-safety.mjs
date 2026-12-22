@@ -7,11 +7,29 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { generateSeoPodcastPages, renderPage, renderTrueCrimePage, slugFromPodcastId, trueCrimeData } from "./generate-seo-podcast-pages.mjs";
-import { prepareSeoPlan, publishSeoPlan, validateSitemap } from "./seo-podcast-safety.mjs";
+import { prepareSeoPlan, publishSeoPlan, validateCatalogue, validateSitemap } from "./seo-podcast-safety.mjs";
 
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const baseline = JSON.parse(await readFile(new URL("./seo-podcast-safety-baseline.json", import.meta.url), "utf8"));
 const baselineSource = JSON.parse(await readFile(path.join(repository, "data/podcasts.json"), "utf8"));
+
+test("ampersand Podcast-ID preserves Anna identity and escaped links while slug collisions stay blocked", () => {
+  const id = "anna & æggetyvene";
+  const row = { "Podcast-ID": id, Titel: "Anna & Æggetyvene", Vært: "Anna Thaulow", "Kort beskrivelse": "Anna & Æggetyvene" };
+  const source = { count: 1, rows: [row] };
+  const floor = { catalogueCount: 1, trueCrimeCount: 0 };
+  const before = structuredClone(source);
+  validateCatalogue(source, floor, slugFromPodcastId);
+  assert.deepEqual(source, before, "validation must not rename the authoritative Sheet ID");
+  assert.equal(slugFromPodcastId(id), "anna-aeggetyvene");
+  const html = renderTrueCrimePage([{ id, title: row.Titel }]);
+  assert(html.includes(`href="/?podcast=${encodeURIComponent(id)}"`));
+  assert(html.includes("Anna &amp; Æggetyvene"));
+  assert.throws(() => validateCatalogue({ count: 2, rows: [row, { ...row, "Podcast-ID": "anna æggetyvene" }] }, floor, slugFromPodcastId), /slug collision/);
+  for (const bad of ["anna & ../escape", "anna & <script>", "anna & æggetyvene\n"]) {
+    assert.throws(() => validateCatalogue({ count: 1, rows: [{ ...row, "Podcast-ID": bad }] }, floor, slugFromPodcastId), /Invalid Podcast-ID/);
+  }
+});
 
 async function snapshot(root, relative = "") {
   const result = {};
