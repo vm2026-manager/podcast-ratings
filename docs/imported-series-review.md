@@ -24,6 +24,8 @@ En read-only EXPLAIN viste, at produktion endnu ikke har et indeks på `imported
 
 Scriptet kører dagligt kl. 05.45 UTC. Sider på højst 500 poster læses med `(imported_at,id)`-pagination, også hvis serveren returnerer en kortere side. Budgettet er højst 20 REST-kald og 10.000 minimale metadata-rækker pr. kørsel; budgetoverskridelse fejler uden nyt kontrolpunkt. Typisk forventes én kataloglæsning og to REST-kald dagligt ud fra baselinen. Dette bruger GitHub Actions-minutter og almindelig Supabase-trafik, men ingen ChatGPT-/Codex-kapacitet.
 
+Netværksfejl og HTTP 500/502/503/504 genforsøges højst to gange med henholdsvis ét og to sekunders pause. Ark1 har højst tre GET-forsøg; samtlige episodeforsøg inklusive genforsøg tæller mod det fælles budget på 20. HTTP 401/403, ugyldigt indhold og andre permanente fejl genforsøges ikke. Fejlmeldingen angiver Ark1 eller offentlige episoder uden at logge en nøgle. Dette håndterer den midlertidige HTTP 500, som den første GitHub-kørsel efter #799 ramte; kø og kontrolpunkt var ikke blevet gemt.
+
 ## Vedvarende kø og fejl
 
 Kontrolpunkt og hele køen ligger i samme JSON-state. Første kørsel starter et døgn før AI-pausen, `2026-12-20T15:40:00Z`, så mellemrummet mellem den sidste AI-kontrol og pausen også er dækket; den er ikke en historisk fuld audit. Senere kørsler genlæser et døgn før kontrolpunktet for at fange forsinkede transaktioner. Forsinkelser længere end et døgn kræver målrettet manuel genkontrol. Eksisterende køposter forbliver, selv når ingen nye episoder findes.

@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, rename, open, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { parseCsv, rowsToObjects } from './sync-sheet-data.mjs';
 
 export const CATALOGUE_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQRBWQdj-WDNN3l9yxIMCCu_O2dYfP7modSODcYgJRoQDG3GYsu83W_wIFyijPx6v8l-W011zrFyOdq/pub?gid=0&single=true&output=csv';
@@ -61,17 +62,32 @@ export function publicHeaders(key) {
   return { apikey: key, authorization: `Bearer ${key}` };
 }
 
-async function get(url, headers = {}, fetchImpl = globalThis.fetch) {
-  const response = await fetchImpl(url, { method: 'GET', headers, signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw Error(`Read failed: HTTP ${response.status}`);
-  return response;
+async function get(url, headers, fetchImpl, budget, label, sleepImpl = sleep) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (budget.used >= budget.max) throw Error(`Read budget reached (${label}); checkpoint unchanged`);
+    budget.used++;
+    let response;
+    try { response = await fetchImpl(url, { method: 'GET', headers, signal: AbortSignal.timeout(30000) }); }
+    catch {
+      if (attempt === 2) throw Error(`Read failed (${label}): network error`);
+      await sleepImpl((attempt + 1) * 1000);
+      continue;
+    }
+    if (response.ok) return response;
+    const retryable = [500, 502, 503, 504].includes(response.status);
+    const status = response.status;
+    await response.body?.cancel();
+    if (!retryable || attempt === 2) throw Error(`Read failed (${label}): HTTP ${status}`);
+    await sleepImpl((attempt + 1) * 1000);
+  }
 }
 
-export async function collectEpisodes(base, key, since, until, { fetchImpl = globalThis.fetch, maxPages = 20 } = {}) {
+export async function collectEpisodes(base, key, since, until, { fetchImpl = globalThis.fetch, maxPages = 20, sleepImpl = sleep } = {}) {
   timestamp(since); timestamp(until);
   const headers = publicHeaders(key);
   if (new URL(base).protocol !== 'https:') throw Error('Supabase endpoint must use HTTPS');
   const episodes = [];
+  const budget = { used: 0, max: 20 };
   let after;
   for (let page = 0; page < maxPages; page++) {
     const url = new URL('/rest/v1/podcast_episodes', base);
@@ -82,9 +98,9 @@ export async function collectEpisodes(base, key, since, until, { fetchImpl = glo
     url.searchParams.set('order', 'imported_at.asc,id.asc');
     url.searchParams.set('limit', '500');
     if (after) url.searchParams.set('or', `(imported_at.gt.${after.imported_at},and(imported_at.eq.${after.imported_at},id.gt.${after.id}))`);
-    const rows = await (await get(url, headers, fetchImpl)).json();
+    const rows = await (await get(url, headers, fetchImpl, budget, 'public episodes', sleepImpl)).json();
     if (!Array.isArray(rows)) throw Error('Invalid episode response');
-    if (!rows.length) return { episodes, requests: page + 1 };
+    if (!rows.length) return { episodes, requests: budget.used };
     for (const row of rows) {
       identity(row.podcast_key);
       const time = timestamp(row.imported_at);
@@ -109,7 +125,7 @@ export async function readPublicConfig(root = ROOT) {
 }
 
 export async function run({ statePath, catalogueUrl = CATALOGUE_URL, catalogueFile, since: firstSince = BOOTSTRAP_SINCE,
-  until = new Date(Date.now() - 5 * 60000).toISOString(), base, key, fetchImpl = globalThis.fetch } = {}) {
+  until = new Date(Date.now() - 5 * 60000).toISOString(), base, key, fetchImpl = globalThis.fetch, sleepImpl = sleep } = {}) {
   timestamp(until);
   if (timestamp(until) > Date.now() - 60000) throw Error('Cutoff must be at least one minute in the past');
   await mkdir(path.dirname(statePath), { recursive: true });
@@ -124,16 +140,17 @@ export async function run({ statePath, catalogueUrl = CATALOGUE_URL, catalogueFi
     // Exact IDs and the durable queue prevent repeated candidates or AI work.
     const since = previous.cursor ? new Date(timestamp(previous.cursor) - OVERLAP_MS).toISOString() : firstSince;
     if (timestamp(since) > timestamp(until) || (previous.cursor && timestamp(until) < timestamp(previous.cursor))) throw Error('Cursor is ahead of cutoff');
+    const catalogueBudget = { used: 0, max: 3 };
     const catalogue = catalogueFile
       ? JSON.parse(await readFile(catalogueFile, 'utf8'))
-      : rowsToObjects(parseCsv(await (await get(catalogueUrl, { 'cache-control': 'no-cache' }, fetchImpl)).text()));
+      : rowsToObjects(parseCsv(await (await get(catalogueUrl, { 'cache-control': 'no-cache' }, fetchImpl, catalogueBudget, 'Ark1', sleepImpl)).text()));
     // Check source identity before making any database requests.
     reconcile(previous, [], catalogue, until);
-    const result = await collectEpisodes(base, key, since, until, { fetchImpl });
+    const result = await collectEpisodes(base, key, since, until, { fetchImpl, sleepImpl });
     const state = reconcile(previous, result.episodes, catalogue, until);
     await writeFile(`${statePath}.tmp`, JSON.stringify(state, null, 2) + '\n');
     await rename(`${statePath}.tmp`, statePath);
-    return { checkedEpisodes: result.episodes.length, databaseRequests: result.requests,
+    return { checkedEpisodes: result.episodes.length, databaseRequests: result.requests, catalogueRequests: catalogueBudget.used,
       newCandidates: state.added, pendingReview: state.pending.length, statePath };
   } finally { await lock.close(); await unlink(`${statePath}.lock`); }
 }
