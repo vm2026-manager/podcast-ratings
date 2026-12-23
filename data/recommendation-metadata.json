@@ -2,7 +2,7 @@
   "version": 1,
   "source": {
     "path": "data/podcasts.json",
-    "generatedAt": "2026-12-22T19:17:58.483Z",
+    "generatedAt": "2026-12-23T07:53:35.009Z",
     "count": 1580,
     "topicAliases": "config/recommendation-topic-aliases.json",
     "topicAliasVersion": 1,
@@ -37,11 +37,11 @@
     "recommendationMetadataEligible": 1555,
     "approvedAliases": 17,
     "podcastsWithAliasApplied": 105,
-    "rawTopicOccurrences": 6211,
-    "rawUniqueTopicForms": 3637,
-    "canonicalTopicOccurrences": 6211,
-    "canonicalUniqueTopics": 3350,
-    "normalizedTopicIdentities": 3350,
+    "rawTopicOccurrences": 6213,
+    "rawUniqueTopicForms": 3639,
+    "canonicalTopicOccurrences": 6213,
+    "canonicalUniqueTopics": 3352,
+    "normalizedTopicIdentities": 3352,
     "topicVariantGroups": 286,
     "topicCollisionGroups": 269,
     "approvedAliasTopicGroups": 17,
@@ -49,7 +49,7 @@
     "unsafeTopicCollisionGroups": 0,
     "podcastsAffectedByTopicNormalization": 442,
     "withinPodcastTopicDuplicatesRemoved": 0,
-    "canonicalTopicsUsedOnce": 2437,
+    "canonicalTopicsUsedOnce": 2439,
     "canonicalTopicsAtLeastThree": 479,
     "canonicalTopicsAtLeastFive": 218,
     "canonicalTopicsAtLeastTen": 64,
@@ -61637,15 +61637,21 @@
       "secondaryGenreValid": true,
       "topicsRaw": [
         "Høns i Folketinget",
-        "En af dem hun selv foragtede"
+        "En af dem hun selv foragtede",
+        "En, der skiller vandene",
+        "I den sorte bog"
       ],
       "topicsCanonical": [
         "Høns i Folketinget",
-        "En af dem hun selv foragtede"
+        "En af dem hun selv foragtede",
+        "En, der skiller vandene",
+        "I den sorte bog"
       ],
       "topicKeys": [
         "hoens-i-folketinget",
-        "en-af-dem-hun-selv-foragtede"
+        "en-af-dem-hun-selv-foragtede",
+        "en-der-skiller-vandene",
+        "i-den-sorte-bog"
       ],
       "topicEligible": true,
       "genreEligible": true,
