@@ -1,15 +1,15 @@
-/* Only Én til en million: readable text without changing other weekly recommendations. */
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__copy h3,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__title-button,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__meta,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__meta > span,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__meta-link,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__score-item small,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__score-out-of,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__review,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__review-date,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__mobile-host,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__mobile-meta-row,
-html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__review-toggle {
-  color: #9b6a4f !important;
-}
+/* Only Én til en million: readable text without changing other weekly recommendations. */
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__copy h3,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__title-button,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__meta,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__meta > span,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__meta-link,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__score-item small,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__score-out-of,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__review,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__review-date,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__mobile-host,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__mobile-meta-row,
+html body.page-forside #pageIntroPanel .home-featured__surface--en-til-en-million .home-featured__review-toggle {
+  color: #4f463f !important;
+}
