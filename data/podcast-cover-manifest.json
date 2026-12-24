@@ -23,18 +23,18 @@
       "preserveSourceBytes": true
     }
   },
-  "totalPodcasts": 1093,
-  "totalLocalCovers": 1088,
-  "totalVariants": 2401,
-  "totalOriginals": 1088,
-  "totalVariantFileSizeBytes": 347547425,
-  "totalOriginalFileSizeBytes": 716284190,
-  "totalFileSizeBytes": 1063831615,
+  "totalPodcasts": 1094,
+  "totalLocalCovers": 1089,
+  "totalVariants": 2402,
+  "totalOriginals": 1089,
+  "totalVariantFileSizeBytes": 348084667,
+  "totalOriginalFileSizeBytes": 716821432,
+  "totalFileSizeBytes": 1064906099,
   "placeholderPodcasts": 5,
   "variantCounts": {
     "480": 909,
     "800": 762,
-    "1400": 730
+    "1400": 731
   },
   "lastRun": {
     "startedAt": "2026-08-20T19:39:46Z",
@@ -75240,6 +75240,57 @@
         }
       },
       "podcastId": "bakspejl-auto-v1-4962cdc5"
+    },
+    {
+      "stableKey": "station_iiii_en_til_en_million_manual",
+      "podcastId": "en til en million",
+      "appPodcastKey": "en til en million",
+      "title": "Én til en million",
+      "publisher": "Radio IIII",
+      "host": "Camilla Marie Nielsen & Dan Bjerregaard",
+      "manualOverride": true,
+      "sourceKind": "manual",
+      "manualSourcePath": "assets/podcast-covers/manual-originals/station_iiii_en_til_en_million_manual.png",
+      "manualIntakeSourcePath": "assets/podcast-covers/manual-inbox/station_iiii_en_til_en_million.png",
+      "manualIntakeSourceChecksum": "05d8e42f0386505c24222eaecf05bc86fa0d2c52fc5fa788542eb386d1a7346e",
+      "originalImageUrl": "assets/podcast-covers/manual-originals/station_iiii_en_til_en_million_manual.png",
+      "sourceChecksum": "66c4217a30966a657cea2d479d89ee8e651883bdf121d19cef672e6bc551f6eb",
+      "successfulSourceChecksum": "66c4217a30966a657cea2d479d89ee8e651883bdf121d19cef672e6bc551f6eb",
+      "sourceFormat": "PNG",
+      "sourceWidth": 1400,
+      "sourceHeight": 1400,
+      "sourceHasTransparency": false,
+      "sourceAuditStatus": "manual",
+      "reusedExistingFiles": false,
+      "lastError": "",
+      "status": "manual_override",
+      "needsPlaceholder": false,
+      "qualityCategory": "manual",
+      "original": {
+        "path": "data/covers/original/station_iiii_en_til_en_million_manual.png",
+        "format": "PNG",
+        "contentType": "image/png",
+        "bytes": 537242,
+        "checksum": "66c4217a30966a657cea2d479d89ee8e651883bdf121d19cef672e6bc551f6eb",
+        "width": 1400,
+        "height": 1400,
+        "hasTransparency": false
+      },
+      "variants": {
+        "1400": {
+          "path": "data/covers/1400/station_iiii_en_til_en_million_manual.png",
+          "format": "PNG",
+          "contentType": "image/png",
+          "bytes": 537242,
+          "checksum": "66c4217a30966a657cea2d479d89ee8e651883bdf121d19cef672e6bc551f6eb",
+          "width": 1400,
+          "height": 1400,
+          "hasTransparency": false,
+          "requestedWidth": 1400,
+          "actualWidth": 1400,
+          "actualHeight": 1400
+        }
+      }
     }
   ],
   "originalFileSizeBytes": 717778545,
