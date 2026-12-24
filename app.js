@@ -18928,9 +18928,10 @@ function renderHomeFeatured(container, { forceSingle = false, featuredIndex = st
   const nextCoverCacheVersion = getPodcastCoverRevision(nextPodcast);
   const featuredPodcastKey = podcast ? getPodcastKey(podcast) : "";
   const whiteReviewClass = review.podcastId === "dod i paradis" ? " home-featured__surface--white-review" : "";
+  const targetedReviewClass = review.podcastId === "en til en million" ? " home-featured__surface--en-til-en-million" : "";
 
   container.innerHTML = `
-    <div class="home-featured__surface${whiteReviewClass}">
+    <div class="home-featured__surface${whiteReviewClass}${targetedReviewClass}">
     <button class="home-featured__preview home-featured__preview--previous" type="button" data-home-featured-prev aria-label="Forrige anbefaling">
       <img class="home-featured__preview-image home-featured__preview-image--previous" alt="" loading="lazy" />
     </button>
