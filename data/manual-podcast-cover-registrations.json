@@ -3211,6 +3211,18 @@
         "publisher": "DR",
         "originalImageUrl": "assets/podcast-covers/manual-originals/kvinden-bag-et-mordkomplot-7790434826.png"
       }
+    },
+    {
+      "sourcePath": "assets/podcast-covers/manual-inbox/station_iiii_en_til_en_million.png",
+      "sourceSha256": "05d8e42f0386505c24222eaecf05bc86fa0d2c52fc5fa788542eb386d1a7346e",
+      "podcastId": "en til en million",
+      "stableKey": "station_iiii_en_til_en_million_manual",
+      "expectedTitle": "Én til en million",
+      "expectedPublisher": "Radio IIII",
+      "expectedImageUrl": "",
+      "artworkKind": "OWNER_APPROVED_EDITORIAL",
+      "verdict": "VERIFIED",
+      "evidence": "Owner supplied and explicitly requested this exact 1400x1400 upscaled cover for canonical Podcast-ID en til en million (catalogue_id catalogue-v1-924c868c). The current catalogue Billedlink is https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop. The uploaded 400x400 PNG and the current Radio4 URL show the same artwork, but the remote response is JPEG recompressed and not byte-identical. Classified as owner-approved Podcastlisten editorial artwork; no crop, added text, generated content, rating or identity change."
     }
   ]
 }
