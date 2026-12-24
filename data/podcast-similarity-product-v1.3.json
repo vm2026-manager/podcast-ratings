@@ -53021,6 +53021,33 @@
       ],
       "sameSeriesResults": [
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 15,
+          "topicSimilarityScore": 0,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [],
+          "similarityReason": "Fra samme serie",
+          "candidateType": "same_series"
+        },
+        {
           "recommendationId": "rec-pusher-street-594e5c27a0e53eb92eb1ca3cc660e98b",
           "existingId": "pusher street",
           "title": "Pusher Street",
@@ -53082,33 +53109,6 @@
           "editorialScore": 5.1,
           "image": "https://radio4data.imgix.net/2025/04/stationllll_podcastikon.png?ar=1.56%3A1&crop=top&fit=crop&height=400&width=600",
           "link": "https://radio4.dk/podcasts/station-4/regnt-jsmanden-s-dexter-og-planlagde-drab",
-          "contentSimilarityScore": 15,
-          "topicSimilarityScore": 0,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [],
-          "similarityReason": "Fra samme serie",
-          "candidateType": "same_series"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 15,
           "topicSimilarityScore": 0,
           "genreSimilarityScore": 15,
@@ -261033,6 +261033,33 @@
       ],
       "sameSeriesResults": [
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 15,
+          "topicSimilarityScore": 0,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [],
+          "similarityReason": "Fra samme serie",
+          "candidateType": "same_series"
+        },
+        {
           "recommendationId": "rec-pusher-street-594e5c27a0e53eb92eb1ca3cc660e98b",
           "existingId": "pusher street",
           "title": "Pusher Street",
@@ -261095,33 +261122,6 @@
           "editorialScore": 5.1,
           "image": "https://radio4data.imgix.net/2025/04/stationllll_podcastikon.png?ar=1.56%3A1&crop=top&fit=crop&height=400&width=600",
           "link": "https://radio4.dk/podcasts/station-4/regnt-jsmanden-s-dexter-og-planlagde-drab",
-          "contentSimilarityScore": 15,
-          "topicSimilarityScore": 0,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [],
-          "similarityReason": "Fra samme serie",
-          "candidateType": "same_series"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 15,
           "topicSimilarityScore": 0,
           "genreSimilarityScore": 15,
@@ -313332,7 +313332,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 63.1534,
@@ -313487,7 +313487,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 63.1534,
@@ -313616,7 +313616,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 63.1534,
@@ -325524,7 +325524,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 58.0697,
@@ -325733,7 +325733,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 58.0697,
@@ -325916,7 +325916,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 58.0697,
@@ -563304,6 +563304,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 56.6804,
+          "topicSimilarityScore": 41.6804,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -563323,35 +563352,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 56.6804,
-          "topicSimilarityScore": 41.6804,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 56.6804,
           "topicSimilarityScore": 41.6804,
           "genreSimilarityScore": 15,
@@ -563590,6 +563590,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 56.6804,
+          "topicSimilarityScore": 41.6804,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -563609,35 +563638,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 56.6804,
-          "topicSimilarityScore": 41.6804,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 56.6804,
           "topicSimilarityScore": 41.6804,
           "genreSimilarityScore": 15,
@@ -563806,6 +563806,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 56.6804,
+          "topicSimilarityScore": 41.6804,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -563825,35 +563854,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 56.6804,
-          "topicSimilarityScore": 41.6804,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 56.6804,
           "topicSimilarityScore": 41.6804,
           "genreSimilarityScore": 15,
@@ -566992,6 +566992,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 52.2801,
+          "topicSimilarityScore": 37.2801,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -567011,35 +567040,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 52.2801,
-          "topicSimilarityScore": 37.2801,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 52.2801,
           "topicSimilarityScore": 37.2801,
           "genreSimilarityScore": 15,
@@ -567157,6 +567157,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 52.2801,
+          "topicSimilarityScore": 37.2801,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -567176,35 +567205,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 52.2801,
-          "topicSimilarityScore": 37.2801,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 52.2801,
           "topicSimilarityScore": 37.2801,
           "genreSimilarityScore": 15,
@@ -567321,6 +567321,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 52.2801,
+          "topicSimilarityScore": 37.2801,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -567340,35 +567369,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 52.2801,
-          "topicSimilarityScore": 37.2801,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 52.2801,
           "topicSimilarityScore": 37.2801,
           "genreSimilarityScore": 15,
@@ -589148,7 +589148,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 56.6804,
@@ -589420,7 +589420,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 56.6804,
@@ -589639,7 +589639,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 56.6804,
@@ -599836,6 +599836,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 52.2801,
+          "topicSimilarityScore": 37.2801,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -599855,35 +599884,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 52.2801,
-          "topicSimilarityScore": 37.2801,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 52.2801,
           "topicSimilarityScore": 37.2801,
           "genreSimilarityScore": 15,
@@ -600146,6 +600146,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 52.2801,
+          "topicSimilarityScore": 37.2801,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -600165,35 +600194,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 52.2801,
-          "topicSimilarityScore": 37.2801,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 52.2801,
           "topicSimilarityScore": 37.2801,
           "genreSimilarityScore": 15,
@@ -600362,6 +600362,35 @@
           "candidateType": "content_similarity"
         },
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 52.2801,
+          "topicSimilarityScore": 37.2801,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [
+            "drabssager"
+          ],
+          "similarityReason": "Fælles emne: drabssager",
+          "candidateType": "content_similarity"
+        },
+        {
           "recommendationId": "rec-anholdt-5d4ff5b761eeafdf5028b6f72c4d1eb4",
           "existingId": "anholdt",
           "title": "Anholdt",
@@ -600381,35 +600410,6 @@
           "editorialScore": null,
           "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/22/83/eb/2283eb32-e4f8-1515-bc37-1e98c9b4e96f/mza_1888779711064266522.jpg/1200x1200bf-60.jpg",
           "link": "https://podcasts.apple.com/dk/podcast/anholdt/id1852539568",
-          "contentSimilarityScore": 52.2801,
-          "topicSimilarityScore": 37.2801,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [
-            "drabssager"
-          ],
-          "similarityReason": "Fælles emne: drabssager",
-          "candidateType": "content_similarity"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 52.2801,
           "topicSimilarityScore": 37.2801,
           "genreSimilarityScore": 15,
@@ -655944,6 +655944,33 @@
       ],
       "sameSeriesResults": [
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 15,
+          "topicSimilarityScore": 0,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [],
+          "similarityReason": "Fra samme serie",
+          "candidateType": "same_series"
+        },
+        {
           "recommendationId": "rec-bag-politiets-afspaerring-acdf98b56af6b3a46b77a43ecf926b91",
           "existingId": "bag politiets afspærring",
           "title": "Bag politiets afspærring",
@@ -656004,33 +656031,6 @@
           "editorialScore": 5.1,
           "image": "https://radio4data.imgix.net/2025/04/stationllll_podcastikon.png?ar=1.56%3A1&crop=top&fit=crop&height=400&width=600",
           "link": "https://radio4.dk/podcasts/station-4/regnt-jsmanden-s-dexter-og-planlagde-drab",
-          "contentSimilarityScore": 15,
-          "topicSimilarityScore": 0,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [],
-          "similarityReason": "Fra samme serie",
-          "candidateType": "same_series"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 15,
           "topicSimilarityScore": 0,
           "genreSimilarityScore": 15,
@@ -663478,6 +663478,33 @@
       ],
       "sameSeriesResults": [
         {
+          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+          "existingId": "en til en million",
+          "title": "Én til en million",
+          "publisher": "Radio IIII",
+          "authoritativeMainSeries": "Station IIII",
+          "primaryGenre": "True Crime",
+          "secondaryGenre": "Dokumentar",
+          "topicsCanonical": [
+            "Ruth Pedersen",
+            "DNA-efterforskning",
+            "drabssager",
+            "Rejseholdet",
+            "kriminalteknik",
+            "vidneudsagn",
+            "politiefterforskning"
+          ],
+          "editorialScore": 7.7,
+          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
+          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
+          "contentSimilarityScore": 15,
+          "topicSimilarityScore": 0,
+          "genreSimilarityScore": 15,
+          "sharedTopics": [],
+          "similarityReason": "Fra samme serie",
+          "candidateType": "same_series"
+        },
+        {
           "recommendationId": "rec-pusher-street-594e5c27a0e53eb92eb1ca3cc660e98b",
           "existingId": "pusher street",
           "title": "Pusher Street",
@@ -663539,33 +663566,6 @@
           "editorialScore": 5.3,
           "image": "https://radio4data.imgix.net/2025/06/Station_IIII_Fanget_alberte.jpeg?fit=crop&height=400&width=400",
           "link": "https://radio4.dk/podcasts/station-4/fanget-to-farlige-navne-3-4",
-          "contentSimilarityScore": 15,
-          "topicSimilarityScore": 0,
-          "genreSimilarityScore": 15,
-          "sharedTopics": [],
-          "similarityReason": "Fra samme serie",
-          "candidateType": "same_series"
-        },
-        {
-          "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-          "existingId": "en til en million",
-          "title": "Én til en million",
-          "publisher": "Radio IIII",
-          "authoritativeMainSeries": "Station IIII",
-          "primaryGenre": "True Crime",
-          "secondaryGenre": "Dokumentar",
-          "topicsCanonical": [
-            "Ruth Pedersen",
-            "DNA-efterforskning",
-            "drabssager",
-            "Rejseholdet",
-            "kriminalteknik",
-            "vidneudsagn",
-            "politiefterforskning"
-          ],
-          "editorialScore": null,
-          "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
-          "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 15,
           "topicSimilarityScore": 0,
           "genreSimilarityScore": 15,
@@ -777586,7 +777586,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 53.8225,
@@ -777816,7 +777816,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 53.8225,
@@ -778020,7 +778020,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 53.8225,
@@ -813277,7 +813277,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 53.8225,
@@ -813508,7 +813508,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 53.8225,
@@ -813666,7 +813666,7 @@
             "vidneudsagn",
             "politiefterforskning"
           ],
-          "editorialScore": null,
+          "editorialScore": 7.7,
           "image": "https://cdn-data.radio4.dk/2026/12/Staion_IIII_DNA_podcastikon.png?width=400&height=400&fit=crop",
           "link": "https://radio4.dk/podcasts/station-4/afsnit-1-en-til-en-million-dna-drabet",
           "contentSimilarityScore": 53.8225,
