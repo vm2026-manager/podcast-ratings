@@ -1,0 +1,67 @@
+/* Weekly recommendation: keep editorial text readable over cover-derived backgrounds. */
+@media (min-width: 1101px) {
+  html body.page-forside #pageIntroPanel .home-featured__copy {
+    position: relative;
+    isolation: isolate;
+  }
+
+  html body.page-forside #pageIntroPanel .home-featured__copy::before {
+    content: "";
+    position: absolute;
+    inset: -20px -24px;
+    z-index: -1;
+    border-radius: 24px;
+    background: rgba(28, 22, 19, .86) !important;
+    box-shadow: 0 16px 40px rgba(20, 14, 10, .18);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html body.page-forside #pageIntroPanel .home-featured__surface {
+    position: relative;
+    isolation: isolate;
+  }
+
+  html body.page-forside #pageIntroPanel .home-featured__surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(28, 22, 19, .86) !important;
+    pointer-events: none;
+  }
+}
+
+/* Light editorial foreground for the dark panel. Accent colors remain unchanged. */
+html body.page-forside #pageIntroPanel .home-featured__copy h3,
+html body.page-forside #pageIntroPanel .home-featured__title-button,
+html body.page-forside #pageIntroPanel .home-featured__meta,
+html body.page-forside #pageIntroPanel .home-featured__score-item small,
+html body.page-forside #pageIntroPanel .home-featured__review,
+html body.page-forside #pageIntroPanel .home-featured__review-date,
+html body.page-forside #pageIntroPanel .home-featured__mobile-host,
+html body.page-forside #pageIntroPanel .home-featured__mobile-meta-row,
+html body.page-forside #pageIntroPanel .home-featured__review-toggle {
+  color: #fffaf5 !important;
+}
+
+html body.page-forside #pageIntroPanel .home-featured__meta > span,
+html body.page-forside #pageIntroPanel .home-featured__meta-link {
+  border-color: rgba(255, 250, 245, .28) !important;
+  background: rgba(255, 250, 245, .14) !important;
+  color: #fffaf5 !important;
+}
+
+html body.page-forside #pageIntroPanel .home-featured__score-out-of {
+  color: rgba(255, 245, 238, .82) !important;
+}
+
+html body.page-forside #pageIntroPanel .home-featured__indicator {
+  background: rgba(255, 250, 245, .38) !important;
+}
+
+html body.page-forside #pageIntroPanel .home-featured__indicator.is-active {
+  background: #ff8a52 !important;
+}
