@@ -12,6 +12,13 @@
   },
   "items": [
     {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/indberettet-til-nsk-og-sortlistet-af-kommunens-eget-jobcenter-alligevel-fortsatte-kommunen-med-at-sende-srbare-borgere-til-ikke-godkendt-tilbud/",
+      "title": "Indberettet til NSK og sortlistet af kommunens eget jobcenter: Alligevel fortsatte kommunen med at sende sårbare borgere til ikke-godkendt tilbud",
+      "publishedDate": "2026-12-25",
+      "canonicalUrl": "https://frihedsbrevet.dk/indberettet-til-nsk-og-sortlistet-af-kommunens-eget-jobcenter-alligevel-fortsatte-kommunen-med-at-sende-srbare-borgere-til-ikke-godkendt-tilbud/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/12/egedal-content-image-1536x1536.webp"
+    },
+    {
       "releaseId": "fri stat:https://frihedsbrevet.dk/kommunal-sagsbehandler-samarbejdede-med-bostedsdronning-lugter-langt-vk-af-returkommission/",
       "title": "Kommunal sagsbehandler samarbejdede med bostedsdronning: “Lugter langt væk af returkommission”",
       "publishedDate": "2026-12-01",
@@ -89,11 +96,25 @@
       "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/08/FlemmingTrap-1536x1536.webp"
     },
     {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/minister-erklrer-krig-mod-velfrdskriminalitet-men-bostedsbosserne-gr-fri-igen-og-igen/",
+      "title": "Minister erklærer krig mod velfærdskriminalitet: Men bostedsbosserne går fri igen og igen",
+      "publishedDate": "2026-07-01",
+      "canonicalUrl": "https://frihedsbrevet.dk/minister-erklrer-krig-mod-velfrdskriminalitet-men-bostedsbosserne-gr-fri-igen-og-igen/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/06/20260626-112452-L-4918x3279ma-1-1536x1527.webp"
+    },
+    {
       "releaseId": "fri stat:https://frihedsbrevet.dk/over-flere-r-blev-embedsmndene-advaret-om-forurening-under-boligbyggeri-alligevel-fik-borgerne-lov-til-at-flytte-ind/",
       "title": "Over flere år blev embedsmændene advaret om forurening under boligbyggeri – alligevel fik borgerne lov til at flytte ind",
       "publishedDate": "2026-06-26",
       "canonicalUrl": "https://frihedsbrevet.dk/over-flere-r-blev-embedsmndene-advaret-om-forurening-under-boligbyggeri-alligevel-fik-borgerne-lov-til-at-flytte-ind/",
       "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/06/kirkebjerg-1536x1536.webp"
+    },
+    {
+      "releaseId": "fri stat:https://frihedsbrevet.dk/rigspolitiet-deler-flsomt-overvgningsmateriale-af-danskere/",
+      "title": "Politiet på kant med loven: Har delt overvågningsdata af uskyldige danskere",
+      "publishedDate": "2026-04-30",
+      "canonicalUrl": "https://frihedsbrevet.dk/rigspolitiet-deler-flsomt-overvgningsmateriale-af-danskere/",
+      "imageUrl": "https://frihedsbrevet.dk/app/uploads/2026/04/anpgartikel2-1536x1536.webp"
     },
     {
       "releaseId": "fri stat:https://frihedsbrevet.dk/dmt-for-skud-narko-og-corona-svindel-nu-leverer-han-sttte-til-udsat-barn/",
