@@ -2,7 +2,7 @@
   "version": 1,
   "source": {
     "path": "data/podcasts.json",
-    "generatedAt": "2026-12-25T08:54:21.965Z",
+    "generatedAt": "2026-12-26T06:43:42.162Z",
     "count": 1580,
     "topicAliases": "config/recommendation-topic-aliases.json",
     "topicAliasVersion": 1,
@@ -65,6 +65,116 @@
     "unresolvedIdentityGroups": 5
   },
   "rows": [
+    {
+      "id": "gangster",
+      "recommendationId": "rec-gangster-a9003ba472252650db6c9d7fa44a513f",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Gangster",
+      "mainSeries": "",
+      "primaryGenreRaw": "True Crime",
+      "primaryGenre": "True Crime",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "True Crime",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Dokumentar",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Narkokarteller",
+        "mafia",
+        "organiseret kriminalitet",
+        "El Chapo",
+        "kriminelle miljøer",
+        "menneskelige historier"
+      ],
+      "topicsCanonical": [
+        "narkokarteller",
+        "mafia",
+        "organiseret kriminalitet",
+        "El Chapo",
+        "kriminelle miljøer",
+        "menneskelige historier"
+      ],
+      "topicKeys": [
+        "narkokarteller",
+        "mafia",
+        "organiseret-kriminalitet",
+        "el-chapo",
+        "kriminelle-miljoeer",
+        "menneskelige-historier"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "dræberurten",
+      "recommendationId": "rec-draeberurten-fa29f479c95a13958fd8194c726f45fa",
+      "recommendationIdentityBasis": "title+mainSeries+publisher+hosts+year+episodes",
+      "identityDuplicateGroup": "",
+      "title": "Dræberurten",
+      "mainSeries": "Djævlen i detaljen",
+      "primaryGenreRaw": "True Crime",
+      "primaryGenre": "True Crime",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "True Crime",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "",
+      "secondaryGenreValid": true,
+      "topicsRaw": [],
+      "topicsCanonical": [],
+      "topicKeys": [],
+      "topicEligible": false,
+      "genreEligible": true,
+      "recommendationMetadataEligible": false,
+      "metadataIssues": [
+        "missing_topics"
+      ]
+    },
+    {
+      "id": "mig og anja",
+      "recommendationId": "rec-mig-og-anja-30e5d8cac33ff9d64c7e18c3d410b541",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Mig og Anja",
+      "mainSeries": "Radiofortællinger",
+      "primaryGenreRaw": "Dokumentar",
+      "primaryGenre": "Dokumentar",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Dokumentar",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Samfund",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "venskab",
+        "rejser",
+        "røveri",
+        "livsfare"
+      ],
+      "topicsCanonical": [
+        "venskab",
+        "rejser",
+        "røveri",
+        "livsfare"
+      ],
+      "topicKeys": [
+        "venskab",
+        "rejser",
+        "roeveri",
+        "livsfare"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
     {
       "id": "kvinden med den tunge kuffert",
       "recommendationId": "rec-kvinden-med-den-tunge-kuffert-1ca7af6d5ffd114d0340585e1ce7fc81",
@@ -5599,6 +5709,54 @@
         "plastikkirurgi",
         "patientskader",
         "patientsikkerhed"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": []
+    },
+    {
+      "id": "en til en million",
+      "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Én til en million",
+      "mainSeries": "Station IIII",
+      "primaryGenreRaw": "True Crime",
+      "primaryGenre": "True Crime",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "True Crime",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Dokumentar",
+      "secondaryGenreValid": true,
+      "topicsRaw": [
+        "Ruth Pedersen",
+        "DNA-efterforskning",
+        "drabssager",
+        "Rejseholdet",
+        "kriminalteknik",
+        "vidneudsagn",
+        "politiefterforskning"
+      ],
+      "topicsCanonical": [
+        "Ruth Pedersen",
+        "DNA-efterforskning",
+        "drabssager",
+        "Rejseholdet",
+        "kriminalteknik",
+        "vidneudsagn",
+        "politiefterforskning"
+      ],
+      "topicKeys": [
+        "ruth-pedersen",
+        "dna-efterforskning",
+        "drabssager",
+        "rejseholdet",
+        "kriminalteknik",
+        "vidneudsagn",
+        "politiefterforskning"
       ],
       "topicEligible": true,
       "genreEligible": true,
@@ -18801,6 +18959,59 @@
       "recommendationMetadataEligible": true,
       "metadataIssues": [
         "topic_alias_applied"
+      ]
+    },
+    {
+      "id": "han og hun",
+      "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
+      "recommendationIdentityBasis": "title+link",
+      "identityDuplicateGroup": "",
+      "title": "Han & Hun",
+      "mainSeries": "",
+      "primaryGenreRaw": "Underholdning",
+      "primaryGenre": "Underholdning",
+      "primaryGenreValid": true,
+      "primaryGenreMappingType": "native",
+      "primaryGenreMappingSource": "Underholdning",
+      "primaryGenreNeedsReview": false,
+      "primaryGenreReviewReason": "",
+      "secondaryGenre": "Snakke",
+      "secondaryGenreValid": false,
+      "topicsRaw": [
+        "Kærlighed",
+        "dating",
+        "parforhold",
+        "kønsforskelle",
+        "jalousi",
+        "seksualitet",
+        "personlige relationer",
+        "datingdilemmaer"
+      ],
+      "topicsCanonical": [
+        "kærlighed",
+        "dating",
+        "parforhold",
+        "kønsforskelle",
+        "jalousi",
+        "seksualitet",
+        "personlige relationer",
+        "datingdilemmaer"
+      ],
+      "topicKeys": [
+        "kaerlighed",
+        "dating",
+        "parforhold",
+        "koensforskelle",
+        "jalousi",
+        "seksualitet",
+        "personlige-relationer",
+        "datingdilemmaer"
+      ],
+      "topicEligible": true,
+      "genreEligible": true,
+      "recommendationMetadataEligible": true,
+      "metadataIssues": [
+        "invalid_secondary_genre"
       ]
     },
     {
@@ -52774,59 +52985,6 @@
       "metadataIssues": []
     },
     {
-      "id": "han og hun",
-      "recommendationId": "rec-han-og-hun-d15992e21f5eacb2c2e5b94c87e48dfb",
-      "recommendationIdentityBasis": "title+link",
-      "identityDuplicateGroup": "",
-      "title": "Han & Hun",
-      "mainSeries": "",
-      "primaryGenreRaw": "Underholdning",
-      "primaryGenre": "Underholdning",
-      "primaryGenreValid": true,
-      "primaryGenreMappingType": "native",
-      "primaryGenreMappingSource": "Underholdning",
-      "primaryGenreNeedsReview": false,
-      "primaryGenreReviewReason": "",
-      "secondaryGenre": "Snakke",
-      "secondaryGenreValid": false,
-      "topicsRaw": [
-        "Kærlighed",
-        "dating",
-        "parforhold",
-        "kønsforskelle",
-        "jalousi",
-        "seksualitet",
-        "personlige relationer",
-        "datingdilemmaer"
-      ],
-      "topicsCanonical": [
-        "kærlighed",
-        "dating",
-        "parforhold",
-        "kønsforskelle",
-        "jalousi",
-        "seksualitet",
-        "personlige relationer",
-        "datingdilemmaer"
-      ],
-      "topicKeys": [
-        "kaerlighed",
-        "dating",
-        "parforhold",
-        "koensforskelle",
-        "jalousi",
-        "seksualitet",
-        "personlige-relationer",
-        "datingdilemmaer"
-      ],
-      "topicEligible": true,
-      "genreEligible": true,
-      "recommendationMetadataEligible": true,
-      "metadataIssues": [
-        "invalid_secondary_genre"
-      ]
-    },
-    {
       "id": "balkans knuste hjerte",
       "recommendationId": "rec-balkans-knuste-hjerte-d2ef922394ed1f813760b6f555fe7118",
       "recommendationIdentityBasis": "title+link",
@@ -56068,51 +56226,6 @@
         "udholdenhed",
         "eliteidraet",
         "parforhold"
-      ],
-      "topicEligible": true,
-      "genreEligible": true,
-      "recommendationMetadataEligible": true,
-      "metadataIssues": []
-    },
-    {
-      "id": "gangster",
-      "recommendationId": "rec-gangster-a9003ba472252650db6c9d7fa44a513f",
-      "recommendationIdentityBasis": "title+link",
-      "identityDuplicateGroup": "",
-      "title": "Gangster",
-      "mainSeries": "",
-      "primaryGenreRaw": "True Crime",
-      "primaryGenre": "True Crime",
-      "primaryGenreValid": true,
-      "primaryGenreMappingType": "native",
-      "primaryGenreMappingSource": "True Crime",
-      "primaryGenreNeedsReview": false,
-      "primaryGenreReviewReason": "",
-      "secondaryGenre": "Dokumentar",
-      "secondaryGenreValid": true,
-      "topicsRaw": [
-        "Narkokarteller",
-        "mafia",
-        "organiseret kriminalitet",
-        "El Chapo",
-        "kriminelle miljøer",
-        "menneskelige historier"
-      ],
-      "topicsCanonical": [
-        "narkokarteller",
-        "mafia",
-        "organiseret kriminalitet",
-        "El Chapo",
-        "kriminelle miljøer",
-        "menneskelige historier"
-      ],
-      "topicKeys": [
-        "narkokarteller",
-        "mafia",
-        "organiseret-kriminalitet",
-        "el-chapo",
-        "kriminelle-miljoeer",
-        "menneskelige-historier"
       ],
       "topicEligible": true,
       "genreEligible": true,
@@ -60211,71 +60324,6 @@
       ]
     },
     {
-      "id": "dræberurten",
-      "recommendationId": "rec-draeberurten-fa29f479c95a13958fd8194c726f45fa",
-      "recommendationIdentityBasis": "title+mainSeries+publisher+hosts+year+episodes",
-      "identityDuplicateGroup": "",
-      "title": "Dræberurten",
-      "mainSeries": "Djævlen i detaljen",
-      "primaryGenreRaw": "True Crime",
-      "primaryGenre": "True Crime",
-      "primaryGenreValid": true,
-      "primaryGenreMappingType": "native",
-      "primaryGenreMappingSource": "True Crime",
-      "primaryGenreNeedsReview": false,
-      "primaryGenreReviewReason": "",
-      "secondaryGenre": "",
-      "secondaryGenreValid": true,
-      "topicsRaw": [],
-      "topicsCanonical": [],
-      "topicKeys": [],
-      "topicEligible": false,
-      "genreEligible": true,
-      "recommendationMetadataEligible": false,
-      "metadataIssues": [
-        "missing_topics"
-      ]
-    },
-    {
-      "id": "mig og anja",
-      "recommendationId": "rec-mig-og-anja-30e5d8cac33ff9d64c7e18c3d410b541",
-      "recommendationIdentityBasis": "title+link",
-      "identityDuplicateGroup": "",
-      "title": "Mig og Anja",
-      "mainSeries": "Radiofortællinger",
-      "primaryGenreRaw": "Dokumentar",
-      "primaryGenre": "Dokumentar",
-      "primaryGenreValid": true,
-      "primaryGenreMappingType": "native",
-      "primaryGenreMappingSource": "Dokumentar",
-      "primaryGenreNeedsReview": false,
-      "primaryGenreReviewReason": "",
-      "secondaryGenre": "Samfund",
-      "secondaryGenreValid": true,
-      "topicsRaw": [
-        "venskab",
-        "rejser",
-        "røveri",
-        "livsfare"
-      ],
-      "topicsCanonical": [
-        "venskab",
-        "rejser",
-        "røveri",
-        "livsfare"
-      ],
-      "topicKeys": [
-        "venskab",
-        "rejser",
-        "roeveri",
-        "livsfare"
-      ],
-      "topicEligible": true,
-      "genreEligible": true,
-      "recommendationMetadataEligible": true,
-      "metadataIssues": []
-    },
-    {
       "id": "cafe eddy",
       "recommendationId": "rec-cafe-eddy-8aba89139b71ad9b05d6467b9d612e43",
       "recommendationIdentityBasis": "title+link",
@@ -61118,54 +61166,6 @@
         "samlermani",
         "politiefterforskning",
         "henrik-lemvigh"
-      ],
-      "topicEligible": true,
-      "genreEligible": true,
-      "recommendationMetadataEligible": true,
-      "metadataIssues": []
-    },
-    {
-      "id": "en til en million",
-      "recommendationId": "rec-en-til-en-million-f7c1c4491b11630dc26030e5228d8cc7",
-      "recommendationIdentityBasis": "title+link",
-      "identityDuplicateGroup": "",
-      "title": "Én til en million",
-      "mainSeries": "Station IIII",
-      "primaryGenreRaw": "True Crime",
-      "primaryGenre": "True Crime",
-      "primaryGenreValid": true,
-      "primaryGenreMappingType": "native",
-      "primaryGenreMappingSource": "True Crime",
-      "primaryGenreNeedsReview": false,
-      "primaryGenreReviewReason": "",
-      "secondaryGenre": "Dokumentar",
-      "secondaryGenreValid": true,
-      "topicsRaw": [
-        "Ruth Pedersen",
-        "DNA-efterforskning",
-        "drabssager",
-        "Rejseholdet",
-        "kriminalteknik",
-        "vidneudsagn",
-        "politiefterforskning"
-      ],
-      "topicsCanonical": [
-        "Ruth Pedersen",
-        "DNA-efterforskning",
-        "drabssager",
-        "Rejseholdet",
-        "kriminalteknik",
-        "vidneudsagn",
-        "politiefterforskning"
-      ],
-      "topicKeys": [
-        "ruth-pedersen",
-        "dna-efterforskning",
-        "drabssager",
-        "rejseholdet",
-        "kriminalteknik",
-        "vidneudsagn",
-        "politiefterforskning"
       ],
       "topicEligible": true,
       "genreEligible": true,
