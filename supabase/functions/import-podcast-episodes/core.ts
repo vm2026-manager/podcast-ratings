@@ -2,6 +2,7 @@ import { FEED_CONFIGS, type FeedConfig, type FeedConfigMap, type FeedRouteMatche
 import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
 import { matchesExplicitTitlePrefix, MEDIANO_SITE_RSS_URL } from "./mediano-routing.mjs";
 import { syncManualPodimoEpisodes } from "./manual-podimo.ts";
+import { preparePodimoLegacyBridge } from "./podimo-legacy-bridge.ts";
 import { parseFriMadsArticleSidecar } from "./fri-mads-articles.ts";
 import { FRIHEDSBREVET_NEWSLETTERS, frihedsbrevetArticleArchivePageUrl, parseFrihedsbrevetNewsletterArchivePage } from "./frihedsbrevet-newsletters.mjs";
 import { buildFrihedsbrevetPodcastSidecar, FRIHEDSBREVET_PODCASTS, parseFrihedsbrevetPodcastArchive, parseFrihedsbrevetPodcastSidecar } from "./frihedsbrevet-podcasts.mjs";
@@ -1244,7 +1245,7 @@ export async function fetchPodimoEpisodes(config: FeedConfig, timeoutMs = FEED_T
     const episodes: unknown[] = [];
     const seenEpisodeIds = new Set<string>();
     const seenPageSignatures = new Set<string>();
-    const expectedShow = config.auto_podimo || config.sladderministeriet || config.podimo_replacement?.show;
+    const expectedShow = config.auto_podimo || config.sladderministeriet || config.podimo_replacement?.show || config.podimo_legacy_bridge?.show;
     const maxPages = expectedShow ? 11 : MAX_PODIMO_PAGES;
     for (let page = 0; page < maxPages; page += 1) {
       const identity = expectedShow && page === 0
@@ -1438,6 +1439,13 @@ export async function runEpisodeImport(options: {
       return summary;
     }
     const beforeSupplementFilter = mapped.episodes.length;
+    let legacyBridgePlan;
+    if (config.podimo_legacy_bridge) {
+      if (mapped.errors.length || mapped.warnings.length) throw new Error("Podimo legacy bridge contains invalid episodes");
+      const bridged = await preparePodimoLegacyBridge(mapped.episodes, config, options.repository);
+      mapped.episodes = bridged.episodes;
+      legacyBridgePlan = bridged.plan;
+    }
     if (config.sladderministeriet || config.source === FEED_CONFIGS.se_og_hor_lige_her.source) {
       mapped.episodes = await seOgHorCandidates(config, mapped.episodes, options.repository, now(), options.fetchText);
     }
@@ -1710,6 +1718,7 @@ export async function runEpisodeImport(options: {
       runtime_ms: Date.now() - startedAt,
       details: {
         feed: options.feedKey,
+        ...(legacyBridgePlan ? { legacy_bridge_plan: legacyBridgePlan } : {}),
         feed_url: config.feed_url,
         feed_format: config.format || "rss",
         ...(config.format === "dr_lyd_next_data" ? { dr_radio_api_fallback_used: drRadioApiFallbackUsed } : {}),

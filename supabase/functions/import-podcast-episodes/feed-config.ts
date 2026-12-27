@@ -11,6 +11,7 @@ import {
 } from "./historien-om-alt-podimo-identity.ts";
 import { FRIHEDSBREVET_NEWSLETTERS } from "./frihedsbrevet-newsletters.mjs";
 import { FRIHEDSBREVET_PODCASTS } from "./frihedsbrevet-podcasts.mjs";
+import { MADS_A_HOLDET_PODIMO_LINKS } from "./mads-a-holdet-podimo-identity.ts";
 
 export type FeedFormat = "rss" | "radio4_json" | "dr_lyd_next_data" | "apple_podcasts_html" | "podimo_graphql" | "fri_mads_article_json" | "frihedsbrevet_article_json" | "frihedsbrevet_podcast_json";
 
@@ -115,6 +116,14 @@ export type FeedConfig = {
   // the ordinary same-source episode lookup proves GUID continuity.
   podimo_history_overlap_minimum?: number;
   podimo_recent_releases?: { since: string; minimum_seconds: number };
+  // Preserve the reviewed historical UUID/source/GUID rows byte-for-byte.
+  // Only new Podimo releases after the cutover may enter the ordinary upsert.
+  podimo_legacy_bridge?: {
+    show: { title: string; author: string };
+    historical_source: string;
+    links: readonly { id: string; legacy_guid: string; podimo_guid: string }[];
+    new_releases_after: string;
+  };
   // Exact, code-approved Podcast-ID + Podimo UUID pair must be present in the
   // current Sheet before this otherwise-disabled adapter can be scheduled.
   sheet_podimo_identity_required?: boolean;
@@ -424,13 +433,25 @@ export const FEED_CONFIGS: FeedConfigMap = {
     dedupe_by_episode_url_with_sources: ["mediano_public_rss"],
     routes: buildMedianoPublicFeedRoutes()
   },
-  "apple_1575533784": {
+  "podimo_mads_og_a_holdet": {
     podcast_key: "mads og a holdet",
-    source: "apple_podcasts_1575533784",
-    format: "apple_podcasts_html",
-    feed_url: "https://podcasts.apple.com/dk/podcast/id1575533784",
-    apple_show_id: "1575533784",
-    enabled: true
+    source: "podimo_mads_og_a_holdet",
+    format: "podimo_graphql",
+    feed_url: "https://graphql.podimo.com/graphql",
+    podcast_id: "e10dd992-f16a-4735-a5e1-3b062881029d",
+    podimo_show_url: "https://open.podimo.com/podcast/e10dd992-f16a-4735-a5e1-3b062881029d",
+    podimo_catalogue_id: "catalogue-v1-7ccbf971",
+    sheet_podimo_identity_required: true,
+    enabled: false,
+    dedupe_by_episode_url_globally: true,
+    // One page includes the recent history without importing the old archive.
+    podimo_recent_releases: { since: "2026-07-31T00:00:00Z", minimum_seconds: 300 },
+    podimo_legacy_bridge: {
+      show: { title: "Mads og A-holdet", author: "Mads Steffensen" },
+      historical_source: "apple_podcasts_1575533784",
+      links: MADS_A_HOLDET_PODIMO_LINKS,
+      new_releases_after: "2026-12-11T03:02:09Z"
+    }
   },
   "apple_6818511364": {
     podcast_key: "eksterne affaerer r8dio frihedsbrevet",
