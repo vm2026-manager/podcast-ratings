@@ -1,4 +1,5 @@
 import { preparePodimoSync } from "./manual-podimo.ts";
+import { preparePodimoLegacyBridge } from "./podimo-legacy-bridge.ts";
 import { mapApplePodcastHtmlEpisodes } from "./apple-podcasts.ts";
 import { seOgHorCandidates, fetchFeedText, fetchPodimoEpisodes, mapEpisodes, mapPodimoEpisodes, parseFeed, parsePodimoEpisodes, preflightAutoFeedIdentity, routeEpisodes, validateExpectedRssIdentity, type ImportRepository } from "./core.ts";
 import type { FeedConfig, FeedConfigMap } from "./feed-config.ts";
@@ -198,6 +199,13 @@ export async function runPodimoDryRun(options: {
 }) {
   const payload = await (options.fetchPodimo || fetchPodimoEpisodes)(options.config);
   const mapped = mapPodimoEpisodes(parsePodimoEpisodes(payload), options.config, options.now || new Date().toISOString());
+  let legacyBridgePlan;
+  if (options.config.podimo_legacy_bridge) {
+    if (mapped.errors.length || mapped.warnings.length) throw new Error("Podimo legacy bridge contains invalid episodes");
+    const bridged = await preparePodimoLegacyBridge(mapped.episodes, options.config, options.repository);
+    mapped.episodes = bridged.episodes;
+    legacyBridgePlan = bridged.plan;
+  }
   if (options.config.sladderministeriet) {
     mapped.episodes = await seOgHorCandidates(options.config, mapped.episodes, options.repository, options.now || new Date().toISOString());
   }
@@ -244,6 +252,7 @@ export async function runPodimoDryRun(options: {
     active_full_episode_count: activeFullEpisodeCount,
     health_warning: activeFullEpisodeCount === 0 ? "no_active_full_episodes" : null,
     duplicate_guid_count: duplicateGuidCount,
+    ...(legacyBridgePlan ? { legacy_bridge_plan: legacyBridgePlan } : {}),
     ...(plan ? { replacement_plan: {
       update_episode_ids: plan.writes.flatMap(write => write.current?.id ? [write.current.id] : []),
       insert_guids: plan.writes.filter(write => !write.current).map(write => write.row.external_guid),

@@ -13,7 +13,7 @@ The coverage JSON now includes `lifecycle_by_podcast_id`, one record for each ex
 | Method | Exact adapter identity and input format | Activation | Existing run path | Identity and rating behavior |
 |---|---|---|---|---|
 | Ordinary RSS | Config key is the pinned feed key or `toFeedKey(Podcast-ID)`; `source` is code-owned (dynamic defaults to `sheet_<feed-key>_rss`); format defaults to `rss`; input is the exact HTTPS RSS URL. | Static config must be enabled. A new Sheet RSS is enabled only after the published verification record matches exact Podcast-ID, catalogue ID, feed URL, official link, publisher, RSS channel and unique GUID evidence. | Enabled non-Apple configs use the existing six-shard Supabase `all` schedule. | GUID is the external identity. Duplicate/empty GUIDs, changed source owners, manual maps and rating-locked UUIDs fail closed; upsert preserves the existing episode UUID and rating history. |
-| Apple HTML | `feed_key=apple_<Apple show ID>`, `source=apple_podcasts_<Apple show ID>`, format `apple_podcasts_html`; episode identity is Apple episode ID from the episode URL. | The 39 legacy Apple ID / Podcast-ID pairs with existing production episode history are explicitly approved in code. New Apple IDs and mismatched owners stay disabled pending review. | `selectNormalFeedKeys` excludes Apple HTML; `apple_all` separately selects only enabled Apple configs. | Parses exact Apple show and episode IDs from public HTML. Bad pages and missing episode identity are errors; UUID/rating upsert rules are shared with the importer. |
+| Apple HTML | `feed_key=apple_<Apple show ID>`, `source=apple_podcasts_<Apple show ID>`, format `apple_podcasts_html`; episode identity is Apple episode ID from the episode URL. | The 38 legacy Apple ID / Podcast-ID pairs with existing production episode history are explicitly approved in code. New Apple IDs and mismatched owners stay disabled pending review. | `selectNormalFeedKeys` excludes Apple HTML; `apple_all` separately selects only enabled Apple configs. | Parses exact Apple show and episode IDs from public HTML. Bad pages and missing episode identity are errors; UUID/rating upsert rules are shared with the importer. |
 | Apple → public RSS | This is the verified Podimo public-RSS adapter: `feed_key=podimo_public_rss_politik_for_viderekomne_med_sos_og_huxi`, `source=podimo_rss_politik_for_viderekomne_med_sos_og_huxi`, format `rss`, feed `https://feeds.simplecast.com/JE_rplcf`. It carries Podimo show UUID `3520dd9b-1787-4183-b091-aaa5ebd74a5b`, catalogue ID `catalogue-v1-047662a4`, and Apple collection ID `6833021858`. | Published exact evidence must match the current catalogue row, official Podimo page, Apple search and direct lookup, Simplecast channel/self URL, publisher and GUIDs. A plain Podimo show URL does not authorize GraphQL or RSS by itself. | Once enabled in deployed code, it participates in the normal RSS shards. | Full episodes require unique GUID, date, enclosure and duration. A valid trailer with its own GUID is imported inactive and unrateable. Existing GUID owners, UUIDs, mappings and ratings are preserved. |
 | Podimo GraphQL | Static `feed_key` identifies the exact show; `source` is code-owned; format `podimo_graphql`; API endpoint `https://graphql.podimo.com/graphql`; `podcast_id` is the exact Podimo show UUID. | Exact show UUID and canonical Podcast-ID must match a code-approved enabled config. Sheet Podimo links do not create arbitrary GraphQL sources. | Enabled configs participate in the normal shards. | Podimo episode ID/GUID remains the external identity. Teasers are inactive/unrateable; cross-source duplicates and historical/rating identities are guarded before upsert. |
 | DR Lyd | Static feed key/source; `dr_lyd_next_data`; the official DR Lyd page is parsed for serialized episode data. Genstart uses source `dr_genstart_rss` and its official series page. Requests identify Podcastlisten with a transparent User-Agent and request HTML explicitly. | Code-owned enabled config or exact approved route. A DR page URL is not treated as ordinary RSS. | Genstart uses existing `genstart-episodes-0700`, `-0900` and `-1200` schedules. Other enabled DR adapters use the normal shard selector; disabled routes remain inert. | DR GUID and exact route/series identity are preserved. Umbrella feeds reject unmatched or ambiguous routes rather than guessing from a title. |
@@ -22,6 +22,36 @@ The coverage JSON now includes `lifecycle_by_podcast_id`, one record for each ex
 | Manual catalogue episodes | Exact `Podcast-ID` plus the curated `manualEpisodes`/manual-entry key; canonical map is `manual_catalogue_episode_map`; source is the existing manual-catalogue source. There is no external RSS/API format. | Curated entries and, where applicable, an exact canonical mapping are required. | No separate feed schedule. Existing importer reconciliation runs only where its configured feed path invokes the manual synchronizer; static frontend manual entries remain the existing local/manual path. | Canonical manual keys map to stable UUIDs. Pending mappings retain local-rating fallback; no episode is matched by a loose title across Podcast-IDs. |
 
 The production cron inventory read on 2026-12-09 contained six enabled `all-episode-feeds-6-12-18-shard-N` jobs, active across UTC hours 04, 05, 10, 11, 16, and 17 at five-minute shard offsets. These episode-import schedules are separate from source-sidecar discovery. Successful `cron.job_run_details` rows prove the scheduled function invocation completed; only exact `episode_import_runs` and `podcast_episodes` reads prove a particular podcast's import result. The GitHub `episode-feed-coverage` workflow runs read-only coverage at 05:30, 11:30, and 17:30; `sync-sheet-data` refreshes all Frihedsbrevet source sidecars on the first run at or after each local slot and never invokes Supabase imports.
+
+### Mads og A-holdet: Apple to Podimo
+
+`podimo_mads_og_a_holdet` uses show `e10dd992-f16a-4735-a5e1-3b062881029d`
+for exact `Podcast-ID=mads og a holdet` and `catalogue-v1-7ccbf971`.
+The published Feed and Link must both be the exact Open Podimo URL. A missing,
+changed or duplicated catalogue identity disables the config. Each fetch also
+checks the exact show title and author, Mads Steffensen.
+
+The 32 reviewed Apple UUID/GUID/Podimo GUID pairs are pinned in
+`mads-a-holdet-podimo-identity.ts`. Review used exact publication seconds,
+titles with whitespace trimmed, and durations (Apple rounds up by at most one
+second). Runtime never infers a historical identity from a title. The complete
+historical inventory is checked before writes, and these rows are excluded
+from every write plan. Their UUIDs, Apple source/GUIDs, links, metadata and
+ratings remain unchanged. Other historical releases are not backfilled.
+
+Only releases after 11 December 2026 03:02:09 UTC enter the normal Podimo
+source/GUID upsert. At initial rollout this is four releases (15, 18, 22 and 25
+December). Cross-source GUID ownership, unexpected historical/manual owners,
+invalid items and possible title/publication collisions block before episode
+writes. The dry run uses the same inventory guard and reports preserved UUIDs
+and insert GUIDs. Audio URLs remain null.
+
+The old Apple adapter and its legacy auto-approval are retired. The new source
+uses one existing normal shard and one request for the newest 100 metadata
+entries per run. It adds no cron or import frequency. The reviewed historical
+crosswalk remains valid after old items leave that rolling window. Run
+`node scripts/test-mads-a-holdet-podimo.mjs`, then the full critical gate before
+rollout; separately verify Edge, invocation, database and frontend.
 
 ### Styr på historien (Podimo)
 

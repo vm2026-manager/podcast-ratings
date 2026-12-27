@@ -16,7 +16,7 @@ const APPROVED_LEGACY_APPLE_SHEET_FEEDS = new Map<string, string>([
   ["1584822502", "hvor er mit ansigt"], ["1491016826", "hypnotisøren"],
   ["1853366115", "kaere chantal"], ["1885473282", "kendte korer syge biler med joachim stender"],
   ["1715936714", "kirsten ringer til rasmus sæson 4"], ["6805489064", "kobenhavneriet"],
-  ["1575533784", "mads og a holdet"], ["1754133240", "mit livs sexferie"],
+  ["1754133240", "mit livs sexferie"],
   ["1770359151", "narkobetjenten pa gaden sæson 1"], ["1893329271", "om sider"],
   ["1727543781", "øverste hylde"], ["1634003610", "partners in crime"],
   ["1564898615", "pilestræde"], ["1728853305", "ren ondskab ally"],
