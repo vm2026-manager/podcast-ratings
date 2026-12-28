@@ -20,7 +20,13 @@ Kun `id,podcast_key,imported_at,source` hentes; ingen lyd, episodebeskrivelser, 
 
 En aggregeret read-only baseline viste 59 aktive episodeposter med 40 nøgler importeret i det seneste døgn. Den første live CLI-kørsel fra AI-pausens tidspunkt læste 51 poster med to REST-kald, og genkørsel med overlap læste 59 med to REST-kald og nul nye kandidater. En Fri Politik-artikelkilde blev bevaret som manuel kandidat. Ingen øvrige produktionsdata blev ændret.
 
-En read-only EXPLAIN viste, at produktion endnu ikke har et indeks på `imported_at`: databasen kan derfor undersøge flere rækker end de få returnerede metadata-poster. Der tilføjes ikke et produktionsindeks i denne ændring. Den daglige frekvens er bevidst lav; ved væsentlig datavækst skal planen og forbruget vurderes igen. Sidebudgettet begrænser HTTP-kald og returnerede rækker, ikke PostgreSQL's interne antal undersøgte rækker.
+Kontrollen fra #710 havde intet indeks på `imported_at`. Den 28. december blev HTTP 500 reproduceret med PostgreSQL-kode `57014` (statement timeout), og `EXPLAIN` under rollen `anon` viste sekventiel læsning og sortering. Produktionskataloget havde seks andre episodeindeks, men ingen på importkontrolpunktet. Sidebudgettet begrænser HTTP-kald og returnerede rækker, ikke PostgreSQL's interne antal undersøgte rækker.
+
+#713 forbereder det ikke-unikke, partielle indeks `podcast_episodes_active_import_cursor_idx` på `(imported_at, id) WHERE is_active = true` i `supabase/migrations/20261228142637_index_active_episode_import_cursor.sql`. Det matcher den eksisterende forespørgsel og ændrer ingen data, RLS-politikker eller identiteter. Migrationen bruger én transaktion, `lock_timeout = 1s` og `statement_timeout = 15s`. Det almindelige indeksbyg kan kortvarigt blokere writes under kørslen; ved låsekonflikt eller timeout rulles transaktionen tilbage. Den skal først køres i produktion efter særskilt, konkret godkendelse. Ingen generel `db push`, højere timeout eller ændret kørselsfrekvens er nødvendig.
+
+Indeksdefinitionen er afprøvet i isoleret PGlite/PostgreSQL med 60.000 syntetiske episoder: planer skifter fra sekventiel læsning/sortering til indekslæsning under `anon`-RLS, 180 aktuelle aktive episoder bevares i præcis samme rækkefølge, mikrosekund-tidsstempelkollisioner pagineres korrekt, og fingerprints for alle episodefelter, vurderinger og RLS-politikker er uændrede. Indekset fyldte 2.220.032 bytes i prøven; produktionsstørrelsen og samtidige writers er ikke målt af den isolerede test.
+
+Ved PostgreSQL-kode `57014` afslutter scriptet nu efter første forsøg med en konkret fejl om importindekset. Svaret logges ikke, og kø og kontrolpunkt bevares. Andre midlertidige 500-fejl, 502/503/504 og netværksfejl har fortsat højst to genforsøg inden for samme budget.
 
 Scriptet kører dagligt kl. 05.45 UTC. Sider på højst 500 poster læses med `(imported_at,id)`-pagination, også hvis serveren returnerer en kortere side. Budgettet er højst 20 REST-kald og 10.000 minimale metadata-rækker pr. kørsel; budgetoverskridelse fejler uden nyt kontrolpunkt. Typisk forventes én kataloglæsning og to REST-kald dagligt ud fra baselinen. Dette bruger GitHub Actions-minutter og almindelig Supabase-trafik, men ingen ChatGPT-/Codex-kapacitet.
 
@@ -38,6 +44,8 @@ Lokale processer bruger desuden en eksklusiv lock. Efter et procesnedbrud kræve
 
 ```powershell
 node scripts/test-detect-new-imported-series.mjs
+# Separat isoleret SQL-test; PGlite er kun et lokalt testværktøj, ikke en ny projektdependency.
+node scripts/test-imported-series-index.mjs C:/path/to/pglite/dist/index.js
 node scripts/detect-new-imported-series.mjs --state C:/persistent-state/podcast-series/state.json
 ```
 
@@ -48,3 +56,9 @@ Testene dækker præcis identitet, titelkonflikter, bevaret kø, dubletter, mikr
 I GitHub Actions åbnes **Imported series review without AI**. Joboversigten viser nye og afventende kandidater; den fulde kø downloades fra run-artifactet. Ingen issue-, mail- eller chatbeskeder sendes automatisk. Ark1-rækker, metadata, genres, covers og lignende podcasts kræver fortsat verificering og den sædvanlige godkendte redaktionelle proces.
 
 Rollback: deaktivér workflowet i GitHub og bevar/download seneste state. De gamle AI-tidsplaner skal ikke genaktiveres automatisk.
+
+## Aktivering og rollback af #713
+
+En merged PR aktiverer ikke indekset i Supabase. Efter godkendt indekstilføjelse: kontroller `pg_index.indisvalid`/`indisready`, gentag den præcise read-only `EXPLAIN` under `anon`, og kør den daglige GitHub-kontrol én gang fra main. Den skal gendanne seneste vellykkede state, indhente hele pausen med det eksisterende overlap og gemme nyt artifact. En anden kørsel må ikke oprette dubletter. Produktionsaktivering og disse driftsprøver er endnu ikke udført ved udarbejdelsen af denne rettelse.
+
+Rollback af scriptet kan ske ved revert af PR-en. Et allerede aktiveret indeks skal kun fjernes ved særskilt godkendelse med `DROP INDEX public.podcast_episodes_active_import_cursor_idx`; bevar kandidat-køen og genaktivér ikke AI-tidsplanerne automatisk.

@@ -76,6 +76,16 @@ async function get(url, headers, fetchImpl, budget, label, sleepImpl = sleep) {
     if (response.ok) return response;
     const retryable = [500, 502, 503, 504].includes(response.status);
     const status = response.status;
+    if (label === 'public episodes' && status === 500) {
+      // Retrying the same timed-out scan only repeats database work. Do not log
+      // the response body: it may contain details unrelated to this detector.
+      let code;
+      try { code = (await response.clone().json()).code; } catch { /* retain normal HTTP handling */ }
+      if (code === '57014') {
+        await response.body?.cancel();
+        throw Error('Read failed (public episodes): database statement timeout (57014); check the active import cursor index; checkpoint unchanged');
+      }
+    }
     await response.body?.cancel();
     if (!retryable || attempt === 2) throw Error(`Read failed (${label}): HTTP ${status}`);
     await sleepImpl((attempt + 1) * 1000);
