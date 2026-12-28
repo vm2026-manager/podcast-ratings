@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 assert.ok(process.argv[2], 'Pass the local PGlite dist/index.js path');
 const { PGlite } = await import(pathToFileURL(process.argv[2]).href);
 const db = new PGlite();
-const migration = await readFile(new URL('../supabase/migrations/20261228142637_index_active_episode_import_cursor.sql', import.meta.url), 'utf8');
+const migration = await readFile(new URL('../supabase/migrations/20261228175542_index_active_episode_import_cursor.sql', import.meta.url), 'utf8');
 const query = `select id,podcast_key,imported_at,source from public.podcast_episodes
   where is_active = true and imported_at >= '2026-12-21T00:00:00Z'
     and imported_at <= '2026-12-28T00:00:00Z'
