@@ -99,6 +99,18 @@ try {
   await assert.rejects(run({ ...options, fetchImpl: async () => { failures++; return new Response('', { status: 503 }); }, sleepImpl: async () => {} }), /503/);
   assert.equal(failures, 3);
   assert.equal(await readFile(statePath, 'utf8'), saved, 'Exhausted retries preserve the checkpoint and queue');
+  let timeouts = 0;
+  await assert.rejects(run({ ...options, fetchImpl: async () => {
+    timeouts++;
+    return new Response(JSON.stringify({ code: '57014', message: 'private server detail' }), { status: 500 });
+  }, sleepImpl: async () => { throw Error('A statement timeout must not be retried'); } }), error => {
+    assert.match(error.message, /statement timeout \(57014\).*index/);
+    assert.doesNotMatch(error.message, /private server detail/);
+    return true;
+  });
+  assert.equal(timeouts, 1, 'A deterministic statement timeout consumes one database attempt');
+  assert.equal(await readFile(statePath, 'utf8'), saved, 'Timeout preserves the exact checkpoint and candidate queue');
+  assert.equal(await readFile(`${statePath}.lock`, 'utf8').catch(error => error.code), 'ENOENT', 'Timeout releases the local lock');
   let catalogueAttempts = 0;
   const recovered = await run({ ...options, statePath: path.join(dir, 'catalogue-retry.json'), catalogueFile: undefined,
     sleepImpl: async () => {}, fetchImpl: async url => {
