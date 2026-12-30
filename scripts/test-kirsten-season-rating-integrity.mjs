@@ -269,7 +269,7 @@ const runtime = {
     parentRatingBackups.set(normalizeText(key), { hasManualRating: manualRating !== null, manualRating });
     return true;
   },
-  clearEpisodeParentRatingBackup(key) { parentRatingBackups.delete(normalizeText(key)); }, updateLocalCommunityStatForRating() {}, invalidateExplorePersonalSnapshot() {},
+  clearEpisodeParentRatingBackup(key) { parentRatingBackups.delete(normalizeText(key)); }, updateLocalCommunityStatForRating() {}, invalidateRankingListCache() {}, invalidateExplorePersonalSnapshot() {},
   rebuildUserRanks() {}, render() {}, refreshOpenPodcastDetailSheet() {}, updatePodcastEpisodeOverviewRatingRow() {},
   updateOpenEpisodeDetailScores() {}, updatePodcastEpisodeOverview() {}, updateGenstartEpisodeSection() {}, refreshSingleEpisodeStat: async () => {},
   updateProfileEpisodeRatingAfterSave() {}, updateProfileEpisodeRatingAfterDelete() {}, updateProfileEpisodeRatingsSection() {}, ensureManualCatalogueEpisodeMapping: async () => true
@@ -278,13 +278,9 @@ runtime.getEpisodePodcastConfig = getEpisodePodcastConfig;
 runtime.getEpisodeParentRatingKey = new Function("getEpisodePodcastConfig", "normalizeText", "resolveCanonicalPodcastId", `${extractFunction("getEpisodeParentRatingKey")}\nreturn getEpisodeParentRatingKey;`)(getEpisodePodcastConfig, normalizeText, (key) => normalizeText(key));
 runtime.hasProtectedDisplayGroupSeasonRating = new Function("state", "parseNumber", `${extractFunction("hasProtectedDisplayGroupSeasonRating")}\nreturn hasProtectedDisplayGroupSeasonRating;`)(runtime.state, (value) => value === null || value === undefined ? null : Number(value));
 runtime.persistEffectiveParentRating = async (key, rating) => { parentRatingWrites += 1; runtime.state.userRatingsByKey[key] = rating; };
-runtime.synchronizeEpisodeDerivedParentRating = new Function("state", "getLocalEpisodePodcastKey", "getEpisodePodcastKey", "getEpisodePodcastConfig", "getEpisodeParentRatingKey", "getPodcastEpisodeUserRatingSummary", "getEpisodeParentRatingBackup", "hasProtectedDisplayGroupSeasonRating", "parseNumber", "persistEffectiveParentRating", "formatCompactRating", "clearEpisodeParentRatingBackup", "rebuildUserRanks", "render", "refreshOpenPodcastDetailSheet", `
-  return async ${extractFunction("synchronizeEpisodeDerivedParentRating")};
-`)(runtime.state, (key) => normalizeText(key), runtime.getEpisodePodcastKey, runtime.getEpisodePodcastConfig,
-  runtime.getEpisodeParentRatingKey, runtime.getPodcastEpisodeUserRatingSummary, runtime.getEpisodeParentRatingBackup,
-  runtime.hasProtectedDisplayGroupSeasonRating, (value) => value === null || value === undefined ? null : Number(value),
-  runtime.persistEffectiveParentRating, (value) => String(value), runtime.clearEpisodeParentRatingBackup,
-  runtime.rebuildUserRanks, runtime.render, runtime.refreshOpenPodcastDetailSheet);
+runtime.synchronizeEpisodeDerivedParentRating = vm.runInNewContext(
+  `(async ${extractFunction("synchronizeEpisodeDerivedParentRating")})`, runtime
+);
 runtime.finalizeSavedEpisodeRating = async ({ podcastKey, previousEffectiveParentRating }) =>
   runtime.synchronizeEpisodeDerivedParentRating(podcastKey, previousEffectiveParentRating, { refreshUi: false });
 runtime.closeRatingDialog = () => { runtime.state.activeEpisodeRatingId = null; runtime.state.activeEpisodeRatingContext = null; };

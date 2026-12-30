@@ -4,10 +4,13 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checks = [
+  ["Episode parent preservation, delayed finalization, account scope and independent clients", ["scripts/test-episode-parent-rating-safety.mjs"]],
   ["Daily imported-series review without AI or production writes", ["scripts/test-detect-new-imported-series.mjs"]],
   // Run the browser-search performance budget before other UI suites start
   // Chromium instances; keep every assertion and its 300ms budget intact.
   ["genre phase 2, ranking topic/synonym/typo search and responsive layouts", ["scripts/test-genre-phase2.mjs"]],
+  ["Complete own-rating read model, pagination, failures and mutation/account isolation", ["scripts/test-own-rating-hydration.mjs"]],
+  ["Cold-session personal ranking, mobile scores, retry and bounded read-only requests", ["scripts/test-own-rating-hydration-browser.mjs"]],
   ["Account deletion request and password controls", ["scripts/test-account-security.mjs"]],
   ["Issue #58 qualified historical editorial episode rating and cover guard", ["scripts/test-issue58-editorial-review-visibility.mjs"]],
   ["Issue #89 DR/Podimo identity separation, original review ratings, disabled imports, and responsive navigation", ["--experimental-strip-types", "scripts/test-issue89-dr-podimo-separation.mjs"]],
