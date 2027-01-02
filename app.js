@@ -1247,6 +1247,10 @@ const state = {
   userRankingSort: "rating",
   userRankingDirection: "desc",
   ownRatingDirection: "desc",
+  ownRatingHydration: null,
+  ownRatingUserRowsStatus: "idle",
+  ownRatingMutationVersion: 0,
+  ownRatingRefreshScheduled: false,
   displayGroupRatingEditState: null,
   desktopOwnRatingSortActive: false,
   sort: "placement-asc",
@@ -8153,6 +8157,7 @@ function updateLocalCommunityStatForRating(podcastKey, nextRating, previousRatin
   invalidateRankingListCache();
 }
 
+// Legacy browser snapshots are retained for review, never used as write authority.
 function readEpisodeParentRatingBackups() {
   try {
     const parsed = JSON.parse(
@@ -8229,58 +8234,18 @@ function clearEpisodeParentRatingBackup(podcastKey, { local = false } = {}) {
   writeEpisodeParentRatingBackups(backups);
 }
 
-async function persistEffectiveParentRating(
-  podcastKey,
-  nextRating,
-  previousEffectiveRating = null
-) {
-  const key = normalizeText(podcastKey);
-  const nextValue = parseNumber(nextRating);
-  const previousValue = parseNumber(previousEffectiveRating);
-  if (!state.supabase || !state.authUser || !key) {
-    throw new Error("Forældrepodcastens vurdering kunne ikke synkroniseres.");
-  }
-
-  if (nextValue === null) {
-    const { error } = await state.supabase
-      .from("user_ratings")
-      .delete()
-      .eq("user_id", state.authUser.id)
-      .eq("podcast_key", key);
-    if (error) throw error;
-    delete state.userRatingsByKey[key];
-  } else {
-    const { error } = await state.supabase.from("user_ratings").upsert(
-      {
-        user_id: state.authUser.id,
-        podcast_key: key,
-        rating: nextValue
-      },
-      { onConflict: "user_id,podcast_key" }
-    );
-    if (error) throw error;
-    state.userRatingsByKey[key] = nextValue;
-  }
-
-  updateLocalCommunityStatForRating(key, nextValue, previousValue);
-  invalidateExplorePersonalSnapshot();
-}
-
 async function synchronizeEpisodeDerivedParentRating(
   podcastKey,
   previousEffectiveRating = null,
-  { refreshUi = true, local = false } = {}
+  { refreshUi = true, local = false, userRequest = null } = {}
 ) {
-  const episodeKey = local
-    ? getLocalEpisodePodcastKey(podcastKey)
-    : getEpisodePodcastKey(podcastKey);
-  const episodeConfig = getEpisodePodcastConfig(podcastKey);
+  if (!state.authUser || (userRequest && !isCurrentUserScopedRequest(userRequest))) return;
   const canonicalKey = getEpisodeParentRatingKey(podcastKey);
-  if (!episodeKey || !canonicalKey) return;
+  if (!canonicalKey) return;
+  const episodeConfig = getEpisodePodcastConfig(podcastKey);
+  invalidateRankingListCache();
+  invalidateExplorePersonalSnapshot();
   if (episodeConfig?.ownRatingMode === "episode-derived") {
-    // The episode average is a display-only overlay. Keep user_ratings and its
-    // in-memory direct value untouched so deleting the last episode rating
-    // reveals the original direct rating again.
     if (refreshUi) {
       rebuildUserRanks();
       render();
@@ -8288,74 +8253,30 @@ async function synchronizeEpisodeDerivedParentRating(
     }
     return;
   }
-  const summary = getPodcastEpisodeUserRatingSummary(episodeKey);
-  const backup = getEpisodeParentRatingBackup(episodeKey, { local });
-  if (hasProtectedDisplayGroupSeasonRating(episodeConfig, canonicalKey, backup)) return;
-  const nextEffectiveRating =
-    summary.count > 0
-      ? Math.round(Number(summary.average) * 10) / 10
-      : backup?.hasManualRating
-        ? parseNumber(backup.manualRating)
-        : null;
 
-  await persistEffectiveParentRating(canonicalKey, nextEffectiveRating, previousEffectiveRating);
-
-  if (summary.count === 0) {
-    clearEpisodeParentRatingBackup(episodeKey, { local });
-    delete state.episodeParentRatingSyncSignatures[episodeKey];
-  } else {
-    state.episodeParentRatingSyncSignatures[episodeKey] =
-      `${summary.count}:${formatCompactRating(nextEffectiveRating)}`;
-  }
-
-  rebuildUserRanks();
+  // Compatibility refresh hook only. user_ratings mixes explicit and legacy
+  // derived values without server-side provenance. A browser snapshot (including
+  // hasManualRating) cannot authorize an overwrite, restoration or deletion.
+  // Episode-derived scores are now a display overlay for ordinary podcasts too.
+  // Keep old local backups intact for a separately reviewed recovery process.
   if (refreshUi) {
+    rebuildUserRanks();
     render();
     refreshOpenPodcastDetailSheet();
   }
 }
 
 async function reconcileExistingEpisodeDerivedParentRating(podcastKey) {
-  if (getEpisodePodcastConfig(podcastKey)?.ownRatingMode === "episode-derived") return;
-  const local = usesLocalEpisodePersistence(podcastKey);
-  const episodeKey = local
-    ? getLocalEpisodePodcastKey(podcastKey)
-    : getEpisodePodcastKey(podcastKey);
-  const canonicalKey = getEpisodeParentRatingKey(podcastKey);
-  const summary = getPodcastEpisodeUserRatingSummary(episodeKey);
-  if (!state.authUser || !episodeKey || !canonicalKey || summary.count === 0) return;
-
-  const derivedRating = Math.round(Number(summary.average) * 10) / 10;
-  const signature = `${summary.count}:${formatCompactRating(derivedRating)}`;
-  if (
-    state.episodeParentRatingSyncPendingKeys.has(episodeKey) ||
-    (state.episodeParentRatingSyncSignatures[episodeKey] === signature &&
-      parseNumber(state.userRatingsByKey[canonicalKey]) === derivedRating)
-  ) {
-    return;
-  }
-
-  if (!getEpisodeParentRatingBackup(episodeKey, { local })) {
-    captureEpisodeParentRatingBackup(episodeKey, { local });
-    if (!getEpisodeParentRatingBackup(episodeKey, { local })) {
-      console.error("Din tidligere samlede vurdering kunne ikke bevares.");
-      return;
-    }
-  }
-
-  const previousEffectiveRating = state.userRatingsByKey[canonicalKey] ?? null;
-  state.episodeParentRatingSyncPendingKeys.add(episodeKey);
-  try {
-    await synchronizeEpisodeDerivedParentRating(episodeKey, previousEffectiveRating, { local });
-  } catch (error) {
-    console.error(error);
-    setAuthMessage(
-      "Episodegennemsnittet kunne ikke synkroniseres med podcastens samlede vurdering.",
-      "warning"
-    );
-  } finally {
-    state.episodeParentRatingSyncPendingKeys.delete(episodeKey);
-  }
+  const userRequest = getUserScopedRequestContext();
+  if (!isCurrentUserScopedRequest(userRequest)) return;
+  const summary = getPodcastEpisodeUserRatingSummary(podcastKey);
+  if (summary.count === 0) return;
+  // Loading a saved server value does not establish that it was originally
+  // manual. Never promote it to a backup or persist a derived replacement.
+  await synchronizeEpisodeDerivedParentRating(podcastKey, null, {
+    refreshUi: false,
+    userRequest
+  });
 }
 
 function getEpisodeParentRatingKey(podcastKey) {
@@ -8421,13 +8342,19 @@ function getUserRatingForPodcast(podcast) {
 
   const podcastKey = getPodcastKey(podcast);
   const canonicalKey = resolveCanonicalPodcastId(podcastKey) || (isDisplayGroupRatingKey(podcastKey) ? podcastKey : "");
+  const storedRating = canonicalKey ? state.userRatingsByKey[canonicalKey] ?? null : null;
   const episodeConfig = getEpisodePodcastConfig(podcast);
-  if (canonicalKey && episodeConfig?.ownRatingMode === "episode-derived" && state.authUser) {
+  // Keep the existing explicit season-priority policy, including a stored zero.
+  if (episodeConfig?.displayGroupId && episodeConfig.seasonNumber && storedRating !== null) return storedRating;
+  if (canonicalKey && state.authUser &&
+      (episodeConfig?.ownRatingMode === "episode-derived" || podcastSupportsEpisodes(podcast))) {
     const episodeRatings = getPodcastDetailEpisodeRatingState(podcast);
-    if (!episodeRatings.resolved) return null;
+    if (!episodeRatings.resolved) {
+      return null;
+    }
     if (episodeRatings.count > 0) return Math.round(Number(episodeRatings.average) * 10) / 10;
   }
-  return canonicalKey ? state.userRatingsByKey[canonicalKey] ?? null : null;
+  return storedRating;
 }
 
 function getMobileRankingRatingParts(podcast) {
@@ -9770,6 +9697,247 @@ async function fetchSavedPodcastRows() {
   return { data: [], error: lastError };
 }
 
+// A complete read model for personal ranking; never materialize it in user_ratings.
+function invalidateOwnRatingHydration() {
+  state.ownRatingMutationVersion += 1;
+  if (state.ownRatingHydration) state.ownRatingHydration.status = "stale";
+}
+
+function scheduleOwnRatingRankingRefresh() {
+  if (state.ownRatingRefreshScheduled) return;
+  state.ownRatingRefreshScheduled = true;
+  window.requestAnimationFrame(() => {
+    state.ownRatingRefreshScheduled = false;
+    if (!isRankingRoute()) return;
+    const anchor = captureRankingScrollAnchor();
+    const active = document.activeElement;
+    const key = active?.closest?.(".podcast-card[data-key]")?.dataset.key;
+    const action = active?.getAttribute?.("data-action");
+    renderPodcastGrid();
+    restoreRankingScrollAnchor(anchor);
+    if (key && !active.isConnected) {
+      const row = [...elements.podcastGrid.querySelectorAll(".podcast-card[data-key]")]
+        .find(item => item.dataset.key === key);
+      const target = action ? row?.querySelector(`[data-action="${CSS.escape(action)}"]`) : row;
+      target?.focus({ preventScroll: true });
+    }
+  });
+}
+
+async function readOwnRatingPages(makeQuery, cursorColumn, isCurrent) {
+  const rows = [];
+  let cursor = "";
+  let expected = null;
+  for (let page = 0; page < 100; page += 1) {
+    if (!isCurrent()) return null;
+    let query = makeQuery(page === 0).order(cursorColumn, { ascending: true }).limit(500);
+    if (cursor) query = query.gt(cursorColumn, cursor);
+    const { data, error, count } = await query;
+    if (!isCurrent()) return null;
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length > 500) throw new Error("Ufuldstændigt svar på dine episodevurderinger.");
+    if (page === 0) {
+      if (!Number.isInteger(count) || count < 0 || count > 50000) throw new Error("Antallet af episodevurderinger kunne ikke bekræftes.");
+      expected = count;
+    }
+    rows.push(...data);
+    if (rows.length === expected) return rows;
+    if (!data.length || rows.length > expected) throw new Error("Episodevurderingerne ændrede sig under indlæsningen. Prøv igen.");
+    const next = normalizeText(data.at(-1)?.[cursorColumn]);
+    if (!next || next === cursor) throw new Error("Episodevurderingerne kunne ikke pagineres sikkert.");
+    cursor = next;
+  }
+  throw new Error("For mange episodevurderinger til én indlæsning. Prøv igen senere.");
+}
+
+async function retryOwnRatingHydration() {
+  const request = getUserScopedRequestContext();
+  if (state.ownRatingUserRowsStatus !== "ready") {
+    try { await fetchUserState({ preserveCurrentState: true }); }
+    catch (error) { console.warn("Dine vurderinger kunne ikke genindlæses.", error); }
+  }
+  if (!isCurrentUserScopedRequest(request)) return;
+  const load = ensureOwnRatingHydration({ retry: true });
+  scheduleOwnRatingRankingRefresh();
+  await load;
+  if (isCurrentUserScopedRequest(request)) scheduleOwnRatingRankingRefresh();
+}
+
+async function ensureOwnRatingHydration({ retry = false } = {}) {
+  const request = getUserScopedRequestContext();
+  if (!request.userId || !state.supabase || state.ownRatingUserRowsStatus !== "ready") return;
+  if (state.episodeParentRatingEditPendingKeys.size) return;
+  const catalogue = state.podcasts;
+  const groupsVersion = state.podcastDisplayGroupsVersion;
+  const version = state.ownRatingMutationVersion;
+  const previous = state.ownRatingHydration;
+  if (previous?.promise) return previous.promise;
+  if (previous?.userId === request.userId && previous.generation === request.generation &&
+      previous.catalogue === catalogue && previous.groupsVersion === groupsVersion) {
+    if (previous.status === "ready" || (previous.status === "error" && !retry)) return previous;
+  }
+  const pending = { ...request, catalogue, groupsVersion, status: "loading", error: "", promise: null };
+  state.ownRatingHydration = pending;
+  const client = state.supabase;
+  const isCurrent = () => isCurrentUserScopedRequest(request) && state.ownRatingHydration === pending &&
+    pending.status !== "stale" && state.ownRatingMutationVersion === version &&
+    state.podcasts === catalogue && state.podcastDisplayGroupsVersion === groupsVersion;
+  const promise = (async () => {
+    try {
+      const rows = await readOwnRatingPages(first => client.from("episode_ratings")
+        .select("episode_id,rating,podcast_episodes!inner(podcast_key,is_active,source,description,metadata)", first ? { count: "exact" } : undefined)
+        .eq("user_id", request.userId).eq("podcast_episodes.is_active", true), "episode_id", isCurrent);
+      if (!rows || !isCurrent()) return;
+      const rated = new Map();
+      for (const row of rows) {
+        const id = normalizeText(row.episode_id);
+        const rating = parseNumber(row.rating);
+        const episode = row.podcast_episodes;
+        if (!id || rating === null || rating < 0 || rating > 10 || !episode || !normalizeText(episode.podcast_key)) throw new Error("Ugyldig episode i vurderingssvaret.");
+        if (episode.is_active !== true) continue;
+        if (rated.has(id)) throw new Error("Dubleret episode i vurderingssvaret.");
+        rated.set(id, { rating, episode: { ...episode, id } });
+      }
+      const podcasts = [...new Map([...catalogue, ...Object.values(state.podcastById)]
+        .filter(podcast => podcastSupportsEpisodes(podcast))
+        .map(podcast => [getEpisodePodcastConfig(podcast)?.stateKey || getPodcastKey(podcast), podcast])).values()];
+      const locals = new Map();
+      let localPayload;
+      for (const podcast of podcasts) {
+        const config = getEpisodePodcastConfig(podcast);
+        let episodes;
+        if (config?.dataSource === "local") {
+          localPayload ??= await loadLocalEpisodeData();
+          if (!isCurrent()) return;
+          episodes = getRateablePodcastEpisodes((localPayload?.podcasts?.[config.podcastKey]?.episodes || [])
+            .map(episode => resolveManualCatalogueEpisodeFromLocalRow(config.podcastKey, episode)));
+        } else {
+          episodes = getPodcastManualEpisodes(podcast);
+        }
+        locals.set(podcast, episodes);
+      }
+      const mappings = new Map(state.manualCanonicalEpisodeMappings);
+      const localStore = JSON.parse(window.localStorage.getItem(LOCAL_EPISODE_RATINGS_STORAGE_KEY) || "{}");
+      if (!localStore || typeof localStore !== "object" || Array.isArray(localStore)) throw new Error("De lokale episodevurderinger kunne ikke læses.");
+      const store = localStore[request.userId] === undefined ? {} : localStore[request.userId];
+      if (!store || typeof store !== "object" || Array.isArray(store)) throw new Error("De lokale episodevurderinger kunne ikke læses.");
+      const localKeys = [...new Set([...locals.values()].flat()
+        .filter(episode => parseNumber(getStoredLocalEpisodeRating(store, episode)?.rating) !== null)
+        .map(episode => normalizeText(episode.manual_episode_key)).filter(Boolean))];
+      const manualIds = [...rated].filter(([, value]) =>
+        [MANUAL_CATALOGUE_SOURCE, REVIEWED_LEGACY_MANUAL_CATALOGUE_SOURCE].includes(value.episode.source)).map(([id]) => id);
+      // This intentionally does NOT call fetchManualCanonicalEpisodeMappings:
+      // that legacy helper can create mappings and migrate real ratings.
+      for (const [column, keys] of [["episode_id", manualIds], ["manual_episode_key", localKeys]]) {
+        const batches = [];
+        let batch = [], encodedSize = 0;
+        for (const key of keys) {
+          const size = encodeURIComponent(key).length + 3;
+          if (size > 3000) throw new Error("Den manuelle episodeidentitet er for lang.");
+          if (batch.length && (batch.length >= 100 || encodedSize + size > 3000)) {
+            batches.push(batch); batch = []; encodedSize = 0;
+          }
+          batch.push(key); encodedSize += size;
+        }
+        if (batch.length) batches.push(batch);
+        for (const keysBatch of batches) {
+          const data = await readOwnRatingPages(first => client.from("manual_catalogue_episode_map")
+            .select("manual_episode_key,episode_id,canonical_source", first ? { count: "exact" } : undefined).eq("is_active", true)
+            .in(column, keysBatch), "manual_episode_key", isCurrent);
+          if (!data || !isCurrent()) return;
+          for (const row of data) {
+            if (![MANUAL_CATALOGUE_SOURCE, REVIEWED_LEGACY_MANUAL_CATALOGUE_SOURCE].includes(row.canonical_source)) throw new Error("Manuel episodekilde kunne ikke bekræftes.");
+            const key = normalizeText(row.manual_episode_key), id = normalizeText(row.episode_id);
+            if (!key || !id) throw new Error("Ugyldig manuel episodeidentitet.");
+            if (mappings.has(key) && mappings.get(key).episodeId !== id) throw new Error("Modstridende manuel episodeidentitet.");
+            mappings.set(key, { episodeId: id, canonicalSource: row.canonical_source });
+          }
+        }
+      }
+      if (!isCurrent()) return;
+      // Public identity mappings may have been learned by another in-flight
+      // detail request. Never replace those with an older staged map.
+      for (const [key, mapping] of state.manualCanonicalEpisodeMappings) {
+        if (mappings.has(key) && mappings.get(key).episodeId !== mapping.episodeId) {
+          throw new Error("Den manuelle episodeidentitet ændrede sig under indlæsningen.");
+        }
+        mappings.set(key, mapping);
+      }
+      for (const episodes of locals.values()) {
+        for (const episode of episodes) {
+          const mapping = mappings.get(normalizeText(episode.manual_episode_key));
+          if (mapping && requiresExistingManualEpisodeMapping(episode) && mapping.episodeId !== normalizeText(episode.id)) {
+            throw new Error("Den eksisterende manuelle episodeidentitet kunne ikke bekræftes.");
+          }
+        }
+      }
+      // Commit only after every page/mapping read succeeds, with no awaits below.
+      state.manualCanonicalEpisodeMappings = mappings;
+      const byParent = new Map();
+      for (const [id, value] of rated) {
+        const key = normalizeText(value.episode.podcast_key);
+        if (!byParent.has(key)) byParent.set(key, []);
+        byParent.get(key).push([id, value]);
+      }
+      for (const podcast of podcasts) {
+        const config = getEpisodePodcastConfig(podcast);
+        const es = getPodcastEpisodeState(podcast);
+        const manual = locals.get(podcast) || [];
+        const serverBacked = config?.persistence === "supabase" && config.dataSource !== "local";
+        if (!serverBacked) { es.items = manual; es.loading = false; es.error = ""; }
+        const localValues = {};
+        for (const episode of manual) {
+          const id = getEpisodeKey(episode);
+          const mapping = mappings.get(normalizeText(episode.manual_episode_key));
+          const forceLocal = config?.manualEpisodeRatingPersistence === "local" || config?.persistence === "local";
+          localValues[id] = forceLocal || !mapping
+            ? parseNumber(getStoredLocalEpisodeRating(store, episode)?.rating)
+            : rated.get(id)?.rating ?? null;
+        }
+        // Keep the complete parent set. The existing summary applies source and
+        // season boundaries; aliases sharing one state must not truncate it.
+        const entries = byParent.get(getEpisodeDatabasePodcastKey(config || podcast)) || [];
+        const manualIds = new Set(manual.map(getEpisodeKey));
+        const ratings = Object.fromEntries(entries.filter(([id]) => serverBacked || manualIds.has(id)).map(([id, value]) => [id, value.rating]));
+        es.userRatingsById = { ...Object.fromEntries(es.items.map(episode => [getEpisodeKey(episode), null])), ...localValues, ...ratings };
+        es.userRatingError = "";
+        es.eligibilityResolved = true;
+        if (serverBacked) {
+          es.parentUserRatingsById = ratings;
+          es.parentEpisodesById = Object.fromEntries(entries.map(([id, value]) => [id, {
+            ...value.episode, _displayGroupEpisodeStateKey: config.stateKey
+          }]));
+          es.parentUserRatingsResolvedFor = request.userId;
+          es.parentUserRatingsError = "";
+          es.parentUserRatingsErrorFor = "";
+        }
+      }
+      for (const group of getRankingCandidates().filter(podcast => isDisplayGroupRatingKey(getPodcastKey(podcast)))) {
+        const members = group.displayGroupMembers || getDisplayGroupMemberPodcasts(group);
+        const own = getDisplayGroupOwnRatingStats(members, group);
+        state.displayGroupRatingEditState = { ...request, memberKeys: members.map(getPodcastKey).filter(Boolean).sort(),
+          resolved: true, count: own.count, average: own.average, error: "", promise: null };
+      }
+      pending.status = "ready";
+      invalidateRankingListCache();
+    } catch (error) {
+      if (!isCurrent()) return;
+      pending.status = "error";
+      pending.error = "Dine episodevurderinger kunne ikke indlæses. Prøv igen.";
+      console.warn(pending.error, error);
+    } finally {
+      if (state.ownRatingHydration === pending) {
+        pending.promise = null;
+        if (pending.status === "loading") pending.status = "stale";
+        if (isCurrentUserScopedRequest(request)) scheduleOwnRatingRankingRefresh();
+      }
+    }
+    return pending;
+  })();
+  pending.promise = promise;
+  return promise;
+}
+
 async function fetchUserState(options = {}) {
   const preserveCurrentState = Boolean(options.preserveCurrentState);
   const request = getUserScopedRequestContext();
@@ -9777,6 +9945,8 @@ async function fetchUserState(options = {}) {
     clearUserScopedState();
   }
   state.personalizationUserStateStatus = "loading";
+  state.ownRatingUserRowsStatus = "loading";
+  if (state.ownRatingHydration) invalidateOwnRatingHydration();
   state.displayGroupRatingEditState = null;
 
   if (!state.supabase || !request.userId) {
@@ -9793,6 +9963,7 @@ async function fetchUserState(options = {}) {
 
     if (!isCurrentUserScopedRequest(request)) return;
 
+    state.ownRatingUserRowsStatus = ratingsError ? "error" : "ready";
     if (ratingsError) {
       console.error(ratingsError);
       setAuthMessage("Kunne ikke hente dine vurderinger endnu.", "error", "hero");
@@ -9838,6 +10009,7 @@ async function fetchUserState(options = {}) {
   } catch (error) {
     if (!isCurrentUserScopedRequest(request)) return;
     state.personalizationUserStateStatus = "error";
+    state.ownRatingUserRowsStatus = "error";
     throw error;
   }
   if (!isCurrentUserScopedRequest(request)) return;
@@ -10565,26 +10737,29 @@ async function finalizeSavedEpisodeRating({
   podcastKey,
   rating,
   previousEffectiveParentRating,
-  episodeRatingContext
+  episodeRatingContext,
+  userRequest
 }) {
+  const isCurrentRating = () => isCurrentUserScopedRequest(userRequest) &&
+    parseNumber(getPodcastEpisodeState(podcastKey).userRatingsById[episodeId]) === rating;
+  if (!isCurrentRating()) return;
   try {
     await refreshSingleEpisodeStat(episodeId);
+    if (!isCurrentRating()) return;
     updatePodcastEpisodeOverviewRatingRow(episodeId);
     updateOpenEpisodeDetailScores();
   } catch (error) {
+    if (!isCurrentRating()) return;
     console.error("Kunne ikke opdatere episodens ratingstatistik efter gemning.", error);
   }
 
   if (episodeRatingContext?.canSyncParent !== false) {
-    try {
-      await synchronizeEpisodeDerivedParentRating(podcastKey, previousEffectiveParentRating, {
-        refreshUi: false
-      });
-    } catch (error) {
-      console.error("Kunne ikke synkronisere podcastens afledte vurdering.", error);
-    }
+    await synchronizeEpisodeDerivedParentRating(podcastKey, previousEffectiveParentRating, {
+      refreshUi: false,
+      userRequest
+    });
   }
-
+  if (!isCurrentRating()) return;
   updateProfileEpisodeRatingAfterSave(episodeId, rating);
 }
 
@@ -10614,19 +10789,20 @@ async function saveActiveEpisodeRating() {
     episode?.dataSource !== "manual" ||
     episodeConfig?.manualEpisodeRatingPersistence === "local" ||
     (await resolveManualEpisodeRatingMapping(episode));
+  if (!isCurrentUserScopedRequest(userRequest)) return;
   const episodeId = getEpisodeKey(episode) || requestedEpisodeId;
   const config = getEpisodeRatingPersistenceConfig(podcastKey, episode);
-  const isLocalEpisodeRating = config?.persistence === "local";
   const episodeState = getPodcastEpisodeState(podcastKey);
   const previousUserRating = episodeState.userRatingsById[episodeId];
-  const previousEpisodeSummary = getPodcastEpisodeUserRatingSummary(podcastKey);
   const parentRatingKey = getEpisodeParentRatingKey(podcastKey);
   const previousEffectiveParentRating = state.userRatingsByKey[parentRatingKey] ?? null;
-  if (state.episodeParentRatingEditPendingKeys.has(parentRatingKey)) {
+  const pendingKeys = state.episodeParentRatingEditPendingKeys;
+  if (pendingKeys.has(parentRatingKey)) {
     updateRatingDialogMessage("En vurdering af denne podcast behandles allerede. Prøv igen om et øjeblik.", "warning");
     return;
   }
   state.episodeParentRatingEditPendingKeys.add(parentRatingKey);
+  if (state.ownRatingHydration) invalidateOwnRatingHydration();
   const originalSaveLabel = elements.ratingSaveButton?.textContent || "Gem vurdering";
 
   setAuthBusy(true);
@@ -10641,15 +10817,6 @@ async function saveActiveEpisodeRating() {
       throw new Error("Din konto eller episode ændrede sig. Luk dialogen, og prøv igen.");
     }
 
-    if (episodeConfig?.ownRatingMode !== "episode-derived" &&
-        previousEpisodeSummary.count === 0 &&
-        !getEpisodeParentRatingBackup(podcastKey, { local: isLocalEpisodeRating })) {
-      captureEpisodeParentRatingBackup(podcastKey, { local: isLocalEpisodeRating });
-      if (!getEpisodeParentRatingBackup(podcastKey, { local: isLocalEpisodeRating })) {
-        throw new Error("Din tidligere samlede vurdering kunne ikke bevares.");
-      }
-    }
-
     if (config?.persistence === "local") {
       if (!saveLocalEpisodeRating(podcastKey, episodeId, numericValue)) {
         throw new Error("Kunne ikke gemme episodevurderingen lokalt.");
@@ -10660,9 +10827,10 @@ async function saveActiveEpisodeRating() {
         await synchronizeEpisodeDerivedParentRating(
           podcastKey,
           previousEffectiveParentRating,
-          { local: true }
+          { local: true, userRequest }
         );
       }
+      if (!isCurrentUserScopedRequest(userRequest)) return;
       closeRatingDialog();
       updatePodcastEpisodeOverview(document.getElementById("podcastDetailSheet"));
       refreshOpenPodcastDetailSheet();
@@ -10682,6 +10850,7 @@ async function saveActiveEpisodeRating() {
       { onConflict: "user_id,episode_id" }
     );
 
+    if (!isCurrentUserScopedRequest(userRequest)) return;
     if (error) throw error;
 
     episodeState.userRatingsById[episodeId] = numericValue;
@@ -10694,14 +10863,16 @@ async function saveActiveEpisodeRating() {
     updatePodcastEpisodeOverviewRatingRow(episodeId);
     updateOpenEpisodeDetailScores();
     setAuthMessage("Din episodevurdering er gemt.", "success");
-    void finalizeSavedEpisodeRating({
+    await finalizeSavedEpisodeRating({
       episodeId,
       podcastKey,
       rating: numericValue,
       previousEffectiveParentRating,
-      episodeRatingContext
+      episodeRatingContext,
+      userRequest
     });
   } catch (error) {
+    if (!isCurrentUserScopedRequest(userRequest)) return;
     if (config?.persistence === "local") {
       if (previousUserRating === null || previousUserRating === undefined) {
         deleteLocalEpisodeRating(podcastKey, episodeId);
@@ -10709,15 +10880,15 @@ async function saveActiveEpisodeRating() {
         saveLocalEpisodeRating(podcastKey, episodeId, previousUserRating);
       }
     }
-    if (episodeConfig?.ownRatingMode !== "episode-derived" && previousEpisodeSummary.count === 0) {
-      clearEpisodeParentRatingBackup(podcastKey, { local: isLocalEpisodeRating });
-    }
     console.error(error);
     if (elements.ratingSaveButton) elements.ratingSaveButton.textContent = originalSaveLabel;
     updateRatingDialogMessage(error.message || "Kunne ikke gemme episodevurderingen.", "error");
   } finally {
-    state.episodeParentRatingEditPendingKeys.delete(parentRatingKey);
-    setAuthBusy(false);
+    pendingKeys.delete(parentRatingKey);
+    if (isCurrentUserScopedRequest(userRequest)) {
+      setAuthBusy(false);
+      if (state.ownRatingHydration?.status === "stale") scheduleOwnRatingRankingRefresh();
+    }
   }
 }
 
@@ -10856,17 +11027,19 @@ async function deleteActiveEpisodeRating() {
   const manualMappingResolved =
     episode?.dataSource !== "manual" ||
     (await resolveManualEpisodeRatingMapping(episode));
+  if (!isCurrentUserScopedRequest(userRequest)) return;
   const episodeId = getEpisodeKey(episode) || requestedEpisodeId;
   const config = getEpisodeRatingPersistenceConfig(podcastKey, episode);
   const episodeState = getPodcastEpisodeState(podcastKey);
-  const previousUserRating = episodeState.userRatingsById[episodeId];
   const parentRatingKey = getEpisodeParentRatingKey(podcastKey);
   const previousEffectiveParentRating = state.userRatingsByKey[parentRatingKey] ?? null;
-  if (state.episodeParentRatingEditPendingKeys.has(parentRatingKey)) {
+  const pendingKeys = state.episodeParentRatingEditPendingKeys;
+  if (pendingKeys.has(parentRatingKey)) {
     updateRatingDialogMessage("En vurdering af denne podcast behandles allerede. Prøv igen om et øjeblik.", "warning");
     return;
   }
   state.episodeParentRatingEditPendingKeys.add(parentRatingKey);
+  if (state.ownRatingHydration) invalidateOwnRatingHydration();
 
   setAuthBusy(true);
   updateRatingDialogMessage("");
@@ -10892,9 +11065,10 @@ async function deleteActiveEpisodeRating() {
         await synchronizeEpisodeDerivedParentRating(
           podcastKey,
           previousEffectiveParentRating,
-          { local: true }
+          { local: true, userRequest }
         );
       }
+      if (!isCurrentUserScopedRequest(userRequest)) return;
       updatePodcastEpisodeOverview(document.getElementById("podcastDetailSheet"));
       refreshOpenPodcastDetailSheet();
       setAuthMessage("Din episodevurdering er fjernet.", "success");
@@ -10908,6 +11082,7 @@ async function deleteActiveEpisodeRating() {
       .eq("user_id", userId)
       .eq("episode_id", episodeId);
 
+    if (!isCurrentUserScopedRequest(userRequest)) return;
     if (error) throw error;
 
     episodeState.userRatingsById[episodeId] = null;
@@ -10923,48 +11098,36 @@ async function deleteActiveEpisodeRating() {
     if (episodeRatingContext.canSyncParent) {
       await synchronizeEpisodeDerivedParentRating(
         podcastKey,
-        previousEffectiveParentRating
+        previousEffectiveParentRating,
+        { userRequest }
       );
     }
-    await refreshSingleEpisodeStat(episodeId);
+    try {
+      await refreshSingleEpisodeStat(episodeId);
+    } catch (error) {
+      // The deletion already succeeded. Re-inserting an old rating here could
+      // overwrite a newer action in another tab/device.
+      console.warn("Episoden er fjernet, men statistikken kunne ikke opdateres.", error);
+    }
+    if (!isCurrentUserScopedRequest(userRequest)) return;
     updateGenstartEpisodeSection();
     updateOpenEpisodeDetailScores();
     updateProfileEpisodeRatingsSection();
     setAuthMessage("Din episodevurdering er fjernet.", "success");
   } catch (error) {
-    if (config?.persistence === "local") {
-      if (previousUserRating !== null && previousUserRating !== undefined) {
-        saveLocalEpisodeRating(podcastKey, episodeId, previousUserRating);
-      }
-    } else {
-      episodeState.userRatingsById[episodeId] = previousUserRating;
-      if (
-        state.supabase &&
-        previousUserRating !== null &&
-        previousUserRating !== undefined
-      ) {
-        await state.supabase
-          .from("episode_ratings")
-          .upsert(
-            {
-              user_id: state.authUser.id,
-              episode_id: episodeId,
-              rating: previousUserRating
-            },
-            { onConflict: "user_id,episode_id" }
-          )
-          .then(({ error: rollbackError }) => {
-            if (rollbackError) console.error(rollbackError);
-          });
-      }
-    }
+    if (!isCurrentUserScopedRequest(userRequest)) return;
+    // A failed mutation leaves the stored row unchanged. Do not compensate
+    // with an upsert that could overwrite a successful action in another client.
     updatePodcastEpisodeOverviewRatingRow(episodeId);
     updateOpenEpisodeDetailScores();
     console.error(error);
     updateRatingDialogMessage(error.message || "Kunne ikke fjerne episodevurderingen.", "error");
   } finally {
-    state.episodeParentRatingEditPendingKeys.delete(parentRatingKey);
-    setAuthBusy(false);
+    pendingKeys.delete(parentRatingKey);
+    if (isCurrentUserScopedRequest(userRequest)) {
+      setAuthBusy(false);
+      if (state.ownRatingHydration?.status === "stale") scheduleOwnRatingRankingRefresh();
+    }
   }
 }
 
@@ -14200,6 +14363,15 @@ async function fetchPodcastEpisodeParentRatings(podcastOrKey, { retry = false, f
   const config = getEpisodePodcastConfig(podcastOrKey);
   const episodeState = getPodcastEpisodeState(podcastOrKey);
   const request = getUserScopedRequestContext();
+  // Detail views share an in-flight full read instead of racing it with a
+  // narrower parent response. Force-refresh may continue after it completes.
+  const sharedRead = state.ownRatingHydration?.promise;
+  if (sharedRead) {
+    await sharedRead;
+    if (!isCurrentUserScopedRequest(request)) return;
+  }
+  const mutationVersion = state.ownRatingMutationVersion;
+  const hydration = state.ownRatingHydration;
   if (!config || config.persistence !== "supabase" || config.dataSource === "local" || !request.userId) return;
   if (!state.supabase) {
     episodeState.parentUserRatingsError = "Episodevurderingerne kunne ikke hentes lige nu.";
@@ -14228,6 +14400,7 @@ async function fetchPodcastEpisodeParentRatings(podcastOrKey, { retry = false, f
 
     if (error) throw error;
     if (!isCurrentUserScopedRequest(request)) return;
+    if (state.ownRatingMutationVersion !== mutationVersion || state.ownRatingHydration !== hydration) return;
 
     const ratingsById = {};
     const parentEpisodesById = {};
@@ -14246,6 +14419,7 @@ async function fetchPodcastEpisodeParentRatings(podcastOrKey, { retry = false, f
     episodeState.parentUserRatingsResolvedFor = request.userId;
     episodeState.parentUserRatingsErrorFor = "";
   } catch (error) {
+    if (state.ownRatingMutationVersion !== mutationVersion || state.ownRatingHydration !== hydration) return;
     if (isCurrentUserScopedRequest(request)) {
       if (config.persistence === "supabase" && config.dataSource !== "local") {
         episodeState.parentUserRatingsError = "Episodevurderingerne kunne ikke hentes lige nu.";
@@ -17232,6 +17406,7 @@ function getPodcastRatingControlDescription(podcast, ratingState = getPodcastRat
 function observePodcastRatingControl(podcast, card) {
   const usesDerivedRatingLock = podcastSupportsEpisodes(podcast) || isDisplayGroupRatingKey(getPodcastKey(podcast));
   if (!state.authUser || !usesDerivedRatingLock || !card) return;
+  if (state.ownRatingHydration && state.ownRatingHydration.status !== "ready") return;
   const ratingState = getPodcastRatingEditState(podcast);
   if (ratingState.resolved) {
     if (ratingState.count > 0) {
@@ -19948,7 +20123,7 @@ function populateCardSummaries(article, podcast) {
     : summary;
   const key = getPodcastKey(podcast);
   const communityStat = getCommunityStat(key);
-  const userRating = getUserRating(key);
+  const userRating = getEffectiveOwnRatingForRanking(podcast);
   let mobileRankingLine = article.querySelector(".podcast-card__mobile-ranking-line");
 
   if (!mobileRankingLine && mobileScoreTarget) {
@@ -20331,6 +20506,14 @@ function createPodcastCardElement(podcast, displayRank = null, { observeRating =
 }
 
 function getDesktopRankingDataState() {
+  if (state.authUser && hasDesktopOwnRatingSort() &&
+      ["ready", "loading", "error"].includes(state.ownRatingUserRowsStatus) &&
+      (state.ownRatingUserRowsStatus !== "ready" || state.ownRatingHydration?.status !== "ready")) {
+    const failed = state.ownRatingUserRowsStatus === "error" || state.ownRatingHydration?.status === "error";
+    return { status: failed ? "error" : "loading", ownRatings: true,
+      title: failed ? "Min vurdering kunne ikke indlæses" : "Indlæser dine vurderinger",
+      message: failed ? (state.ownRatingHydration?.error || "Dine vurderinger kunne ikke indlæses. Prøv igen.") : "Rækkefølgen vises, når dine episodevurderinger er afklaret." };
+  }
   if (!isDesktopRankingViewport()) return { status: "ready" };
 
   if (state.podcastDataStatus === "error") {
@@ -20455,6 +20638,14 @@ function renderDesktopRankingDataState(dataState) {
 
   elements.podcastGrid.setAttribute("aria-busy", String(isLoading));
   elements.podcastGrid.appendChild(container);
+  if (dataState.ownRatings && !isLoading) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Prøv igen";
+    retry.dataset.ownRatingRetry = "true";
+    retry.addEventListener("click", () => { void retryOwnRatingHydration(); });
+    container.appendChild(retry);
+  }
 
   if (elements.resultsText) {
     elements.resultsText.textContent = dataState.title;
@@ -20573,6 +20764,9 @@ function reconcileMobileRankingCards(nextCards, podcasts = []) {
 
 function renderPodcastGrid() {
   if (!elements.podcastGrid) return;
+  if (state.authUser && state.supabase && state.ownRatingUserRowsStatus === "ready") {
+    void ensureOwnRatingHydration();
+  }
 
   updateRankingSearchInspirationUi();
   syncDesktopRankingSearchPlacement();
@@ -20659,6 +20853,15 @@ function renderPodcastGrid() {
   state.popularNowRenderedSignature = popularNowRenderSignature;
 
   renderDesktopRankingDataWarning(rankingDataState);
+  if (state.authUser && state.ownRatingHydration?.status === "error" && !hasDesktopOwnRatingSort()) {
+    const notice = document.createElement("p");
+    notice.setAttribute("role", "alert");
+    notice.textContent = state.ownRatingHydration.error + " ";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "Prøv igen"; retry.dataset.ownRatingRetry = "true";
+    retry.addEventListener("click", () => { void retryOwnRatingHydration(); });
+    notice.appendChild(retry); elements.podcastGrid.prepend(notice);
+  }
 
   if (elements.resultsText) {
     setRankingResultsText(getResultsText(filtered.length, visible.length));
@@ -21088,6 +21291,9 @@ function bindAuthPromptButtons(container) {
 }
 
 function clearUserScopedState({ clearUi = false } = {}) {
+  state.ownRatingHydration = null;
+  state.ownRatingUserRowsStatus = "idle";
+  state.ownRatingMutationVersion += 1;
   state.userRatingsByKey = {};
   state.userRatingPersistedKeyByCanonical = {};
   state.displayGroupRatingEditState = null;
